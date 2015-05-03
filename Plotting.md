@@ -11,9 +11,9 @@ In specific, it allows the user to:
   JSON output file
 - choose from a set of **different plot types** 
 
-The `plots` [configuration key](TODO) defines a set of plots to be drawn 
+The `plots` [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys) defines a set of plots to be drawn 
 over the results produced from a test. These results are
-represented as a sequence of consecutive samples. As [already mentioned](TODO),
+represented as a sequence of consecutive samples. As [already mentioned](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#result-keys),
 these samples are formatted in a JSON file as an **array of result objects**, 
 where a result object is a **collection of result keys**. 
 

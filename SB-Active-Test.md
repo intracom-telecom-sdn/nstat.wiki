@@ -13,7 +13,7 @@ They can be used to investigate performance for the following cases:
 
 Active tests have been used with OpenDaylight and Cbench/MT-Cbench. 
 To run with other controllers/generators, please have a look at the 
-[code design](TODO) page for conventions assumed. 
+[code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design) page for conventions assumed. 
 
 Note that both Cbench and MT-Cbench do not emulate realistic topologies,
 since emulated switches behave as they were isolated from each other, 
@@ -26,11 +26,11 @@ be used to emulate topologies.
 
 Switch scalability scenarios can be implemented by specifying multiple values 
 in one of or both `generator_threads` and `generator_switches_per_thread` 
-[configuration keys](TODO), which determine the total number of switches.
+[configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys), which determine the total number of switches.
  
 To plot some performance metric, like e.g. controller throughput, as switches
 scale, the `x_axis_key` in the `plots` object could be set to the
-`generator_switches` [result key](TODO) and the `y_axis_key` to the
+`generator_switches` [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#active-test-result-keys) and the `y_axis_key` to the
 corresponding metric key (`throughput_responses_sec`, in this case).  
 
 To run a sample active switch scalability test, set the following options
@@ -45,11 +45,11 @@ in the `stress_test/stress_test_confs` folder.
 ### Stability
 
 Stability scenarios can be implemented by specifying a large number for 
-the `generator_internal_repeats` [configuration key](TODO), which 
+the `generator_internal_repeats` [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys), which 
 determines how many times NSTAT will sample controller performance during
 test execution. Multiplied with `generator_ms_per_test` this parameter
 yields the overall test execution time. By setting the `x_axis_key` of
-the plots to some globally ascending [result key](TODO) like `global_sample_id`
+the plots to some globally ascending [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#active-test-result-keys) like `global_sample_id`
 or `timestamp`, we can plots performance and other trends in time. 
 The file `stress_test/sample_test_confs/sb_active/stability_mtcbench.json` 
 includes a sample configuration for this family of tests. 
@@ -153,4 +153,4 @@ behalf of it and communicate them to the main context. This is what NSTAT does.
 ## Experimental results
 
 Results from various cases involving active tests are given in 
-[scalability tests](TODO) and [stability tests](TODO) sections.
+[scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results) and [stability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-stability-results) sections.

@@ -20,7 +20,7 @@ Specifically, the objectives are:
    controller.
  
 Idle switch scalability scenarios can be implemented by specifying multiple 
-values in at least one of the following [configuration keys](TODO): 
+values in at least one of the following [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys): 
 - `generator_threads` 
 - `generator_switches_per_thread` 
 - `generator_thread_creation_delay_ms`
@@ -31,7 +31,7 @@ optimally booting a topology of certain size.
 
 To plot some performance metric, e.g. network boot-up time, as switches
 scale, the `x_axis_key` in the `plot` object key could be set to
-`generator_switches` [result key](TODO) and the `y_axis_key` to the
+`generator_switches` [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#idle-test-result-keys) and the `y_axis_key` to the
 corresponding metric key (`bootup_time_secs`, in this case).  
 
 To run a sample idle switch scalability test, set the following options
@@ -52,7 +52,7 @@ Currently, the idle test supports only the OpenDaylight (Helium) controller, due
 to the way the controller is being queried for installed switches (RESTCONF
 API). In general, it has been used with OpenDaylight and Cbench/MT-Cbench. To
 run with other controllers/generators, please have a look at the [code
-design](TODO) page to see conventions assumed.
+design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design) page to see conventions assumed.
 
 Note that both Cbench and MT-Cbench do not emulate realistic topologies,
 since emulated switches behave as they were isolated from each other, 
@@ -136,4 +136,4 @@ The execution flow is also depicted in the following figure.
 ## Experimental Results
 
 Results from various cases involving idle tests are given in 
-the [scalability tests](TODO) section.
+the [scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results#idle-test-results-cbench-vs-mt-cbench) section.

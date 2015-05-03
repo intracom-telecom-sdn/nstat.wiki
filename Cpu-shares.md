@@ -11,7 +11,7 @@ as we show below.
 ## Configuring CPU shares
 
 To configure CPU shares for the controller and generator, the `controller_cpu_shares`
-and `generator_cpu_shares` [configuration keys](TODO) are used. These keys accept a
+and `generator_cpu_shares` [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys) are used. These keys accept a
 number which represents the percentage of total system CPUs that should be allocated
 for the controller and generator. The allocated CPUs are non-overlapping to avoid 
 controller/generator co-location.

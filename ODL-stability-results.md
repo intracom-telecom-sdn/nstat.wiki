@@ -38,7 +38,7 @@ Configuration:
 
 ## Discussion 
 
-As we mentioned in [active tests](TODO) section, NSTAT makes accurate 
+As we mentioned in [active tests](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test#execution-flow) section, NSTAT makes accurate 
 stability measurements exactly because it uses a separate thread to track 
 performance online, at internal repeats boundaries, without having to 
 restart the network topology. 

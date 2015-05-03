@@ -19,7 +19,7 @@ ongoing. For this reason we resorted to a multi-threaded implementation, which
 makes switches owned by different threads independent from each other and
 therefore responsive to controller requests. 
  
-Our initial results showed that we can boot-up topologies of [5000 switches](TODO),
+Our initial results showed that we can boot-up topologies of [5000 switches](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results),
 and perhaps more.
 
 ## Features 
@@ -41,7 +41,7 @@ and perhaps more.
 - **Delay between traffic initiation**: after all threads have been launched 
   and have created their switches, they sleep for a configurable delay before 
   starting sending traffic. This delay is configurable, and makes possible 
-  test scenarios such as [idle tests](TODO). 
+  test scenarios such as [idle tests](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test). 
 
 
 ## Usage 
@@ -69,7 +69,7 @@ The command line options supported by MT-Cbench are:
    macs before testing
 
 In addition to thread related messages, the output of MT-Cbench is the same as 
-the original Cbench. As described in the [code design](TODO) page, this is an
+the original Cbench. As described in the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#generator-handlers-conventions) page, this is an
 essential requirement for the tests of NSTAT to be compatible with both Cbench 
 and MT-Cbench.
 

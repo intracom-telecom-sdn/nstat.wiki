@@ -16,14 +16,14 @@ Subsequently, NSTAT scans the results the produces detailed report and
 plots based on user configuration, which are all stored in a single 
 HTML file. 
 
-NSTAT currently supports two kinds of test, [southbound active test](TODO) and
-[southbound idle test](TODO). It also supports fully automated controller and
+NSTAT currently supports two kinds of test, [southbound active test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) and
+[southbound idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test). It also supports fully automated controller and
 generator lifecycle management. For this to be possible, it must be supplied
-with handling logic for those components. The [code design](TODO) section
+with handling logic for those components. The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design) section
 describes the conventions that the handling logic of a controller or generator
 should adhere to, in order NSTAT to be able to execute tests with that
 controller/generator. Currently NSTAT provides handling logic for [OpenDaylight
-Helium SR3](TODO) controller, and [Cbench](TODO)/[MT-Cbench](TODO) generators. 
+Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers) controller, and [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure) generators. 
 
 
 ## Usage  
@@ -60,7 +60,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 ```
 
 - `--test` can be set to either `"active"` or `"idle"`, instructing NSTAT to 
-  execute a [southbound active test](TODO) or a [southbound idle test](TODO),
+  execute a [southbound active test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) or a [southbound idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test),
   respectively 
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the 
   directory containing controller handlers
@@ -153,7 +153,7 @@ their specified values. We are used to say that these dimensions determine the
 
 ### Plot configuration 
 
-See the [plotting](TODO) page.
+See the [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/Plotting) page.
 
 
 ## Result keys
