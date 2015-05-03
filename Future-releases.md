@@ -2,7 +2,7 @@
 
 Some of the features we are thinking of providing in future releases 
 are given below. We encourage to send any comments, proposals or new ideas at
-[TODO].
+[nstat-support@intracom-telecom.com](mailto:nstat-support@intracom-telecom.com).
 
 - **Multi-node test execution**: currently, all test entities (controller, 
   generator, NSTAT) run on the same machine. With multi-node execution the 

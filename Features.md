@@ -23,7 +23,7 @@ iterable test configuration parameters (the *test dimensions*, e.g. the number o
 switches simulated by the SB generator, the number of simulated hosts, etc.).
 In this way the user is able to express and execute multiple test cases into a single run. 
 
-- **Scalable traffic generation**: NSTAT provides **MT-Cbench**, a multi-threaded 
+- **Scalable traffic generation**: NSTAT provides MT-Cbench, a multi-threaded 
 implementation of [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench), 
 aiming to emulate large-scale SDN topologies with thousands of switches and bring
 controller performance to its limits. 
@@ -56,4 +56,4 @@ statistics is rather easy and doesn't affect existing logic.
 
 ## Future releases features
 
-See the [future releases](TODO) page
+See the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases) page

@@ -58,7 +58,7 @@ $ python ./stress_test/southbound/test_orchestrator.py \
 ```
 
 For other test cases, set accordingly the `--test` and `--json-config` 
-options to the values mentioned in [active](TODO) and [idle test](TODO) pages.
+options to the values mentioned in [active](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) and [idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test) pages.
 
 ### Step 6 - Inspect results
 
