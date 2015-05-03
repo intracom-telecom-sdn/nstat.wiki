@@ -3,7 +3,8 @@
 ## Motivation
 
 MT-Cbench is an extended version of [Cbench emulator](https://github.com/andi-bigswitch/oflops/tree/master/cbench) 
-which uses threading (Posix threads) to generate OpenFlow traffic in parallel. 
+which uses threading (Posix threads) to generate OpenFlow from multiple streams
+in parallel. 
 
 The motivation behind this extension was to be able to boot-up and operate
 network topologies with OpenDaylight much larger than those being able with the 
