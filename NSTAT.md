@@ -28,8 +28,6 @@ Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opend
 
 ## Usage  
 
-The command-line options of NSTAT are:
-
 ```bash
 $ python ./test_orchestrator --help
 usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
@@ -59,6 +57,8 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 
 ```
 
+The command-line options of NSTAT are:
+
 - `--test` can be set to either `"active"` or `"idle"`, instructing NSTAT to 
   execute a [southbound active test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) or a [southbound idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test),
   respectively 
@@ -66,7 +66,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   directory containing controller handlers
 - `--gen-base-dir` specifies the generator base directory, i.e. the 
   directory containing generator handlers
-- `--json-config` specifies the JSON containing the test configuration parameters
+- `--json-config` specifies the name of the JSON file containing the test configuration parameters
 - `--json-output` specifies the name of the JSON output file produced after 
   test execution
 - `--html-report` specifies the name of the HTML report produced after result
