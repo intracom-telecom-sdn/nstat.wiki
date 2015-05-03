@@ -85,7 +85,7 @@ will be mounted to the Docker container:
    back results produced within the container
  
 ```bash 
-$ export NSTAT_SRC=$HOME
+$ export NSTAT_SRC=$HOME/nstat/
 $ export NSTAT_SHARED=/tmp
 ```
 
