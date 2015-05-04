@@ -50,7 +50,7 @@ determines how many times NSTAT will sample controller performance during
 test execution. Multiplied with `generator_ms_per_test` this parameter
 yields the overall test execution time. By setting the `x_axis_key` of
 the plots to some globally ascending [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#active-test-result-keys) like `global_sample_id`
-or `timestamp`, we can plots performance and other trends in time. 
+or `timestamp`, we can plot performance and other trends in time. 
 The file `stress_test/sample_test_confs/sb_active/stability_mtcbench.json` 
 includes a sample configuration for this family of tests. 
 
