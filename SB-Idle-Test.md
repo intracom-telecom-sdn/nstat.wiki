@@ -116,7 +116,7 @@ key, we would have to:
 - extend the cartesian product in the above loop to include the key
 
 At every test iteration a monitor thread is created to query the controller
-data store for installed switches. At the beginning, the monitor thread  
+data store for installed switches. At the beginning, the monitor thread
 sleeps for an amount of time equal to `threads * thr_delay`. This is the 
 expected boot-up time for the whole network. Afterwards, the monitor thread 
 starts polling the controller data-store for installed switches, for an 
