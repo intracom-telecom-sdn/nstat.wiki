@@ -86,7 +86,8 @@ will be mounted to the Docker container:
  
 ```bash 
 $ export NSTAT_SRC=$HOME/nstat/
-$ export NSTAT_SHARED=/tmp
+$ mkdir /tmp/nstat/
+$ export NSTAT_SHARED=/tmp/nstat/
 ```
 
 ### Step 3 - Clone NSTAT code
