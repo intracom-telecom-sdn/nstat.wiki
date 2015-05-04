@@ -1,6 +1,6 @@
 # NSTAT installation
 
-## Local installation and execution on a Centos 7 system
+## Native installation and execution on a Centos 7 system
 
 To install NSTAT on a Centos 7 system and start executing some
 sample tests, follow the steps below. The process should not be 
