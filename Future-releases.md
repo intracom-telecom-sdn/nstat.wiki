@@ -25,5 +25,5 @@ are given below. We encourage to send any comments, proposals or new ideas at
   re-implementing part or the whole of (MT-)Cbench logic using some more
   suitable programming model. The [actor model](http://en.wikipedia.org/wiki/Actor_model)
   seems to be a natural fit for this purpose, due to its event-driven 
-  and state-machine semantics, and its out-of-the-box scale-up and 
-  scale-out capabilities. 
+  and state-machine semantics, and its [out-of-the-box scale-up and 
+  scale-out](http://akka.io/) capabilities. 
