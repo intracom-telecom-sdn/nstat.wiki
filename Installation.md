@@ -57,6 +57,8 @@ $ python ./stress_test/southbound/test_orchestrator.py \
        --output-dir=./out/
 ```
 
+Note: you need to have write access to the `/opt` folder, where the controller build script downloads the ODL distribution zip if it does not already exist there 
+
 For other test cases, set accordingly the `--test` and `--json-config` 
 options to the values mentioned in [active](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) and [idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test) pages.
 
