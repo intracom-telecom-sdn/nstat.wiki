@@ -20,8 +20,8 @@ Configuration:
 
 The plots below show performance and memory usage in time. 
 
-![Performance 500 switches Helium](images/throughput_stability_500_helium.png )
-![Memory 500 switches Helium](images/memory_stability_500_helium.png )
+![Performance 500 switches Helium DS Drop test](images/throughput_stability_500_helium.png )
+![Memory 500 switches Helium DS Drop test](images/memory_stability_500_helium.png )
 
 ### 16 switches
 
@@ -33,12 +33,34 @@ Configuration:
 - 16 switches per thread, 1 thread
 - 360 internal repeats, 10 seconds each (1h total running time)
 
-![Performance 16 switches helium](images/throughput_stability_16_helium.png )
-![Memory 16 switches helium](images/memory_stability_16_helium.png )
+![Performance 16 switches helium DS Drop test](images/throughput_stability_16_helium.png )
+![Memory 16 switches helium DS Drop test](images/memory_stability_16_helium.png )
+
+Configuration:
+
+- 32-core server, 256GB RAM
+- Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
+- MT-Cbench generator ("Latency" mode)
+- 16 switches per thread, 1 thread
+- 360 **external repeats**, 10 seconds each (1h total running time)
+
+![Performance 16 switches helium RPC Drop test](images/throughput_stability_16_helium_RPC_external.png )
+![Memory 16 switches helium RPC Drop test](images/memory_stability_16_helium_RPC_external.png )
+
+Configuration:
+
+- 32-core server, 256GB RAM
+- Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
+- MT-Cbench generator ("Latency" mode)
+- 16 switches per thread, 1 thread
+- 360 **internal repeats**, 10 seconds each (1h total running time)
+
+![Performance 16 switches helium RPC Drop test](images/throughput_stability_16_helium_RPC_internal.png )
+![Memory 16 switches helium RPC Drop test](images/memory_stability_16_helium_RPC_internal.png )
 
 ## Discussion 
 
-As we mentioned in [active tests](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test#execution-flow) section, NSTAT makes accurate 
+As we mentioned in [active tests](TODO) section, NSTAT makes accurate 
 stability measurements exactly because it uses a separate thread to track 
 performance online, at internal repeats boundaries, without having to 
 restart the network topology. 

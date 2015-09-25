@@ -30,6 +30,17 @@ how controller performance varies as topology scales.
 
 ![Boot up time with MT-Cbench](images/bootup_time_mtcbench.png )
 
+- Configuration 3 (`stress_test/stress_test_confs/sb_idle/scalability_mtcbench.json`)
+    - 32-core server, 256GB RAM
+    - Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
+    - Generator: **MT-Cbench** ("Latency" mode)
+    - Switches per thread: 50
+    - Threads: [1 2,4,8,16,20,30,40,50,60,70,80,90,100,120,140,160,180,200,220,240,260,280,300]
+    - Thread creation delay: [500,1000,2000,4000,8000,16000]
+    - Generator mode: Latency
+
+![Boot up time with MT-Cbench](images/bootup_largescale_idle_mt_cbench.png )
+
 - Conclusions: 
     - with MT-Cbench we were able to successfully boot 
       5000 switches at ~400 seconds best time. We might be able 
@@ -63,10 +74,21 @@ how controller performance varies as topology scales.
     - External test repeats: 2
 
 ![Active scalability MT-Cbench](images/throughput_active_scalability_mtcbench.png )
-i
 
 
-- Configuration 3
+- Configuration 3 (`stress_test/stress_test_confs/sb_active/scalability_mtcbench.json`)
+    - 32-core server, 256GB RAM
+    - Controller: OpenDaylight **Helium SR3** ("RPC drop-test" mode)
+    - Generator: **MT-Cbench** ("Latency" mode)
+    - Switches per thread: [50]
+    - Threads: [1,2,4,8,16,20,30,40,50,60,70,80,90,100,120,140,160,180,200,220,240,260,280,300]
+    - Thread creation delay: 15000
+    - External test repeats: 2
+
+![Active scalability MT-Cbench](images/throughput_largescale_active_mt_cbench.png )
+
+
+- Configuration 4
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Hydrogen** ("RPC drop-test" mode)
     - Generator: **Cbench** ("Latency" mode)
@@ -78,7 +100,7 @@ i
 ![Active scalability Cbench Hydrogen](images/throughput_active_scalability_cbench_hydrogen.png )
 
 
-- Configuration 4 
+- Configuration 5 
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Hydrogen** ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
