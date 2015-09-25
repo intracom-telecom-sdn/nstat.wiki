@@ -20,9 +20,11 @@ for the creation of the topology. In this case we use Mininet as a frontend, in 
 a topology based on `OpenVSwitches`.
 
 To run a sample idle switch scalability test, we also have to define a
-configuration file, using the parameter
+configuration file, using the command line option
 `--json-config=stress_test/sample_test_confs/sb_idle/*_sb_idle_scalability_mininet.json`
-(we can use any json file with the suffix _sb_idle_scalability_mininet.json).
+(we can use any json file with the suffix _sb_idle_scalability_mininet.json). 
+For more information about the other command line options see 
+[usage](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
 
 These JSON files in `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress

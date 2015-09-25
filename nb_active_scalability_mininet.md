@@ -20,9 +20,11 @@ main testing environment. The available types are the following.
 * `nb_active_scalability_mininet`
 
 To run a sample northbound active switch scalability test, we also have to define a
-configuration file, using the parameter
+configuration file, using the command line option
 `--json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json`
-(we can use any json file with the suffix _nb_active_scalability_mininet.json)
+(we can use any json file with the suffix _nb_active_scalability_mininet.json). 
+For more information about the other command line options see 
+[usage](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
 
 These JSON files in `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress

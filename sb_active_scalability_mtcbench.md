@@ -25,11 +25,12 @@ The `_mtcbench` or `_cbench` suffix, describes the generator we use for
 our test and `mtcbench` is a multythreaded variation `cbench`.
 
 To run a sample active switch scalability test, we also have to define a
-configuration file, using the parameter
+configuration file, using the command line option
 `--json-config=stress_test/sample_test_confs/*_sb_active_scalability_mtcbench.json`
 Note that the suffix of the `mtcbench` tests is _mtcbench.json. Subsequently if
 we want to run a `cbench` test we are going to use the files with _cbench.json
-suffix.
+suffix. For more information about the other command line options see 
+[usage](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
 
 These JSON files in `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress
