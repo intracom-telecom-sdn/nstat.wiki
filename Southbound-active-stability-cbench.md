@@ -8,14 +8,9 @@ This test is a subset of `sb_active_stability_mtcbench` and implemented within
 
 ## Sample experimental results
 
-Southbound active stability tests with Cbench: Datastore |
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)|
+![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)
 
-
-Southbound active stability tests with Cbench: Datastore |
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_cbench/throughput_lithium_RPC_sb_active_stability_cbench.png)|
+![](images/sample_results/sb_active_stability_cbench/throughput_lithium_RPC_sb_active_stability_cbench.png)
 
 
 

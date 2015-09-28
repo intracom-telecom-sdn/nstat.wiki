@@ -15,11 +15,7 @@ implemented.
 
 Sample experimental results are shown below.
 
-Controller boot-up time for various switches: DataStore |
-:------------------:|
-![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_DS_sb_idle_scalability_cbench.png)    |
+![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_DS_sb_idle_scalability_cbench.png)
 
 
-Southbound idle scalability tests with Cbench: RPC |
-:------------------:|
-![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_RPC_sb_idle_scalability_cbench.png)    |
+![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_RPC_sb_idle_scalability_cbench.png)

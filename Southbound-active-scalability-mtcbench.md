@@ -2,15 +2,15 @@
 
 ## Test description
 
-In this tests we want to investigate how the controller's performance is affected, 
+In this tests we want to investigate how the controller's performance is affected,
 through time, when we perform performance tests with gradually bigger topology sizes.
-The test parameters we use for this purpose are `generator_switches_per_thread` and/or 
-`generator_threads`, because topology size equals with 
-`generator_threads` * `generator_switches_per_thread`. Having a range of values 
-for these parameters, we get bigger topology sizes in every repetition 
- We usually keep `test_repeats` and `generator_internal_repeats` stable and 
-equal to 1. For more information about configuration parameters and test experimental 
-space refer to the page [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys) 
+The test parameters we use for this purpose are `generator_switches_per_thread` and/or
+`generator_threads`, because topology size equals with
+`generator_threads` * `generator_switches_per_thread`. Having a range of values
+for these parameters, we get bigger topology sizes in every repetition
+ We usually keep `test_repeats` and `generator_internal_repeats` stable and
+equal to 1. For more information about configuration parameters and test experimental
+space refer to the page [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 and also see the section of `Configuration keys` next in this document.
 
 Southbound active mtcbench and cbench tests are implemented in
@@ -22,7 +22,7 @@ main testing environment. The available types are the following.
 * `sb_active_scalability_cbench` to run a cbench test
 
 The `_mtcbench` or `_cbench` suffix, describes the generator we use for
-our test and `mtcbench` is a multythreaded variation `cbench`.
+our test and `mtcbench` is a multithreaded variation `cbench`.
 
 To run a sample active switch scalability test, we also have to define a
 configuration file, using the parameter
@@ -36,11 +36,11 @@ sample configurations for this family of tests. For larger-scale stress
 tests, have a look at the corresponding files in the
 `stress_test/stress_test_confs` folder.
 
-Active tests can be of both `scalability` and `stability` type. In scalability 
-tests we investigate how the controller reacts when the connected network topology, 
-gradually becomes bigger while in stability tests we investigate if the 
-controller has a stable performance when we perform repeatedly the stress test, 
-keeping its parameters stable through time (in stability tests we have a constant 
+Active tests can be of both `scalability` and `stability` type. In scalability
+tests we investigate how the controller reacts when the connected network topology,
+gradually becomes bigger while in stability tests we investigate if the
+controller has a stable performance when we perform repeatedly the stress test,
+keeping its parameters stable through time (in stability tests we have a constant
 network topology size).
 
 For more detailed information, refer to the `Functionality` section.
@@ -150,35 +150,31 @@ These values include:
 
 ## Sample experimental results
 
-Southbound scalability MT-Cbench: Datastore |
-:------------------------------------------:|
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)|
+![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-Southbound scalability MT-Cbench: RPC    |
-:----------------------------------:|
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)|
+![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
 ## sb_active_scalability_mtcbench functionality
 
-For these tests we use as generator MT-Cbench/Cbench in order to create an emulated 
-network topology, connected on the southbound controller's interface. The 
-network nodes, in this category of tests are active, which means that they 
-send traffic of `Packet_in ` events to the controller and triggers responses of 
-flow modifications, as an answer from the controller towards these `Packet_in` 
-events. These events are defined in the `OpenFlow` protocol, which is used for 
-the communication between the `OpenFlow` enabled network nodes and the 
-controller. What we measure here is the capacity of the controller to serve 
-`Packet_in` events, when receives a vast amount of such events from gradually 
-bigger network topologies. As already mentioned in the `Test description` 
-section, the parameters that affect the size of these networks are 
-`generator_switches_per_thread` and/or `generator_threads`.  The corresponding 
-metric result key is `throughput_responses_sec` (the controller responces in one second). 
+For these tests we use as generator MT-Cbench/Cbench in order to create an emulated
+network topology, connected on the southbound controller's interface. The
+network nodes, in this category of tests are active, which means that they
+send traffic of `Packet_in ` events to the controller and triggers responses of
+flow modifications, as an answer from the controller towards these `Packet_in`
+events. These events are defined in the `OpenFlow` protocol, which is used for
+the communication between the `OpenFlow` enabled network nodes and the
+controller. What we measure here is the capacity of the controller to serve
+`Packet_in` events, when receives a vast amount of such events from gradually
+bigger network topologies. As already mentioned in the `Test description`
+section, the parameters that affect the size of these networks are
+`generator_switches_per_thread` and/or `generator_threads`.  The corresponding
+metric result key is `throughput_responses_sec` (the controller responses in one second).
 
-Apart from responces to `Packet_in` events, controller sends other messages too. 
-Network nodes, respond to these messages, sent by the controller, such as 
-(bootup functions, handshakes, statistics, etc.). Note that both Cbench and 
-MT-Cbench do not emulate realistic topologies, since emulated network nodes 
-behave as they were isolated from each other, ignoring any LLDP messages from 
+Apart from responses to `Packet_in` events, controller sends other messages too.
+Network nodes, respond to these messages, sent by the controller, such as
+(bootup functions, handshakes, statistics, etc.). Note that both Cbench and
+MT-Cbench do not emulate realistic topologies, since emulated network nodes
+behave as they were isolated from each other, ignoring any LLDP messages from
 the controller.
 
 At every test iteration, a monitor thread is created to observe generator
@@ -190,18 +186,18 @@ flow is also depicted in the following figure.
 
 ![Active test execution](images/active_test.png)
 
-In the next list we see some of the dimensions that we can investigate. More 
-information about the complete experimental space, is presented in 
+In the next list we see some of the dimensions that we can investigate. More
+information about the complete experimental space, is presented in
 `Configuration keys` section.
-- `controller_statistics_period_ms` configuration key: this parameter 
-  configures the interval controller sends requests for statistics collection 
-  from network nodes. These requests consumes processing time from controller 
-  and Southbound bandwidth that have impact on the overal performance. It is a 
+- `controller_statistics_period_ms` configuration key: this parameter
+  configures the interval controller sends requests for statistics collection
+  from network nodes. These requests consumes processing time from controller
+  and Southbound bandwidth that have impact on the overall performance. It is a
   parameter that should be investigate from all test types.
 - `generator_threads` configuration key: the array with the
   different numbers of threads.
 - `generator_switches_per_thread` configuration key:
-  the array with the different numbers of switches per thread. 
+  the array with the different numbers of switches per thread.
 - `generator_thread_creation_delay_ms` configuration key:
   the array with the different delay values between threads creation
 - `generator_delay_before_traffic_ms` configuration key:
@@ -209,10 +205,11 @@ information about the complete experimental space, is presented in
   transmission
 - `generator_simulated_hosts` configuration key: the array with
   the different numbers of simulated hosts
-- `test_repeats` configuration key: the number that a given test is repeated. This parameter 
-  ,in general case,  has a value equal to 1 in this kind of test. If it is bigger than 1, then we get 
-  an average value of `throughput_responses_sec`, when this result parameter is ploted.
-- `generator_internal_repeats` configuration key: the repeats we do for a 
-  test without stopping the generator. In this way emulated network nodes stay 
-  active and connected to the controller, continuously through the test. The 
+- `test_repeats` configuration key: the number that a given test is repeated.
+This parameter, in general case,  has a value equal to 1 in this kind of test.
+If it is bigger than 1, then we get an average value of `throughput_responses_sec`,
+when this result parameter is plotted.
+- `generator_internal_repeats` configuration key: the repeats we do for a
+  test without stopping the generator. In this way emulated network nodes stay
+  active and connected to the controller, continuously through the test. The
 value of this parameter remains stable in this kind of test.

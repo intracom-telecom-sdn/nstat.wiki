@@ -2,8 +2,8 @@
 
 ## Test description
 
-In this tests we want to investigate how stable the controller's performance remain,
-through time, when we perform the same performance test repeatedly.
+In this tests we want to investigate how stable the controller's performance
+remain, through time, when we perform the same performance test repeatedly.
 The parameter we use to make these repeats, is `generator_internal_repeats`
 [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),
 which determines how many times the generator will stress the controller
@@ -15,7 +15,8 @@ configuration parameters, that we are going to analyze in
 repeats of a test with `generator_ms_per_test`, we will get the overall test
 execution time. By setting the `x_axis_key` of the plots to some globally
 ascending [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#active-test-result-keys)
-like `global_sample_id` or `timestamp`, we can plot performance and other trends in time.
+like `global_sample_id` or `timestamp`, we can plot performance and other trends
+in time.
 
 Southbound active mtcbench and cbench tests are implemented in
 `sb_active_cbench.py` and different types of tests in this category
@@ -150,13 +151,9 @@ These values include:
 
 ## Sample experimental results
 
-Southbound active stability tests with Cbench: Datastore|
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_DS_sb_active_stability_mtcbench.png)|
+![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_DS_sb_active_stability_mtcbench.png)
 
-Southbound active stability tests with Cbench: RPC |
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)|
+![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)
 
 ## sb_active_stability_mtcbench functionality
 

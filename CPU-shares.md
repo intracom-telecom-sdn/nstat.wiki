@@ -52,11 +52,9 @@ failing with `msgbuf_read()=0` or `-1` errors, *probably* due to forced
 disconnections by the controller.
 
 
-Throughput when both the generator and the controller use the whole system |
+Throughput when both the generator and the controller use the whole system 
 
-100/100 shares throughput                      |
-:---------------------------------------------:|
-![](images/throughput_cpu_shares_100_100.png)  |
+![](images/throughput_cpu_shares_100_100.png)
 
 On the other hand, enforcing CPU isolation enabled successful test completion
 for up to 4000 switches (larger thread counts were not tried). As expected,
@@ -64,16 +62,11 @@ gradually increasing the controller share to CPUs from 25/75, to 50/50 and
 finally 75/25, allowed the controller to run with consistently  better
 performance, as shown respectively in the following figures.
 
-25/75 shares throughput             |
-:----------------------------------:|
-![25/75 shares throughput](images/throughput_cpu_shares_25_75.png)|
+
+![25/75 shares throughput](images/throughput_cpu_shares_25_75.png)
 
 
-50/50 shares throughput             |
-:----------------------------------:|
-![50/50 shares throughput](images/throughput_cpu_shares_50_50.png)|
+![50/50 shares throughput](images/throughput_cpu_shares_50_50.png)
 
 
-75/25 shares throughput             |
-:------------------:|
-![75/25 shares throughput](images/throughput_cpu_shares_75_25.png)|
+![75/25 shares throughput](images/throughput_cpu_shares_75_25.png)

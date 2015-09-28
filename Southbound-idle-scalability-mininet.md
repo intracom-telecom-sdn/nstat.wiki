@@ -133,9 +133,7 @@ These values include:
 *  Datastore tests
 *  RPC tests
 
-Controller boot-up time for various switches: DataStore |
-:------------------:|
-![](images/sample_results/sb_idle_scalability_mininet/throughput_lithium_sb_idle_scalability_mininet.png) |
+![](images/sample_results/sb_idle_scalability_mininet/throughput_lithium_sb_idle_scalability_mininet.png)
 
 
 ## `sb_idle_scalability_mininet.md` functionality
