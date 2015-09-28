@@ -1,6 +1,6 @@
 <style>
 .markdown-body img {
-    max-width: 100%;
+    max-width: 800px;
     box-sizing: border-box;
     width: 100%;
     height: auto;

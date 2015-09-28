@@ -1,3 +1,12 @@
+<style>
+.markdown-body img {
+    max-width: 800px;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+}
+</style>
+
 # Southbound idle scalability tests with Cbench
 
 ## Test description
