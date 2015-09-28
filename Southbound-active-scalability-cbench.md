@@ -8,14 +8,9 @@ This test is a subset of `sb_active_scalability_mtcbench` and implemented within
 
 ## Sample experimental results
 
-Southbound scalability active Cbench test: Datastore |
-:---------------------------------------------------:|
-![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_DS_sb_active_scalability_cbench.png)|
+![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_DS_sb_active_scalability_cbench.png)
 
-
-Southbound scalability active cbench test: RPC |
-:-------------------------------------------------:|
-![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_RPC_sb_active_scalability_cbench.png) |
+![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_RPC_sb_active_scalability_cbench.png)
 
 
 

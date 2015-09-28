@@ -103,9 +103,7 @@ compute min/max and average values over the corresponding `y_axis_key`
 values and will draw the appropriate errorbars.
 The produced result is shown below.
 
-| plot type errorbar                        |
-|-------------------------------------------|
-| ![errobar plot type](images/errorbar.png) |
+![errobar plot type](images/errorbar.png)
 
 
 
@@ -135,9 +133,7 @@ The produced result is shown below.
 
 As above, but now errorbars are connected with lines.
 
-| errobar_connected plot type                                   |
-|---------------------------------------------------------------|
-| ![errobar_connected plot type](images/errorbar_connected.png) |
+![errobar_connected plot type](images/errorbar_connected.png)
 
 
 ### `scatter` plot type
@@ -167,11 +163,7 @@ As above, but now errorbars are connected with lines.
 The above plot object will draw a scatter-plot over the
 specified x- and y-axis keys. The produced result is shown below.
 
-
-scatter plot type                       |
-:--------------------------------------:|
-![scatter plot type](images/scatter.png)|
-
+![scatter plot type](images/scatter.png)
 
 ### `multi_errorbar` plot type
 
@@ -205,9 +197,7 @@ will compute min/max and average values over the corresponding `y_axis_key`
 values and will draw the appropriate errorbars.
 The produced result is shown below.
 
-| multi_errobar plot type       |
-|-------------------------------|
-| ![](images/multi_errorbar.png)|
+![](images/multi_errorbar.png)
 
 
 ### `multi_errorbar_connected` plot type
@@ -236,9 +226,7 @@ The produced result is shown below.
 
 As above, but now errorbars are connected with lines.
 
-| multi_errobar_connected plot type       |
-|-----------------------------------------|
-| ![](images/multi_errorbar_connected.png)|
+![](images/multi_errorbar_connected.png)
 
 ### `multi_scatter` plot type
 
@@ -268,9 +256,7 @@ Similarly to the `multi_errorbar` type, `multi_scatter` will
 draw a scatter-plot over the specified x-axis **grouped-by** the
 specified z-axis key. The produced result is shown below.
 
-| multi_scatter plot type      |
-|------------------------------|
-| ![](images/multi_scatter.png)|
+![](images/multi_scatter.png)
 
 # Implementation
 

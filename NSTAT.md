@@ -4,9 +4,7 @@
 
 The general work flow of NSTAT is depicted in the figure below.
 
-NSTAT flow                           |
-:-----------------------------------:|
-![NSTAT flow](images/nstat_flow.png) |
+![NSTAT flow](images/nstat_flow.png)
 
 The user provides a JSON input file containing all the required test
 configuration parameters. NSTAT parses the parameters, prepares and

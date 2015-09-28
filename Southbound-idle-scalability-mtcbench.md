@@ -157,13 +157,10 @@ These values include:
 *  Datastore tests
 *  RPC tests
 
-Southbound scalability test with MT-Cbench: DataStore |
-:------------------:|
-![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_DS_sb_idle_scalability_mtcbench.png) |
+![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
 
-Southbound scalability test with MT-Cbench: RPC |
-:------------------:|
-![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png) |
+
+![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
 
 
 ## `sb_idle_scalability_mtcbench` functionality

@@ -184,9 +184,8 @@ These values include:
 
 ## Sample experimental results
 
-| total added flows Vs time to add flows ['sec'] |
-|------------------------------------------------|
-| ![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png) |
+
+![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png) 
 
 
 

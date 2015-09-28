@@ -116,6 +116,6 @@ how controller performance varies as topology scales.
 - Conclusions
     - Again, with MT-Cbench we were able to successfully get performance results
     for 5000 switches (without having tried for more), while with Cbench we got
-    non-zero results for up to 400 switches.  
+    non-zero results for up to 400 switches.
     - In Hydrogen, MT-Cbench managed to successful generate traffic with up to 
     5000 switches. However, performance was almost 0.5x compared to Helium.

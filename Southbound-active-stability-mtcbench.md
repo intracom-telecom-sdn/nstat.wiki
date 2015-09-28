@@ -150,13 +150,9 @@ These values include:
 
 ## Sample experimental results
 
-Southbound active stability tests with Cbench: Datastore|
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_DS_sb_active_stability_mtcbench.png)|
+![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_DS_sb_active_stability_mtcbench.png)
 
-Southbound active stability tests with Cbench: RPC |
-:-------------------------------------------------------:|
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)|
+![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)
 
 ## sb_active_stability_mtcbench functionality
 

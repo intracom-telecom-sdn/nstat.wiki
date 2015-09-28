@@ -150,13 +150,9 @@ These values include:
 
 ## Sample experimental results
 
-Southbound scalability MT-Cbench: Datastore |
-:------------------------------------------:|
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)|
+![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-Southbound scalability MT-Cbench: RPC    |
-:----------------------------------:|
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)|
+![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
 ## sb_active_scalability_mtcbench functionality
 
