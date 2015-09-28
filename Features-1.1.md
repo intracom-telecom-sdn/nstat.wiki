@@ -6,14 +6,15 @@
 - **Custom Mininet topologies**: At the input test configuration step, the user
 is now able to determine the creation of three different network topologies
 (disconnected, linear, mesh) when running stress tests with Mininet, see
-[nstat](https://github.com/andi-bigswitch/oflops/tree/master/nstat). The
+[mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies). The
 rationale is that these topologies act as *levels* regarding the
 communication complexity (number of transmitted messages) of topology-related
 messages (e.g. LLDP), and therefore further investigation of the controller's
 performance can be achieved.
 
 - **NB stress-test implementation**: new test scripts have been implemented
-supporting stressing of controller's northbound interface. Its purpose it to add
+supporting stressing of controller's northbound interface. Further details can
+be found at [Northbound active scalability tests with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet)
 
 
 - **NB stress-test configurations**: new JSON files that contain all

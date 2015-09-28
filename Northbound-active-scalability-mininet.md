@@ -7,8 +7,8 @@ of northbound traffic. In the context of OpenDaylight northbound traffic is
 translated in RESTCONF calls, that (in this testcase) triggers flow
 modifications on connected network elements on the southbound controller
 interface. The performed type of flow modifications are flow additions and flow
-deletions. Flow additions are always performed, yet deletions of flows are
-performed only if this is defined in the configuration file of the test.
+deletions. Flow additions are always performed, yet deletions of flows is
+performed only if this is defined in the test configuration file.
 The metric measured in this series of tests is the time it takes the controller
 to perform the aforementioned operations.
 
@@ -46,7 +46,8 @@ this test is described as active, since the controller's Northbound interface is
 
 
 The tool used to create testing topologies is a REST server, capable of starting
-and managing topologies [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies), based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
+and managing topologies [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies),
+based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
 and `OpenVSwitch` as a network element.
 
 In order to achieve an efficient execution of flow operations, the maximum

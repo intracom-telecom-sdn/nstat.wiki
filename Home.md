@@ -11,15 +11,15 @@ Key features in brief:
 - [Scalable traffic generation](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench),
   able to emulate networks in the order of [thousands of switches](https://github.com/intracom-telecom-sdn/NSTAT/wiki/odl_scalability_results_lithium)
 - Unification of different stress tests, see below:)
-  * [south bound-active-scalability-cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-cbench)
-  * [south bound-active-scalability-mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench)
-  * [south bound-active-stability-cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-cbench)
-  * [south bound-active-stability-mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-mtcbench)
-  * [south bound-idle-scalability-cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-cbench)
-  * [south bound-idle-scalability-mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mininet)
-  * [south bound-idle-scalability-mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench)
-  * [south bound-idle-scalability-mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet)
-- Comprehensive reporting and [configurable plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/Plotting)
+  * south bound-active-scalability-cbench
+  * south bound-active-scalability-mtcbench
+  * south bound-active-stability-cbench
+  * south bound-active-stability-mtcbench
+  * south bound-idle-scalability-cbench
+  * south bound-idle-scalability-mininet
+  * south bound-idle-scalability-mtcbench
+  * south bound-idle-scalability-mtcbench
+- Comprehensive reporting and configurable plotting
 
 For a detailed features listing have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1-1) page.
 

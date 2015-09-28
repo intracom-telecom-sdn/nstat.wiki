@@ -123,7 +123,8 @@ $ firefox $NSTAT_SHARED/report.html
 ```
 
 For other test cases, set accordingly the `--test` and `--json-config`
-options to the values mentioned in [active](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Active-Test) and [idle test](https://github.com/intracom-telecom-sdn/nstat/wiki/SB-Idle-Test) pages.
+options to the values mentioned in [NSTAT](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
+page.
 
 
 
