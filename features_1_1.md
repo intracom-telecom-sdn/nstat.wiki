@@ -1,3 +1,12 @@
+<style>
+.markdown-body img {
+    max-width: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+}
+</style>
+
 # NSTAT features
 
 ## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features

@@ -1,3 +1,12 @@
+<style>
+.markdown-body img {
+    max-width: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+}
+</style>
+
 # OpenDaylight stability tests results
 
 In this section we present indicative results regarding the stability 
