@@ -2,27 +2,28 @@
 
 ## Test description
 
-In Northbound tests we want to investigate how OpenDaylight performs under heavy load
-of NB traffic. In the context of OpenDaylight NB traffic is translated in
-RESTCONF calls, that (in our testcase) triggers flow modifications on connected network elements
-connected on the Southbound controller interface. The type of flow modifications
-we perform are flow additions and deletions. Flow additions are always performed,
-yet deletions of flows are performed only if this is defined in the configuration
-file of the test. More specifically through this testing procedure, we want to
-investigate how the controller reacts under heavy flow operations, triggered from
-its northbound interface. We measure the time it takes to the controller to perform
-these operations.
+Northbound tests investigate how OpenDaylight performs under heavy load
+of northbound traffic. In the context of OpenDaylight northbound traffic is
+translated in RESTCONF calls, that (in this testcase) triggers flow
+modifications on connected network elements on the southbound controller
+interface. The performed type of flow modifications are flow additions and flow
+deletions. Flow additions are always performed, yet deletions of flows are
+performed only if this is defined in the configuration file of the test.
+The metric measured in this series of tests is the time it takes the controller
+to perform the aforementioned operations.
 
-Northbound active Mininet tests are implemented in `nb_active_mininet.py` and different
-types of tests in this category can be selected from the option `--test` of the
-main testing environment. The available types are the following.
+Northbound active Mininet tests are implemented in `nb_active_mininet.py` and
+different types of tests in this category can be selected from the option
+`--test` of the main testing environment. The available types are the following.
 
 * `nb_active_scalability_mininet`
 
-To run a sample northbound active switch scalability test, we also have to define a
-configuration file, using the parameter
-`--json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json`
-(we can use any json file with the suffix _nb_active_scalability_mininet.json)
+To run a sample northbound active switch scalability test, a configuration file,
+must be defined using the parameter
+```bash
+--json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
+```
+(use any `*.json` file with the suffix `_nb_active_scalability_mininet.json`)
 
 These JSON files in `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress
@@ -33,39 +34,41 @@ For more detailed information, refer to the `Functionality` section.
 
 ## Functionality of `nb_active_scalability_mininet`
 
-As described earlier in this test we measure performance of northbound
-controller's interface, under heavy load of flow operations. We always have
-operations of flow additions and depending on the configuration options of the
-test, we may also have operations of flow deletions (if the `flow_delete_flag`
-in the json configuration file has `true` value). These operations performed on
-a topology of network elements (`OpenVSwitches`), that are idle. By this we
-mean that topology network elements, do not initiate any OpenFlow traffic,
-but rather respond to messages sent by the controller (bootup functions,
-handshakes, statistics, etc.). Yet this test is described as active because we
-actively triger the controller from its NB interface to perform flow operations
-on the topology switches. The tool we use to create the testing topologies is a
-REST server, capable of starting and managing topologies
-[mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/mininet_custom_topologies), based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
+As mentioned before, and depending on the test configuration options, operations
+on the controller's northbound interface can be either flow additions or flow
+deletions (if the `flow_delete_flag` in the `*.json` configuration file is set
+to `true` ). These operations are performed on a topology of network elements
+(`OpenVSwitches`), which at the moment are idle, and yet no OpenFlow traffic is
+initiated by them. However, topology network elements respond to messages sent
+by the controller through bootup functions, handshakes, statistics, etc.. Yet
+this test is described as active, since the controller's Northbound interface is
+'actively' utlizeid to perform flow operations on the network topology elements.
+
+
+The tool used to create testing topologies is a REST server, capable of starting
+and managing topologies [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies), based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
 and `OpenVSwitch` as a network element.
 
-In order to achieve an efficient execution of flow operations, we must utilize the
-maximum capacity of controller's northbound interface and push
-it to its limits. To make this possible, we perform simultaneous REST requests.
-The implementation we have selected to cover the above requirement, is the
-Master-worker paradigm. Specifically, there is a thread named `flow_master_thread`
-and a pool of threads named `flow_worker_thread`. The pool of `flow_worker_threads`
-works in parallel, making flow operations on the NB interface of
-the controller and is created, controlled and terminated by
+In order to achieve an efficient execution of flow operations, the maximum
+capacity of controller's northbound interface must be utilized. To make this
+possible, simultaneous REST requests are performed.
+
+The implementation selected to cover the above requirement, is the
+Master-Worker paradigm. Specifically, a thread named `flow_master_thread`
+and a pool of threads named `flow_worker_thread` are avaivable. The pool of
+`flow_worker_threads` works in parallel, making flow operations on the Northbound
+interface of the controller and is created, controlled and terminated by
 the `flow_master_thread`. The `flow_master_thread` will accept arguments,
-coming from the json configuration file of the test, that define:
+coming from the `*.json` configuration file of the test, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
-  to the NB interface of controller
-  * ```#flow_operations_delay_ms```: the delay between those operations
-  * ```flow_delete_flag```: if there are going to be the equivalent delete flow operations
-  (equal to the addition flow operations that performed at the previous step).
-Other dimensions that can have impact on the performance of the controller and they
-are investigated in our testing scenarios are
+  to the controller's Northbound interface.
+  * ```#flow_operations_delay_ms```: the delay between those operations.
+  * ```flow_delete_flag```: if there are going to be equivalent delete flow
+  operations (equal to the addition flow operations that performed at the
+  previous step).
+Other dimensions that can have impact on the performance of the controller and
+they are investigated in our testing scenarios are
   * ```#mininet_size```
   * ```#mininet_topology_type```
   * ```#controller_statistics_period_ms```

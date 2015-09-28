@@ -23,7 +23,7 @@ Specifically:
    [Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels).
 - the controller binding logic has been designed for
   *  Opendaylight Helium/Lithium
-since many test cases are coupled with Opendaylight, see [nstat](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat)
+since many test cases are coupled with Opendaylight, see [nstat.](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat)
 Controller binding logic is implemented again through specific handlers
 implementing certain actions, all of which are listed below.
 
@@ -101,11 +101,11 @@ code.
 
 ### Test implementation under stress test folder
 
-Tests supported by NSTAT are presented at the
+Tests supported by NSTAT are presented at
 [nstat page](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat) and
 implemented by the modules below
 
-| File                               | Description                                      |
+| file                               | description                                      |
 |------------------------------------|--------------------------------------------------|
 | `stress_test/sb_active_cbench.py`  | northbound idle test with Cbench implementation  |
 | `stress_test/sb_idle_cbench.py`    | southbound idle test with Cbench implementation  |
@@ -114,25 +114,25 @@ implemented by the modules below
 
 The correspondence between NSTAT modules and test types and  is shown below
 
-| File                               | test type                      |
+| file                               | test type                      |
 |------------------------------------|--------------------------------|
 | `stress_test/sb_active_cbench.py`  |  sb_active_scalability_cbench  |
 |                                    |  sb_active_scalability_mtcbench|
 |                                    |  sb_active_stability_cbench    |
 |                                    |  sb_active_stability_mtcbench  |
 
-| File                               | test type                      |
+| file                               | test type                      |
 |------------------------------------|--------------------------------|
 | `stress_test/sb_idle_cbench.py`    | sb_idle_scalability_cbench     |
 |                                    | sb_idle_scalability_mtcbench   |
 
 
-| File                               | test type                      |
+| file                               | test type                      |
 |------------------------------------|--------------------------------|
 | `stress_test/sb_idle_mininet.py`   | sb_idle_scalability_mininet    |
 
 
-| File                               | test type                      |
+| file                               | test type                      |
 |------------------------------------|--------------------------------|
 | `stress_test/nb_active_mininet.py` | nb_active_scalability_mininet  |
 
@@ -144,7 +144,7 @@ contain the following handlers for `OpenDaylight Helium SR3` and
 `OpenDaylight Lithium SR1` respectively.
 
 - `build.sh`: downloads (if not already existing under `/opt`) and extracts in
-  the same directory (i.e `odl_lithium_sr1_pb`) the zip file of prebuilt
+  the same directory (i.e `odl_lithium_sr1_pb`) the `*.zip` file of prebuilt
   distribution.
 - `change_stats_period.py`: changes controller statistics period interval.
 - `clean.sh`: removes files extracted from `build.sh`.

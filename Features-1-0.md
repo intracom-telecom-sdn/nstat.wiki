@@ -29,33 +29,32 @@ single run.
 
 - **Scalable traffic generation**: NSTAT provides MT-Cbench, a multi-threaded
 implementation of [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench),
-aiming to emulate large-scale SDN topologies with thousands of switches and bring
-controller performance to its limits.
+aiming at emulating large-scale SDN topologies with thousands of switches and
+bring controller performance to its limits.
 
 - **Unification of stress tests**: NSTAT unifies existing and new test cases and
 tools under a common environment. The tests currently implemented are:
-    - *Idle southbound scalability test*: boots up a topology at idle mode and
+    - *idle southbound scalability test*: boots up a topology at idle mode and
     counts installed switches and best installation times
-    - *Active southbound scalability test*: sends OpenFlow traffic from a booted
+    - *active southbound scalability test*: sends OpenFlow traffic from a booted
     topology and measures controller performance as the topology scales
-    - *Active southbound scalability test*: sends OpenFlow traffic from a booted
+    - *active southbound scalability test*: sends OpenFlow traffic from a booted
     topology for a large time window and measures controller performance in time
-    - *Active northbound scalability test*: sends flow operations from the
+    - *active northbound scalability test*: sends flow operations from the
     northbound interface of the controller and measures the time that it takes
     to the controller to perform these flow operations on the connected OpenFlow
     switches it controls
 
 - **Easy and rich configuration system**: NSTAT allows the user to easily
-specify the test configuration parameters using a single JSON file with simple
-structure. Nearly all test components and procedures -from component
-orchestration to plotting- are largely described by these configuration
-parameters.
+specify the test configuration parameters using a single JSON file. Nearly all
+test components and procedures from component orchestration to plotting- are
+largely described by these configuration parameters.
 
 - **Comprehensive reporting and flexible plotting system**: NSTAT provides
 comprehensive output in a single HTML report, including all the information
 required to fully describe a test. It is also supported by a flexible plot
-generation methodology which allows the user to easily specify plot types
-and parameters.
+generation methodology (within the configuration parameters JSON file) which
+allows the user to easily specify plot types and parameters.
 
 - **Modular and extensible architecture**: for most cases, NSTAT is not tightly
 coupled to a specific controller or generator implementation or version. Rather,
