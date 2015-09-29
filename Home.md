@@ -55,10 +55,9 @@ page.
 
 ## Browse performance results
 
-We provide indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/odl-scalability-results)
+Indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/odl-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-stability-results)
-test cases with OpenDaylight controller. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) page shows the performance effect of allocating different CPU partitions
-to test components.
+test cases with OpenDaylight controller are provided.
 
 -----------------------------------------------------------
 

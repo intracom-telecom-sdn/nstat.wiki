@@ -7,12 +7,12 @@ are the SDN controller and the southbound OpenFlow traffic generator. NSTAT is
 responsible for automating and sequencing every single step of the testing
 procedure, including:
     - *component lifecycle management* and *orchestration*: build, start,
-      stop, etc., and synchronize the controller and generator
+      stop, etc., and synchronize the controller and generator,
     - *test dimensioning*: iterate the test over a large space of experimental
-      parameters
+      parameters,
     - *online monitoring and sampling*: additional threads are being launched
       in the background to monitor component progress and collect performance
-      results and runtime statistics
+      results and runtime statistics,
     - *reporting*: report generation and result plotting
 
 ![NSTAT features](images/nstat_architecture.png)
@@ -45,7 +45,7 @@ tools under a common environment. The tests currently implemented are:
 
 - **Easy and rich configuration system**: NSTAT allows the user to easily
 specify the test configuration parameters using a single JSON file. Nearly all
-test components and procedures from component orchestration to plotting- are
+test components and procedures from component orchestration to plotting are
 largely described by these configuration parameters.
 
 - **Comprehensive reporting and flexible plotting system**: NSTAT provides

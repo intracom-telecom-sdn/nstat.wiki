@@ -13,7 +13,7 @@ Configuration of CPU shares for controller and generator respectively is made
 through the
 *  `controller_cpu_shares`
 *  `generator_cpu_shares`
-configuration keys.
+configuration keys within the input '*.json' file.
 
 These keys accept a number which represents the percentage of total system CPUs
 that should be allocated for controller and generator respectively. The
@@ -52,7 +52,7 @@ failing with `msgbuf_read()=0` or `-1` errors, *probably* due to forced
 disconnections by the controller.
 
 
-Throughput when both the generator and the controller use the whole system 
+Throughput when both the generator and the controller use the whole system
 
 ![](images/throughput_cpu_shares_100_100.png)
 

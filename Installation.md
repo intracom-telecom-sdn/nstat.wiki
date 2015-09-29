@@ -1,12 +1,12 @@
 # NSTAT installation
 
-NSTAT installation requires certain build tools/dependencies to be present on
-the machine where stress tests are about to run. Preparation steps for the
+NSTAT installation requires a certain evnironment (build tools/packages) to be
+present on the machine where tests are about to run. Preparation steps for the
 NSTAT running environment are given below:
 
-1. Prepare an isolated environment for running NSTAT, (standalone VM)
-2. Clone NSTAT within the VM
-3. Run NSTAT within the VM
+1. prepare an isolated environment for running NSTAT, (standalone VM),
+2. clone NSTAT within the VM,
+3. run NSTAT within the VM.
 
 For preparing the isolated standalone VM, the [Vagrant](https://www.vagrantup.com/)
 project is adopted.
@@ -35,14 +35,14 @@ $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/base
 ```
 
-### Step 3 - Create base box VM with necessary dependencies
+### Step 3 - Create a vagrant base box VM with necessary dependencies
 
-For creating a vagrant base box machine with all NSTAT necessary dependencies.
+For creating a vagrant base box machine with all NSTAT necessary dependencies,
 
 ```
 cd $NSTAT_SRC/vagrant/base
 ```
-and edit the ```Vagrant``` file based on your hosts hardware specifications.
+and edit the ```Vagrant``` file based on your hosts hardware specifications, i.e
 
 ```
 nstat_vm_ram= '2048'
@@ -114,17 +114,14 @@ clone the nstat code
 NSTAT_SRC='nstat'
 $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
-and then run a test as described in
+and then run a test as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
 
 ### Step 5 - Inspect results
 
+Once the test is over, inspect the results
+
 ```bash
-$ firefox $NSTAT_SHARED/report.html
+$ firefox /report.html
 ```
-
-For other test cases, set accordingly the `--test` and `--json-config`
-options to the values mentioned in [NSTAT](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
-page.
-
-
+at the output directory as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
 

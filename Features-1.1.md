@@ -3,10 +3,10 @@
 ## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 
-- **Custom Mininet topologies**: At the input test configuration step, the user
-is now able to determine the creation of three different network topologies
-(disconnected, linear, mesh) when running stress tests with Mininet, see
-[mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies). The
+- **Custom Mininet topologies**: At the input `*.json` test configuration step,
+the user is now able to determine the creation of three different network
+topologies (disconnected, linear, mesh) when running stress tests with Mininet,
+see [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies). The
 rationale is that these topologies act as *levels* regarding the
 communication complexity (number of transmitted messages) of topology-related
 messages (e.g. LLDP), and therefore further investigation of the controller's
@@ -21,9 +21,9 @@ be found at [Northbound active scalability tests with Mininet](https://github.co
 configuration keys for northbound test-cases.
 
 - **Vagrant setup environment**: new vagrant scripts are provided supporting
-the use of NSTAT within a standalone virtual machine including all necessary
-NSTAT dependencies. This feature prevents users from polluting their hosts
-machines with redundant packages/installation when testing with NSTAT.
+the use of NSTAT within a special standalone virtual machine including all
+necessary NSTAT dependencies. This feature prevents users from polluting their
+hosts machines with redundant packages/installations when installing NSTAT.
 
 - **Fully automated, end-to-end testing**: The key components in NSTAT tests
 are the SDN controller and the southbound OpenFlow traffic generator. NSTAT is
