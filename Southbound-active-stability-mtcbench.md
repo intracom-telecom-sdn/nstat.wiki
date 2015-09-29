@@ -94,6 +94,15 @@ at every internal iteration without extending the generator code,
 is to have a background thread "eavesdrop" the generator, take samples on
 behalf of it and communicate them to the main context. This is what NSTAT does.
 
+For these test types we have two subcategories, that are given as an option 
+from the controller, through the feature of `odl-openflowplugin-drop-test`. 
+- RPC drop test
+- Datastore drop test
+The difference between these two test types is the layers of the controller 
+that are tested. In the first case controller is tested on openflow-java and 
+openflow-plugin, while in the second case controller is tested up to the Datastore 
+component. 
+
 In the next list we see some of the dimensions that we can investigate. More
 information about the complete experimental space, is presented in
 `Configuration keys` section.
@@ -233,6 +242,10 @@ Tests involving (and not) controller's datastore operation have been executed.
 (use of `start_droptestDS.sh`) controller start handler.
 *  RPC tests: operations on controller's datastore DO NOT take place,
 (use of `start_droptestRPC.sh`) controller start handler.
+
+The capability of including in the testing process the controller's datastore, 
+is given through `odl-openflowplugin-drop-test` feature. Using the 
+`dropAllPackets` flag we can include or exclude controller's datastore.
 
 Sample experimental results are shown below.
 
