@@ -19,13 +19,13 @@ the path `emulators/mininet`
   * `Topology classes`: these are classes that extend `CustomBootedTopo`
   superclass and implement specific topologies. Currently we support three main
   topology types
-    * `DisconnectedTopo`: creates a topology where there are no connections
+        *  `DisconnectedTopo`: creates a topology where there are no connections
     (`Links`) between the network elements (`OpenVSwitches`). The implementation
     of this class is in file `DisconnectedTopo.py`
-    * `LinearTopo`: creates a topology where each network element is sequentially
+        *  `LinearTopo`: creates a topology where each network element is sequentially
     connected to the next one. The implementation of this class is in file
     `LinearTopo.py`
-    * `MeshTopo`: creates a topology where each network element has a
+        * `MeshTopo`: creates a topology where each network element has a
     connection with all the other in the topology. The implementation of this
     class is inside the `MeshTopo.py`
 
@@ -52,12 +52,13 @@ As mentioned above the methods are separated into 2 main categories:
   hosts on them. The deletion is performed in such a way so that the final
   topology is the same type with the original.
 
-### Atributes
+### Attributes
 
-Through the attributes, that can be modified through the constructor of the classes,
-we can specify the topology characteristics and operations of the methods.
-  * `controller_ip`: controller's ip address. Used to connect the topology switches
-  to the controller
+Through the attributes, that can be modified through the constructor of the
+classes, we can specify the topology characteristics and operations of the
+methods.
+  * `controller_ip`: controller's IP address. Used to connect the topology
+  switches to the controller
   * `controller_port`: controller's Southbound port number. Used to connect the
   topology switches to the controller
   * `switches`: the total number of switches of the topology
@@ -67,7 +68,6 @@ we can specify the topology characteristics and operations of the methods.
   * `group_delay_ms`: the delay between each group addition (in `ms`). This
   attribute affects both `start_topology()` and `add_switches()` methods.
   * `hosts_per_switch`: number of hosts per switch.
-
 
 # Mininet REST server
 
@@ -114,17 +114,15 @@ we see these handlers and the arguments they get.
     1. Mininet group size
     1. Mininet group delay (in milliseconds)
     1. Mininet hosts per switch
-  * `start_topology_handler.py`: it starts all the network elements of the topology
-  so they become visible from the controller. The topology network elements are not
-  started all in once, but in group sizes defined as parameter in the `init_topology_handler.py`
-  and with delay between each group, which is also defined in `init_topology_handler.py`.
-  This handler gets the following command line arguments:
+  * `start_topology_handler.py`: it starts all the network elements of the
+  topology so they become visible from the controller. The topology network
+  elements are not started all in once, but in group sizes defined as parameter
+  in the `init_topology_handler.py` and with delay between each group, which is
+  also defined in `init_topology_handler.py`. This handler gets the following
+  command line arguments:
     1. IP address of the Mininet REST server
     1. Port number of the Mininet REST server
-  * `stop_topology_handler.py`: it stops and destroys all topology elements (switches and hosts).
-  This handler gets the following command line arguments:
+  * `stop_topology_handler.py`: it stops and destroys all topology elements
+  (switches and hosts). This handler gets the following command line arguments:
     1. IP address of the Mininet REST server
     1. Port number of the Mininet REST server
-
-
-

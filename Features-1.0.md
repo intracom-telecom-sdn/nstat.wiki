@@ -15,9 +15,9 @@ procedure, including:
       results and runtime statistics
     - *reporting*: report generation and result plotting
 
- NSTAT features                                  |
-:-----------------------------------------------:|
-![NSTAT features](images/nstat_architecture.png) |
+ NSTAT features                                 |
+:-----------------------------------------------|
+![NSTAT features](images/nstat_architecture.png)|
 
 
 - **Exhaustive stress testing**: within a single run, NSTAT repeats the test

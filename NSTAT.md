@@ -33,13 +33,18 @@ NSTAT currently supports the following array of tests:
 | sb_idle_scalability_mininet      | southbound test with a VM running Mininet without producing traffic to test how many idle switches the controller can handle.|
 | nb_active_scalability_mininet    | northbound test with a VM running Mininet that installs flows into the controller's DataStore.|
 
-It also supports fully automated controller and
-generator lifecycle management. For this to be possible, it must be supplied
-with handling logic for those components. The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design) section
+It also supports fully automated controller and generator lifecycle management.
+For this to be possible, NSTAT must be supplied with handling logic for those
+components. The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design) section
 describes the conventions that the handling logic of a controller or generator
 should adhere to, in order NSTAT to be able to execute tests with that
-controller/generator. Currently NSTAT provides handling logic for [OpenDaylight
-Helium SR3,OpenDaylight Lithium](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers) controller, and [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure) and [Mininet](put mininet here) generators.
+controller/generator. Currently NSTAT provides handling logic for
+*  [OpenDaylight Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers)
+*  [OpenDaylight Lithium](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers)
+controller, and
+*  [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
+*  [Mininet]().
+generators.
 
 
 ## Usage
@@ -81,40 +86,41 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 
 ```
 
-The command-line options of NSTAT are:
+The command-line options for NSTAT are:
 
 - `--test` can be set to any of the supported test cases described above.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
-  directory containing controller handlers
+  directory containing controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing generator handlers (cbench, Mininet etc.)
+i.e. the directory containing generator handlers (Cbench, Mininet etc.)
 - `--json-config` specifies the name of the JSON file containing the test
-configuration parameters
+configuration parameters.
 - `--json-output` specifies the name of the JSON output file produced after
-  test execution
+  test execution.
 - `--html-report` specifies the name of the HTML report produced after result
-  analysis
+  analysis.
 - `--output-dir` specifies the name of the directory where all produced files
   (JSON output, plots, HTML report, controller logs) are stored at the
-  end
-- `--log-file` (optional) specifies the name of the log file used to hold all
+  end.
+- `--log-file` (optional) specifies the name of the log file used to capture all
   output from  the test. If this option is not specified all output
-  will be printed in the console
+  will be printed in the console.
 - `--bypass-execution` (optional) if this option is specified, the test
   execution stage from NSTAT work-flow will be bypassed and a previously
-  generated JSON output will be used to produce the report
+  generated JSON output will be used to produce the `*.html` report.
 
 
 ## Configuration keys
 
-A test is described end-to-end -from controller/generator management to report
+A test is described end-to-end from controller/generator management to report
 generation with an input JSON file that contains the test **configuration keys**.
 The configuration keys are test parameters that describe almost every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
-parameters, etc..
+parameters, etc.
 
 Most configuration keys are common for both active and idle tests, while
-certain are test-specific. These are listed in the following sections.
+certain are test-specific. These are listed in the 
+[NSTAT section.](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#nstat-stress-tests).
 
 Of particular importance are the configuration keys encoded as JSON arrays.
 These keys define the **test iterable parameters**, or the **test dimensions**,
@@ -137,13 +143,8 @@ as an **array of result objects** (or **samples**). A result object is a set
 of **result key-value pairs**, i.e. a set of key-value pairs that fully
 describe the results of a test iteration.
 These values include:
-- the values of the test dimensions for this test iteration
-- the actual performance results
-- secondary runtime statistics
-- other test configuration parameters that are common for all iterations
-
-The result objects produced by active and idle tests contain the result
-keys mentioned below.
-
-
+- the values of the test dimensions for this test iteration,
+- the actual performance results,
+- secondary runtime statistics,
+- other test configuration parameters that are common for all iterations,
 

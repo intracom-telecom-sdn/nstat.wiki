@@ -2,24 +2,24 @@
 
 ## Test description
 
-Northbound tests investigate how OpenDaylight performs under heavy load
-of northbound traffic. In the context of OpenDaylight northbound traffic is
+Northbound tests investigate how OpenDaylight performs under heavy traffic on its
+northbound interface. In the context of OpenDaylight northbound traffic is
 translated in RESTCONF calls, that (in this testcase) triggers flow
-modifications on connected network elements on the southbound controller
+modifications on connected network elements on controller's southbound
 interface. The performed type of flow modifications are flow additions and flow
 deletions. Flow additions are always performed, yet deletions of flows is
-performed only if this is defined in the test configuration file.
-The metric measured in this series of tests is the time it takes the controller
-to perform the aforementioned operations.
+performed only if this is defined in the `*.json` test configuration file.
+Fundamental metric measured in this series of tests, is the time it takes the
+controller to perform the aforementioned operations.
 
-Northbound active Mininet tests are implemented in `nb_active_mininet.py` and
-different types of tests in this category can be selected from the option
-`--test` of the main testing environment. The available types are the following.
+Northbound active Mininet tests are implemented by `nb_active_mininet.py` script
+ and different types of tests in this category can be selected after setting
+ properly, option `--test` as described at . Available options at the moment are
 
 * `nb_active_scalability_mininet`
 
 To run a sample northbound active switch scalability test, a configuration file,
-must be defined using the parameter
+must be defined using parameter
 ```bash
 --json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
 ```
@@ -186,7 +186,7 @@ These values include:
 ## Sample experimental results
 
 
-![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png) 
+![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png)
 
 
 

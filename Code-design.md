@@ -22,7 +22,7 @@ Specifically:
   by Cbench/MT-Cbench and the low level Mininet API, see
    [Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels).
 - the controller binding logic has been designed for
-  *  Opendaylight Helium/Lithium
+  *  Opendaylight Helium SR3 /Lithium SR1
 since many test cases are coupled with Opendaylight, see [nstat.](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat)
 Controller binding logic is implemented again through specific handlers
 implementing certain actions, all of which are listed below.
@@ -144,7 +144,7 @@ contain the following handlers for `OpenDaylight Helium SR3` and
 `OpenDaylight Lithium SR1` respectively.
 
 - `build.sh`: downloads (if not already existing under `/opt`) and extracts in
-  the same directory (i.e `odl_lithium_sr1_pb`) the `*.zip` file of prebuilt
+  the same directory (i.e `odl_lithium_sr1_pb`) the `*.zip` file of pre-built
   distribution.
 - `change_stats_period.py`: changes controller statistics period interval.
 - `clean.sh`: removes files extracted from `build.sh`.
