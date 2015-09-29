@@ -41,7 +41,7 @@ a topology of network elements (`OpenVSwitches`), which at the moment are idle,
 and yet no OpenFlow traffic is initiated by them. However, topology network
 elements respond to messages sent by the controller through bootup functions,
 handshakes, statistics, etc.. Yet this test is described as active, since the
-controller's Northbound interface is 'actively' utilized.
+controller's northbound interface is 'actively' utilized.
 
 Since these kind of tests are performed with Mininet, and as mentioned in the
 [Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1.1) page,
@@ -59,13 +59,13 @@ possible, simultaneous REST requests are performed.
 The implementation selected to cover the above requirement, is the
 Master-Worker paradigm. Specifically, a thread named `flow_master_thread`
 and a pool of threads named `flow_worker_thread` are available. The pool of
-`flow_worker_threads` works in parallel, making flow operations on the Northbound
+`flow_worker_threads` works in parallel, making flow operations on the northbound
 interface of the controller and is created, controlled and terminated by
 the `flow_master_thread`. The `flow_master_thread` accepts arguments,
 coming from the `*.json` test configuration file, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
-  to the controller's Northbound interface.
+  to the controller's northbound interface.
   * ```#flow_operations_delay_ms```: the delay between those operations.
   * ```flow_delete_flag```: if there are going to be equivalent delete flow
   operations (equal to the addition flow operations performed at the previous

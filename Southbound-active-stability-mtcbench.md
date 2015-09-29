@@ -7,7 +7,7 @@ remain, through time, when we perform the same performance test repeatedly.
 The parameter we use to make these repeats, is `generator_internal_repeats`
 [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),
 which determines how many times the generator will stress the controller
-with Southbound traffic, using the same traffic generation parameters.
+with southbound traffic, using the same traffic generation parameters.
 
 Apart from this parameter we also have as an option for repeating a test, to use
 the parameter `test_repeats`. Yet, there is a significant difference between
@@ -109,7 +109,7 @@ information about the complete experimental space, is presented in
 - `controller_statistics_period_ms` configuration key: this parameter
   configures the interval controller sends requests for statistics collection
   from network nodes. These requests consumes processing time from controller
-  and Southbound bandwidth that have impact on the overall performance. It is a
+  and southbound bandwidth that have impact on the overall performance. It is a
   parameter that should be investigated from all test types.
 - `generator_threads` configuration key: the array with the
   different numbers of threads. Its value remains stable in this kind of test.

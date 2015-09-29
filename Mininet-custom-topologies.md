@@ -59,7 +59,7 @@ classes, we can specify the topology characteristics and operations of the
 methods.
   * `controller_ip`: controller's IP address. Used to connect the topology
   switches to the controller
-  * `controller_port`: controller's Southbound port number. Used to connect the
+  * `controller_port`: controller's southbound port number. Used to connect the
   topology switches to the controller
   * `switches`: the total number of switches of the topology
   * `group_size`: the number of switches in each addition group.

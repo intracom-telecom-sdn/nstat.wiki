@@ -18,17 +18,21 @@ Southbound active mtcbench and cbench tests are implemented in
 can be selected from the option `--test` of the
 main testing environment. The available types are the following.
 
-* `sb_active_scalability_mtcbench` to run an mtcbench test
-* `sb_active_scalability_cbench` to run a cbench test
+* `sb_active_scalability_mtcbench` to run an MT-Cbench test
+* `sb_active_scalability_cbench` to run a Cbench test
 
 The `_mtcbench` or `_cbench` suffix, describes the generator we use for
 our test and `mtcbench` is a multithreaded variation `cbench`.
 
 To run a sample active switch scalability test, we also have to define a
 configuration file, using the parameter
-`--json-config=stress_test/sample_test_confs/*_sb_active_scalability_mtcbench.json`
+
+```bash
+--json-config=stress_test/sample_test_confs/*_sb_active_scalability_mtcbench.json
+```
+
 Note that the suffix of the `mtcbench` tests is _mtcbench.json. Subsequently if
-we want to run a `cbench` test we are going to use the files with _cbench.json
+we want to run a `cbench` test we are going to use the files with `_cbench.json`
 suffix.
 
 These JSON files in `stress_test/sample_test_confs` folder contain
@@ -81,7 +85,7 @@ information about the complete experimental space, is presented in
 - `controller_statistics_period_ms` configuration key: this parameter
   configures the interval controller sends requests for statistics collection
   from network nodes. These requests consumes processing time from controller
-  and Southbound bandwidth that have impact on the overall performance. It is a
+  and southbound bandwidth that have impact on the overall performance. It is a
   parameter that should be investigate from all test types.
 - `generator_threads` configuration key: the array with the
   different numbers of threads.

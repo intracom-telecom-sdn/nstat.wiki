@@ -3,7 +3,7 @@
 ## Test description
 
 The `sb_idle_scalability_mtcbench` test boots gradually bigger topologies in
-idle mode and queries for installed switches, using Northbound RESTCONF calls.
+idle mode and queries for installed switches, using northbound RESTCONF calls.
 Discovered switches and discovery (installation) times are then reported. The
 switches connected to the controller are idle in the sense that they do not
 initiate any OpenFlow traffic, but rather respond to messages sent by the
@@ -29,7 +29,7 @@ main testing environment. The available types are the following.
 * `sb_idle_scalability_cbench` to run a cbench test
 
 The `_mtcbench` or `_cbench` suffix, describes the generator we use for
-our test and `mtcbench` is a multythreaded variation `cbench`.
+our test and `mtcbench` is a multithreaded variation `cbench`.
 
 To run a sample idle switch scalability test, we also have to define a
 configuration file, using the parameter
@@ -59,7 +59,7 @@ values in at least one of the following [configuration keys](https://github.com/
 These keys determine the parameters for **progressively** booting switches
 into an SDN network, allowing in this way to find the combination for
 optimally booting a topology of certain size. Also, by changing parameters of
-`generator_threads` and `generator_switches_per_thread`, we define the overal
+`generator_threads` and `generator_switches_per_thread`, we define the overall
 number of network nodes (topology size), connected on the controller. This number
 is equal to (`generator_threads` * `generator_switches_per_thread`).
 
