@@ -28,10 +28,12 @@ page of southbound idle scalability tests with multithreaded Cbench.
 
 ## Sample experimental results
 
-Tests involving (and not) controller's datastore operation have been
-implemented.
-*  Datastore tests: operations on controller's datastore take place
-*  RPC tests: operations on controller's datastore DO NOT take place
+Tests involving (and not) controller's datastore operation have been executed.
+
+*  Datastore tests: operations on controller's datastore take place,
+(use of `start_droptestDS.sh`) controller start handler.
+*  RPC tests: operations on controller's datastore DO NOT take place,
+(use of `start_droptestRPC.sh`) controller start handler.
 
 Sample experimental results are shown below.
 

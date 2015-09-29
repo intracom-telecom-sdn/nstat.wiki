@@ -142,8 +142,7 @@ These values include:
 
 ## Sample experimental results
 
-*  Datastore tests
-*  RPC tests
+Sample experimental results for this test are shown below
 
 ![](images/sample_results/sb_idle_scalability_mininet/throughput_lithium_sb_idle_scalability_mininet.png)
 

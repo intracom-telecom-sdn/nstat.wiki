@@ -141,7 +141,7 @@ their specified values. We are used to say that these dimensions determine the
 | `generator_cpu_shares`                 | number                 | the percentage of total system cpus that should be allocated to generator |
 | `java_opts`                            | array of strings       | Java options to initialize `JAVA_OPTS` env variable |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
-open file descriptors measured when this sample was taken  |
+
 
 ### Plot configuration
 
@@ -196,8 +196,14 @@ These values include:
 
 ## Sample experimental results
 
-*  Datastore tests
-*  RPC tests
+Tests involving (and not) controller's datastore operation have been executed.
+
+*  Datastore tests: operations on controller's datastore take place,
+(use of `start_droptestDS.sh`) controller start handler.
+*  RPC tests: operations on controller's datastore DO NOT take place,
+(use of `start_droptestRPC.sh`) controller start handler.
+
+Sample experimental results are shown below.
 
 ![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
 
