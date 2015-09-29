@@ -2,53 +2,55 @@
 
 ## Test description
 
-Northbound tests investigate how OpenDaylight performs under heavy traffic on its
-northbound interface. In the context of OpenDaylight northbound traffic is
+Northbound tests investigate how OpenDaylight performs under heavy traffic on
+its northbound interface. In the context of OpenDaylight northbound traffic is
 translated in RESTCONF calls, that (in this testcase) triggers flow
 modifications on connected network elements on controller's southbound
 interface. The performed type of flow modifications are flow additions and flow
-deletions. Flow additions are always performed, yet deletions of flows is
+deletions. Flow additions are always performed, yet deletions of flows are
 performed only if this is defined in the `*.json` test configuration file.
 Fundamental metric measured in this series of tests, is the time it takes the
 controller to perform the aforementioned operations.
 
 Northbound active Mininet tests are implemented by `nb_active_mininet.py` script
  and different types of tests in this category can be selected after setting
- properly, option `--test` as described at . Available options at the moment are
+ properly, option `--test` as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
+ page. Available options at the moment are
 
-* `nb_active_scalability_mininet`
+* `nb_active_scalability_mininet`.
 
 To run a sample northbound active switch scalability test, a configuration file,
-must be defined using parameter
+must be defined
 ```bash
 --json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
 ```
 (use any `*.json` file with the suffix `_nb_active_scalability_mininet.json`)
 
-These JSON files in `stress_test/sample_test_confs` folder contain
+These JSON files under the `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress
-tests, have a look at the corresponding files in the
+tests, the corresponding files are located under the
 `stress_test/stress_test_confs` folder.
 
-For more detailed information, refer to the `Functionality` section.
 
-## Functionality of `nb_active_scalability_mininet`
+## nb_active_scalability_mininet functionality
 
-As mentioned before, and depending on the test configuration options, operations
-on the controller's northbound interface can be either flow additions or flow
-deletions (if the `flow_delete_flag` in the `*.json` configuration file is set
-to `true` ). These operations are performed on a topology of network elements
-(`OpenVSwitches`), which at the moment are idle, and yet no OpenFlow traffic is
-initiated by them. However, topology network elements respond to messages sent
-by the controller through bootup functions, handshakes, statistics, etc.. Yet
-this test is described as active, since the controller's Northbound interface is
-'actively' utlizeid to perform flow operations on the network topology elements.
+As mentioned before, operations on the controller's northbound interface can be
+either flow additions or flow deletions (if the `flow_delete_flag` in the
+`*.json` configuration file is set to `true`). These operations are performed on
+a topology of network elements (`OpenVSwitches`), which at the moment are idle,
+and yet no OpenFlow traffic is initiated by them. However, topology network
+elements respond to messages sent by the controller through bootup functions,
+handshakes, statistics, etc.. Yet this test is described as active, since the
+controller's Northbound interface is 'actively' utilized.
 
+Since these kind of tests are performed with Mininet, and as mentioned in the
+[Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1.1) page,
+three different kind of topologies are supported, (disconnected, linear, mesh).
 
-The tool used to create testing topologies is a REST server, capable of starting
-and managing topologies [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies),
-based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and `OpenVSwitch` as a network element.
+The component used to create Mininet topologies is a REST server which is
+capable of starting and managing [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
+This component exploits the low-level MininetAPI, ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
+and the `OpenVSwitch` as a network element.
 
 In order to achieve an efficient execution of flow operations, the maximum
 capacity of controller's northbound interface must be utilized. To make this
@@ -56,23 +58,18 @@ possible, simultaneous REST requests are performed.
 
 The implementation selected to cover the above requirement, is the
 Master-Worker paradigm. Specifically, a thread named `flow_master_thread`
-and a pool of threads named `flow_worker_thread` are avaivable. The pool of
+and a pool of threads named `flow_worker_thread` are available. The pool of
 `flow_worker_threads` works in parallel, making flow operations on the Northbound
 interface of the controller and is created, controlled and terminated by
-the `flow_master_thread`. The `flow_master_thread` will accept arguments,
-coming from the `*.json` configuration file of the test, which defines:
+the `flow_master_thread`. The `flow_master_thread` accepts arguments,
+coming from the `*.json` test configuration file, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
   to the controller's Northbound interface.
   * ```#flow_operations_delay_ms```: the delay between those operations.
   * ```flow_delete_flag```: if there are going to be equivalent delete flow
-  operations (equal to the addition flow operations that performed at the
-  previous step).
-Other dimensions that can have impact on the performance of the controller and
-they are investigated in our testing scenarios are
-  * ```#mininet_size```
-  * ```#mininet_topology_type```
-  * ```#controller_statistics_period_ms```
+  operations (equal to the addition flow operations performed at the previous
+  step).
 
 For more details on the meaning of these dimensions see the next section where
 `Configuration keys` are described.
@@ -185,9 +182,6 @@ These values include:
 
 ## Sample experimental results
 
-
 ![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png)
-
-
 
 

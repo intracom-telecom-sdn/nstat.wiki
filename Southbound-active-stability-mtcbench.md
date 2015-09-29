@@ -7,10 +7,11 @@ remain, through time, when we perform the same performance test repeatedly.
 The parameter we use to make these repeats, is `generator_internal_repeats`
 [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),
 which determines how many times the generator will stress the controller
-with Southbound traffic, using the same traffic generation parameters. Apart from this
-parameter we also have as an option for repeating a test, to use the parameter
-`test_repeats`. Yet, there is a significant difference between these two
-configuration parameters, that we are going to analyze in
+with Southbound traffic, using the same traffic generation parameters.
+
+Apart from this parameter we also have as an option for repeating a test, to use
+the parameter `test_repeats`. Yet, there is a significant difference between
+these two configuration parameters, that we are going to analyze in
 `sb_active_stability_mtcbench functionality` section. If we multiply the
 repeats of a test with `generator_ms_per_test`, we will get the overall test
 execution time. By setting the `x_axis_key` of the plots to some globally
@@ -43,6 +44,81 @@ tests, have a look at the corresponding files in the
 
 
 For more detailed information, refer to the `Functionality` section.
+
+## sb_active_stability_mtcbench functionality
+
+For these tests we use as generator MT-Cbench/Cbench in order to create an emulated
+network topology, connected on the southbound controller's interface. The
+network nodes, in this category of tests are active, which means that they
+send traffic of `Packet_in ` events to the controller and triggers responses of
+flow modifications, as an answer from the controller towards these `Packet_in`
+events. These events are defined in the `OpenFlow` protocol, which is used for
+the communication between the `OpenFlow` enabled network nodes and the
+controller. What we measure here is the capacity of the controller to serve
+`Packet_in` events and if this remains stable through time, when repeatedly
+receives a vast amount of such events. The corresponding metric result key is
+`throughput_responses_sec` (the controller responses in one second).
+
+In stability tests we keep the topology network size stable. The parameters
+that define the overall number of network nodes (topology size), connected
+on the controller are `generator_threads` and `generator_switches_per_thread`.
+This number is equal to (`generator_threads` * `generator_switches_per_thread`).
+We keep these parameters stable throughout the repetitions of the test.
+
+Apart from responses to `Packet_in` events, controller sends other messages too.
+Network nodes, respond to these messages, sent by the controller, such as
+(bootup functions, handshakes, statistics, etc.). Note that both Cbench and
+MT-Cbench do not emulate realistic topologies, since emulated network nodes
+behave as they were isolated from each other, ignoring any LLDP messages from
+the controller.
+
+At every test iteration, a monitor thread is created to observe generator
+thread output. Whenever the generator thread reports some interesting output
+(e.g. controller throughput) after each internal iteration, the monitor thread
+records it and samples additional statistics. All this info makes up an
+experiment **sample** and is appended to a global samples list. The execution
+flow is also depicted in the following figure.
+
+![Active test execution](images/active_test.png)
+
+The rationale behind having a separate monitor thread is to be able to make
+**accurate stability measurements**. When the generator is configured to run
+multiple internal loops (`generator_internal_repeats` key) without being
+externally restarted, it emulates a network topology that never changes. On
+the contrary, when it is being restarted externally (this happens when
+we use `test_repeats` configuration parameter), it emulates a
+scenario of continuous disconnections/reconnections of the whole network,
+which is not helpful for estimating stability.
+In the first case, the only way to sample performance and other statistics
+at every internal iteration without extending the generator code,
+is to have a background thread "eavesdrop" the generator, take samples on
+behalf of it and communicate them to the main context. This is what NSTAT does.
+
+In the next list we see some of the dimensions that we can investigate. More
+information about the complete experimental space, is presented in
+`Configuration keys` section.
+- `controller_statistics_period_ms` configuration key: this parameter
+  configures the interval controller sends requests for statistics collection
+  from network nodes. These requests consumes processing time from controller
+  and Southbound bandwidth that have impact on the overall performance. It is a
+  parameter that should be investigated from all test types.
+- `generator_threads` configuration key: the array with the
+  different numbers of threads. Its value remains stable in this kind of test.
+- `generator_switches_per_thread` configuration key:
+  the array with the different numbers of switches per thread. Its value remains stable
+  in this kind of test.
+- `generator_thread_creation_delay_ms` configuration key:
+  the array with the different delay values between threads creation
+- `generator_delay_before_traffic_ms` configuration key:
+  the array with the different delay values before threads start traffic
+  transmission
+- `generator_simulated_hosts` configuration key: the array with
+  the different numbers of simulated hosts
+- `test_repeats` configuration key: the number that a
+  given test is repeated
+- `generator_internal_repeats` configuration key: the repeats we do for a
+  test without stopping the generator. In this way emulated network nodes stay
+  active and connected to the controller, continuously through the test.
 
 
 ## Configuration keys
@@ -96,7 +172,7 @@ their specified values. We are used to say that these dimensions determine the
 | `test_repeats`                         | number            | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
 
 
-## Plot configuration
+### Plot configuration
 
 See the [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/plotting)
 page.
@@ -155,77 +231,3 @@ These values include:
 
 ![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)
 
-## sb_active_stability_mtcbench functionality
-
-For these tests we use as generator MT-Cbench/Cbench in order to create an emulated
-network topology, connected on the southbound controller's interface. The
-network nodes, in this category of tests are active, which means that they
-send traffic of `Packet_in ` events to the controller and triggers responses of
-flow modifications, as an answer from the controller towards these `Packet_in`
-events. These events are defined in the `OpenFlow` protocol, which is used for
-the communication between the `OpenFlow` enabled network nodes and the
-controller. What we measure here is the capacity of the controller to serve
-`Packet_in` events and if this remains stable through time, when repeatedly
-receives a vast amount of such events. The corresponding metric result key is
-`throughput_responses_sec` (the controller responses in one second).
-
-In stability tests we keep the topology network size stable. The parameters
-that define the overall number of network nodes (topology size), connected
-on the controller are `generator_threads` and `generator_switches_per_thread`.
-This number is equal to (`generator_threads` * `generator_switches_per_thread`).
-We keep these parameters stable throughout the repetitions of the test.
-
-Apart from responses to `Packet_in` events, controller sends other messages too.
-Network nodes, respond to these messages, sent by the controller, such as
-(bootup functions, handshakes, statistics, etc.). Note that both Cbench and
-MT-Cbench do not emulate realistic topologies, since emulated network nodes
-behave as they were isolated from each other, ignoring any LLDP messages from
-the controller.
-
-At every test iteration, a monitor thread is created to observe generator
-thread output. Whenever the generator thread reports some interesting output
-(e.g. controller throughput) after each internal iteration, the monitor thread
-records it and samples additional statistics. All this info makes up an
-experiment **sample** and is appended to a global samples list. The execution
-flow is also depicted in the following figure.
-
-![Active test execution](images/active_test.png)
-
-The rationale behind having a separate monitor thread is to be able to make
-**accurate stability measurements**. When the generator is configured to run
-multiple internal loops (`generator_internal_repeats` key) without being
-externally restarted, it emulates a network topology that never changes. On
-the contrary, when it is being restarted externally (this happens when
-we use `test_repeats` configuration parameter), it emulates a
-scenario of continuous disconnections/reconnections of the whole network,
-which is not helpful for estimating stability.
-In the first case, the only way to sample performance and other statistics
-at every internal iteration without extending the generator code,
-is to have a background thread "eavesdrop" the generator, take samples on
-behalf of it and communicate them to the main context. This is what NSTAT does.
-
-In the next list we see some of the dimensions that we can investigate. More
-information about the complete experimental space, is presented in
-`Configuration keys` section.
-- `controller_statistics_period_ms` configuration key: this parameter
-  configures the interval controller sends requests for statistics collection
-  from network nodes. These requests consumes processing time from controller
-  and Southbound bandwidth that have impact on the overall performance. It is a
-  parameter that should be investigate from all test types.
-- `generator_threads` configuration key: the array with the
-  different numbers of threads. Its value remains stable in this kind of test.
-- `generator_switches_per_thread` configuration key:
-  the array with the different numbers of switches per thread. Its value remains stable
-  in this kind of test.
-- `generator_thread_creation_delay_ms` configuration key:
-  the array with the different delay values between threads creation
-- `generator_delay_before_traffic_ms` configuration key:
-  the array with the different delay values before threads start traffic
-  transmission
-- `generator_simulated_hosts` configuration key: the array with
-  the different numbers of simulated hosts
-- `test_repeats` configuration key: the number that a
-  given test is repeated
-- `generator_internal_repeats` configuration key: the repeats we do for a
-  test without stopping the generator. In this way emulated network nodes stay
-  active and connected to the controller, continuously through the test.

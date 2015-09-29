@@ -2,11 +2,11 @@
 
 ## Test description
 
-The `sb_idle_scalability_mtcbench` test boots gradually bigger topologies in 
-idle mode and queries for installed switches, using Northbound RESTCONF calls. 
-Discovered switches and discovery (installation) times are then reported. The 
-switches connected to the controller are idle in the sense that they do not 
-initiate any OpenFlow traffic, but rather respond to messages sent by the 
+The `sb_idle_scalability_mtcbench` test boots gradually bigger topologies in
+idle mode and queries for installed switches, using Northbound RESTCONF calls.
+Discovered switches and discovery (installation) times are then reported. The
+switches connected to the controller are idle in the sense that they do not
+initiate any OpenFlow traffic, but rather respond to messages sent by the
 controller (bootup functions, handshakes, statistics, etc.).
 
 The goal of idle tests is to investigate the controller **idle switch
@@ -45,8 +45,50 @@ tests, have a look at the corresponding files in the
 
 Idle tests can only be of scalability type. With this we mean that the main
 investigated test dimension is the size of the idle network topology, that is
-connected on the controller's southbound interface. For more detailed 
+connected on the controller's southbound interface. For more detailed
 information, refer to the `Functionality` section.
+
+## sb_idle_scalability_mtcbench functionality
+
+Idle switch scalability scenarios can be implemented by specifying multiple
+values in at least one of the following [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#configuration-keys):
+- `generator_threads`
+- `generator_switches_per_thread`
+- `generator_thread_creation_delay_ms`
+
+These keys determine the parameters for **progressively** booting switches
+into an SDN network, allowing in this way to find the combination for
+optimally booting a topology of certain size. Also, by changing parameters of
+`generator_threads` and `generator_switches_per_thread`, we define the overal
+number of network nodes (topology size), connected on the controller. This number
+is equal to (`generator_threads` * `generator_switches_per_thread`).
+
+To plot some performance metric, e.g. network boot-up time, as switches
+scale, the `x_axis_key` in the `plot` object key could be set to
+`generator_switches` [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#idle-test-result-keys)
+and the `y_axis_key` to the corresponding metric key (`bootup_time_secs`, in
+this case).
+
+In order to prevent switches from initiating traffic, a large value should
+be provided to the `generator_delay_before_traffic_ms` configuration
+key to prevent the generator threads from sending traffic between the
+discovery deadline has ended.
+
+Currently, the idle test supports only the OpenDaylight (Helium and Lithium)
+controllers, due to the way the controller is being queried for installed
+switches (RESTCONF API). In general, it has been used with OpenDaylight and
+Cbench/MT-Cbench. To run with other controllers/generators, please have a look
+at the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/code_design)
+page to see conventions assumed.
+
+Note that both Cbench and MT-Cbench do not emulate realistic topologies,
+since emulated switches behave as they were isolated from each other,
+ignoring any LLDP messages from the controller. In this sense, results
+may vary from more realistic scenarios where complex generators could
+be used to emulate topologies. In order to create a more realistic testing
+environment we created a mininet based variation of this test. For more details
+see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet) test.
+
 
 ## Configuration keys
 
@@ -161,46 +203,4 @@ These values include:
 
 
 ![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
-
-## `sb_idle_scalability_mtcbench` functionality
-
-Idle switch scalability scenarios can be implemented by specifying multiple
-values in at least one of the following [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#configuration-keys):
-- `generator_threads`
-- `generator_switches_per_thread`
-- `generator_thread_creation_delay_ms`
-
-These keys determine the parameters for **progressively** booting switches
-into an SDN network, allowing in this way to find the combination for
-optimally booting a topology of certain size. Also, by changing parameters of 
-`generator_threads` and `generator_switches_per_thread`, we define the overal 
-number of network nodes (topology size), connected on the controller. This number 
-is equal to (`generator_threads` * `generator_switches_per_thread`).
-
-To plot some performance metric, e.g. network boot-up time, as switches
-scale, the `x_axis_key` in the `plot` object key could be set to
-`generator_switches` [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#idle-test-result-keys)
-and the `y_axis_key` to the corresponding metric key (`bootup_time_secs`, in
-this case).
-
-In order to prevent switches from initiating traffic, a large value should
-be provided to the `generator_delay_before_traffic_ms` configuration
-key to prevent the generator threads from sending traffic between the
-discovery deadline has ended.
-
-Currently, the idle test supports only the OpenDaylight (Helium and Lithium)
-controllers, due to the way the controller is being queried for installed
-switches (RESTCONF API). In general, it has been used with OpenDaylight and
-Cbench/MT-Cbench. To run with other controllers/generators, please have a look
-at the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/code_design)
-page to see conventions assumed.
-
-Note that both Cbench and MT-Cbench do not emulate realistic topologies,
-since emulated switches behave as they were isolated from each other,
-ignoring any LLDP messages from the controller. In this sense, results
-may vary from more realistic scenarios where complex generators could
-be used to emulate topologies. In order to create a more realistic testing
-environment we created a mininet based variation of this test. For more details
-see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet) test.
 
