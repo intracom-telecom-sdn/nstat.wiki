@@ -73,29 +73,29 @@ code.
 
 ## Code structure
 
-| Path                               | Description                                     |
-|------------------------------------|-------------------------------------------------|
-| `controllers/`                     | handlers for various controller implementations |
-| `controllers/odl_helium_sr3_pb/`   | handlers for OpenDaylight Helium SR3 (prebuilt version) |
-| `controllers/odl_lithium/`         | handlers for OpenDaylight Lithium SR1 (prebuilt version) |
-| `emulators/`                       | handlers/implementation for various generator implementations |
-| `emulators/mt_cbench/`             | handlers and implementation for MT-Cbench |
-| `emulators/cbench/`                | handlers and implementation for Cbench |
-| `emulators/mininet/`               | handlers and implementation for Mininet custom topologies |
-| `jenkins_jobs/`                    | jenkins jobs yaml description of functional and stress tests|
-| `jenkins_jobs/common/`             | shell scripts for jenkins jobs pre/post actions |
-| `jenkins_jobs/sample_test_jobs/`   | yaml description of jenkins jobs: functional tests|
-| `jenkins_jobs/stress_test_jobs/`   | yaml description of jenkins jobs: stress tests |
-| `stress_test/`                     | test implementations and test configurations |
-| `stress_test/stress_test_confs/`   | configurations json file for large-scale testing |
-| `stress_test/sample_test_confs/`   | configuration json files for functional testing |
-| `stress_test/stress_test_results/` | result json files for large-scale testing |
-| `util/`                            | generic Python utility functions |
-| `util/unitests/`                   | unit tests for generic Python utility functions |
-| `vagrant/`                         | vagrant files for NSTAT VM provisioning |
-| `vagrant/base/`                    | vagrant file for creating a base box (out of 'ubuntu/trusty64') with all NSTAT dependencies |
-| `vagrant/packaged/`                | vagrant file for creating a box out of base box|
-| `vagrant/packaged_multi/`          | vagrant file for creating two boxes out of base box|
+| Path                                | Description                                      |
+|:------------------------------------|:-------------------------------------------------|
+| `controllers/`                      | handlers for various controller implementations |
+| `controllers/odl_helium_sr3_pb/`    | handlers for OpenDaylight Helium SR3 (prebuilt version) |
+| `controllers/odl_lithium/`          | handlers for OpenDaylight Lithium SR1 (prebuilt version) |
+| `emulators/`                        | handlers/implementation for various generator implementations |
+| `emulators/mt_cbench/`              | handlers and implementation for MT-Cbench |
+| `emulators/cbench/`                 | handlers and implementation for Cbench |
+| `emulators/mininet/`                | handlers and implementation for Mininet custom topologies |
+| `jenkins_jobs/`                     | jenkins jobs yaml description of functional and stress tests|
+| `jenkins_jobs/common/`              | shell scripts for jenkins jobs pre/post actions |
+| `jenkins_jobs/sample_test_jobs/`    | yaml description of jenkins jobs: functional tests|
+| `jenkins_jobs/stress_test_jobs/`    | yaml description of jenkins jobs: stress tests |
+| `stress_test/`                      | test implementations and test configurations |
+| `stress_test/stress_test_confs/`    | configurations json file for large-scale testing |
+| `stress_test/sample_test_confs/`    | configuration json files for functional testing |
+| `stress_test/stress_test_results/`  | result json files for large-scale testing |
+| `util/`                             | generic Python utility functions |
+| `util/unitests/`                    | unit tests for generic Python utility functions |
+| `vagrant/`                          | vagrant files for NSTAT VM provisioning |
+| `vagrant/base/`                     | vagrant file for creating a base box (out of 'ubuntu/trusty64') with all NSTAT dependencies |
+| `vagrant/packaged/`                 | vagrant file for creating a box out of base box|
+| `vagrant/packaged_multi/`           | vagrant file for creating two boxes out of base box|
 
 
 
@@ -105,36 +105,36 @@ Tests supported by NSTAT are presented at
 [nstat page](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat) and
 implemented by the modules below
 
-| file                               | description                                      |
-|------------------------------------|--------------------------------------------------|
-| `stress_test/sb_active_cbench.py`  | northbound idle test with Cbench implementation  |
-| `stress_test/sb_idle_cbench.py`    | southbound idle test with Cbench implementation  |
-| `stress_test/sb_idle_mininet.py`   | southbound idle test with Mininet implementation |
-| `stress_test/nb_active_mininet.py` | northbound tests with Mininet implementation     |
+| file                                | description                                       |
+|:------------------------------------|:--------------------------------------------------|
+| `stress_test/sb_active_cbench.py`   | northbound idle test with Cbench implementation   |
+| `stress_test/sb_idle_cbench.py`     | southbound idle test with Cbench implementation   |
+| `stress_test/sb_idle_mininet.py`    | southbound idle test with Mininet implementation  |
+| `stress_test/nb_active_mininet.py`  | northbound tests with Mininet implementation      |
 
 The correspondence between NSTAT modules and test types and  is shown below
 
-| file                               | test type                      |
-|------------------------------------|--------------------------------|
-| `stress_test/sb_active_cbench.py`  |  sb_active_scalability_cbench  |
-|                                    |  sb_active_scalability_mtcbench|
-|                                    |  sb_active_stability_cbench    |
-|                                    |  sb_active_stability_mtcbench  |
+| file                                | test type                      |
+|:------------------------------------|:-------------------------------|
+| `stress_test/sb_active_cbench.py`   |  sb_active_scalability_cbench  |
+|                                     |  sb_active_scalability_mtcbench|
+|                                     |  sb_active_stability_cbench    |
+|                                     |  sb_active_stability_mtcbench  |
 
-| file                               | test type                      |
-|------------------------------------|--------------------------------|
-| `stress_test/sb_idle_cbench.py`    | sb_idle_scalability_cbench     |
-|                                    | sb_idle_scalability_mtcbench   |
-
-
-| file                               | test type                      |
-|------------------------------------|--------------------------------|
-| `stress_test/sb_idle_mininet.py`   | sb_idle_scalability_mininet    |
+| file                                | test type                       |
+|:------------------------------------|:--------------------------------|
+| `stress_test/sb_idle_cbench.py`     | sb_idle_scalability_cbench      |
+|                                     | sb_idle_scalability_mtcbench    |
 
 
-| file                               | test type                      |
-|------------------------------------|--------------------------------|
-| `stress_test/nb_active_mininet.py` | nb_active_scalability_mininet  |
+| file                                | test type                       |
+|:------------------------------------|:--------------------------------|
+| `stress_test/sb_idle_mininet.py`    | sb_idle_scalability_mininet     |
+
+
+| file                                | test type                       |
+|:------------------------------------|:--------------------------------|
+| `stress_test/nb_active_mininet.py`  | nb_active_scalability_mininet   |
 
 
 ### OpenDaylight Lithium SR1/Helium SR3 handlers

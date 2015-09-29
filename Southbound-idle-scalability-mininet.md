@@ -9,7 +9,7 @@ comprise the most realistic software switch available at the moment within the
 SDN industry. Therefore, such a test is expected to give reasonable results
 regarding controller's performance.
 
-Southbound idle mininet tests are implemented in `sb_idle_mininet.py`. Different
+Southbound idle Mininet tests are implemented in `sb_idle_mininet.py`. Different
 types of tests in this category can be selected from the option `--test` of the
 main testing environment. Available types are:
 
@@ -46,7 +46,7 @@ their specified values. We are used to say that these dimensions determine the
 **test experimental space**.
 
 | Config key                             | type              | description                                      |
-|----------------------------------------|-------------------|--------------------------------------------------|
+|:---------------------------------------|:------------------|:--------------------------------------------------|
 | `controller_build_handler`             | string            | executable for building controller (relative to `ctrl-base-dir`) |
 | `controller_start_handler`             | string            | executable for starting controller (relative to `ctrl-base-dir`) |
 | `controller_stop_handler`              | string            | executable for stopping controller (relative to `ctrl-base-dir`) |
@@ -101,7 +101,7 @@ These values include:
 - other test configuration parameters that are common for all iterations
 
 | Result key                             | type              | description                                      |
-|----------------------------------------|-------------------|--------------------------------------------------|
+|:---------------------------------------|:------------------|:--------------------------------------------------|
 | `global_sample_id`                     | number            | unique (serial) ID for this sample             |
 | `timestamp`                            | number            | unique timestamp for this sample               |
 | `date`                                 | string            | date this sample was taken                     |
@@ -141,6 +141,8 @@ These values include:
 Just like all `idle` tests (see [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/sb_idle_scalability_mtcbench)), the topology network elements, do not initiate
 any OpenFlow traffic, but rather respond to messages sent by the controller
 (bootup functions, handshakes, statistics, etc.). Compared to `sb_idle_scalability_mtcbench`, the specific idle test uses as tool for the creation of the testing topologies, [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/mininet_custom_topologies), while `sb_idle_scalability_mtcbench` uses MT-Cbench for this task. The `mininet_custom_topologies` is a REST server, capable of starting and managing topologies based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and `OpenVSwitch` as a network element. Appart from the tool used for the creation of the topology, the rest testing procedure is the same with `sb_idle_scalability_mtcbench`.
+and `OpenVSwitch` as a network element. Apart from the tool used for the
+creation of the topology, the rest testing procedure is the same with
+`sb_idle_scalability_mtcbench`.
 
 

@@ -61,7 +61,7 @@ their specified values. We are used to say that these dimensions determine the
 
 
 | Config key                          | type              | description                                      |
-|-------------------------------------|-------------------|--------------------------------------------------|
+|:------------------------------------|:------------------|:--------------------------------------------------|
 | `controller_build_handler`          | string            | executable for building controller (relative to `ctrl-base-dir`) |
 | `controller_start_handler`          | string            | executable for starting controller (relative to `ctrl-base-dir`) |
 | `controller_stop_handler`           | string            | executable for stopping controller (relative to `ctrl-base-dir`) |
@@ -114,7 +114,7 @@ These values include:
 - other test configuration parameters that are common for all iterations
 
 | Result key                             | type              | description                                      |
-|----------------------------------------|-------------------|--------------------------------------------------|
+|:---------------------------------------|:------------------|:--------------------------------------------------|
 | `global_sample_id`                     | number            | unique (serial) ID for this sample             |
 | `timestamp`                            | number            | unique timestamp for this sample               |
 | `date`                                 | string            | date this sample was taken                     |
