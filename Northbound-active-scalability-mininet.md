@@ -3,7 +3,15 @@
 ## Test description
 
 Northbound tests investigate how OpenDaylight performs under heavy traffic on
-its northbound interface. In the context of OpenDaylight, northbound traffic is
+its **northbound** interface.
+
+These series of tests is called
+*  northbound: because ...
+*  active: because ...
+*  scalability: because
+
+
+In the context of OpenDaylight, northbound traffic is
 translated in RESTCONF calls, that (in this test-case) triggers flow
 modifications on connected network elements on controller's southbound
 interface. The performed type of flow modifications are flow additions and flow
