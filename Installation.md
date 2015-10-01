@@ -31,7 +31,8 @@ vagrant plugin install vagrant-proxyconf
 Clone the NSTAT code by running
 
 ```bash
-$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+export NSTAT_SRC=$(pwd)'/nstat'
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/base
 ```
 
@@ -57,6 +58,23 @@ simply run:
 ```bash
 vagrant up
 ```
+
+After the completion of this process you can make sure that everything is ok by running
+
+```bash
+vagrant global-status
+```
+
+You should see a line in the output similar to the next one
+
+```bash
+id       name                            provider     state    directory 
+----------------------------------------------------------------------------------
+
+49d497b  nstat_base_box                 virtualbox   running   nstat/vagrant/base
+```
+
+you must see the `nstat_base_box` in `running` state.
 
 Once the VM setup is over, package your box by running
 
@@ -88,6 +106,17 @@ and replace ```nstat_vm_basebox``` variable
 ```rb
 nstat_vm_basebox = 'nstat_base_box'
 ```
+
+Also change the variables:
+- `nstat_vm_ram` : Defines the RAM of the VM 
+- `nstat_vm_cpus`: Defines the number of assigned CPUs for the VM
+- `nstat_vm_private_network_ip_vm` : Defines the IP address of the 
+  private network (interconnects the host machine with the VM)
+- `http_proxy` : As already mentioned in this document
+
+If you want Gui environment to open when machine starts you can remove 
+the comment from the line ```vb.gui = true```.
+
 save and close. For deploying ```nstat_vm_basebox```, run
 
 ```bash
@@ -111,8 +140,8 @@ Once you are logged in to the virtual machine ```/home/vagrant/``` you can
 clone the nstat code
 
 ```bash
-NSTAT_SRC='nstat'
-$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+export NSTAT_SRC=$(pwd)'/nstat'
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 and then run a test as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
 
@@ -121,7 +150,23 @@ and then run a test as described in [NSTAT usage](https://github.com/intracom-te
 Once the test is over, inspect the results
 
 ```bash
-$ firefox /report.html
+firefox /report.html
 ```
 at the output directory as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
+
+### step 6 - Stopping a VM
+
+You can stop a running VM by using the following command
+
+```bash
+vagrant halt <id_of_machine>
+```
+as already mentioned you can get this id with command 
+
+```bash
+vagrant global-status
+```
+
+Alternatively use shell commands from inside the command-line 
+environment of your running machine.
 
