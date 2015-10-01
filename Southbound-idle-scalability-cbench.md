@@ -23,7 +23,7 @@ page.
 
 ## Result keys
 
-See [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench#result-keys)
+See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench#result-keys)
 page of southbound idle scalability tests with multithreaded Cbench.
 
 ## Sample experimental results

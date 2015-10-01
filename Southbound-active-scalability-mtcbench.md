@@ -2,13 +2,25 @@
 
 ## Test description
 
-In this tests we want to investigate how the controller's performance is affected,
-through time, when we perform performance tests with gradually bigger topology sizes.
-The test parameters we use for this purpose are `generator_switches_per_thread` and/or
-`generator_threads`, because topology size equals with
-`generator_threads` * `generator_switches_per_thread`. Having a range of values
-for these parameters, we get bigger topology sizes in every repetition
- We usually keep `test_repeats` and `generator_internal_repeats` stable and
+Southbound active scalability tests investigate how controller's performance
+is affected over the time, when performance tests with different topology sizes
+are performed.
+
+These series of tests is called
+*  southbound: because ...
+*  active: because ...
+*  scalability: because ...
+
+The test parameters used for this purpose are
+*  `generator_switches_per_thread` and/or
+*  `generator_threads`, since topology size is equal to
+`generator_threads` * `generator_switches_per_thread`.
+
+Therefore and given a range of values for the aforementioned parameters, larger
+ topologie in terms of number of switches can be achieved.
+
+
+We usually keep `test_repeats` and `generator_internal_repeats` stable and
 equal to 1. For more information about configuration parameters and test experimental
 space refer to the page [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 and also see the section of `Configuration keys` next in this document.

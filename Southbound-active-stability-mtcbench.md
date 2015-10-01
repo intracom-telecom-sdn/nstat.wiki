@@ -4,6 +4,13 @@
 
 In this tests we want to investigate how stable the controller's performance
 remain, through time, when we perform the same performance test repeatedly.
+
+These series of tests is called
+*  southbound: because ...
+*  active: because ...
+*  stability: because ...
+
+
 The parameter we use to make these repeats, is `generator_internal_repeats`
 [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),
 which determines how many times the generator will stress the controller

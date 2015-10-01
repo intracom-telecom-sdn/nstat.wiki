@@ -3,30 +3,39 @@
 ## Test description
 
 Northbound tests investigate how OpenDaylight performs under heavy traffic on
-its northbound interface. In the context of OpenDaylight northbound traffic is
-translated in RESTCONF calls, that (in this testcase) triggers flow
+its **northbound** interface.
+
+These series of tests is called
+*  northbound: because ...
+*  active: because ...
+*  scalability: because
+
+
+In the context of OpenDaylight, northbound traffic is
+translated in RESTCONF calls, that (in this test-case) triggers flow
 modifications on connected network elements on controller's southbound
 interface. The performed type of flow modifications are flow additions and flow
 deletions. Flow additions are always performed, yet deletions of flows are
-performed only if this is defined in the `*.json` test configuration file.
-Fundamental metric measured in this series of tests, is the time it takes the
-controller to perform the aforementioned operations.
+performed only if this is defined in the `*.json` test configuration file
+(`flow_delete_flag` is set: true). Fundamental metric measured in this series of
+tests, is the time it takes the controller to perform the aforementioned
+operations.
 
-Northbound active Mininet tests are implemented by `nb_active_mininet.py` script
- and different types of tests in this category can be selected after setting
- properly, option `--test` as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
+Northbound active Mininet tests are implemented by `nb_active_mininet.py`
+script. Different types of tests in this category can be selected after setting
+ properly the option `--test` as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
  page. Available options at the moment are
 
 * `nb_active_scalability_mininet`.
 
-To run a sample northbound active switch scalability test, a configuration file,
-must be defined
+To run a sample northbound active switch scalability test, a `*.json`
+configuration file, must be defined
 ```bash
 --json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
 ```
 (use any `*.json` file with the suffix `_nb_active_scalability_mininet.json`)
 
-These JSON files under the `stress_test/sample_test_confs` folder contain
+JSON files located under the `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress
 tests, the corresponding files are located under the
 `stress_test/stress_test_confs` folder.
@@ -35,19 +44,19 @@ tests, the corresponding files are located under the
 ## nb_active_scalability_mininet functionality
 
 As mentioned before, operations on the controller's northbound interface can be
-either flow additions or flow deletions (if the `flow_delete_flag` in the
-`*.json` configuration file is set to `true`). These operations are performed on
+either flow additions or flow deletions. These operations are performed on
 a topology of network elements (`OpenVSwitches`), which at the moment are idle,
 and yet no OpenFlow traffic is initiated by them. However, topology network
 elements respond to messages sent by the controller through bootup functions,
-handshakes, statistics, etc.. Yet this test is described as active, since the
-controller's northbound interface is 'actively' utilized.
+handshakes, statistics, etc.. However this series of tests is described as
+**active**, since the controller's northbound interface is 'actively' utilized.
 
-Since these kind of tests are performed with Mininet, and as mentioned in the
-[Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1.1) page,
-three different kind of topologies are supported, (disconnected, linear, mesh).
+Northbound active scalability tests are performed with Mininet, and as mentioned
+in the [Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1.1)
+page, three different kind of topologies are supported, (disconnected, linear,
+mesh).
 
-The component used to create Mininet topologies is a REST server which is
+The component used to create all Mininet topologies is a REST server which is
 capable of starting and managing [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 This component exploits the low-level MininetAPI, ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
 and the `OpenVSwitch` as a network element.
@@ -57,11 +66,11 @@ capacity of controller's northbound interface must be utilized. To make this
 possible, simultaneous REST requests are performed.
 
 The implementation selected to cover the above requirement, is the
-Master-Worker paradigm. Specifically, a thread named `flow_master_thread`
+Master-Worker paradigm. In this case, a thread named `flow_master_thread`
 and a pool of threads named `flow_worker_thread` are available. The pool of
-`flow_worker_threads` works in parallel, making flow operations on the northbound
-interface of the controller and is created, controlled and terminated by
-the `flow_master_thread`. The `flow_master_thread` accepts arguments,
+`flow_worker_threads` works in parallel, making flow operations on the
+northbound interface of the controller and is created, controlled and terminated
+by the `flow_master_thread`. The `flow_master_thread` accepts arguments,
 coming from the `*.json` test configuration file, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
@@ -71,8 +80,8 @@ coming from the `*.json` test configuration file, which defines:
   operations (equal to the addition flow operations performed at the previous
   step).
 
-For more details on the meaning of these dimensions see the next section where
-`Configuration keys` are described.
+Further details on the aforementioned  **configuration keys** are presented
+below.
 
 ## Configuration keys
 
@@ -84,9 +93,8 @@ parameters, etc..
 
 Of particular importance are the configuration keys encoded as JSON arrays.
 These keys define the **test iterable parameters**, or the **test dimensions**,
-which means that the test will be repeated for every possible combination of
-their specified values. We are used to say that these dimensions determine the
-**test experimental space**.
+of the experiment. Finally, these dimensions determine the whole
+**test experimental space** of the experiment.
 
 | config key                              | type                     | description                                      |
 |:----------------------------------------|:-------------------------|:--------------------------------------------------|
@@ -139,9 +147,8 @@ page.
 
 The results produced by NSTAT are stored in a JSON output file and organized
 as an **array of result objects** (or **samples**). A result object is a set
-of **result key-value pairs**, i.e. a set of key-value pairs that fully
-describe the results of a test iteration.
-These values include:
+of **result key-value pairs**, i.e. a set of key-value pairs that describe the
+results of a test iteration. These values include:
 - the values of the test dimensions for this test iteration
 - the actual performance results
 - secondary runtime statistics

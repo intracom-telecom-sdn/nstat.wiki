@@ -4,10 +4,17 @@
 
 Southbound idle tests with Mininet are implemented by the sb_idle_mininet`
 module. The purpose of this test is to examine how many idle switches
-the Opendaylight controller can sustain. Switches of a Mininet  topology
-comprise the most realistic software switch available at the moment within the
-SDN industry. Therefore, such a test is expected to give reasonable results
-regarding controller's performance.
+the Opendaylight controller can sustain.
+
+These series of tests is called
+*  southbound: because ...
+*  idle: because ...
+*  scalability: because ...
+
+
+Switches of a Mininet  topology comprise the most realistic software switch
+available at the moment within the SDN industry. Therefore, such a test is
+expected to give reasonable results regarding controller's performance.
 
 Southbound idle Mininet tests are implemented in `sb_idle_mininet.py`. Different
 types of tests in this category can be selected from the option `--test` of the
