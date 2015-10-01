@@ -20,14 +20,14 @@ Key features in brief:
   * [Northbound flow scalablity](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet)
 - Comprehensive reporting and configurable plotting
 
-For a detailed features listing have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1-1) page.
+For a detailed features listing have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features) page.
 
 -----------------------------------------------------------
 
 ## Get started!
 
 To get started right away and run some sample test cases, proceed to the
-[installation](https://github.com/intracom-telecom-sdn/NSTAT/wiki/Installation)
+[installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
 page.
 
 -----------------------------------------------------------
@@ -45,15 +45,19 @@ page.
 
 ## Browse performance results
 
-Indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/odl-scalability-results)
+- [6/29/2015]: Performance Stress Tests Report for **OpenDaylight Lithium Release**: [[pdf]](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.0.pdf).
+
+- We provide indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-stability-results)
-test cases with OpenDaylight controller are provided.
+test cases with OpenDaylight controller. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Cpu-shares) page
+shows the performance effect of allocating different CPU partitions
+to test components.
 
 -----------------------------------------------------------
 
 ## What's next?
 
-Plans and ideas for next releases are provided in the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases.md) page.
+Plans and ideas for next releases are provided in the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases) page.
 
 -----------------------------------------------------------
 
