@@ -16,11 +16,13 @@ project is adopted.
 ### Step 1 - Install vagrant
 
 Refer to [Vagrant documentation](https://docs.docker.com/installation/)
-for instructions on how to install Vagrant on your system.
+for instructions on how to install Vagrant (ver. 1.7.1 or higher) on your
+system.
 
+If vagrant is running under a proxy-server
 
-* `vagrant-proxyconf plugin` is to be installed if vagrant is running under a
-proxy-server. For installing `vagrant-proxyconf plugin` run
+* `vagrant-proxyconf plugin` is to be installed. For installing
+`vagrant-proxyconf plugin` run
 
 ```bash
 vagrant plugin install vagrant-proxyconf
@@ -49,9 +51,25 @@ nstat_vm_ram= '2048'
 nstat_vm_cpus = '2'
 ```
 
-If you are running under a proxy environment then edit ```Vagrantfile``` file
-by replacing the ```http_proxy = 'http://x.x.x.x:xxxx'``` server address.
-Otherwise leave parameter ```http_proxy``` commented. To start creating the box
+If you are running under a proxy environment then set within the
+```Vagrantfile``` file
+
+```rb
+RUNNING_ENV = 'with-proxy'
+```
+and replace
+```rb
+http_proxy = 'http://x.x.x.x:xxxx'```
+```
+with the proxy server address.
+
+Otherwise set
+
+```rb
+RUNNING_ENV = 'no-proxy'
+```
+
+To start creating the box
 simply run:
 
 ```bash
