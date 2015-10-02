@@ -88,25 +88,27 @@ the new image with all the NSTAT dependencies. For adding the
 ```my_nstat_base.box``` to your vagrant install run
 
 ```bash
-vagrant box add nstat_base_box my_nstat_base.box
+vagrant box add nstat_vm_base nstat_base.box
 ```
-The ```nstat_base_box``` should now be available in your home vagrant list. For
+The ```nstat_vm_base``` should now be available in your home vagrant list. For
 checking the vagrant list run
 
 ```bash
 vagrant box list
 ```
-For running the ```nstat_base_box```
+and the ```nstat_vm_base``` should now appear in the list.
+
+For running the ```nstat_vm_base```
 
 ```
 cd $NSTAT_SRC/vagrant/packaged
 ```
-and replace ```nstat_vm_basebox``` variable
+and replace
 
 ```rb
-nstat_vm_basebox = 'nstat_base_box'
+nstat_vm_basebox = 'nstat_vm_base'
 ```
-save and close. For deploying ```nstat_vm_basebox```, run
+save and close. For deploying ```nstat_vm_packaged```, run
 
 ```bash
 vagrant up
@@ -117,7 +119,7 @@ Take the global status for all your vagrant environments
 vagrant global-status
 ```
 Copy the hex id number from the list (i.e ```18d8378```) that corresponds to
-your running environment and connect to it by running
+your ```nstat_vm_packaged``` and connect to it by running
 
 ```bash
 vagrant ssh 18d8378
