@@ -1,4 +1,4 @@
-# Code Design takis
+# Code Design
 
 NSTAT leverages the conciseness and flexibility of Python to quickly prototype
 and integrate new functionality. Its design approach aims at not centralizing
