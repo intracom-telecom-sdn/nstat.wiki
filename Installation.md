@@ -31,6 +31,7 @@ vagrant plugin install vagrant-proxyconf
 Clone the NSTAT code by running
 
 ```bash
+export NSTAT_SRC=$(pwd)'/nstat'
 $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/base
 ```
@@ -72,8 +73,8 @@ the new image with all the NSTAT dependencies. For adding the
 ```bash
 vagrant box add nstat_base_box my_nstat_base.box
 ```
-The ```nstat_base_box``` should now be available in your home vagrant list. For
-checking the vagrant list run
+The ```nstat_base_box``` should now be available in your home vagrant list along
+with `ubuntu/trysty64`. For checking the vagrant list run
 
 ```bash
 vagrant box list
@@ -111,6 +112,7 @@ Once you are logged in to the virtual machine ```/home/vagrant/``` you can
 clone the nstat code
 
 ```bash
+export NSTAT_SRC=$(pwd)'/nstat'
 NSTAT_SRC='nstat'
 $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
