@@ -13,7 +13,7 @@ project is adopted.
 
 ## Vagrant-based installation and execution
 
-### Step 1 - 
+### Step 1
 
 #### Install VirtualBox
 
@@ -23,8 +23,7 @@ Refer to [VirtualBox.org](https://www.virtualbox.org/) (ver. 5.0 or higher)
 
 Refer to [Vagrant documentation](https://docs.docker.com/installation/)
 for instructions on how to install Vagrant (ver. 1.7.1 or higher) on your
-system. Install also the `vagrant-proxyconf plugin`. For doing this
-`vagrant-proxyconf plugin` run
+system. Install also the `vagrant-proxyconf plugin`. For doing this run
 
 ```bash
 vagrant plugin install vagrant-proxyconf
@@ -71,20 +70,27 @@ Otherwise set
 RUNNING_ENV = 'no-proxy'
 ```
 
-To start creating the box
-simply run:
+To start creating the box simply run:
 
 ```bash
 vagrant up
 ```
-
-Once the VM setup is over, package your box by running
+Once the VM setup is over check that `nstat_vm_base` is listed under vagrant
+global-status
+```bash
+vagrant global-status
+```
+and `halt` the running virtual machine. 
+running
+```bash
+vagrant halt nstat_vm_base
+```
+Package the virtual machine in a box
 
 ```bash
 vagrant package --output my_nstat_base.box
 ```
-
-which will save the ```my_nstat_base.box``` locally under
+This command will save the ```my_nstat_base.box``` locally under
 `$NSTAT_SRC/vagrant/base`. You can store this file wherever locally which now is
 the new image with all the NSTAT dependencies. For adding the
 ```my_nstat_base.box``` to your vagrant install run
