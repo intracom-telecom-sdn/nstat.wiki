@@ -33,6 +33,7 @@ vagrant plugin install vagrant-proxyconf
 Clone the NSTAT code by running
 
 ```bash
+NSTAT_SRC='nstat'
 $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/base
 ```
