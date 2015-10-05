@@ -6,6 +6,9 @@ This test is a subset of `sb_active_stability_mtcbench` and implemented within
 `sb_active_cbench.py` module. Further information is presented at
 [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_active_stability_mtcbench)
 
+![](images/sample_results/sb_active_stability_cbench/sb_active_stability_cbench.png)
+
+
 ## southbound_active_stalability_cbench functionality
 
 See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-mtcbench#sb_active_stability_mtcbench-functionality)

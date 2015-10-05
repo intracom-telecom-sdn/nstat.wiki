@@ -2,29 +2,72 @@
 
 ## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
+- **[NEW] Custom Mininet topologies**: the current release of NSTAT provides
+logic for [configurable boot-up and management of well-known Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+(disconnected, linear, mesh). This handling logic can be used in all stress test
+scenarios involving Mininet.
 
-- **Custom Mininet topologies**: At the input `*.json` test configuration step,
-the user is now able to determine the creation of three different network
-topologies (disconnected, linear, mesh) when running stress tests with Mininet,
-see [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies). The
-rationale is that these topologies act as *levels* regarding the
-communication complexity (number of transmitted messages) of topology-related
-messages (e.g. LLDP), and therefore further investigation of the controller's
-performance can be achieved.
+- **[NEW] Flow scalability stress test**: a new test scenario has been implemented
+for flow scalability. In this case, a configurable number of NorthBound
+clients (apps) install flows on the switches of a Mininet topology and at a
+configurable rate. Further details can be found at
+[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet).
 
-- **NB stress-test implementation**: new test scripts have been implemented
-supporting stressing of controller's northbound interface. Further details can
-be found at [Northbound active scalability tests with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet)
+- **[NEW] Vagrant setup environment**: a Vagrantfile along with provisioning
+scripts are provided as a means to offer an easy to configure, reproducible and
+portable build- and runtime environment for NSTAT.
 
+- **Fully automated, end-to-end testing**: NSTAT is responsible for automating
+and sequencing every single step of the testing procedure, including:
+    - *component lifecycle management* and *orchestration*: build, start,
+      stop, etc., and synchronize the controller, generator, NB apps
+    - *test dimensioning*: iterate the test over a large space of experimental
+      parameters
+    - *online monitoring and sampling*: additional threads are being launched
+      in the background to monitor component progress and collect performance
+      results and runtime statistics
+    - *reporting*: report generation and result plotting
 
-- **NB stress-test configurations**: new JSON files that contain all
-configuration keys for northbound test-cases.
+ ![NSTAT features](images/nstat_architecture.png)
 
-- **Vagrant setup environment**: new vagrant scripts are provided supporting
-the use of NSTAT within a special standalone virtual machine including all
-necessary NSTAT dependencies. This feature prevents users from polluting their
-hosts machines with redundant packages/installations when installing NSTAT.
+- **Exhaustive stress testing**: within a single run, NSTAT repeats the test
+over an extensive experimental space defined by the cartesian product of all
+*test dimensions*, e.g. the number of switches simulated by the SB generator,
+the number of simulated hosts, etc.. This allows the user to express and execute
+multiple test iterations into a single run, and to easily discover controller
+behavior at extreme cases.
 
-## Future releases
+- **Scalable traffic generation**: NSTAT provides MT-Cbench, a multi-threaded
+implementation of [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench),
+aiming at emulating large-scale SDN topologies with thousands of switches and
+bring controller performance to its limits.
+
+- **Unification of stress tests**: NSTAT unifies existing and new test cases and
+tools under a common environment. A summary of the supported tests is given
+[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT.md)
+
+- **Easy and rich configuration system**: NSTAT allows the user to easily
+specify the test configuration parameters using a single JSON file. Nearly all
+test components and procedures from component orchestration to plotting are
+largely described by these configuration parameters.
+
+- **Comprehensive reporting and flexible plotting system**: NSTAT provides
+comprehensive output in a single HTML report, including all the information
+required to fully describe a test. It is also supported by a flexible plot
+generation methodology (within the configuration parameters JSON file) which
+allows the user to easily specify plot types and parameters.
+
+- **Modular and extensible architecture**: for most cases, NSTAT is not tightly
+coupled to a specific controller or generator implementation or version. Rather,
+it is pluggable to any controller/generator provided it adheres to certain
+conventions. Furthermore, extending the existing test dimensions and result
+statistics is rather easy and doesn't affect existing logic.
+
+## Future releases features
 
 See the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases) page
+
+
+## Previous releases features
+
+See the [Release 1.0](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases) page
