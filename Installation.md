@@ -75,13 +75,12 @@ To start creating the box simply run:
 ```bash
 vagrant up
 ```
-Once the VM setup is over check that `nstat_vm_base` is listed under vagrant
-global-status
+Once the VM setup is over take the vagrant global status 
 ```bash
 vagrant global-status
 ```
-and `halt` the running virtual machine. 
-running
+and verify that `nstat_vm_base` is listed under the vagrant environments list. 
+`halt` the running virtual machine by running
 ```bash
 vagrant halt nstat_vm_base
 ```
@@ -96,7 +95,7 @@ the new image with all the NSTAT dependencies. For adding the
 ```my_nstat_base.box``` to your vagrant install run
 
 ```bash
-vagrant box add nstat_vm_base nstat_base.box
+vagrant box add nstat_vm_base my_nstat_base.box
 ```
 The ```nstat_vm_base``` is a clone ```my_nstat_base.box```  and should now be 
 available in your home vagrant list. For checking the vagrant list run
