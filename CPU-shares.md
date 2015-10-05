@@ -1,19 +1,24 @@
-# Capping controller and generator CPU resources
+# Capping controller and generator CPU resources in collocated tests
 
 ## Rationale
 
-In order to emulate isolated environments for the controller and generator,
-NSTAT provides the capability to bind the controller and generator in
-user-specified, non-overlapping CPU subsets. In this way interference
-between controller and generator threads is avoided.
+In Cbench-based tests, where the controller must co-exist with the Cbench/MT-Cbench
+generator on the same machine, NSTAT provides the ability to bind the controller
+and generator processes and their threads in user-specified, non-overlapping
+CPU subsets. The target is to emulate isolated environments, avoiding
+interference between the controller and generator. This feature will become
+obsolete in future releases of NSTAT, where all involved components will run on
+a dedicated node.
 
 ## Configuring CPU shares
 
 Configuration of CPU shares for controller and generator respectively is made
 through the
-*  `controller_cpu_shares`
-*  `generator_cpu_shares`
-configuration keys within the input '*.json' file.
+
+- `controller_cpu_shares`
+- `generator_cpu_shares`
+
+configuration keys within the input JSON file.
 
 These keys accept a number which represents the percentage of total system CPUs
 that should be allocated for controller and generator respectively. The
@@ -21,6 +26,7 @@ allocated CPUs are non-overlapping so that controller/generator co-allocation is
 avoided.
 
 For example, in a 32-core system the following configuration:
+
 - `"controller_cpu_shares":75`
 - `"generator_cpu_shares":25`
 
@@ -62,11 +68,8 @@ gradually increasing the controller share to CPUs from 25/75, to 50/50 and
 finally 75/25, allowed the controller to run with consistently  better
 performance, as shown respectively in the following figures.
 
-
 ![25/75 shares throughput](images/throughput_cpu_shares_25_75.png)
 
-
 ![50/50 shares throughput](images/throughput_cpu_shares_50_50.png)
-
 
 ![75/25 shares throughput](images/throughput_cpu_shares_75_25.png)

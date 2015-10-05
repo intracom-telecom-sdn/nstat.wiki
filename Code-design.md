@@ -9,28 +9,13 @@ the overall test complexity within a single entity, but distributing it across:
 
 The current NSTAT version has strived to keep most test cases as generic and
 independent from specific implementations as possible, yet there are some cases
-that have been developed with specific controller or generator implementations
-in mind and therefore are bound to them.
+that have been developed with specific controller implementations in mind,
+and are therefore tighly coupled to them. Specifically, many test cases make
+use of functionality and APIs provided by the OpenDaylight controller, such as
+acquiring information from its operational DataStore or changing the statistics
+requesting interval.
 
-Specifically:
-- the generator binding logic has been designed for
-  *  Cbench
-  *  MT-Cbench
-  *  Mininet
-  generators. This binding logic has been implemented by means of generator run
-  handlers which adopt the command line interface provided
-  by Cbench/MT-Cbench and the low level Mininet API, see
-   [Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels).
-- the controller binding logic has been designed for
-  *  Opendaylight Helium SR3 /Lithium SR1
-since many test cases are coupled with Opendaylight, see [nstat.](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat)
-Controller binding logic is implemented again through specific handlers
-implementing certain actions, all of which are listed below.
-
-
-## Controller handlers operation
-
-Controller handlers' operation is presented below:
+## Controller handling logic
 
 1. **Build handler**:
     - expected behaviour: builds the controller
@@ -45,7 +30,7 @@ Controller handlers' operation is presented below:
     - exit status: `0` in case of success, `non-zero` otherwise
 1. **Stop handler**:
     - expected behaviour: stops the controller so that no switch can connect to
-    it
+      it
     - prereqs: should be executable
     - input arguments: none
     - exit status: `0` in case of success, `non-zero` otherwise
@@ -61,9 +46,9 @@ Controller handlers' operation is presented below:
     - input arguments: none
     - exit status: `0` in case of success, `non-zero` otherwise
 1. **Statistics handler**:
-    - expected behaviour: changes controller statistics period interval
+    - expected behaviour: changes controller statistics interval
     - prereqs: should be executable
-    - input arguments: statistic period (ms)
+    - input arguments: statistic period (in milliseconds)
     - exit status: not checked
 
 In future releases, all above limitations relevant to implementation
@@ -75,86 +60,67 @@ code.
 
 | Path                                | Description                                      |
 |:------------------------------------|:-------------------------------------------------|
-| `controllers/`                      | handlers for various controller implementations |
-| `controllers/odl_helium_sr3_pb/`    | handlers for OpenDaylight Helium SR3 (prebuilt version) |
-| `controllers/odl_lithium/`          | handlers for OpenDaylight Lithium SR1 (prebuilt version) |
-| `emulators/`                        | handlers/implementation for various generator implementations |
-| `emulators/mt_cbench/`              | handlers and implementation for MT-Cbench |
-| `emulators/cbench/`                 | handlers and implementation for Cbench |
-| `emulators/mininet/`                | handlers and implementation for Mininet custom topologies |
-| `jenkins_jobs/`                     | jenkins jobs yaml description of functional and stress tests|
-| `jenkins_jobs/common/`              | shell scripts for jenkins jobs pre/post actions |
-| `jenkins_jobs/sample_test_jobs/`    | yaml description of jenkins jobs: functional tests|
-| `jenkins_jobs/stress_test_jobs/`    | yaml description of jenkins jobs: stress tests |
-| `stress_test/`                      | test implementations and test configurations |
-| `stress_test/stress_test_confs/`    | configurations json file for large-scale testing |
-| `stress_test/sample_test_confs/`    | configuration json files for functional testing |
-| `stress_test/stress_test_results/`  | result json files for large-scale testing |
-| `util/`                             | generic Python utility functions |
-| `util/unitests/`                    | unit tests for generic Python utility functions |
-| `vagrant/`                          | vagrant files for NSTAT VM provisioning |
-| `vagrant/base/`                     | vagrant file for creating a base box (out of 'ubuntu/trusty64') with all NSTAT dependencies |
-| `vagrant/packaged/`                 | vagrant file for creating a box out of base box|
-| `vagrant/packaged_multi/`           | vagrant file for creating two boxes out of base box|
+| `controllers/`                      | handlers for various controller implementations               |
+| `controllers/odl_helium_sr3_pb/`    | handlers for OpenDaylight Helium SR3 (prebuilt version)       |
+| `controllers/odl_lithium/`          | handlers for OpenDaylight Lithium SR1 (prebuilt version)      |
+| `emulators/`                        | handlers/implementation for various SouthBound emulators      |
+| `emulators/mt_cbench/`              | handlers and implementation for MT-Cbench                     |
+| `emulators/cbench/`                 | handlers and implementation for Cbench                        |
+| `emulators/mininet/`                | handlers and implementation for Mininet custom topologies     |
+| `jenkins_jobs/`                     | Jenkins Jobs Builder (JJB) jobs specifications                |
+| `jenkins_jobs/common/`              | shell scripts for Jenkins jobs pre/post actions               |
+| `jenkins_jobs/sample_test_jobs/`    | JJB jobs specifications for functional tests                  |
+| `jenkins_jobs/stress_test_jobs/`    | JJB jobs specifications for stress tests                      |
+| `stress_test/`                      | test implementations and configurations                       |
+| `stress_test/stress_test_confs/`    | JSON configuration files for large-scale stress tests         |
+| `stress_test/sample_test_confs/`    | JSON configuration files for sample (functional) tests        |
+| `stress_test/stress_test_results/`  | JSON results from representative large-scale stress tests     |
+| `util/`                             | generic Python utility functions                              |
+| `util/unitests/`                    | unit tests for generic Python utility functions               |
+| `vagrant/`                          | Vagrantfiles for NSTAT VM image provisioning                  |
+| `vagrant/base/`                     | Vagrantfile for building NSTAT base image                     |
+| `vagrant/packaged/`                 | Vagrantfile for bringing up a single NSTAT VM instance        |
+| `vagrant/packaged_multi/`           | Vagrantfile for bringing up two  NSTAT VM instances           |
 
 
 
 ### Test implementation under stress test folder
 
-Tests supported by NSTAT are presented at
-[nstat page](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat) and
-implemented by the modules below
+NSTAT supports the stress test scenarios presented at the [main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
+A single scenario is implemented by a specific *test implementation*. Yet, the
+same implementation might provide more than one scenarios.
 
-| file                                | description                                       |
-|:------------------------------------|:--------------------------------------------------|
-| `stress_test/sb_active_cbench.py`   | northbound idle test with Cbench implementation   |
-| `stress_test/sb_idle_cbench.py`     | southbound idle test with Cbench implementation   |
-| `stress_test/sb_idle_mininet.py`    | southbound idle test with Mininet implementation  |
-| `stress_test/nb_active_mininet.py`  | northbound tests with Mininet implementation      |
-
-The correspondence between NSTAT modules and test types and  is shown below
-
-| file                                | test type                      |
-|:------------------------------------|:-------------------------------|
-| `stress_test/sb_active_cbench.py`   |  sb_active_scalability_cbench  |
-|                                     |  sb_active_scalability_mtcbench|
-|                                     |  sb_active_stability_cbench    |
-|                                     |  sb_active_stability_mtcbench  |
-
-| file                                | test type                       |
-|:------------------------------------|:--------------------------------|
-| `stress_test/sb_idle_cbench.py`     | sb_idle_scalability_cbench      |
-|                                     | sb_idle_scalability_mtcbench    |
+The correspondence between NSTAT scenarios and implementation is shown below:
 
 
-| file                                | test type                       |
-|:------------------------------------|:--------------------------------|
-| `stress_test/sb_idle_mininet.py`    | sb_idle_scalability_mininet     |
-
-
-| file                                | test type                       |
-|:------------------------------------|:--------------------------------|
-| `stress_test/nb_active_mininet.py`  | nb_active_scalability_mininet   |
+| Test implementation                 | Test scenario                       |
+|:------------------------------------|:-------------------------------     |
+| `stress_test/sb_active_cbench.py`   |   `sb_active_scalability_cbench`    |
+|                                     |   `sb_active_scalability_mtcbench`  |
+|                                     |   `sb_active_stability_cbench`      |
+|                                     |   `sb_active_stability_mtcbench`    |
+| `stress_test/sb_idle_cbench.py`     |   `sb_idle_scalability_cbench`      |
+|                                     |   `sb_idle_scalability_mtcbench`    |
+| `stress_test/sb_idle_mininet.py`    |   `sb_idle_scalability_mininet`     |
+| `stress_test/nb_active_mininet.py`  |   `nb_active_scalability_mininet`   |
 
 
 ### OpenDaylight Lithium SR1/Helium SR3 handlers
 
-The folder `controllers/odl_helium_sr3_pb` and `controllers/odl_lithium_sr1_pb`
-contain the following handlers for `OpenDaylight Helium SR3` and
-`OpenDaylight Lithium SR1` respectively.
+The folders `controllers/odl_helium_sr3_pb` and `controllers/odl_lithium_sr1_pb`
+contain the following handlers for OpenDaylight Helium SR3 and
+OpenDaylight Lithium SR1 respectively.
 
 - `build.sh`: downloads (if not already existing under `/opt`) and extracts in
-  the same directory (i.e `odl_lithium_sr1_pb`) the `*.zip` file of pre-built
-  distribution.
-- `change_stats_period.py`: changes controller statistics period interval.
-- `clean.sh`: removes files extracted from `build.sh`.
-- `start_droptestDS.sh`: starts OpenDaylight controller with `drop-test` feature
-  in "DataStore mode" for testing with Cbench/MT-Cbench generator.
-- `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with Cbench/MT-Cbench generator.
-- `start_no_dlux.sh`: same as `start.sh` but without installing the `DLux`
-feature
+  the same directory the zip file of the pre-built distribution
+- `change_stats_period.py`: changes controller statistics interval
+- `clean.sh`: removes files extracted from `build.sh`
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
-perform tests using `Mininet`.
-- `status.sh`: queries controller's status.
-- `stop.sh`: stops the controller.
+  perform tests using Mininet
+- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
+- `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
+  in "DataStore mode", for testing with Cbench/MT-Cbench generator
+- `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
+  feature in "RPC mode" for testing with Cbench/MT-Cbench generator
+- `status.sh`: queries controller's status
+- `stop.sh`: stops the controller
