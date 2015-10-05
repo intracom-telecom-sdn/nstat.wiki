@@ -63,7 +63,7 @@ Controller handlers' operation is presented below:
 1. **Statistics handler**:
     - expected behaviour: changes controller statistics period interval
     - prereqs: should be executable
-    - input arguments: statistic period [`ms`]
+    - input arguments: statistic period (ms)
     - exit status: not checked
 
 In future releases, all above limitations relevant to implementation

@@ -65,7 +65,7 @@ methods.
   * `group_size`: the number of switches in each addition group.
   Switches are started in groups and not all in once. This attribute affects
   both `start_topology()` and `add_switches()` methods.
-  * `group_delay_ms`: the delay between each group addition (in `ms`). This
+  * `group_delay_ms`: the delay between each group addition (in (ms)). This
   attribute affects both `start_topology()` and `add_switches()` methods.
   * `hosts_per_switch`: number of hosts per switch.
 

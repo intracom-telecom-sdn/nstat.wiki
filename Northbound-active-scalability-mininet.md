@@ -115,7 +115,7 @@ of the experiment. Finally, these dimensions determine the whole
 | `controller_restconf_port`              | number                   | controller RESTCONF port number |
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
-| `controller_statistics_period_ms`       | array of numbers         | controller different statistics period values (in `ms`) |
+| `controller_statistics_period_ms`       | array of numbers         | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                 | number                   | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`                | string                   | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
@@ -165,14 +165,14 @@ results of a test iteration. These values include:
 | `failed_flow_operations`          | number            | number of total flow operations on controller's datastore that have failed. Success or failure is defined by the return REST status code, we get from a flow operation (addition or deleteon). |
 | `add_flows_time`                  | number            | time in seconds needed to add total_flows |
 | `delete_flows_time`               | number            | time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false |
-| `flow_operation_delay_ms`         | number            | delay between flow operations (in `ms`) |
+| `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
 | `mininet_size`                    | number            | number of Mininet switches connected to the controller |
 | `mininet_topology_type`           | string            | the Mininet topology type we have created {RingTopo, LinearTopo, DisconnectedTopo} |
 | `mininet_hosts_per_switch`        | number            | number of Mininet hosts per switch |
 | `mininet_group_size`              | number            | size of a group of switches |
-| `mininet_group_delay_ms`          | number            | delay between different switches groups (in `ms`) |
+| `mininet_group_delay_ms`          | number            | delay between different switches groups (in (ms)) |
 | `controller_ip`                   | string            | controller IP address where OF switches were  connected |
 | `controller_port`                 | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`           | array of strings  | controller Java optimization flags (`-X`)      |
@@ -185,7 +185,7 @@ results of a test iteration. These values include:
 | `controller_cpu_user_time`        | number            | CPU user time for controller  |
 | `controller_num_threads`          | number            | number of controller threads measured when this sample was taken  |
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
-| `controller_statistics_period_ms` | number            | the interval (in `ms`) of the statistics period of the controller  |
+| `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
 
 

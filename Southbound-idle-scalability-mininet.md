@@ -82,7 +82,7 @@ their specified values. We are used to say that these dimensions determine the
 | `controller_restconf_port`             | number            | controller RESTCONF port number |
 | `controller_restconf_user`             | string            | controller RESTCONF user name |
 | `controller_restconf_password`         | string            | controller RESTCONF password |
-| `controller_statistics_period_ms`      | array of numbers  | controller different statistics period values (in `ms`) |
+| `controller_statistics_period_ms`      | array of numbers  | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`               | string            | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`        | string            | executable that stops a Mininet topology |
@@ -98,7 +98,7 @@ their specified values. We are used to say that these dimensions determine the
 | `mininet_topology_type`                | array of strings  | type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo} |
 | `mininet_hosts_per_switch`             | array of numbers  | number of Mininet hosts per switch |
 | `mininet_group_size`                   | array of numbers  | size of a group of switches  |
-| `mininet_group_delay_ms`               | array of numbers  | delay between different switches groups (in `ms`) |
+| `mininet_group_delay_ms`               | array of numbers  | delay between different switches groups (in (ms)) |
 | `java_opts`                            | array of strings  | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
 
@@ -131,7 +131,7 @@ These values include:
 | `mininet_topology_type`                | string            | the Mininet topology type we have created {RingTopo, LinearTopo, DisconnectedTopo} |
 | `mininet_hosts_per_switch`             | number            | number of Mininet hosts per switch |
 | `mininet_group_size`                   | number            | size of a group of switches |
-| `mininet_group_delay_ms`               | number            | delay between different switches groups (in `ms`) |
+| `mininet_group_delay_ms`               | number            | delay between different switches groups (in (ms)) |
 | `controller_ip`                        | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
@@ -145,7 +145,7 @@ These values include:
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
-| `controller_statistics_period_ms`      | number            | the interval (in `ms`) of the statistics period of the controller  |
+| `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
 
 ## Sample experimental results

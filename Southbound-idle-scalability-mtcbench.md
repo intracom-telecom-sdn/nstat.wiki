@@ -123,7 +123,7 @@ their specified values. We are used to say that these dimensions determine the
 | `controller_restconf_port`             | number                 | controller RESTCONF port number |
 | `controller_restconf_user`             | string                 | controller RESTCONF user name |
 | `controller_restconf_password`         | string                 | controller RESTCONF password |
-| `controller_statistics_period_ms`      | array of numbers       | controller different statistics period values (in `ms`) |
+| `controller_statistics_period_ms`      | array of numbers       | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                | number                 | the percentage of total system cpus that should be allocated to controller |
 | `generator_build`                      | string                 | executable for building generator (relative to `sb-gen-base-dir`) |
 | `generator_run`                        | string                 | executable for running generator (relative to `sb-gen-base-dir`) |
@@ -134,11 +134,11 @@ their specified values. We are used to say that these dimensions determine the
 | `generator_simulated_hosts`            | array of numbers       | number of hosts (MACs) simulated by the generator |
 | `generator_threads`                    | array of numbers       | number of total generator threads |
 | `generator_switches_per_thread`        | array of numbers       | number of OF switches simulated per generator thread |
-| `generator_thread_creation_delay_ms`   | array of numbers       | delay (in `ms`) between creation of consecutive threads |
-| `generator_delay_before_traffic_ms`    | numbers                | delay (in `ms`) before generator threads start transmitting OF traffic |
+| `generator_thread_creation_delay_ms`   | array of numbers       | delay (in (ms)) between creation of consecutive threads |
+| `generator_delay_before_traffic_ms`    | numbers                | delay (in (ms)) before generator threads start transmitting OF traffic |
 | `generator_mode`                       | string                 | generator mode (one of "Latency" or "Throughput") |
 | `generator_warmup`                     | number                 | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
-| `generator_ms_per_test`                | number                 | duration (in `ms`) of generator internal iteration |
+| `generator_ms_per_test`                | number                 | duration (in (ms)) of generator internal iteration |
 | `generator_internal_repeats`           | number                 | number of internal iterations during traffic transmission where performance and other statistics are sampled |
 | `generator_cpu_shares`                 | number                 | the percentage of total system cpus that should be allocated to generator |
 | `java_opts`                            | array of strings       | Java options to initialize `JAVA_OPTS` env variable |
@@ -174,9 +174,9 @@ These values include:
 | `generator_switches`                   | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |
 | `generator_threads`                    | number            | number of total generator threads |
 | `generator_switches_per_thread`        | number            | number of OF switches simulated per generator thread |
-| `generator_thread_creation_delay_ms`   | number            | delay (in `ms`) between creation of consecutive threads |
-| `generator_delay_before_traffic_ms`    | number            | delay (in `ms`) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating trafic) |
-| `generator_ms_per_test`                | number            | duration (in `ms`) of generator internal iteration |
+| `generator_thread_creation_delay_ms`   | number            | delay (in (ms)) between creation of consecutive threads |
+| `generator_delay_before_traffic_ms`    | number            | delay (in (ms)) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating trafic) |
+| `generator_ms_per_test`                | number            | duration (in (ms)) of generator internal iteration |
 | `generator_warmup`                     | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `generator_mode`                       | string            | generator mode (Latency or Throughput) |
 | `generator_cpu_shares`                 | string            | the percentage of total system cpus that should be allocated to generator |
@@ -193,7 +193,7 @@ These values include:
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |
 | `controller_num_fds`                   | number            | number of controller open files |
-| `controller_statistics_period_ms`      | number            | the interval (in `ms`) of the statistics period of the controller  |
+| `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
 
 ## Sample experimental results
