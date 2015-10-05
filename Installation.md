@@ -126,11 +126,19 @@ Take the global status for all your vagrant environments
 ```bash
 vagrant global-status
 ```
-Copy the hex id number from the list (i.e ```18d8378```) that corresponds to
-your ```nstat_vm_packaged``` and connect to it by running
+which should present
+```bash
+id       name                  provider     state    directory
+----------------------------------------------------------------------------------
+
+xxxxxxx  nstat_vm_base         virtualbox   poweroff   nstat/vagrant/base
+xxxxxxx  nstat_vm_packaged     virtualbox   running    nstat/vagrant/base
+```
+
+Connect to the `nstat_vm_packaged` machine
 
 ```bash
-vagrant ssh 18d8378
+vagrant ssh nstat_vm_packaged
 ```
 
 ### Step 4 - Clone NSTAT code
