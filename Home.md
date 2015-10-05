@@ -9,7 +9,7 @@ Key features in brief:
 - [Fully automated, end-to-end testing](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#work-flow) with exhaustive test cases
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 - [Scalable traffic generation](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench),
-  able to emulate networks in the order of [thousands of switches](https://github.com/intracom-telecom-sdn/NSTAT/wiki/odl_scalability_results_lithium)
+  able to emulate networks in the order of [thousands of switches](https://github.com/intracom-telecom-sdn/NSTAT/wiki/OpenDaylight-scalability-results-lithium)
 - Unification of different stress tests, see below:
   * SouthBound idle switch scalability (with [Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-cbench),
   [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench) and [Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mininet))
@@ -47,8 +47,8 @@ page.
 
 - [6/29/2015]: Performance Stress Tests Report for **OpenDaylight Lithium Release**: [[pdf]](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.0.pdf).
 
-- We provide indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results)
-and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-stability-results)
+- We provide indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/OpenDaylight-scalability-results-lithium)
+and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/OpenDaylight-stability-results-lithium)
 test cases with OpenDaylight controller. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Cpu-shares) page
 shows the performance effect of allocating different CPU partitions
 to test components.

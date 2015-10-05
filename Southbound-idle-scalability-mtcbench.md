@@ -80,7 +80,7 @@ Currently, the idle test supports only the OpenDaylight (Helium and Lithium)
 controllers, due to the way the controller is being queried for installed
 switches (RESTCONF API). In general, it has been used with OpenDaylight and
 Cbench/MT-Cbench. To run with other controllers/generators, please have a look
-at the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/code_design)
+at the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/code-design)
 page to see conventions assumed.
 
 Note that both Cbench and MT-Cbench do not emulate realistic topologies,

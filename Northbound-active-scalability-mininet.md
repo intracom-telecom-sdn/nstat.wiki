@@ -54,7 +54,7 @@ handshakes, statistics, etc.. However this series of tests is described as
 **active**, since the controller's northbound interface is 'actively' utilized.
 
 Northbound active scalability tests are performed with Mininet, and as mentioned
-in the [Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features-1.1)
+in the [Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features)
 page, three different kind of topologies are supported, (disconnected, linear,
 mesh).
 

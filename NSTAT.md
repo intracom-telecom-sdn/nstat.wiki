@@ -54,13 +54,13 @@ those components. The [code design](https://github.com/intracom-telecom-sdn/nsta
 section describes the conventions that the handling logic of a component should
 adhere to, in order for NSTAT to be able to execute tests with that component.  
 Currently NSTAT provides handling logic for the following components:
-*  [OpenDaylight Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers)
+*  [OpenDaylight Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-lithium-sr1helium-sr3-handlers)
    controller
-*  [OpenDaylight Lithium](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-helium-sr3-handlers)
+*  [OpenDaylight Lithium](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-lithium-sr1helium-sr3-handlers)
 controller
 *  [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
    generators
-*  [Custom topologies with Mininet](FIXME,need Mininet handlers wiki page) emulator
+*  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
 
 
 ## Usage
