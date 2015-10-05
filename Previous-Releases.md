@@ -1,4 +1,4 @@
-# NSTAT features
+# Previous releases
 
 ## Release 1.0 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 

@@ -6,6 +6,8 @@ Southbound active scalability tests investigate how controller's performance
 is affected over the time, when performance tests with different topology sizes
 are performed.
 
+![](images/sample_results/sb_active_scalability_mtcbench/sb_active_scalability_mtcbench.png)
+
 These series of tests is called
 *  southbound: because ...
 *  active: because ...
@@ -111,13 +113,13 @@ information about the complete experimental space, is presented in
 - `generator_simulated_hosts` configuration key: the array with
   the different numbers of simulated hosts
 - `test_repeats` configuration key: the number that a given test is repeated.
-  This parameter, in general case,  has a value equal to 1 in this kind of test.
-  If it is bigger than 1, then we get an average value of `throughput_responses_sec`,
-  when this result parameter is plotted.
+This parameter, in general case,  has a value equal to 1 in this kind of test.
+If it is bigger than 1, then we get an average value of `throughput_responses_sec`,
+when this result parameter is plotted.
 - `generator_internal_repeats` configuration key: the repeats we do for a
   test without stopping the generator. In this way emulated network nodes stay
   active and connected to the controller, continuously through the test. The
-  value of this parameter remains stable in this kind of test.
+value of this parameter remains stable in this kind of test.
 
 
 
@@ -233,9 +235,7 @@ Tests involving (and not) controller's datastore operation have been executed.
 *  RPC tests: operations on controller's datastore DO NOT take place,
 (use of `start_droptestRPC.sh`) controller start handler.
 
-The capability of including in the testing process the controller's datastore, 
-is given through `odl-openflowplugin-drop-test` feature. Using the 
-`dropAllPackets` flag we can include or exclude controller's datastore.
+Sample experimental results are shown below.
 
 ![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 

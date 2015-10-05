@@ -6,6 +6,10 @@ This test is a subset of `sb_idle_scalability_mtcbench` and implemented within
 `sb_idle_cbench.py` module. Further information is presented at
 [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mtcbench)
 
+
+![](images/sample_results/sb_idle_scalability_cbench/sb_idle_scalability_cbench.png)
+
+
 ## southbound_active_stalability_cbench functionality
 
 See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench#sb_idle_scalability_mtcbench-functionality)

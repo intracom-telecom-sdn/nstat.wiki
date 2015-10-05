@@ -1,6 +1,6 @@
 # NSTAT installation
 
-NSTAT installation requires a certain evnironment (build tools/packages) to be
+NSTAT installation requires a certain environment (build tools/packages) to be
 present on the machine where tests are about to run. Preparation steps for the
 NSTAT running environment are given below:
 
@@ -16,11 +16,13 @@ project is adopted.
 ### Step 1 - Install vagrant
 
 Refer to [Vagrant documentation](https://docs.docker.com/installation/)
-for instructions on how to install Vagrant on your system.
+for instructions on how to install Vagrant (ver. 1.7.1 or higher) on your
+system.
 
+If vagrant is running under a proxy-server
 
-* `vagrant-proxyconf plugin` is to be installed if vagrant is running under a
-proxy-server. For installing `vagrant-proxyconf plugin` run
+* `vagrant-proxyconf plugin` is to be installed. For installing
+`vagrant-proxyconf plugin` run
 
 ```bash
 vagrant plugin install vagrant-proxyconf
@@ -31,8 +33,7 @@ vagrant plugin install vagrant-proxyconf
 Clone the NSTAT code by running
 
 ```bash
-export NSTAT_SRC=$(pwd)'/nstat'
-git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/base
 ```
 
@@ -50,31 +51,30 @@ nstat_vm_ram= '2048'
 nstat_vm_cpus = '2'
 ```
 
-If you are running under a proxy environment then edit ```Vagrantfile``` file
-by replacing the ```http_proxy = 'http://x.x.x.x:xxxx'``` server address.
-Otherwise leave parameter ```http_proxy``` commented. To start creating the box
+If you are running under a proxy environment then set within the
+```Vagrantfile``` file
+
+```rb
+RUNNING_ENV = 'with-proxy'
+```
+and replace
+```rb
+http_proxy = 'http://x.x.x.x:xxxx'```
+```
+with the proxy server address.
+
+Otherwise set
+
+```rb
+RUNNING_ENV = 'no-proxy'
+```
+
+To start creating the box
 simply run:
 
 ```bash
 vagrant up
 ```
-
-After the completion of this process you can make sure that everything is ok by running
-
-```bash
-vagrant global-status
-```
-
-You should see a line in the output similar to the next one
-
-```bash
-id       name                            provider     state    directory 
-----------------------------------------------------------------------------------
-
-49d497b  nstat_base_box                 virtualbox   running   nstat/vagrant/base
-```
-
-you must see the `nstat_base_box` in `running` state.
 
 Once the VM setup is over, package your box by running
 
@@ -88,36 +88,27 @@ the new image with all the NSTAT dependencies. For adding the
 ```my_nstat_base.box``` to your vagrant install run
 
 ```bash
-vagrant box add nstat_base_box my_nstat_base.box
+vagrant box add nstat_vm_base nstat_base.box
 ```
-The ```nstat_base_box``` should now be available in your home vagrant list. For
+The ```nstat_vm_base``` should now be available in your home vagrant list. For
 checking the vagrant list run
 
 ```bash
 vagrant box list
 ```
-For running the ```nstat_base_box```
+and the ```nstat_vm_base``` should now appear in the list.
+
+For running the ```nstat_vm_base```
 
 ```
 cd $NSTAT_SRC/vagrant/packaged
 ```
-and replace ```nstat_vm_basebox``` variable
+and replace
 
 ```rb
-nstat_vm_basebox = 'nstat_base_box'
+nstat_vm_basebox = 'nstat_vm_base'
 ```
-
-Also change the variables:
-- `nstat_vm_ram` : Defines the RAM of the VM 
-- `nstat_vm_cpus`: Defines the number of assigned CPUs for the VM
-- `nstat_vm_private_network_ip_vm` : Defines the IP address of the 
-  private network (interconnects the host machine with the VM)
-- `http_proxy` : As already mentioned in this document
-
-If you want Gui environment to open when machine starts you can remove 
-the comment from the line ```vb.gui = true```.
-
-save and close. For deploying ```nstat_vm_basebox```, run
+save and close. For deploying ```nstat_vm_packaged```, run
 
 ```bash
 vagrant up
@@ -128,7 +119,7 @@ Take the global status for all your vagrant environments
 vagrant global-status
 ```
 Copy the hex id number from the list (i.e ```18d8378```) that corresponds to
-your running environment and connect to it by running
+your ```nstat_vm_packaged``` and connect to it by running
 
 ```bash
 vagrant ssh 18d8378
@@ -136,12 +127,11 @@ vagrant ssh 18d8378
 
 ### Step 4 - Clone NSTAT code
 
-Once you are logged in to the virtual machine ```/home/vagrant/``` you can
-clone the nstat code
+Once logged in to the virtual machine ```/home/vagrant/``` clone the nstat code
 
 ```bash
-export NSTAT_SRC=$(pwd)'/nstat'
-git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+NSTAT_SRC='nstat'
+$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 and then run a test as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
 
@@ -150,23 +140,6 @@ and then run a test as described in [NSTAT usage](https://github.com/intracom-te
 Once the test is over, inspect the results
 
 ```bash
-firefox /report.html
+$ firefox /report.html
 ```
 at the output directory as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
-
-### step 6 - Stopping a VM
-
-You can stop a running VM by using the following command
-
-```bash
-vagrant halt <id_of_machine>
-```
-as already mentioned you can get this id with command 
-
-```bash
-vagrant global-status
-```
-
-Alternatively use shell commands from inside the command-line 
-environment of your running machine.
-
