@@ -44,7 +44,7 @@ bring controller performance to its limits.
 
 - **Unification of stress tests**: NSTAT unifies existing and new test cases and
 tools under a common environment. A summary of the supported tests is given
-[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT.md)
+[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
 
 - **Easy and rich configuration system**: NSTAT allows the user to easily
 specify the test configuration parameters using a single JSON file. Nearly all
