@@ -146,6 +146,7 @@ vagrant ssh nstat_vm_packaged
 Once logged in to the virtual machine ```/home/vagrant/``` clone the nstat code
 
 ```bash
+export NSTAT_SRC=$(pwd)'/nstat'
 NSTAT_SRC='nstat'
 $ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
