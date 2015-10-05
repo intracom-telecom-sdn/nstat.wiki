@@ -11,6 +11,7 @@ These series of tests is called
 *  idle: because ...
 *  scalability: because ...
 
+![](images/sample_results/sb_idle_scalability_mininet/sb_idle_scalability_mininet.png)
 
 Switches of a Mininet  topology comprise the most realistic software switch
 available at the moment within the SDN industry. Therefore, such a test is

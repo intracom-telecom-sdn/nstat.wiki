@@ -10,6 +10,8 @@ These series of tests is called
 *  active: because ...
 *  scalability: because
 
+![](images/sample_results/nb_active_scalability_mininet/nb_active_scalability_mininet.png)
+
 
 In the context of OpenDaylight, northbound traffic is
 translated in RESTCONF calls, that (in this test-case) triggers flow

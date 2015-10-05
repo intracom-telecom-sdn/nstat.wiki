@@ -6,6 +6,8 @@ This test is a subset of `sb_active_scalability_mtcbench` and implemented within
 `sb_active_cbench.py` module. Further information is presented at
 [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench#test-description)
 
+![](images/sample_results/sb_active_scalability_cbench/sb_active_scalability_cbench.png)
+
 ## southbound_active_scalability_cbench functionality
 
 See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench#sb_active_scalability_mtcbench-functionality)

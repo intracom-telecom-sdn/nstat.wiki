@@ -6,6 +6,8 @@ Southbound active scalability tests investigate how controller's performance
 is affected over the time, when performance tests with different topology sizes
 are performed.
 
+![](images/sample_results/sb_active_scalability_mtcbench/sb_active_scalability_mtcbench.png)
+
 These series of tests is called
 *  southbound: because ...
 *  active: because ...

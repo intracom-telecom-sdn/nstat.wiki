@@ -10,6 +10,7 @@ These series of tests is called
 *  active: because ...
 *  stability: because ...
 
+![](images/sample_results/sb_active_stability_mtcbench/sb_active_stability_mtcbench.png)
 
 The parameter we use to make these repeats, is `generator_internal_repeats`
 [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),

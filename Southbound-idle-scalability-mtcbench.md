@@ -9,6 +9,8 @@ switches connected to the controller are idle in the sense that they do not
 initiate any OpenFlow traffic, but rather respond to messages sent by the
 controller (bootup functions, handshakes, statistics, etc.).
 
+![](images/sample_results/sb_idle_scalability_mtcbench/sb_idle_scalability_mtcbench.png)
+
 The goal of idle tests is to investigate the controller **idle switch
 scalability**, i.e. the ability to sustain a switch topology for various
 switch numbers.

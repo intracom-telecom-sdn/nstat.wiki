@@ -127,8 +127,7 @@ vagrant ssh 18d8378
 
 ### Step 4 - Clone NSTAT code
 
-Once you are logged in to the virtual machine ```/home/vagrant/``` you can
-clone the nstat code
+Once logged in to the virtual machine ```/home/vagrant/``` clone the nstat code
 
 ```bash
 NSTAT_SRC='nstat'
