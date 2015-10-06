@@ -25,7 +25,7 @@ Therefore and given a range of values for the aforementioned parameters, larger
 We usually keep `test_repeats` and `generator_internal_repeats` stable and
 equal to 1. For more information about configuration parameters and test experimental
 space refer to the page [configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
-and also see the section of `Configuration keys` next in this document.
+and also see the section of configuration keys next in this document.
 
 Southbound active mtcbench and cbench tests are implemented in
 `sb_active_cbench.py` and different types of tests in this category
@@ -66,18 +66,18 @@ network topology size).
 For these tests we use as generator MT-Cbench/Cbench in order to create an emulated
 network topology, connected on the southbound controller's interface. The
 network nodes, in this category of tests are active, which means that they
-send traffic of `Packet_in ` events to the controller and triggers responses of
-flow modifications, as an answer from the controller towards these `Packet_in`
-events. These events are defined in the `OpenFlow` protocol, which is used for
-the communication between the `OpenFlow` enabled network nodes and the
+send traffic of **packet_in** events to the controller and triggers responses of
+flow modifications, as an answer from the controller towards these **packet_in**
+events. These events are defined in the OpenFlow protocol, which is used for
+the communication between the OpenFlow enabled network nodes and the
 controller. What we measure here is the capacity of the controller to serve
-`Packet_in` events, when receives a vast amount of such events from gradually
-bigger network topologies. As already mentioned in the `Test description`
+**packet_in** events, when receives a vast amount of such events from gradually
+bigger network topologies. As already mentioned in the test description
 section, the parameters that affect the size of these networks are
 `generator_switches_per_thread` and/or `generator_threads`.  The corresponding
 metric result key is `throughput_responses_sec` (the controller responses in one second).
 
-Apart from responses to `Packet_in` events, controller sends other messages too.
+Apart from responses to **packet_in** events, controller sends other messages too.
 Network nodes, respond to these messages, sent by the controller, such as
 (bootup functions, handshakes, statistics, etc.). Note that both Cbench and
 MT-Cbench do not emulate realistic topologies, since emulated network nodes
@@ -95,7 +95,7 @@ flow is also depicted in the following figure.
 
 In the next list we see some of the dimensions that we can investigate. More
 information about the complete experimental space, is presented in
-`Configuration keys` section.
+configuration keys section.
 - `controller_statistics_period_ms` configuration key: this parameter
   configures the interval controller sends requests for statistics collection
   from network nodes. These requests consumes processing time from controller

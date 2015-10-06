@@ -12,11 +12,11 @@ classes. Each supported topology provides methods that allow **management** and
 
 ### Files and class structure
 
-The `Mininet custom topologies` framework consists of the following files under
+The Mininet custom topologies framework consists of the following files under
 the path `emulators/mininet`
   * `CustomBootedTopo.py`: contains a `superclass` named `CustomBootedTopo`
   with all topology common methods and attributes
-  * `Topology classes`: these are classes that extend `CustomBootedTopo`
+  * Topology classes: these are classes that extend `CustomBootedTopo`
   superclass and implement specific topologies. Currently we support three main
   topology types
         *  `DisconnectedTopo`: creates a topology where there are no connections

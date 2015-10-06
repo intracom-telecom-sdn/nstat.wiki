@@ -27,22 +27,26 @@ ascending [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#
 like `global_sample_id` or `timestamp`, we can plot performance and other trends
 in time.
 
-Southbound active mtcbench and cbench tests are implemented in
+Southbound active MT-Cbench and Cbench tests are implemented in
 `sb_active_cbench.py` and different types of tests in this category
 can be selected from the option `--test` of the
 main testing environment. The available types are the following.
 
-* `sb_active_stability_mtcbench` to run an mtcbench test
-* `sb_active_stability_cbench` to run a cbench test
+* `sb_active_stability_mtcbench` to run an MT-Cbench test
+* `sb_active_stability_cbench` to run a Cbench test
 
 The `_mtcbench` or `_cbench` suffix, describes the generator we use for
 our test and `mtcbench` is a multithreaded variation `cbench`.
 
 To run a sample active switch stability test, we also have to define a
 configuration file, using the parameter
-`--json-config=stress_test/sample_test_confs/*_sb_active_stability_mtcbench.json`
-Note that the suffix of the `mtcbench` tests is _mtcbench.json. Subsequently if
-we want to run a `cbench` test we are going to use the files with _cbench.json
+
+```bash
+--json-config=stress_test/sample_test_confs/*_sb_active_stability_mtcbench.json
+```
+
+Note that the suffix of the MT-Cbench tests is _mtcbench.json. Subsequently if
+we want to run a Cbench test we are going to use the files with _cbench.json
 suffix.
 
 These JSON files in `stress_test/sample_test_confs` folder contain

@@ -2,7 +2,7 @@
 
 ## Test description
 
-The `sb_idle_scalability_mtcbench` test boots gradually bigger topologies in
+The sb_idle_scalability_mtcbench test boots gradually bigger topologies in
 idle mode and queries for installed switches, using northbound RESTCONF calls.
 Discovered switches and discovery (installation) times are then reported. The
 switches connected to the controller are idle in the sense that they do not
@@ -27,15 +27,19 @@ Southbound idle mtcbench and cbench tests are implemented in
 can be selected from the option `--test` of the
 main testing environment. The available types are the following.
 
-* `sb_idle_scalability_mtcbench` to run an mtcbench test
+* `sb_idle_scalability_mtcbench` to run a mtcbench test
 * `sb_idle_scalability_cbench` to run a cbench test
 
 The `_mtcbench` or `_cbench` suffix, describes the generator we use for
-our test and `mtcbench` is a multithreaded variation `cbench`.
+our test and MT-Cbench is a multithreaded variation Cbench.
 
 To run a sample idle switch scalability test, we also have to define a
 configuration file, using the parameter
-`--json-config=stress_test/sample_test_confs/sb_idle_scalability_mtcbench.json`
+
+```bash
+--json-config=stress_test/sample_test_confs/sb_idle_scalability_mtcbench.json
+```
+
 Note that the suffix of the `mtcbench` tests is _mtcbench.json. Subsequently if
 we want to run a `cbench` test we are going to use the files with _cbench.json
 suffix.
@@ -48,7 +52,7 @@ tests, have a look at the corresponding files in the
 Idle tests can only be of scalability type. With this we mean that the main
 investigated test dimension is the size of the idle network topology, that is
 connected on the controller's southbound interface. For more detailed
-information, refer to the `Functionality` section.
+information, refer to the Functionality section.
 
 ## sb_idle_scalability_mtcbench functionality
 
@@ -168,7 +172,7 @@ These values include:
 | `timestamp`                            | number            | unique timestamp for this sample               |
 | `date`                                 | string            | date this sample was taken                     |
 | `generator_internal_repeats`           | number            | number of internal iterations during traffic transmission where performance and other statistics were sampled |
-| `bootup_time_secs`                     | number            | **time (secs) where the expected number of switches for this test were all discovered** |
+| `bootup_time_secs`                     | number            | **time (s) where the expected number of switches for this test were all discovered** |
 | `discovered_switches`                  | number            | **number of switches discovered for this test sample** |
 | `generator_simulated_hosts`            | number            | number of hosts (MACs) simulated by the generator |
 | `generator_switches`                   | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |

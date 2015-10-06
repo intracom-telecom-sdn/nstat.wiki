@@ -32,6 +32,7 @@ script. Different types of tests in this category can be selected after setting
 
 To run a sample northbound active switch scalability test, a `*.json`
 configuration file, must be defined
+
 ```bash
 --json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
 ```
@@ -47,7 +48,7 @@ tests, the corresponding files are located under the
 
 As mentioned before, operations on the controller's northbound interface can be
 either flow additions or flow deletions. These operations are performed on
-a topology of network elements (`OpenVSwitches`), which at the moment are idle,
+a topology of network elements (OpenVSwitches), which at the moment are idle,
 and yet no OpenFlow traffic is initiated by them. However, topology network
 elements respond to messages sent by the controller through bootup functions,
 handshakes, statistics, etc.. However this series of tests is described as
@@ -61,7 +62,7 @@ mesh).
 The component used to create all Mininet topologies is a REST server which is
 capable of starting and managing [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 This component exploits the low-level MininetAPI, ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and the `OpenVSwitch` as a network element.
+and the OpenVSwitch as a network element.
 
 In order to achieve an efficient execution of flow operations, the maximum
 capacity of controller's northbound interface must be utilized. To make this

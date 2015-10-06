@@ -2,7 +2,7 @@
 
 ## Test description
 
-Southbound idle tests with Mininet are implemented by the sb_idle_mininet`
+Southbound idle tests with Mininet are implemented by the `sb_idle_mininet.py`
 module. The purpose of this test is to examine how many idle switches
 the Opendaylight controller can sustain.
 
@@ -32,21 +32,27 @@ configuration file, using the parameter
 ```bash
 --json-config=stress_test/sample_test_confs/sb_idle/*_sb_idle_scalability_mininet.json
 ````
-(we can use any json file with the suffix _sb_idle_scalability_mininet.json).
+(we can use any `json` file with the suffix _sb_idle_scalability_mininet.json).
 
 These JSON files in `stress_test/sample_test_confs` folder contain
 sample configurations for this family of tests. For larger-scale stress
 tests, have a look at the corresponding files in the
 `stress_test/stress_test_confs` folder.
 
-For more detailed information, refer to the `Functionality` section.
+For more detailed information, refer to the Functionality section.
 
 ## sb_idle_scalability_mininet functionality
 
-Just like all `idle` tests (see [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench)), the topology network elements, do not initiate
+Just like all idle tests (see [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench)), the topology network elements, do not initiate
 any OpenFlow traffic, but rather respond to messages sent by the controller
-(bootup functions, handshakes, statistics, etc.). Compared to `sb_idle_scalability_mtcbench`, the specific idle test uses as tool for the creation of the testing topologies, [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/mininet_custom_topologies), while `sb_idle_scalability_mtcbench` uses MT-Cbench for this task. The `mininet_custom_topologies` is a REST server, capable of starting and managing topologies based on Mininet Low-level API ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and `OpenVSwitch` as a network element. Apart from the tool used for the
+(bootup functions, handshakes, statistics, etc.). Compared to `sb_idle_scalability_mtcbench`, 
+the specific idle test uses as tool for the creation of the testing topologies, 
+[mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/mininet_custom_topologies), 
+while `sb_idle_scalability_mtcbench` uses MT-Cbench for this task. The 
+mininet_custom_topologies is a REST server, capable of starting and managing 
+topologies based on Mininet Low-level API 
+([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
+and OpenVSwitch as a network element. Apart from the tool used for the
 creation of the topology, the rest testing procedure is the same with
 `sb_idle_scalability_mtcbench`.
 
