@@ -187,6 +187,9 @@ python3.4 ./stress_test/nstat_orchestrator.py \
           --html-report=$WORKSPACE/report.html \
           --output-dir=$WORKSPACE/$RESULTS_DIR/
 
+```
+
+
 ### Step 5 - Inspect results
 
 Once the test is over, go into the output directory specified above and
