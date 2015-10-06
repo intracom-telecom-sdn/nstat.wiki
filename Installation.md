@@ -1,29 +1,24 @@
-# NSTAT installation
+# NSTAT Installation
 
-NSTAT installation requires a certain environment (build tools/packages) to be
-present on the machine where tests are about to run. Preparation steps for the
-NSTAT running environment are given below:
+NSTAT requires a number of third-party software packages to be installed on the
+target execution environment to be able to run its tests.
 
-1. prepare an isolated environment for running NSTAT, (standalone VM),
-2. clone NSTAT within the VM,
-3. run NSTAT within the VM.
+The following sections provide instructions on how to install and run NSTAT in
+dedicated VM-based environments using [Vagrant](https://www.vagrantup.com/).
+Vagrant offers an easy to configure, reproducible and portable way to create
+VM-based execution environments.
 
-For preparing the isolated standalone VM, the [Vagrant](https://www.vagrantup.com/)
-project is adopted.
 
-## Vagrant-based installation and execution
+### Step 1 - VirtualBox and Vagrant installation
 
-### Step 1
+To install VirtualBox, refer to [VirtualBox.org](https://www.virtualbox.org/)
+(ver. 5.0 or higher).
 
-#### Install VirtualBox
+To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/v2/installation/index.html)
+(ver. 1.7.1 or higher).
 
-Refer to [VirtualBox.org](https://www.virtualbox.org/) (ver. 5.0 or higher)
-
-#### Install vagrant
-
-Refer to [Vagrant documentation](https://docs.docker.com/installation/)
-for instructions on how to install Vagrant (ver. 1.7.1 or higher) on your
-system. Install also the `vagrant-proxyconf plugin`. For doing this run
+If you sit behind a proxy, install in addition the `vagrant-proxyconf` plugin
+as follows:
 
 ```bash
 vagrant plugin install vagrant-proxyconf
@@ -31,111 +26,124 @@ vagrant plugin install vagrant-proxyconf
 
 ### Step 2 - Clone NSTAT code
 
-Clone the NSTAT code by running
+Clone the NSTAT code in the current directory by running:
 
 ```bash
-export NSTAT_SRC=$(pwd)'/nstat'
-NSTAT_SRC='nstat'
-$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+export NSTAT_SRC=$(pwd)"/nstat"
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
-### Step 3 - Create a vagrant base box VM with necessary dependencies
+### Step 3 - Create a Vagrant base image ("base box") with the necessary dependencies
 
-For creating a vagrant base box machine with all NSTAT necessary dependencies,
-
-```
+```bash
 cd $NSTAT_SRC/vagrant/base
 ```
-and edit the ```Vagrant``` file based on your hosts hardware specifications, i.e
+
+Edit the `Vagrantfile` to specify the default amount of memory and CPUs for the
+corresponding VM:
 
 ```
-nstat_vm_ram= '2048'
+nstat_vm_ram = '2048'
 nstat_vm_cpus = '2'
 ```
 
-If you are running under a proxy environment then set within the
-```Vagrantfile``` file
+If you sit behind a proxy, then set the `RUNNING_ENV` variable in `Vagrantfile`
+as follows:
 
 ```rb
 RUNNING_ENV = 'with-proxy'
 ```
-and replace
+
+and also specify the address of your own proxy server:
+
 ```rb
-http_proxy = 'http://x.x.x.x:xxxx'```
+http_proxy = 'http://x.x.x.x:xxxx'
 ```
+
 with the proxy server address.
 
-Otherwise set
+If no proxy is used, `RUNNING_ENV` should be set as follows:
 
 ```rb
 RUNNING_ENV = 'no-proxy'
 ```
 
-To start creating the box simply run:
+To build the base image, simply run:
 
 ```bash
 vagrant up
 ```
-Once the VM setup is over take the vagrant global status
+
+Once the image setup and provisioning is over, consult the Vagrant global status
+
 ```bash
 vagrant global-status
 ```
-and verify that `nstat_vm_base` is listed under the vagrant environments list.
-`halt` the running virtual machine by running
+
+and verify that `nstat_vm_base` is listed under the Vagrant environments list.
+
+The VM that had been started in order to build the image can be now stopped as
+follows:
+
 ```bash
 vagrant halt nstat_vm_base
 ```
-Package the virtual machine in a box
+
+To package the created base box, run:
 
 ```bash
 vagrant package --output my_nstat_base.box
 ```
-This command will save the ```my_nstat_base.box``` locally under
-`$NSTAT_SRC/vagrant/base`. You can store this file wherever locally which now is
-the new image with all the NSTAT dependencies. For adding the
-```my_nstat_base.box``` to your vagrant install run
+
+This command will save the `my_nstat_base.box` locally under
+`$NSTAT_SRC/vagrant/base`. This box is the image with all NSTAT dependencies.
+You can move it around and store it wherever you desire.
+
+To add the newly created box to Vagrant's boxes list, run
 
 ```bash
 vagrant box add nstat_vm_base my_nstat_base.box
 ```
-The ```nstat_vm_base``` is a clone ```my_nstat_base.box```  and should now be
-available in your home vagrant list. For checking the vagrant list run
+
+`nstat_vm_base` is the name of the created base box as kept in the boxes installed
+into Vagrant. To see the installed boxes, run
 
 ```bash
 vagrant box list
 ```
-and the ```nstat_vm_base``` should now appear in the list.
 
-For running the ```nstat_vm_base```
+and the `nstat_vm_base` should now appear in the list.
 
-```
-cd $NSTAT_SRC/vagrant/packaged
-```
-and replace
+To create a new VM instance from `nstat_vm_base` image, edit
+`$NSTAT_SRC/vagrant/packaged/Vagrantfile` as follows:
 
 ```rb
 nstat_vm_basebox = 'nstat_vm_base'
 ```
-save and close. For deploying ```nstat_vm_packaged```, run
+
+and run
 
 ```bash
 vagrant up
 ```
-Take the global status for all your vagrant environments
+
+Then query the global status for all your Vagrant environments
 
 ```bash
 vagrant global-status
 ```
-which should present
+
+which should return
+
 ```bash
 id       name                  provider     state    directory
-----------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 xxxxxxx  nstat_vm_base         virtualbox   poweroff   nstat/vagrant/base
 xxxxxxx  nstat_vm_packaged     virtualbox   running    nstat/vagrant/base
 ```
 
-Connect to the `nstat_vm_packaged` machine
+Now, you can connect to the `nstat_vm_packaged` VM instance by running
 
 ```bash
 vagrant ssh nstat_vm_packaged
@@ -143,20 +151,48 @@ vagrant ssh nstat_vm_packaged
 
 ### Step 4 - Clone NSTAT code
 
-Once logged in to the virtual machine ```/home/vagrant/``` clone the nstat code
+Once logged in to the VM clone the NSTAT code as follows:
 
 ```bash
 export NSTAT_SRC=$(pwd)'/nstat'
-NSTAT_SRC='nstat'
-$ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
-and then run a test as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
+
+and then run an active switch scalability test with MT-Cbench
+as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
+
+```bash
+# --------------------------------------------------------------
+# lithium_DS_sb_active_scalability_mtcbench
+# --------------------------------------------------------------
+pwd
+CONFIG_FILENAME="lithium_DS_sb_active_scalability_mtcbench"
+
+PARENT_DIRECTORY=$(dirname $WORKSPACE)
+export PYTHONPATH=$WORKSPACE
+export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
+export no_proxy='localhost,127.0.0.1'
+
+export RESULTS_DIR=$WORKSPACE"_Results"
+export OUTPUT_FILENAME=$CONFIG_FILENAME
+
+# test execution
+# --------------------------------------------------------------
+python3.4 ./stress_test/nstat_orchestrator.py \
+          --test="sb_active_scalability_mtcbench" \
+          --ctrl-base-dir=$WORKSPACE/ \
+          --sb-generator-base-dir=$WORKSPACE/ \
+          --json-config=$WORKSPACE/stress_test/stress_test_confs/$CONFIG_FILENAME".json" \
+          --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
+          --html-report=$WORKSPACE/report.html \
+          --output-dir=$WORKSPACE/$RESULTS_DIR/
 
 ### Step 5 - Inspect results
 
-Once the test is over, inspect the results
+Once the test is over, go into the output directory specified above and
+inspect the results:
 
 ```bash
-$ firefox /report.html
+cd $WORKSPACE/$RESULTS_DIR/
+firefox /report.html
 ```
-at the output directory as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
