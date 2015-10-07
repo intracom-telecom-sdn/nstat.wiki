@@ -1,4 +1,4 @@
-# Southbound active stability tests with Cbench
+# Controller stability test with active Cbench switches
 
 ## Test description
 
@@ -11,12 +11,12 @@ This test is a subset of `sb_active_stability_mtcbench` and implemented within
 
 ## southbound_active_stalability_cbench functionality
 
-See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-mtcbench#sb_active_stability_mtcbench-functionality)
+See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#sb_active_stability_mtcbench-functionality)
 page of southbound active stability tests with multithreaded Cbench.
 
 ## Configuration keys
 
-See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-mtcbench#configuration-keys)
+See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#configuration-keys)
 page of southbound active stability tests with multithreaded Cbench.
 
 ### Plot configuration
@@ -26,7 +26,7 @@ page.
 
 ## Result keys
 
-See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-stability-mtcbench#result-keys)
+See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#result-keys)
 page of southbound active stability tests with multithreaded Cbench.
 
 ## Sample experimental results

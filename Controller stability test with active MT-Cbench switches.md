@@ -1,4 +1,4 @@
-# Southbound active stability tests with multithreaded Cbench
+# Controller stability test with active MT-Cbench switches
 
 ## Test description
 

@@ -1,4 +1,4 @@
-# Northbound active scalability tests with Mininet
+#  Flow scalability test with idle Mininet switches
 
 ## Test description
 

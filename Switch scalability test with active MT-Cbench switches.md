@@ -1,4 +1,4 @@
-# Southbound active scalability tests with multithreaded Cbench
+#  Switch scalability test with active MT-Cbench switches
 
 ## Test description
 

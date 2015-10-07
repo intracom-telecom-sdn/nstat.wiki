@@ -1,4 +1,4 @@
-# Southbound idle scalability tests with multithreaded Cbench
+# Switch scalability test with idle MT-Cbench switches
 
 ## Test description
 

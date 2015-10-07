@@ -1,4 +1,4 @@
-# Southbound idle scalability tests with Mininet
+# Switch scalability test with idle Mininet switches
 
 ## Test description
 

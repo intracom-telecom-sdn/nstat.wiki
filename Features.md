@@ -11,7 +11,7 @@ scenarios involving Mininet.
 for flow scalability. In this case, a configurable number of NorthBound
 clients (apps) install flows on the switches of a Mininet topology and at a
 configurable rate. Further details can be found at
-[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Northbound-active-scalability-mininet).
+[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches).
 
 - **[NEW] Vagrant setup environment**: a Vagrantfile along with provisioning
 scripts are provided as a means to offer an easy to configure, reproducible and
