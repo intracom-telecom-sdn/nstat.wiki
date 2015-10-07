@@ -18,8 +18,8 @@ In brief, the steps are:
 6. Inspect results
 
 If you want to run NSTAT natively on your host machine, the provisioning scripts
-located in [TODO] provide guidelines regarding the third-party software you need
-to install to satisfy NSTAT's dependencies.
+located under `/vagrant/base/provisioning` provide guidelines regarding the
+third-party software you need to install to satisfy NSTAT's dependencies.
 
 ### Step 1 - VirtualBox and Vagrant installation
 
