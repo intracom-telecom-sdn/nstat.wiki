@@ -8,12 +8,12 @@
 
 - [[Flow scalability test with idle Mininet switches]]
 - [[Southbound active scalability cbench]]
-- [[Southbound active scalability mtcbench]]
-- [[Southbound active stability cbench]]
-- [[Southbound active stability mtcbench]]
-- [[Southbound idle scalability cbench]]
-- [[Southbound idle scalability mtcbench]]
-- [[Southbound idle scalability mininet]]
+- [[Switch scalability test with active MT-Cbench switches]]
+- [[Controller stability test with active Cbench switches]]
+- [[Controller stability test with active MT-Cbench switches]]
+- [[Switch scalability test with idle Cbench switches]]
+- [[Switch scalability test with idle MT-Cbench switches]]
+- [[Switch scalability test with idle Mininet switches]]
 
 **Emulators**
 
