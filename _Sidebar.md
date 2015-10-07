@@ -6,7 +6,7 @@
 
 **Stress Tests**
 
-- [[Northbound active scalability mininet]]
+- [[Flow scalability test with idle Mininet switches]]
 - [[Southbound active scalability cbench]]
 - [[Southbound active scalability mtcbench]]
 - [[Southbound active stability cbench]]
