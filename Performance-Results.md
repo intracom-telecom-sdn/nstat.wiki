@@ -1,1 +1,0 @@
-Indicative performance results produced using NSTAT
