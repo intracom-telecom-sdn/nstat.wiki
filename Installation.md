@@ -3,11 +3,23 @@
 NSTAT requires a number of third-party software packages to be installed on the
 target execution environment to be able to run its tests.
 
-The following sections provide instructions on how to install and run NSTAT in
-dedicated VM-based environments using [Vagrant](https://www.vagrantup.com/).
-Vagrant offers an easy to configure, reproducible and portable way to create
-VM-based execution environments.
+The following sections provide instructions on how to install NSTAT dependencies
+and run the toolkit in dedicated VM-based environments using
+[Vagrant](https://www.vagrantup.com/). Vagrant offers an easy to configure,
+reproducible and portable way to create VM-based execution environments.
 
+In brief, the steps are:
+
+1. Install VirtualBox and Vagrant
+2. Clone NSTAT code in the host machine
+3. Create a Vagrant base image with the necessary dependencies
+4. Create a VM instance from the base image
+5. Clone NSTAT code in the VM and run a stress test
+6. Inspect results
+
+If you want to run NSTAT natively on your host machine, the provisioning scripts
+located in [TODO] provide guidelines regarding the third-party software you need
+to install to satisfy NSTAT's dependencies.
 
 ### Step 1 - VirtualBox and Vagrant installation
 
@@ -24,43 +36,37 @@ as follows:
 vagrant plugin install vagrant-proxyconf
 ```
 
-### Step 2 - Clone NSTAT code
+### Step 2 - Clone NSTAT code in the host machine
 
-Clone the NSTAT code in the current directory by running:
+Clone the NSTAT code in your home directory on the host machine:
 
 ```bash
-export NSTAT_SRC=$(pwd)"/nstat"
+export NSTAT_SRC=$HOME/nstat
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
 ### Step 3 - Create a Vagrant base image ("base box") with the necessary dependencies
 
-```bash
-cd $NSTAT_SRC/vagrant/base
-```
-
-Edit the `Vagrantfile` to specify the default amount of memory and CPUs for the
-corresponding VM:
+Edit the `Vagrantfile` located under `$NSTAT_SRC/vagrant/base` to specify the
+default amount of memory and CPUs for the corresponding VM:
 
 ```
 nstat_vm_ram = '2048'
 nstat_vm_cpus = '2'
 ```
 
-If you sit behind a proxy, then set the `RUNNING_ENV` variable in `Vagrantfile`
+If you sit behind a proxy, set the `RUNNING_ENV` variable in `Vagrantfile`
 as follows:
 
 ```rb
 RUNNING_ENV = 'with-proxy'
 ```
 
-and also specify the address of your own proxy server:
+and specify the address of your own proxy server:
 
 ```rb
 http_proxy = 'http://x.x.x.x:xxxx'
 ```
-
-with the proxy server address.
 
 If no proxy is used, `RUNNING_ENV` should be set as follows:
 
@@ -71,6 +77,7 @@ RUNNING_ENV = 'no-proxy'
 To build the base image, simply run:
 
 ```bash
+cd $NSTAT_SRC/vagrant/base/
 vagrant up
 ```
 
@@ -114,6 +121,8 @@ vagrant box list
 
 and the `nstat_vm_base` should now appear in the list.
 
+### Step 4 - Create a VM instance from the base box
+
 To create a new VM instance from `nstat_vm_base` image, edit
 `$NSTAT_SRC/vagrant/packaged/Vagrantfile` as follows:
 
@@ -124,6 +133,7 @@ nstat_vm_basebox = 'nstat_vm_base'
 and run
 
 ```bash
+cd $NSTAT_SRC/vagrant/packaged/
 vagrant up
 ```
 
@@ -138,7 +148,6 @@ which should return
 ```bash
 id       name                  provider     state    directory
 --------------------------------------------------------------------------------
-
 xxxxxxx  nstat_vm_base         virtualbox   poweroff   nstat/vagrant/base
 xxxxxxx  nstat_vm_packaged     virtualbox   running    nstat/vagrant/base
 ```
@@ -149,12 +158,12 @@ Now, you can connect to the `nstat_vm_packaged` VM instance by running
 vagrant ssh nstat_vm_packaged
 ```
 
-### Step 4 - Clone NSTAT code
+### Step 5 - Clone NSTAT code in VM and run a sample stress test
 
-Once logged in to the VM clone the NSTAT code as follows:
+Once logged in into the VM clone the NSTAT code as follows:
 
 ```bash
-export NSTAT_SRC=$(pwd)'/nstat'
+export NSTAT_SRC=$HOME/nstat/
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
@@ -162,40 +171,23 @@ and then run an active switch scalability test with MT-Cbench
 as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
 
 ```bash
-# --------------------------------------------------------------
-# lithium_DS_sb_active_scalability_mtcbench
-# --------------------------------------------------------------
-pwd
-CONFIG_FILENAME="lithium_DS_sb_active_scalability_mtcbench"
-
-PARENT_DIRECTORY=$(dirname $WORKSPACE)
-export PYTHONPATH=$WORKSPACE
+export PYTHONPATH=$NSTAT_SRC
 export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
-export no_proxy='localhost,127.0.0.1'
 
-export RESULTS_DIR=$WORKSPACE"_Results"
-export OUTPUT_FILENAME=$CONFIG_FILENAME
-
-# test execution
-# --------------------------------------------------------------
-python3.4 ./stress_test/nstat_orchestrator.py \
+python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
           --test="sb_active_scalability_mtcbench" \
-          --ctrl-base-dir=$WORKSPACE/ \
-          --sb-generator-base-dir=$WORKSPACE/ \
-          --json-config=$WORKSPACE/stress_test/stress_test_confs/$CONFIG_FILENAME".json" \
-          --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
-          --html-report=$WORKSPACE/report.html \
-          --output-dir=$WORKSPACE/$RESULTS_DIR/
-
+          --ctrl-base-dir=$NSTAT_SRC \
+          --sb-generator-base-dir=$NSTAT_SRC \
+          --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json \
+          --json-output=results.json \
+          --html-report=report.html \
+          --output-dir=results/
 ```
 
+### Step 6 - Inspect results
 
-### Step 5 - Inspect results
-
-Once the test is over, go into the output directory specified above and
-inspect the results:
+Once the test is over, open the HTML report generated into the output directory:
 
 ```bash
-cd $WORKSPACE/$RESULTS_DIR/
-firefox /report.html
+firefox results/report.html
 ```
