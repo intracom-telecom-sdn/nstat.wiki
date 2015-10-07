@@ -20,10 +20,10 @@
 - [[MT Cbench]]
 - [[Mininet custom topologies]]
 
-**Source Code**
+**Design**
 
 - [[Code design]]
-
+- [[Plotting]]
 
 **Performance Results**
 
@@ -31,7 +31,7 @@
 - [[OpenDaylight scalability results lithium]]
 - [[OpenDaylight stability results]]
 - [[OpenDaylight stability results lithium]]
-
+- [[CPU shares]]
 
 **Releases**
 
