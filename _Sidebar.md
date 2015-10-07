@@ -7,7 +7,7 @@
 **Stress Tests**
 
 - [[Flow scalability test with idle Mininet switches]]
-- [[Southbound active scalability cbench]]
+- [[Switch scalability test with active Cbench switches]]
 - [[Switch scalability test with active MT-Cbench switches]]
 - [[Controller stability test with active Cbench switches]]
 - [[Controller stability test with active MT-Cbench switches]]
