@@ -74,8 +74,17 @@ The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
 of their values.
 
-The most important configuration keys are the `generator_switches_per_thread`
-and `generator_threads`, which control switch scalability.
+The most important configuration keys are 
+- `generator_threads`
+- `generator_switches_per_thread`
+- `generator_thread_creation_delay_ms`
+
+These keys determine the parameters for **progressively** booting switches
+into an SDN network, allowing in this way to find the combination of values for
+booting a topology of certain size, optimally. The values of
+`generator_threads` and `generator_switches_per_thread`, define the overall
+number of network nodes (topology size), connected on the controller. This number
+is equal to (`generator_threads` * `generator_switches_per_thread`).
 
 ### Plot configuration
 

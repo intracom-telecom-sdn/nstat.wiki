@@ -6,9 +6,11 @@ Northbound tests investigate how OpenDaylight performs under heavy traffic on
 its **northbound** interface.
 
 These series of tests is called
-*  northbound: because ...
-*  active: because ...
-*  scalability: because
+*  northbound: In this test we send RESTCONF calls on the NorthBound 
+   controller's interface and measure its capacity to serve these calls 
+*  active: As we send traffic to the controller and we expect processing on this traffic 
+*  scalability: We gradually have bigger number of RESTCONF calls or a 
+   more agressive transmissions of Restconf calls
 
 ![](images/sample_results/nb_active_scalability_mininet/nb_active_scalability_mininet.png)
 
@@ -23,46 +25,9 @@ performed only if this is defined in the `*.json` test configuration file
 tests, is the time it takes the controller to perform the aforementioned
 operations.
 
-Northbound active Mininet tests are implemented by `nb_active_mininet.py`
-script. Different types of tests in this category can be selected after setting
- properly the option `--test` as described in the [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
- page. Available options at the moment are
-
-* `nb_active_scalability_mininet`.
-
-To run a sample northbound active switch scalability test, a `*.json`
-configuration file, must be defined
-
-```bash
---json-config=stress_test/sample_test_confs/sb_idle/*_nb_active_scalability_mininet.json
-```
-(use any `*.json` file with the suffix `_nb_active_scalability_mininet.json`)
-
-JSON files located under the `stress_test/sample_test_confs` folder contain
-sample configurations for this family of tests. For larger-scale stress
-tests, the corresponding files are located under the
-`stress_test/stress_test_confs` folder.
-
-
-## nb_active_scalability_mininet functionality
-
-As mentioned before, operations on the controller's northbound interface can be
-either flow additions or flow deletions. These operations are performed on
-a topology of network elements (OpenVSwitches), which at the moment are idle,
-and yet no OpenFlow traffic is initiated by them. However, topology network
-elements respond to messages sent by the controller through bootup functions,
-handshakes, statistics, etc.. However this series of tests is described as
-**active**, since the controller's northbound interface is 'actively' utilized.
-
-Northbound active scalability tests are performed with Mininet, and as mentioned
-in the [Features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features)
-page, three different kind of topologies are supported, (disconnected, linear,
-mesh).
-
-The component used to create all Mininet topologies is a REST server which is
-capable of starting and managing [mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
-This component exploits the low-level MininetAPI, ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and the OpenVSwitch as a network element.
+For the creation of the network, on which the flow additions and flow deletions 
+operators wll performed, we make use of a custom Mininet mininet based topology 
+generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 In order to achieve an efficient execution of flow operations, the maximum
 capacity of controller's northbound interface must be utilized. To make this
@@ -70,7 +35,7 @@ possible, simultaneous REST requests are performed.
 
 The implementation selected to cover the above requirement, is the
 Master-Worker paradigm. In this case, a thread named `flow_master_thread`
-and a pool of threads named `flow_worker_thread` are available. The pool of
+and a pool of threads named `flow_worker_threads` are available. The pool of
 `flow_worker_threads` works in parallel, making flow operations on the
 northbound interface of the controller and is created, controlled and terminated
 by the `flow_master_thread`. The `flow_master_thread` accepts arguments,
@@ -86,18 +51,22 @@ coming from the `*.json` test configuration file, which defines:
 Further details on the aforementioned  **configuration keys** are presented
 below.
 
+# Usage
+
+A NorthBound active scalability test with Mininet switches can be started by
+specifying the following options in NSTAT command line:
+
+- `--test=nb_active_scalability_mininet`
+
+Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+`_nb_active_scalability_mininet` can be handled as template configuration files
+for this kind of test scenario. You can specify them to the `--json-config` option to run
+a sample test. For larger-scale stress tests, have a look at the corresponding
+files under the `stress_test/stress_test_confs/` directory.
+
 ## Configuration keys
 
-A test is described end-to-end -from controller/Mininet management to report
-generation- with an input JSON file that contains the test **configuration keys**.
-The configuration keys are test parameters that describe almost every aspect of
-test execution, e.g. handling logic, execution environment parameters, test
-parameters, etc..
-
-Of particular importance are the configuration keys encoded as JSON arrays.
-These keys define the **test iterable parameters**, or the **test dimensions**,
-of the experiment. Finally, these dimensions determine the whole
-**test experimental space** of the experiment.
+The configuration keys that must be specified in the JSON configuration file are:
 
 | config key                              | type                     | description                                      |
 |:----------------------------------------|:-------------------------|:--------------------------------------------------|
@@ -116,7 +85,6 @@ of the experiment. Finally, these dimensions determine the whole
 | `controller_restconf_port`              | number                   | controller RESTCONF port number |
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
-| `controller_statistics_period_ms`       | array of numbers         | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                 | number                   | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`                | string                   | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
@@ -128,18 +96,31 @@ of the experiment. Finally, these dimensions determine the whole
 | `mininet_ssh_port`                      | string                   | ssh port of the Mininet vm|
 | `mininet_username`                      | string                   | Mininet VM username for ssh login. |
 | `mininet_password`                      | string                   | Mininet VM password for ssh login. |
-| `mininet_size`                          | array of numbers         | number of Mininet switches |
-| `mininet_topology_type`                 | array of strings         | type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo} |
-| `mininet_hosts_per_switch`              | array of numbers         | number of Mininet hosts per switch |
-| `mininet_group_size`                    | array of numbers         | size of a group of switches  |
-| `mininet_group_delay_ms`                | array of numbers         | delay between different switches groups (in milliseconds) |
-| `flow_workers`                          | array of numbers         | number of worker threads that will issue flow operations |
-| `total_flows`                           | array of numbers         | total flows that will be added to the network |
-| `flow_operations_delay_ms`              | array of numbers         | delay between flow operations issued by workers|
-| `flow_delete_flags`                     | boolean                  | if true workers will also perform flow deletions and measure the deletion time|
-| `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
+| `mininet_size`                          | array of numbers         | __number of Mininet switches__ |
+| `mininet_topology_type`                 | array of strings         | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `mininet_hosts_per_switch`              | array of numbers         | __number of Mininet hosts per switch__ |
+| `mininet_group_size`                    | array of numbers         | __size of a group of switches__  |
+| `mininet_group_delay_ms`                | array of numbers         | __delay between different switches groups (in milliseconds)__ |
+| `flow_workers`                          | array of numbers         | __number of worker threads that will issue flow operations__ |
+| `total_flows`                           | array of numbers         | __total flows that will be added to the network__ |
+| `flow_operations_delay_ms`              | array of numbers         | __delay between flow operations issued by workers__|
+| `flow_delete_flags`                     | boolean                  | __if true workers will also perform flow deletions and measure the deletion time__ |
+| `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
+| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
+The array-valued configuration keys shown in bold are the test dimensions of the
+test scenario. The stress test will be repeated over all possible combinations
+of their values.
+
+The most important configuration keys are 
+- `total_flows`: defines the total number of flow operations that will be 
+   send as RESTCONF calls from the NorthBound interface.
+- `flow_workers`: defines the numder of threads that will parallely send RESTCONF calls
+- `flow_operations_delay_ms`: the delay (in ms) between RESTCONF calls
+
+The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive 
+the transmission rate of RESTCONF calls will be.
 
 ### Plot configuration
 
@@ -148,14 +129,8 @@ page.
 
 ## Result keys
 
-The results produced by NSTAT are stored in a JSON output file and organized
-as an **array of result objects** (or **samples**). A result object is a set
-of **result key-value pairs**, i.e. a set of key-value pairs that describe the
-results of a test iteration. These values include:
-- the values of the test dimensions for this test iteration
-- the actual performance results
-- secondary runtime statistics
-- other test configuration parameters that are common for all iterations
+The result keys produced by this kind of test scenario and which can be used
+subsequently to generate custom plots, are the following:
 
 | Result key                        | type              | description                                      |
 |:----------------------------------|:------------------|:--------------------------------------------------|
@@ -164,8 +139,8 @@ results of a test iteration. These values include:
 | `date`                            | string            | date this sample was taken                     |
 | `total_flows`                     | number            | number of total flows intended to be added/deleted in DS |
 | `failed_flow_operations`          | number            | number of total flow operations on controller's datastore that have failed. Success or failure is defined by the return REST status code, we get from a flow operation (addition or deleteon). |
-| `add_flows_time`                  | number            | time in seconds needed to add total_flows |
-| `delete_flows_time`               | number            | time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false |
+| `add_flows_time`                  | number            | __time in seconds needed to add total_flows__ |
+| `delete_flows_time`               | number            | __time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false__ |
 | `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
@@ -188,7 +163,8 @@ results of a test iteration. These values include:
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-
+The result key in bold (`add_flows_time` and `delete_flows_time`) are the main performance
+metrics produced by this test scenario.
 
 ## Sample experimental results
 

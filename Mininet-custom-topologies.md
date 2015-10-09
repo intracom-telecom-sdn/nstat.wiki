@@ -4,9 +4,20 @@
 
 This is a sub-project that has as a target to utilize Mininet Low-level API
 ([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and provide a framework for customized boot of topologies, that are modeled as
-classes. Each supported topology provides methods that allow **management** and
-**modification** operations.
+and provide a framework for customized boot of topologies. Mininet API provides 
+a front end for creating virtual network topologies, with the use of OpenFlow 
+enabled software switches and Linux OS networking features. In this way we can 
+have networks with better approach to reality, as they support newer versions 
+of OpenFlow protocol and have implementations of more of its features. This gives a 
+significant advantage compared to Cbench or MT-Cbench, as these generators do not 
+support newer versions of OpenFlow protocol, they implement a very limited subset of its 
+features and they do not give the option of creating a variety of different topology types. 
+Based on Mininet API we have created out custom topology generation tool, which provides a 
+REST interface to allow interaction with external users or applications. This 
+Mininet topology generator gives the option to initialize different topology types, 
+that are modeled as `classes` Each supported topology provides methods that 
+allow **management** and **modification** operations. We see these methods in detail 
+in the **Architecture** section.
 
 ## Architecture
 

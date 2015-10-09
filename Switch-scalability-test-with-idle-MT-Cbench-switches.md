@@ -3,7 +3,7 @@
 ## Test description
 
 The sb_idle_scalability_mtcbench test boots gradually bigger topologies in
-idle mode and queries for installed switches, using northbound RESTCONF calls.
+idle mode and queries for installed switches, using NorthBound RESTCONF calls.
 Discovered switches and discovery (installation) times are then reported. The
 switches connected to the controller are idle in the sense that they do not
 initiate any OpenFlow traffic, but rather respond to messages sent by the
@@ -19,73 +19,14 @@ Specifically, the objectives are:
   can **accept** and **maintain**
 - to find the combination of boot-up-related configuration keys that leads
   to the **fastest successful network boot-up**. We consider a boot-up
-  as successful when all network switches have become visible to the
-  controller.
+  as successful when all network switches have become visible in the 
+  operational datastore of the controller.
 
-Southbound idle mtcbench and cbench tests are implemented in
-`sb_idle_cbench.py` and different types of tests in this category
-can be selected from the option `--test` of the
-main testing environment. The available types are the following.
-
-* `sb_idle_scalability_mtcbench` to run a mtcbench test
-* `sb_idle_scalability_cbench` to run a cbench test
-
-The `_mtcbench` or `_cbench` suffix, describes the generator we use for
-our test and MT-Cbench is a multithreaded variation Cbench.
-
-To run a sample idle switch scalability test, we also have to define a
-configuration file, using the parameter
-
-```bash
---json-config=stress_test/sample_test_confs/sb_idle_scalability_mtcbench.json
-```
-
-Note that the suffix of the `mtcbench` tests is _mtcbench.json. Subsequently if
-we want to run a `cbench` test we are going to use the files with _cbench.json
-suffix.
-
-These JSON files in `stress_test/sample_test_confs` folder contain
-sample configurations for this family of tests. For larger-scale stress
-tests, have a look at the corresponding files in the
-`stress_test/stress_test_confs` folder.
-
-Idle tests can only be of scalability type. With this we mean that the main
-investigated test dimension is the size of the idle network topology, that is
-connected on the controller's southbound interface. For more detailed
-information, refer to the Functionality section.
-
-## sb_idle_scalability_mtcbench functionality
-
-Idle switch scalability scenarios can be implemented by specifying multiple
-values in at least one of the following [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#configuration-keys):
-- `generator_threads`
-- `generator_switches_per_thread`
-- `generator_thread_creation_delay_ms`
-
-These keys determine the parameters for **progressively** booting switches
-into an SDN network, allowing in this way to find the combination for
-optimally booting a topology of certain size. Also, by changing parameters of
-`generator_threads` and `generator_switches_per_thread`, we define the overall
-number of network nodes (topology size), connected on the controller. This number
-is equal to (`generator_threads` * `generator_switches_per_thread`).
-
-To plot some performance metric, e.g. network boot-up time, as switches
-scale, the `x_axis_key` in the `plot` object key could be set to
-`generator_switches` [result key](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#idle-test-result-keys)
-and the `y_axis_key` to the corresponding metric key (`bootup_time_secs`, in
-this case).
-
-In order to prevent switches from initiating traffic, a large value should
-be provided to the `generator_delay_before_traffic_ms` configuration
-key to prevent the generator threads from sending traffic between the
-discovery deadline has ended.
-
-Currently, the idle test supports only the OpenDaylight (Helium and Lithium)
-controllers, due to the way the controller is being queried for installed
-switches (RESTCONF API). In general, it has been used with OpenDaylight and
-Cbench/MT-Cbench. To run with other controllers/generators, please have a look
-at the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/code-design)
-page to see conventions assumed.
+In order to find the number of switches in the operational datastore of the 
+controller we make queries, using NorthBound RESTCONF calls (RESTCONF API). 
+Yet these RESTCONF calls are specific to OpenDaylight controller. Currently, 
+sb_idle_scalability_mtcbench test supports only the OpenDaylight (Helium and Lithium) 
+controllers, due to the way the controller is being queried for installed switches . 
 
 Note that both Cbench and MT-Cbench do not emulate realistic topologies,
 since emulated switches behave as they were isolated from each other,
@@ -93,22 +34,27 @@ ignoring any LLDP messages from the controller. In this sense, results
 may vary from more realistic scenarios where complex generators could
 be used to emulate topologies. In order to create a more realistic testing
 environment we created a mininet based variation of this test. For more details
-see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet) test.
+see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet) 
+test.
+
+## Usage
+
+A switch scalability test with active MT-Cbench switches can be started by
+specifying the following options in NSTAT command line:
+
+- `--test=sb_idle_scalability_cbench`
+- `--sb-generator-base-dir=<Cbench dir>`
+
+Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+`_sb_idle_scalability_cbench` can be handled as template configuration files
+for this kind of test scenario. You can specify them to the `--json-config` option to run
+a sample test. For larger-scale stress tests, have a look at the corresponding
+files under the `stress_test/stress_test_confs/` directory.
 
 
 ## Configuration keys
 
-A test is described end-to-end -from controller/traffic-generator management to
-report generation- with an input JSON file that contains the test
-**configuration keys**. The configuration keys are test parameters that describe
-almost every aspect of test execution, e.g. handling logic, execution
-environment parameters, test parameters, etc..
-
-Of particular importance are the configuration keys encoded as JSON arrays.
-These keys define the **test iterable parameters**, or the **test dimensions**,
-which means that the test will be repeated for every possible combination of
-their specified values. We are used to say that these dimensions determine the
-**test experimental space**.
+The configuration keys that must be specified in the JSON configuration file are:
 
 | Config key                             | type                   | description                                      |
 |:---------------------------------------|:-----------------------|:--------------------------------------------------|
@@ -127,7 +73,6 @@ their specified values. We are used to say that these dimensions determine the
 | `controller_restconf_port`             | number                 | controller RESTCONF port number |
 | `controller_restconf_user`             | string                 | controller RESTCONF user name |
 | `controller_restconf_password`         | string                 | controller RESTCONF password |
-| `controller_statistics_period_ms`      | array of numbers       | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                | number                 | the percentage of total system cpus that should be allocated to controller |
 | `generator_build`                      | string                 | executable for building generator (relative to `sb-gen-base-dir`) |
 | `generator_run`                        | string                 | executable for running generator (relative to `sb-gen-base-dir`) |
@@ -135,10 +80,11 @@ their specified values. We are used to say that these dimensions determine the
 | `generator_rebuild`                    | boolean                | whether to build generator during test initialization |
 | `generator_cleanup`                    | boolean                | whether to cleanup generator after test completion |
 | `generator_name`                       | string                 | descriptive name for generator |
-| `generator_simulated_hosts`            | array of numbers       | number of hosts (MACs) simulated by the generator |
-| `generator_threads`                    | array of numbers       | number of total generator threads |
-| `generator_switches_per_thread`        | array of numbers       | number of OF switches simulated per generator thread |
-| `generator_thread_creation_delay_ms`   | array of numbers       | delay (in (ms)) between creation of consecutive threads |
+| `generator_simulated_hosts`            | array of numbers       | __number of hosts (MACs) simulated by the generator__ |
+| `generator_threads`                    | array of numbers       | __number of total generator threads__ |
+| `generator_switches_per_thread`        | array of numbers       | __number of OF switches simulated per generator thread__ |
+| `generator_thread_creation_delay_ms`   | array of numbers       | __delay (in (ms)) between creation of consecutive threads__ |
+| `controller_statistics_period_ms`      | array of numbers       | __controller different statistics period values (in (ms))__ |
 | `generator_delay_before_traffic_ms`    | numbers                | delay (in (ms)) before generator threads start transmitting OF traffic |
 | `generator_mode`                       | string                 | generator mode (one of "Latency" or "Throughput") |
 | `generator_warmup`                     | number                 | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
@@ -148,6 +94,26 @@ their specified values. We are used to say that these dimensions determine the
 | `java_opts`                            | array of strings       | Java options to initialize `JAVA_OPTS` env variable |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
 
+The array-valued configuration keys shown in bold are the test dimensions of the
+test scenario. The stress test will be repeated over all possible combinations
+of their values.
+
+The most important configuration keys are:
+- `generator_threads`
+- `generator_switches_per_thread`
+- `generator_thread_creation_delay_ms`
+
+These keys determine the parameters for **progressively** booting switches
+into an SDN network, allowing in this way to find the combination of values for
+booting a topology of certain size, optimally. The values of
+`generator_threads` and `generator_switches_per_thread`, define the overall
+number of network nodes (topology size), connected on the controller. This number
+is equal to (`generator_threads` * `generator_switches_per_thread`).
+
+In order to prevent switches from initiating traffic, a large value should
+be provided to the `generator_delay_before_traffic_ms` configuration
+key to prevent the generator threads from sending traffic between the
+discovery deadline has ended.
 
 ### Plot configuration
 
@@ -156,15 +122,8 @@ page.
 
 ## Result Keys
 
-The results produced by NSTAT are stored in a JSON output file and organized
-as an **array of result objects** (or **samples**). A result object is a set
-of **result key-value pairs**, i.e. a set of key-value pairs that fully
-describe the results of a test iteration.
-These values include:
-- the values of the test dimensions for this test iteration
-- the actual performance results
-- secondary runtime statistics
-- other test configuration parameters that are common for all iterations
+The result keys produced by this kind of test scenario and which can be used
+subsequently to generate custom plots, are the following:
 
 | Result key                             | type              | description                                      |
 |:---------------------------------------|:------------------|:--------------------------------------------------|
@@ -172,8 +131,8 @@ These values include:
 | `timestamp`                            | number            | unique timestamp for this sample               |
 | `date`                                 | string            | date this sample was taken                     |
 | `generator_internal_repeats`           | number            | number of internal iterations during traffic transmission where performance and other statistics were sampled |
-| `bootup_time_secs`                     | number            | **time (s) where the expected number of switches for this test were all discovered** |
-| `discovered_switches`                  | number            | **number of switches discovered for this test sample** |
+| `bootup_time_secs`                     | number            | __time (s) where the expected number of switches for this test were all discovered__ |
+| `discovered_switches`                  | number            | __number of switches discovered for this test sample__ |
 | `generator_simulated_hosts`            | number            | number of hosts (MACs) simulated by the generator |
 | `generator_switches`                   | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |
 | `generator_threads`                    | number            | number of total generator threads |
@@ -199,17 +158,21 @@ These values include:
 | `controller_num_fds`                   | number            | number of controller open files |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
+The result key in bold (`bootup_time_secs`) is the main performance
+metric produced by this test scenario. Another important parameter is 
+`discovered_switches`. In success test cases the value of this result key 
+must be the same with `mininet_size`.
 
 ## Sample experimental results
 
-Tests involving (and not) controller's datastore operation have been executed.
+The following figures show sample results from switch scalability stress tests
+with the OpenDaylight controller operating in two modes:
 
-*  Datastore tests: operations on controller's datastore take place,
-(use of `start_droptestDS.sh`) controller start handler.
-*  RPC tests: operations on controller's datastore DO NOT take place,
-(use of `start_droptestRPC.sh`) controller start handler.
-
-Sample experimental results are shown below.
+- _RPC mode_: the controller is configured to directly reply to the switches
+with a predefined Flow-Mod message at the OpenFlow plugin level (use of
+`start_droptestRPC.sh` handler)
+- _DataStore mode_: the controller additionally performs updates in its
+DataStore (use of `start_droptestDS.sh` handlers)
 
 ![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
 

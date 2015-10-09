@@ -7,69 +7,38 @@ module. The purpose of this test is to examine how many idle switches
 the Opendaylight controller can sustain.
 
 These series of tests is called
-*  southbound: because ...
-*  idle: because ...
-*  scalability: because ...
+*  southbound: The topology of switches is connected on the southbound 
+   interface of the controller
+*  idle: The switches do not generete any trafic to the controller. They just 
+   respond on controller's standard requests (statistics, hello messages and 
+   etchetera), defined in the openflow specification
+*  scalability: We gradually have bigger number of switches in the topology. 
+   We measure how efficiently the controller manages to discover these topologies
 
 ![](images/sample_results/sb_idle_scalability_mininet/sb_idle_scalability_mininet.png)
 
-Switches of a Mininet  topology comprise the most realistic software switch
-available at the moment within the SDN industry. Therefore, such a test is
-expected to give reasonable results regarding controller's performance.
 
-Southbound idle Mininet tests are implemented in `sb_idle_mininet.py`. Different
-types of tests in this category can be selected from the option `--test` of the
-main testing environment. Available types are:
+This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mtcbench#test-description) 
+test. The only difference is the generator used for the creation of network 
+topology. We used a custom Mininet mininet based topology generator, 
+[`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
-* `sb_idle_scalability_mininet`
+## Usage
 
-This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mtcbench) test. The only difference is the tool used
-for the creation of the topology. In this case we use Mininet as a front end, in order to create
-a topology based on `OpenVSwitches`.
+A switch scalability test with Mininet switches can be started by
+specifying the following options in NSTAT command line:
 
-To run a sample idle switch scalability test, we also have to define a
-configuration file, using the parameter
-```bash
---json-config=stress_test/sample_test_confs/sb_idle/*_sb_idle_scalability_mininet.json
-````
-(we can use any `json` file with the suffix _sb_idle_scalability_mininet.json).
+- `--test=sb_idle_scalability_mininet`
 
-These JSON files in `stress_test/sample_test_confs` folder contain
-sample configurations for this family of tests. For larger-scale stress
-tests, have a look at the corresponding files in the
-`stress_test/stress_test_confs` folder.
-
-For more detailed information, refer to the Functionality section.
-
-## sb_idle_scalability_mininet functionality
-
-Just like all idle tests (see [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench)), the topology network elements, do not initiate
-any OpenFlow traffic, but rather respond to messages sent by the controller
-(bootup functions, handshakes, statistics, etc.). Compared to `sb_idle_scalability_mtcbench`, 
-the specific idle test uses as tool for the creation of the testing topologies, 
-[mininet_custom_topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/mininet_custom_topologies), 
-while `sb_idle_scalability_mtcbench` uses MT-Cbench for this task. The 
-mininet_custom_topologies is a REST server, capable of starting and managing 
-topologies based on Mininet Low-level API 
-([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and OpenVSwitch as a network element. Apart from the tool used for the
-creation of the topology, the rest testing procedure is the same with
-`sb_idle_scalability_mtcbench`.
-
+Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+`_sb_idle_scalability_mininet` can be handled as template configuration files
+for this kind of test scenario. You can specify them to the `--json-config` option to run
+a sample test. For larger-scale stress tests, have a look at the corresponding
+files under the `stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
-A test is described end-to-end -from controller/Mininet management to report
-generation- with an input JSON file that contains the test **configuration keys**.
-The configuration keys are test parameters that describe almost every aspect of
-test execution, e.g. handling logic, execution environment parameters, test
-parameters, etc..
-
-Of particular importance are the configuration keys encoded as JSON arrays.
-These keys define the **test iterable parameters**, or the **test dimensions**,
-which means that the test will be repeated for every possible combination of
-their specified values. We are used to say that these dimensions determine the
-**test experimental space**.
+The configuration keys that must be specified in the JSON configuration file are:
 
 | Config key                             | type              | description                                      |
 |:---------------------------------------|:------------------|:--------------------------------------------------|
@@ -88,7 +57,6 @@ their specified values. We are used to say that these dimensions determine the
 | `controller_restconf_port`             | number            | controller RESTCONF port number |
 | `controller_restconf_user`             | string            | controller RESTCONF user name |
 | `controller_restconf_password`         | string            | controller RESTCONF password |
-| `controller_statistics_period_ms`      | array of numbers  | controller different statistics period values (in (ms)) |
 | `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`               | string            | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`        | string            | executable that stops a Mininet topology |
@@ -100,14 +68,28 @@ their specified values. We are used to say that these dimensions determine the
 | `mininet_ssh_port`                     | string            | ssh port of the Mininet vm|
 | `mininet_username`                     | string            | Mininet VM username for ssh login. |
 | `mininet_password`                     | string            | Mininet VM password for ssh login. |
-| `mininet_size`                         | array of numbers  | number of Mininet switches |
-| `mininet_topology_type`                | array of strings  | type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo} |
-| `mininet_hosts_per_switch`             | array of numbers  | number of Mininet hosts per switch |
-| `mininet_group_size`                   | array of numbers  | size of a group of switches  |
-| `mininet_group_delay_ms`               | array of numbers  | delay between different switches groups (in (ms)) |
+| `mininet_size`                         | array of numbers  | __number of Mininet switches__ |
+| `mininet_topology_type`                | array of strings  | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `mininet_hosts_per_switch`             | array of numbers  | __number of Mininet hosts per switch__ |
+| `mininet_group_size`                   | array of numbers  | __size of a group of switches__  |
+| `mininet_group_delay_ms`               | array of numbers  | __delay between different switches groups (in (ms))__ |
+| `controller_statistics_period_ms`      | array of numbers  | __controller different statistics period values (in (ms))__ |
 | `java_opts`                            | array of strings  | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
 
+The array-valued configuration keys shown in bold are the test dimensions of the
+test scenario. The stress test will be repeated over all possible combinations
+of their values.
+
+The most important configuration keys are 
+- `mininet_size`: defines the total number of switches in the network 
+  (controlls switch scalability).
+- `mininet_group_size`: defines the batch size of switches to be started
+- `mininet_group_delay_ms`: defines the delay between batches of switches
+
+With the parameters of `mininet_group_size` and `mininet_group_delay_ms` we can 
+gradually start a topology of switches and not start them all in once 
+(actually this is the case where `mininet_group_delay_ms`=0)
 
 ### Plot configuration
 
@@ -116,23 +98,16 @@ page.
 
 ## Result keys
 
-The results produced by NSTAT are stored in a JSON output file and organized
-as an **array of result objects** (or **samples**). A result object is a set
-of **result key-value pairs**, i.e. a set of key-value pairs that fully
-describe the results of a test iteration.
-These values include:
-- the values of the test dimensions for this test iteration
-- the actual performance results
-- secondary runtime statistics
-- other test configuration parameters that are common for all iterations
+The result keys produced by this kind of test scenario and which can be used
+subsequently to generate custom plots, are the following:
 
 | Result key                             | type              | description                                      |
 |:---------------------------------------|:------------------|:--------------------------------------------------|
 | `global_sample_id`                     | number            | unique (serial) ID for this sample             |
 | `timestamp`                            | number            | unique timestamp for this sample               |
 | `date`                                 | string            | date this sample was taken                     |
-| `bootup_time_secs`                     | number            | Topology Bootup Time. This is the time interval (in seconds) between the start of topology elements until the controller topology discovery from datastore.  |
-| `discovered_switches`                  | number            | The number of discovered switches from controller  |
+| `bootup_time_secs`                     | number            | __Topology Bootup Time. This is the time interval (in seconds) between the start of topology elements until the controller topology discovery from datastore.__  |
+| `discovered_switches`                  | number            | __The number of discovered switches from controller__  |
 | `mininet_size`                         | number            | number of Mininet switches connected to the controller |
 | `mininet_topology_type`                | string            | the Mininet topology type we have created {RingTopo, LinearTopo, DisconnectedTopo} |
 | `mininet_hosts_per_switch`             | number            | number of Mininet hosts per switch |
@@ -153,6 +128,10 @@ These values include:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
+The result key in bold (`bootup_time_secs`) is the main performance
+metric produced by this test scenario. Another important parameter is 
+`discovered_switches`. In success test cases the value of this result key 
+must be the same with `mininet_size`.
 
 ## Sample experimental results
 

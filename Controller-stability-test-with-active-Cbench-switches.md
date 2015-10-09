@@ -2,17 +2,25 @@
 
 ## Test description
 
-This test is a subset of `sb_active_stability_mtcbench` and implemented within
-`sb_active_cbench.py` module. Further information is presented at
+This test is a subset of `sb_active_stability_mtcbench`. Further information is presented at
 [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_active_stability_mtcbench)
 
 ![](images/sample_results/sb_active_stability_cbench/sb_active_stability_cbench.png)
 
 
-## southbound_active_stalability_cbench functionality
+## Usage
 
-See the [functionality](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#sb_active_stability_mtcbench-functionality)
-page of southbound active stability tests with multithreaded Cbench.
+A switch stability test with active MT-Cbench switches can be started by
+specifying the following options in NSTAT command line:
+
+- `--test=sb_active_stability_cbench`
+- `--sb-generator-base-dir=<Cbench dir>`
+
+Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+`_sb_active_stability_cbench` can be handled as template configuration files
+for this kind of test scenario. You can specify them to the `--json-config` option to run
+a sample test. For larger-scale stress tests, have a look at the corresponding
+files under the `stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
@@ -31,14 +39,14 @@ page of southbound active stability tests with multithreaded Cbench.
 
 ## Sample experimental results
 
-Tests involving (and not) controller's datastore operation have been executed.
+The following figures show sample results from switch scalability stress tests
+with the OpenDaylight controller operating in two modes:
 
-*  Datastore tests: operations on controller's datastore take place,
-(use of `start_droptestDS.sh`) controller start handler.
-*  RPC tests: operations on controller's datastore DO NOT take place,
-(use of `start_droptestRPC.sh`) controller start handler.
-
-Sample experimental results are shown below.
+- _RPC mode_: the controller is configured to directly reply to the switches
+with a predefined Flow-Mod message at the OpenFlow plugin level (use of
+`start_droptestRPC.sh` handler)
+- _DataStore mode_: the controller additionally performs updates in its
+DataStore (use of `start_droptestDS.sh` handlers)
 
 ![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)
 
