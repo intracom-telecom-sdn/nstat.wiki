@@ -29,12 +29,6 @@ To install VirtualBox, refer to [VirtualBox.org](https://www.virtualbox.org/)
 To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/v2/installation/index.html)
 (ver. 1.7.1 or higher).
 
-If you sit behind a proxy, install in addition the `vagrant-proxyconf` plugin
-as follows:
-
-```bash
-vagrant plugin install vagrant-proxyconf
-```
 
 ### Step 2 - Clone NSTAT code in the host machine
 
