@@ -17,7 +17,7 @@ These series of tests is called
 
 In the context of OpenDaylight, northbound traffic is
 translated in RESTCONF calls, that (in this test-case) triggers flow
-modifications on connected network elements on controller's southbound
+modifications on connected OpenFlow enabled software switches on controller's southbound
 interface. The performed type of flow modifications are flow additions and flow
 deletions. Flow additions are always performed, yet deletions of flows are
 performed only if this is defined in the `*.json` test configuration file
@@ -26,20 +26,21 @@ tests, is the time it takes the controller to perform the aforementioned
 operations.
 
 For the creation of the network, on which the flow additions and flow deletions 
-operators wll performed, we make use of a custom Mininet mininet based topology 
+operators will performed, we make use of a custom Mininet based topology 
 generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 In order to achieve an efficient execution of flow operations, the maximum
 capacity of controller's northbound interface must be utilized. To make this
-possible, simultaneous REST requests are performed.
+possible, simultaneous RESTCONF calls are performed.
 
 The implementation selected to cover the above requirement, is the
 Master-Worker paradigm. In this case, a thread named `flow_master_thread`
 and a pool of threads named `flow_worker_threads` are available. The pool of
-`flow_worker_threads` works in parallel, making flow operations on the
-northbound interface of the controller and is created, controlled and terminated
-by the `flow_master_thread`. The `flow_master_thread` accepts arguments,
-coming from the `*.json` test configuration file, which defines:
+`flow_worker_threads` work in parallel, making flow operations on the
+northbound interface of the controller. This pool of `flow_worker_threads` is 
+created, controlled and terminated by the `flow_master_thread`. The 
+`flow_master_thread` accepts arguments, coming from the `*.json` test 
+configuration file, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
   to the controller's northbound interface.
