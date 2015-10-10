@@ -50,7 +50,7 @@ configuration file, which defines:
   step).
 
 Further details on the aforementioned  **configuration keys** are presented
-below.
+below, in the [Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#Configuration-keys) section.
 
 # Usage
 
