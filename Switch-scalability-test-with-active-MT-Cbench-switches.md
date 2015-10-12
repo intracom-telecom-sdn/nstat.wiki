@@ -148,6 +148,7 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 - _DataStore mode_: the controller additionally performs updates in its
 DataStore (use of `start_droptestDS.sh` handlers)
 
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
 ![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
+
+![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)

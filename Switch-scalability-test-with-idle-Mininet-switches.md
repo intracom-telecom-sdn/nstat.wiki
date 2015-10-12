@@ -18,7 +18,7 @@ These series of tests is called
 ![](images/sample_results/sb_idle_scalability_mininet/sb_idle_scalability_mininet.png)
 
 
-This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mtcbench#test-description) 
+This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#test-description) 
 test. The only difference is the generator used for the creation of network 
 topology. We used a custom Mininet mininet based topology generator, 
 [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).

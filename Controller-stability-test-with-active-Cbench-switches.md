@@ -3,7 +3,7 @@
 ## Test description
 
 This test is a subset of `sb_active_stability_mtcbench`. Further information is presented at
-[sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_active_stability_mtcbench)
+[sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches)
 
 ![](images/sample_results/sb_active_stability_cbench/sb_active_stability_cbench.png)
 
@@ -48,6 +48,7 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 - _DataStore mode_: the controller additionally performs updates in its
 DataStore (use of `start_droptestDS.sh` handlers)
 
-![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)
 
 ![](images/sample_results/sb_active_stability_cbench/throughput_lithium_RPC_sb_active_stability_cbench.png)
+
+![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)

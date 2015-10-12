@@ -3,7 +3,7 @@
 ## Test description
 
 This test is basicaly a subset of `sb_active_scalability_mtcbench`. Further 
-information is presented at [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench#test-description)
+information is presented at [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#test-description)
 
 ![](images/sample_results/sb_active_scalability_cbench/sb_active_scalability_cbench.png)
 
@@ -23,7 +23,7 @@ files under the `stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
-See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench#configuration-keys)
+See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#configuration-keys)
 page of southbound active scalability tests with multithreaded Cbench.
 
 ### Plot configuration
@@ -33,7 +33,7 @@ page.
 
 ## Result keys
 
-See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-active-scalability-mtcbench#result-keys)
+See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#result-keys)
 page of southbound active scalability tests with multithreaded Cbench.
 
 ## Sample experimental results
@@ -48,6 +48,6 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 DataStore (use of `start_droptestDS.sh` handlers)
 
 
-![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_DS_sb_active_scalability_cbench.png)
-
 ![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_RPC_sb_active_scalability_cbench.png)
+
+![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_DS_sb_active_scalability_cbench.png)

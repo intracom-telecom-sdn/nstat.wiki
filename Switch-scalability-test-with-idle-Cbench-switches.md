@@ -26,7 +26,7 @@ files under the `stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
-See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench#configuration-keys)
+See the [configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#configuration-keys)
 page of southbound idle scalability tests with multithreaded Cbench.
 
 ### Plot configuration
@@ -36,7 +36,7 @@ page.
 
 ## Result keys
 
-See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Southbound-idle-scalability-mtcbench#result-keys)
+See the [result keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#result-keys)
 page of southbound idle scalability tests with multithreaded Cbench.
 
 ## Sample experimental results
@@ -50,13 +50,11 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 - _DataStore mode_: the controller additionally performs updates in its
 DataStore (use of `start_droptestDS.sh` handlers)
 
-![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_DS_sb_idle_scalability_cbench.png)
-
 
 ![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_RPC_sb_idle_scalability_cbench.png)
 
 
-
+![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_DS_sb_idle_scalability_cbench.png)
 
 
 
