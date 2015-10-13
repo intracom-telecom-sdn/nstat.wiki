@@ -20,14 +20,13 @@ As we see from the above figure we separate 2 subnets.
 -  **VMs subnet**:  through this all VMs communicate with each other. 
 -  **hosts subnet**: through which the hosts, which are phisical machines, 
    communicate with each other. 
-The host on which NSTAT is running will have 2 IP addresses on its ethernet 
-interface, one on each subnet.
+In general case, NSTAT will also run inside a VM.
 
-Initially, NSTAT will use the IP address that belongs to the hosts subnet to 
-make provisioning actions for the VMs. These provisioning actions (transfere 
-of files and execution of provisioning scripts), are made with the use of ssh 
+Initially, a provisioning orchestrator will use the IP address that belongs to 
+the hosts subnet to make provisioning actions for the VMs. These provisioning actions 
+(transfere of files and execution of provisioning scripts), are made with the use of ssh 
 protocol. The VMs, their number and network configuration, will be described 
-inside the test configuration file given as input to the NSTAT.
+inside the test configuration file given as input to provisioning orchestrator.
 
 After the provisioning of VMs, NSTAT will use the VMs subnet to setup the 
 testing environment in them (setup/start OpenDaylight controller on controller 
@@ -36,7 +35,7 @@ testing environment setup actions, again ssh protocol will be used.
 
 Having initialized the testing environment, NSTAT will start the testing 
 procedure. During this procedure, again the VMs subnet will be used. In this 
-step the communication between NSTAT and VMs will performed with the use of REST 
+step the communication between NSTAT and VMs is performed with the use of REST 
 API calls. 
 
 Finally, after the completion of testing procedure, NSTAT will collect results 
