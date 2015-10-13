@@ -1,8 +1,0 @@
-- [Nikos Anastopoulos](https://github.com/anastop)
-- [Pavlos Antoniou](https://github.com/pavlosantoniou)
-- [Vaios Bitos](https://github.com/vaiosb)
-- [Panagiotis Georgiopoulos](https://github.com/panageo)
-- [Apostolis Glenis](https://github.com/aglenis)
-- [Andreas Pantelopoulos](https://github.com/panandr)
-- [Konstantinos Papadopoulos](https://github.com/konstantinos-papadopoulos)
-- [George Paraskevopoulos](https://github.com/georgear)
