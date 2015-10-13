@@ -6,10 +6,10 @@ Northbound tests investigate how OpenDaylight performs under heavy traffic on
 its **northbound** interface.
 
 These series of tests is called
-*  northbound: In this test we send RESTCONF calls on the NorthBound 
-   controller's interface and measure its capacity to serve these calls 
-*  active: As we send traffic to the controller and we expect processing on this traffic 
-*  scalability: We gradually have bigger number of RESTCONF calls or a 
+*  northbound: In this test we send RESTCONF calls on the NorthBound
+   controller's interface and measure its capacity to serve these calls
+*  active: As we send traffic to the controller and we expect processing on this traffic
+*  scalability: We gradually have bigger number of RESTCONF calls or a
    more agressive transmissions of Restconf calls
 
 ![](images/sample_results/nb_active_scalability_mininet/nb_active_scalability_mininet.png)
@@ -25,8 +25,8 @@ performed only if this is defined in the `*.json` test configuration file
 tests, is the time it takes the controller to perform the aforementioned
 operations.
 
-For the creation of the network, on which the flow additions and flow deletions 
-operators will performed, we make use of a custom Mininet based topology 
+For the creation of the network, on which the flow additions and flow deletions
+operators will performed, we make use of a custom Mininet based topology
 generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 In order to achieve an efficient execution of flow operations, the maximum
@@ -37,9 +37,9 @@ The implementation selected to cover the above requirement, is the
 Master-Worker paradigm. In this case, a thread named `flow_master_thread`
 and a pool of threads named `flow_worker_threads` are available. The pool of
 `flow_worker_threads` work in parallel, making flow operations on the
-northbound interface of the controller. This pool of `flow_worker_threads` is 
-created, controlled and terminated by the `flow_master_thread`. The 
-`flow_master_thread` accepts arguments, coming from the `*.json` test 
+northbound interface of the controller. This pool of `flow_worker_threads` is
+created, controlled and terminated by the `flow_master_thread`. The
+`flow_master_thread` accepts arguments, coming from the `*.json` test
 configuration file, which defines:
   * ```#flow_workers```: the size of `flow_worker_thread` pool
   * ```#total_flows```: the total addition flow operations that will be send
@@ -114,13 +114,13 @@ The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
 of their values.
 
-The most important configuration keys are 
-- `total_flows`: defines the total number of flow operations that will be 
+The most important configuration keys are
+- `total_flows`: defines the total number of flow operations that will be
    send as RESTCONF calls from the NorthBound interface.
 - `flow_workers`: defines the numder of threads that will parallely send RESTCONF calls
 - `flow_operations_delay_ms`: the delay (in ms) between RESTCONF calls
 
-The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive 
+The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive
 the transmission rate of RESTCONF calls will be.
 
 ### Plot configuration
