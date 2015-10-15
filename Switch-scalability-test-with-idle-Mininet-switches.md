@@ -15,7 +15,7 @@ These series of tests is called
 *  scalability: We gradually have bigger number of switches in the topology. 
    We measure how efficiently the controller manages to discover these topologies
 
-![](images/sample_results/sb_idle_scalability_mininet/sb_idle_scalability_mininet.png)
+![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
 
 This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#test-description) 
@@ -137,6 +137,6 @@ must be the same with `mininet_size`.
 
 Sample experimental results for this test are shown below
 
-![](images/sample_results/sb_idle_scalability_mininet/throughput_lithium_sb_idle_scalability_mininet.png)
+![](images/sample_results/switch_scalability_idle_mininet_switches/throughput_lithium_sb_idle_scalability_mininet.png)
 
 

@@ -1,3 +1,5 @@
+# Switch scalability test with active MT-Cbench switches
+
 ## Test description
 
 This is a switch scalability test with switches emulated using MT-Cbench. Its
@@ -13,7 +15,7 @@ they do not have any interconnection between them. This, along with the limited
 protocol support, constitute MT-Cbench a special-purpose OF generator and not a
 full-fledged, realistic OF switch emulator.
 
-![](images/sample_results/sb_active_scalability_mtcbench/sb_active_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_active_mtcbench_switches/sb_active_scalability_mtcbench.png)
 
 
 ## Usage
@@ -149,6 +151,6 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 DataStore (use of `start_droptestDS.sh` handlers)
 
 
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
-![](images/sample_results/sb_active_scalability_mtcbench/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_DS_sb_active_scalability_mtcbench.png)

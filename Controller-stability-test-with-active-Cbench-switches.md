@@ -5,7 +5,7 @@
 This test is a subset of `sb_active_stability_mtcbench`. Further information is presented at
 [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches)
 
-![](images/sample_results/sb_active_stability_cbench/sb_active_stability_cbench.png)
+![](images/sample_results/controller_stability_active_cbench_switches/sb_active_stability_cbench.png)
 
 
 ## Usage
@@ -49,6 +49,6 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 DataStore (use of `start_droptestDS.sh` handlers)
 
 
-![](images/sample_results/sb_active_stability_cbench/throughput_lithium_RPC_sb_active_stability_cbench.png)
+![](images/sample_results/controller_stability_active_cbench_switches/throughput_lithium_RPC_sb_active_stability_cbench.png)
 
-![](images/sample_results/sb_active_stability_cbench/throughput_lithium_DS_sb_active_stability_cbench.png)
+![](images/sample_results/controller_stability_active_cbench_switches/throughput_lithium_DS_sb_active_stability_cbench.png)

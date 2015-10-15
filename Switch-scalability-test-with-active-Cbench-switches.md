@@ -2,10 +2,10 @@
 
 ## Test description
 
-This test is basicaly a subset of `sb_active_scalability_mtcbench`. Further 
+This test is basicaly a subset of `sb_active_scalability_mtcbench`. Further
 information is presented at [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#test-description)
 
-![](images/sample_results/sb_active_scalability_cbench/sb_active_scalability_cbench.png)
+![](images/sample_results/switch_scalability_active_cbench_switches/sb_active_scalability_cbench.png)
 
 ## Usage
 
@@ -48,6 +48,6 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 DataStore (use of `start_droptestDS.sh` handlers)
 
 
-![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_RPC_sb_active_scalability_cbench.png)
+![](images/sample_results/switch_scalability_active_cbench_switches/throughput_lithium_RPC_sb_active_scalability_cbench.png)
 
-![](images/sample_results/sb_active_scalability_cbench/throughput_lithium_DS_sb_active_scalability_cbench.png)
+![](images/sample_results/switch_scalability_active_cbench_switches/throughput_lithium_DS_sb_active_scalability_cbench.png)

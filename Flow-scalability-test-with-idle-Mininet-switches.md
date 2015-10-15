@@ -12,7 +12,7 @@ These series of tests is called
 *  scalability: We gradually have bigger number of RESTCONF calls or a
    more agressive transmissions of Restconf calls
 
-![](images/sample_results/nb_active_scalability_mininet/nb_active_scalability_mininet.png)
+![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
 
 In the context of OpenDaylight, northbound traffic is
@@ -169,6 +169,6 @@ metrics produced by this test scenario.
 
 ## Sample experimental results
 
-![](images/sample_results/nb_active_scalability_mininet/addition_time_lithium_nb_active_scalability_mininet.png)
+![](images/sample_results/flow_scalability_idle_mininet_switches/addition_time_lithium_nb_active_scalability_mininet.png)
 
 

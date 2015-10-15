@@ -6,12 +6,12 @@ In this tests we want to investigate how stable the controller's performance
 remain, through time, when we perform the same performance test repeatedly.
 
 These series of tests is called
-*  southbound: The topology of switches is connected on the southbound 
+*  southbound: The topology of switches is connected on the southbound
    interface of the controller
-*  active: The switches generete trafic, making requests to the controller 
+*  active: The switches generete trafic, making requests to the controller
    for Flow modifications (OpenFlow PacketIn events).
-*  stability: On every repetition of the test the parameters remain the 
-   same, we have the same test case repeated in time. In this way we see how 
+*  stability: On every repetition of the test the parameters remain the
+   same, we have the same test case repeated in time. In this way we see how
    stable remains the controller performance through time.
 
 ![](images/sample_results/sb_active_stability_mtcbench/sb_active_stability_mtcbench.png)
@@ -21,8 +21,8 @@ The parameter we use to make these repeats, is `generator_internal_repeats`
 which determines how many times the generator will stress the controller
 with southbound traffic, using the same traffic generation parameters.
 
-Apart from `generator_internal_repeats` parameter, we also have as an option for 
-repeating a test, to use the parameter of `test_repeats`. Yet, there is a significant 
+Apart from `generator_internal_repeats` parameter, we also have as an option for
+repeating a test, to use the parameter of `test_repeats`. Yet, there is a significant
 difference between these two configuration parameters. When the generator is configured to run
 multiple internal loops (`generator_internal_repeats` key) without being
 externally restarted, it emulates a network topology that never changes. On
@@ -31,17 +31,17 @@ we use `test_repeats` configuration parameter), it emulates a
 scenario of continuous disconnections/reconnections of the whole network,
 which is not helpful for estimating stability. If we multiply the
 repeats of a test with `generator_ms_per_test`, we will get the overall test
-execution time. 
+execution time. connection
 
-Using the `generator_internal_repeats` parameter, the only 
-way to sample performance and other statistics at every internal iteration 
-without extending the generator code, is to have a background thread "eavesdrop" 
-the generator, take samples on behalf of it and communicate them to the main 
-context. At every test iteration, a monitor thread is created to observe 
-generator thread output. Whenever the generator thread reports some 
-interesting output (e.g. controller throughput), after each internal 
-iteration, the monitor thread records it and samples additional 
-statistics. All this info makes up an experiment **sample** and is appended to 
+Using the `generator_internal_repeats` parameter, the only
+way to sample performance and other statistics at every internal iteration
+without extending the generator code, is to have a background thread "eavesdrop"
+the generator, take samples on behalf of it and communicate them to the main
+context. At every test iteration, a monitor thread is created to observe
+generator thread output. Whenever the generator thread reports some
+interesting output (e.g. controller throughput), after each internal
+iteration, the monitor thread records it and samples additional
+statistics. All this info makes up an experiment **sample** and is appended to
 a global samples list.
 
 ## Usage
@@ -103,7 +103,7 @@ The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
 of their values.
 
-The most important configuration keys are 
+The most important configuration keys are
 - `generator_threads`
 - `generator_switches_per_thread`
 - `generator_thread_creation_delay_ms`
@@ -176,6 +176,6 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 - _DataStore mode_: the controller additionally performs updates in its
 DataStore (use of `start_droptestDS.sh` handlers)
 
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_DS_sb_active_stability_mtcbench.png)
+![](images/sample_results/switch_stability_active_mtcbench_switches/throughput_lithium_DS_sb_active_stability_mtcbench.png)
 
-![](images/sample_results/sb_active_stability_mtcbench/throughput_lithium_RPC_sb_active_stability_mtcbench.png)
+![](images/sample_results/switch_stability_active_mtcbench_switches/throughput_lithium_RPC_sb_active_stability_mtcbench.png)

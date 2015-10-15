@@ -7,7 +7,7 @@ This test is a subset of `sb_idle_scalability_mtcbench` and implemented within
 [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mtcbench)
 
 
-![](images/sample_results/sb_idle_scalability_cbench/sb_idle_scalability_cbench.png)
+![](images/sample_results/switch_scalability_idle_cbench_switches/sb_idle_scalability_cbench.png)
 
 
 ## Usage
@@ -51,10 +51,10 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 DataStore (use of `start_droptestDS.sh` handlers)
 
 
-![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_RPC_sb_idle_scalability_cbench.png)
+![](images/images/sample_results/switch_scalability_idle_cbench_switches/throughput_lithium_RPC_sb_idle_scalability_cbench.png)
 
 
-![](images/images/sample_results/sb_idle_scalability_cbench/throughput_lithium_DS_sb_idle_scalability_cbench.png)
+![](images/images/sample_results/switch_scalability_idle_cbench_switches/throughput_lithium_DS_sb_idle_scalability_cbench.png)
 
 
 

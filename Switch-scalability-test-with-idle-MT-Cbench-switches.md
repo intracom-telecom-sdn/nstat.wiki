@@ -9,7 +9,7 @@ switches connected to the controller are idle in the sense that they do not
 initiate any OpenFlow traffic, but rather respond to messages sent by the
 controller (bootup functions, handshakes, statistics, etc.).
 
-![](images/sample_results/sb_idle_scalability_mtcbench/sb_idle_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_idle_mtcbench_switches/sb_idle_scalability_mtcbench.png)
 
 The goal of idle tests is to investigate the controller **idle switch
 scalability**, i.e. the ability to sustain a switch topology for various
@@ -174,8 +174,8 @@ with a predefined Flow-Mod message at the OpenFlow plugin level (use of
 - _DataStore mode_: the controller additionally performs updates in its
 DataStore (use of `start_droptestDS.sh` handlers)
 
-![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
 
 
-![](images/sample_results/sb_idle_scalability_mtcbench/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
+![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
 
