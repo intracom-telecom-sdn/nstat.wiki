@@ -153,4 +153,3 @@ DataStore (use of `start_droptestDS.sh` handlers)
 
 ![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
-![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
