@@ -9,9 +9,9 @@ the Opendaylight controller can sustain.
 These series of tests is called
 *  southbound: The topology of switches is connected on the southbound 
    interface of the controller
-*  idle: The switches do not generete any trafic to the controller. They just 
-   respond on controller's standard requests (statistics, hello messages and 
-   etchetera), defined in the openflow specification
+*  idle: The switches do not generate any traffic to the controller. They just 
+   respond on controller's standard requests (statistics, hello messages etc), 
+   defined in the openflow specification
 *  scalability: We gradually have bigger number of switches in the topology. 
    We measure how efficiently the controller manages to discover these topologies
 

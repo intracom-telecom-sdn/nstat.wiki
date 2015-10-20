@@ -10,7 +10,7 @@ These series of tests is called
    controller's interface and measure its capacity to serve these calls
 *  active: As we send traffic to the controller and we expect processing on this traffic
 *  scalability: We gradually have bigger number of RESTCONF calls or a
-   more agressive transmissions of Restconf calls
+   more aggressive transmissions of Restconf calls
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
@@ -117,7 +117,7 @@ of their values.
 The most important configuration keys are
 - `total_flows`: defines the total number of flow operations that will be
    send as RESTCONF calls from the NorthBound interface.
-- `flow_workers`: defines the numder of threads that will parallely send RESTCONF calls
+- `flow_workers`: defines the number of threads that will parallel send RESTCONF calls
 - `flow_operations_delay_ms`: the delay (in ms) between RESTCONF calls
 
 The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive

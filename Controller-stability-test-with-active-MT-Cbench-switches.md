@@ -8,7 +8,7 @@ remain, through time, when we perform the same performance test repeatedly.
 These series of tests is called
 *  southbound: The topology of switches is connected on the southbound
    interface of the controller
-*  active: The switches generete trafic, making requests to the controller
+*  active: The switches generate traffic, making requests to the controller
    for Flow modifications (OpenFlow PacketIn events).
 *  stability: On every repetition of the test the parameters remain the
    same, we have the same test case repeated in time. In this way we see how
