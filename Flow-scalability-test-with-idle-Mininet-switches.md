@@ -140,7 +140,9 @@ subsequently to generate custom plots, are the following:
 | `date`                            | string            | date this sample was taken                     |
 | `total_flows`                     | number            | number of total flows intended to be added/deleted in DS |
 | `failed_flow_operations`          | number            | number of total flow operations on controller's datastore that have failed. Success or failure is defined by the return REST status code, we get from a flow operation (addition or deleteon). |
+| `add_flows_transmission_time`     | number            | total transmission time in seconds of rest call for flow additions |
 | `add_flows_time`                  | number            | __time in seconds needed to add total_flows__ |
+| `delete_flows_transmission_time`  | number            | total transmission time in seconds of rest call for flow deletions |
 | `delete_flows_time`               | number            | __time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false__ |
 | `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
