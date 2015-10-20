@@ -52,7 +52,7 @@ NSTAT provides fully automated controller and generator/emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
 those components. The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 section describes the conventions that the handling logic of a component should
-adhere to, in order for NSTAT to be able to execute tests with that component.  
+adhere to, in order for NSTAT to be able to execute tests with that component.
 Currently NSTAT provides handling logic for the following components:
 *  [OpenDaylight Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-lithium-sr1helium-sr3-handlers)
    controller
@@ -99,6 +99,12 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --log-file LOG_FILE   File to keep test logs
   --output-dir OUTPUT_DIR
                         Output directory to store produced files
+  --logging-level LOGGING_LEVEL
+                        Setting the level of the logging messages.Can have one of the following values:
+                        INFO
+                        DEBUG (default)
+                        ERROR
+
 
 ```
 
