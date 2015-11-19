@@ -145,7 +145,7 @@ subsequently to generate custom plots, are the following:
 | `generator_ms_per_test`                | number            | duration (in (ms)) of generator internal iteration |
 | `generator_warmup`                     | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `generator_mode`                       | string            | generator mode (Latency or Throughput) |
-| `controller_ip`                        | string            | controller IP address where OF switches were  connected |
+| `controller_ip`                        | string            | controller IP address where OF switches are connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_restart`                   | boolean           | whether controller was restarting between consecutive test iterations |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
