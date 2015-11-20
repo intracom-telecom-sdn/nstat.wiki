@@ -65,7 +65,6 @@ code.
 | `controllers/odl_lithium/`          | handlers for OpenDaylight Lithium SR1 (prebuilt version)      |
 | `emulators/`                        | handlers/implementation for various SouthBound emulators      |
 | `emulators/mt_cbench/`              | handlers and implementation for MT-Cbench                     |
-| `emulators/cbench/`                 | handlers and implementation for Cbench                        |
 | `emulators/mininet/`                | handlers and implementation for Mininet custom topologies     |
 | `jenkins_jobs/`                     | Jenkins Jobs Builder (JJB) jobs specifications                |
 | `jenkins_jobs/common/`              | shell scripts for Jenkins jobs pre/post actions               |
@@ -95,12 +94,9 @@ The correspondence between NSTAT scenarios and implementation is shown below:
 
 | Test implementation                 | Test scenario                       |
 |:------------------------------------|:-------------------------------     |
-| `stress_test/sb_active_cbench.py`   |   `sb_active_scalability_cbench`    |
-|                                     |   `sb_active_scalability_mtcbench`  |
-|                                     |   `sb_active_stability_cbench`      |
+| `stress_test/sb_active_cbench.py`   |   `sb_active_scalability_mtcbench`  |
 |                                     |   `sb_active_stability_mtcbench`    |
-| `stress_test/sb_idle_cbench.py`     |   `sb_idle_scalability_cbench`      |
-|                                     |   `sb_idle_scalability_mtcbench`    |
+| `stress_test/sb_idle_cbench.py`     |   `sb_idle_scalability_mtcbench`    |
 | `stress_test/sb_idle_mininet.py`    |   `sb_idle_scalability_mininet`     |
 | `stress_test/nb_active_mininet.py`  |   `nb_active_scalability_mininet`   |
 
@@ -119,8 +115,8 @@ OpenDaylight Lithium SR1 respectively.
   perform tests using Mininet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode", for testing with Cbench/MT-Cbench generator
+  in "DataStore mode", for testing with MT-Cbench generator
 - `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with Cbench/MT-Cbench generator
+  feature in "RPC mode" for testing with MT-Cbench generator
 - `status.sh`: queries controller's status
 - `stop.sh`: stops the controller

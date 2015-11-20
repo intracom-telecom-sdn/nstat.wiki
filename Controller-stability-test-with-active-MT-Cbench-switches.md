@@ -2,13 +2,13 @@
 
 ## Test description
 
-In this tests we want to investigate how stable the controller's performance
-remain, through time, when we perform the same performance test repeatedly.
+In these tests the controller's stable performance through time is 
+investigated, when the same performance test is executed repeatedly.
 
 These series of tests is called
-*  southbound: The topology of switches is connected on the southbound
+*  southbound: the topology of switches is connected on the southbound
    interface of the controller
-*  active: The switches generate traffic, making requests to the controller
+*  active: the switches generate traffic, making requests to the controller
    for Flow modifications (OpenFlow PacketIn events).
 *  stability: On every repetition of the test the parameters remain the
    same, we have the same test case repeated in time. In this way we see how

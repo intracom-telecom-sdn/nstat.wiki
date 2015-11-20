@@ -6,21 +6,21 @@ MT-Cbench is an extended version of [Cbench emulator](https://github.com/andi-bi
 which uses threading (Posix threads) to generate OpenFlow from multiple streams
 in parallel.
 
-The motivation behind this extension was to be able to boot-up and operate
-network topologies with OpenDaylight much larger than those being able with the
-original Cbench. The problem with the original Cbench is that, we could not
-connect to the OpenDaylight controller large (e.g. 200) number of switches
-at once without causing the controller to crash.
+The motivation behind this extension is to provide the ability for booting-up
+and operating network topologies with OpenDaylight, much larger than those being
+able with the original Cbench traffic generator. The problem with the original
+Cbench is that, large number of switches (e.g. 200) cannot be connected to the
+OpenDaylight controller large at once, without causing the controller to crash.
 
-Even though Cbench offered command line options for group-wise switch addition,
-with configurable delays between groups, this did not help with OpenDaylight
-because early-added switches were not able to respond to initialization
-messages while the boot-up process for the remaining switches was still
-ongoing. For this reason we resorted to a multi-threaded implementation, which
-makes switches owned by different threads independent from each other and
-therefore responsive to controller requests.
+Even though original Cbench offers command line options for group-wise switch
+addition, with configurable delays between groups, these options did not help
+with OpenDaylight, because early-added switches were not able to respond to
+initialization messages while the boot-up process for the remaining switches was
+still ongoing. For this reason a multi-threaded implementation has been
+resorted, which makes switches owned by different threads independent from each
+other and therefore responsive to controller requests.
 
-Our initial results showed that we can boot-up topologies of [5000 switches](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results),
+Our initial results show that we can boot-up topologies of [5000 switches](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-scalability-results),
 and perhaps more.
 
 ## Features
@@ -33,11 +33,11 @@ and perhaps more.
 - **Delay between thread creation (i.e., group-wise switch addition)**: the user
   can specify the delay between thread creation. This means that switches will
   connect to the controller in batches, with a specific delay between each batch.
-  In this way we are able to gradually connect large topologies to the controller
-  while fine-tuning how they will connect, something which was not possible with the
-  original Cbench. Each thread created does not pause its execution while other
-  threads are in line for creation, and therefore remains responsive to controller
-  requests.
+  In this way large topologies can be connected gradually to the controller,
+  while fine-tuning how they will connect, something not being possible with
+  standard Cbench. Each thread created does not pause its execution while other
+  threads are in line for creation, and therefore remains responsive to
+  controller   requests.
 
 - **Delay between traffic initiation**: after all threads have been launched
   and have created their switches, they sleep for a configurable delay before
@@ -70,14 +70,14 @@ The command line options supported by MT-Cbench are:
    macs before testing
 
 In addition to thread related messages, the output of MT-Cbench is the same as
-the original Cbench. As described in the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#generator-handlers-conventions) page, this is an
-essential requirement for the tests of NSTAT to be compatible with both Cbench
-and MT-Cbench.
+the original Cbench. As described in the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#generator-handlers-conventions)
+page, this is an essential requirement for the tests of NSTAT to be compatible 
+with MT-Cbench.
 
 
 ## Execution flow
 
-The figure below  demonstrates MT-Cbench execution flow. During initialization,
+The figure below demonstrates MT-Cbench execution flow. During initialization,
 threads are created one-by-one, with delay between them (`-T`). After
 initialization and before traffic initiation threads sleep for a specific delay
 (`-D`).  At the end of each internal iteration threads synchronize into a
