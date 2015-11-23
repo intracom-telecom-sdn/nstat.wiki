@@ -86,7 +86,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_port`              | number                   | controller RESTCONF port number |
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
-| `controller_cpu_shares`                 | number                   | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`                | string                   | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
 | `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server |

@@ -7,20 +7,20 @@ module. The purpose of this test is to examine how many idle switches
 the Opendaylight controller can sustain.
 
 These series of tests is called
-*  southbound: The topology of switches is connected on the southbound 
+*  southbound: The topology of switches is connected on the southbound
    interface of the controller
-*  idle: The switches do not generate any traffic to the controller. They just 
-   respond on controller's standard requests (statistics, hello messages etc), 
+*  idle: The switches do not generate any traffic to the controller. They just
+   respond on controller's standard requests (statistics, hello messages etc),
    defined in the openflow specification
-*  scalability: We gradually have bigger number of switches in the topology. 
+*  scalability: We gradually have bigger number of switches in the topology.
    We measure how efficiently the controller manages to discover these topologies
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
 
-This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#test-description) 
-test. The only difference is the generator used for the creation of network 
-topology. We used a custom Mininet mininet based topology generator, 
+This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#test-description)
+test. The only difference is the generator used for the creation of network
+topology. We used a custom Mininet mininet based topology generator,
 [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 ## Usage
@@ -57,7 +57,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_port`             | number            | controller RESTCONF port number |
 | `controller_restconf_user`             | string            | controller RESTCONF user name |
 | `controller_restconf_password`         | string            | controller RESTCONF password |
-| `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `minininet_boot_handler`               | string            | Executable that boots up a Mininet server at a remote Mininet VM |
 | `mininet_stop_switches_handler`        | string            | executable that stops a Mininet topology |
 | `minininet_get_switches_handler`       | string            | executable that retrieves the number of booted switches from the Mininet server |
@@ -81,14 +80,14 @@ The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
 of their values.
 
-The most important configuration keys are 
-- `mininet_size`: defines the total number of switches in the network 
+The most important configuration keys are
+- `mininet_size`: defines the total number of switches in the network
   (controlls switch scalability).
 - `mininet_group_size`: defines the batch size of switches to be started
 - `mininet_group_delay_ms`: defines the delay between batches of switches
 
-With the parameters of `mininet_group_size` and `mininet_group_delay_ms` we can 
-gradually start a topology of switches and not start them all in once 
+With the parameters of `mininet_group_size` and `mininet_group_delay_ms` we can
+gradually start a topology of switches and not start them all in once
 (actually this is the case where `mininet_group_delay_ms`=0)
 
 ### Plot configuration
@@ -129,8 +128,8 @@ subsequently to generate custom plots, are the following:
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
 The result key in bold (`bootup_time_secs`) is the main performance
-metric produced by this test scenario. Another important parameter is 
-`discovered_switches`. In success test cases the value of this result key 
+metric produced by this test scenario. Another important parameter is
+`discovered_switches`. In success test cases the value of this result key
 must be the same with `mininet_size`.
 
 ## Sample experimental results

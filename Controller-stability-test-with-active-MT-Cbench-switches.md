@@ -2,7 +2,7 @@
 
 ## Test description
 
-In these tests the controller's stable performance through time is 
+In these tests the controller's stable performance through time is
 investigated, when the same performance test is executed repeatedly.
 
 These series of tests is called
@@ -77,7 +77,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_name`                      | string            | descriptive name for controller |
 | `controller_ip`                        | string            | controller IP address where OF switches should connect |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
-| `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `generator_build_handler`              | string            | executable for building generator (relative to `sb-gen-base-dir`) |
 | `generator_run_handler`                | string            | executable for running generator (relative to `sb-gen-base-dir`) |
 | `generator_clean_handler`              | string            | executable for cleaning up generator (relative to `sb-gen-base-dir`) |
@@ -94,7 +93,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `generator_internal_repeats`           | number            | number of internal iterations during traffic transmission where performance and other statistics are sampled |
 | `generator_warmup`                     | number            | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
 | `generator_ms_per_test`                | number            | duration (in (ms)) of generator internal iteration |
-| `generator_cpu_shares`                 | number            | the percentage of total system cpus that should be allocated to generator |
 | `java_opts`                            | array of strings  | Java options to initialize `JAVA_OPTS` env variable |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
 | `test_repeats`                         | number            | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
@@ -154,7 +152,6 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
-| `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |

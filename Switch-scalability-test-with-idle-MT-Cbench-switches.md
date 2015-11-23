@@ -19,14 +19,14 @@ Specifically, the objectives are:
   can **accept** and **maintain**
 - to find the combination of boot-up-related configuration keys that leads
   to the **fastest successful network boot-up**. We consider a boot-up
-  as successful when all network switches have become visible in the 
+  as successful when all network switches have become visible in the
   operational datastore of the controller.
 
-In order to find the number of switches in the operational datastore of the 
-controller we make queries, using NorthBound RESTCONF calls (RESTCONF API). 
-Yet these RESTCONF calls are specific to OpenDaylight controller. Currently, 
-sb_idle_scalability_mtcbench test supports only the OpenDaylight (Helium and Lithium) 
-controllers, due to the way the controller is being queried for installed switches . 
+In order to find the number of switches in the operational datastore of the
+controller we make queries, using NorthBound RESTCONF calls (RESTCONF API).
+Yet these RESTCONF calls are specific to OpenDaylight controller. Currently,
+sb_idle_scalability_mtcbench test supports only the OpenDaylight (Helium and Lithium)
+controllers, due to the way the controller is being queried for installed switches .
 
 Note that both Cbench and MT-Cbench do not emulate realistic topologies,
 since emulated switches behave as they were isolated from each other,
@@ -34,7 +34,7 @@ ignoring any LLDP messages from the controller. In this sense, results
 may vary from more realistic scenarios where complex generators could
 be used to emulate topologies. In order to create a more realistic testing
 environment we created a mininet based variation of this test. For more details
-see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet) 
+see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet)
 test.
 
 ## Usage
@@ -73,7 +73,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_port`             | number                 | controller RESTCONF port number |
 | `controller_restconf_user`             | string                 | controller RESTCONF user name |
 | `controller_restconf_password`         | string                 | controller RESTCONF password |
-| `controller_cpu_shares`                | number                 | the percentage of total system cpus that should be allocated to controller |
 | `generator_build`                      | string                 | executable for building generator (relative to `sb-gen-base-dir`) |
 | `generator_run`                        | string                 | executable for running generator (relative to `sb-gen-base-dir`) |
 | `generator_clean`                      | string                 | executable for cleaning up generator (relative to `sb-gen-base-dir`) |
@@ -90,7 +89,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `generator_warmup`                     | number                 | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
 | `generator_ms_per_test`                | number                 | duration (in (ms)) of generator internal iteration |
 | `generator_internal_repeats`           | number                 | number of internal iterations during traffic transmission where performance and other statistics are sampled |
-| `generator_cpu_shares`                 | number                 | the percentage of total system cpus that should be allocated to generator |
 | `java_opts`                            | array of strings       | Java options to initialize `JAVA_OPTS` env variable |
 | `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
 
@@ -142,7 +140,6 @@ subsequently to generate custom plots, are the following:
 | `generator_ms_per_test`                | number            | duration (in (ms)) of generator internal iteration |
 | `generator_warmup`                     | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `generator_mode`                       | string            | generator mode (Latency or Throughput) |
-| `generator_cpu_shares`                 | string            | the percentage of total system cpus that should be allocated to generator |
 | `controller_ip`                        | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
@@ -151,7 +148,6 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
-| `controller_cpu_shares`                | number            | the percentage of total system cpus that should be allocated to controller |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |
@@ -159,8 +155,8 @@ subsequently to generate custom plots, are the following:
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
 The result key in bold (`bootup_time_secs`) is the main performance
-metric produced by this test scenario. Another important parameter is 
-`discovered_switches`. In success test cases the value of this result key 
+metric produced by this test scenario. Another important parameter is
+`discovered_switches`. In success test cases the value of this result key
 must be the same with `mininet_size`.
 
 ## Sample experimental results

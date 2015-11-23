@@ -1,5 +1,8 @@
 # Previous releases
 
+## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+
+
 ## Release 1.0 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 - **Fully automated, end-to-end testing**: The key components in NSTAT tests
