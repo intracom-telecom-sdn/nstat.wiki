@@ -185,3 +185,29 @@ Once the test is over, open the HTML report generated into the output directory:
 ```bash
 firefox results/report.html
 ```
+## Remote deployment
+
+For running NSTAT components on multiple nodes, repeat steps 4 to 5. In the
+example below we assume three different nodes. All three nodes are running under
+individual hosts (physical machines).
+
+NSTAT nodes
+
+*  node_nstat (virtual machine running on physical host 1)
+*  node_controller (virtual machine running on physical host 2)
+*  node_cbench (virtual machine running on physical host 3)
+
+### Node networking
+
+Physical hosts are assumed to be connected under the same subnet. For creating
+a node_nstat under subnet: 192.168.64.xxx
+
+
+### Controller node
+To create a new VM instance from `nstat_vm_base` image, edit
+`$NSTAT_SRC/vagrant/node_controller/Vagrantfile` as follows:
+
+```rb
+nstat_vm_ram = '8192'
+nstat_vm_cpus = '4'
+```
