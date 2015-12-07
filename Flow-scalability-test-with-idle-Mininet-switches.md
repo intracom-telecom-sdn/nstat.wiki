@@ -58,7 +58,8 @@ A NorthBound active scalability test with Mininet switches can be started by
 specifying the following options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
-- `--nb-generator-base-dir`
+- `--nb-generator-base-dir=<Northbound traffic generator dir>`
+- `--sb-generator-base-dir=<Mininet dir>`
 
 In this test we make use of a Northbound multithreaded traffic generator.
 
@@ -93,19 +94,19 @@ The configuration keys that must be specified in the JSON configuration file are
 | `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
 | `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
 | `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
-| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `nb_gen_base_dir`) |
+| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
 | `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
 | `nb_generator_node_ip`                  | string                   | IP Address of the Northbound traffic generator VM |
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
-| `controller_build_handler`              | string                   | executable for building controller (relative to `ctrl-base-dir`) |
-| `controller_start_handler`              | string                   | executable for starting controller (relative to `ctrl-base-dir`) |
-| `controller_stop_handler`               | string                   | executable for stopping controller (relative to `ctrl-base-dir`) |
-| `controller_status_handler`             | string                   | executable for querying controller status (relative to `ctrl-base-dir`) |
-| `controller_clean_handler`              | string                   | executable for cleaning up controller directory (relative to `ctrl-base-dir`) |
-| `controller_statistics_handler`         | string                   | executable for changing the period that the controller collects topology statistics (relative to `ctrl-base-dir`) |
-| `controller_logs_dir`                   | string                   | controllers logs directory (relative to `ctrl-base-dir`) |
+| `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_status_handler`             | string                   | executable for querying controller status (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_clean_handler`              | string                   | executable for cleaning up controller directory (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_statistics_handler`         | string                   | executable for changing the period that the controller collects topology statistics (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_logs_dir`                   | string                   | controllers logs directory (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_rebuild`                    | boolean                  | whether to build controller during test initialization |
 | `controller_cleanup`                    | boolean                  | whether to cleanup controller after test completion |
 | `controller_name`                       | string                   | descriptive name for controller |
@@ -115,11 +116,11 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM |
+| `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
-| `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server |
-| `mininet_start_topo_handler`            | string                   | executable that stops a Mininet topology |
-| `mininet_init_topo_handler`             | string                   | executable that initializes a Mininet topology |
+| `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
+| `mininet_start_topo_handler`            | string                   | executable that stops a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `mininet_init_topo_handler`             | string                   | executable that initializes a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
 | `minininet_server_rest_port`            | number                   | the port that Mininet server will listen to |
 | `mininet_size`                          | array of numbers         | __number of Mininet switches__ |
 | `mininet_topology_type`                 | array of strings         | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
