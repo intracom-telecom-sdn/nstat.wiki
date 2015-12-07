@@ -185,3 +185,78 @@ Once the test is over, open the HTML report generated into the output directory:
 ```bash
 firefox results/report.html
 ```
+## Remote deployment
+
+For running NSTAT components on multiple nodes, steps 4 to 5 should be repeated.
+In the example below three different nodes are assumed. All three nodes are
+running under individual hosts (physical machines).
+
+NSTAT nodes
+
+*  node_nstat (virtual machine running on physical host H1)
+*  node_controller (virtual machine running on physical host H2)
+*  node_cbench (virtual machine running on physical host H3)
+
+### Node networking
+
+Physical hosts (host H1, host H2, host H3) are assumed to be connected under the
+ same subnet. For creating node_nstat under subnet: 192.168.64., with
+ ip:192.168.64.xxx within H1, edit Vagrantfile clone NSTAT under H1, end edit
+Vagrantfile located under
+
+```bash
+cd $NSTAT_SRC/vagrant/node_nstat/Vagrantfile
+```
+by replacing provisioning action
+
+```bash
+config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.64.xxx netmask 255.255.255.0 up'
+```
+with i.e 192.168.64.18. Vagrantfile will also bridge eth1 adapter of nstat_node
+with  *eth_xx* adapter the physical host H1. Note that *eth_xx* adapter connects
+H1 with H2, H3 etc. Therefore, variable ```nstat_vm_bridge_interface_name```,
+has to be set accordingly, ie ```nstat_vm_bridge_interface_name='eth0'```.
+
+### Node resources
+
+To create a new VM instance from `nstat_vm_base` image, edit
+`$NSTAT_SRC/vagrant/node_xxxxx/Vagrantfile` as follows:
+
+```rb
+nstat_vm_ram = 'xxxxx'
+nstat_vm_cpus = 'xx'
+```
+Since for example controller requires demanding resources, recommended default
+values are
+
+```rb
+nstat_vm_ram = '16384'
+nstat_vm_cpus = '6'
+```
+Resources for the rest of the nodes can be set accordingly. Recommended values
+are
+* node_cbench
+```rb
+nstat_vm_ram = '2048'
+nstat_vm_cpus = '1'
+```
+* node_mininet (depends on the number of mininet switches that will be up)
+```rb
+nstat_vm_ram = '1024'
+nstat_vm_cpus = '1'
+```
+* node_nstat
+```rb
+nstat_vm_ram = '512'
+nstat_vm_cpus = '1'
+```
+* node_nb_generator
+```rb
+nstat_vm_ram = '521'
+nstat_vm_cpus = '1'
+```
+* node_controller
+```rb
+nstat_vm_ram = '16384'
+nstat_vm_cpus = '6'
+```
