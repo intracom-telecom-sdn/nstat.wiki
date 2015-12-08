@@ -10,7 +10,7 @@ the overall test complexity within a single entity, but distributing it across:
 The current NSTAT version has strived to keep most test cases as generic and
 independent from specific implementations as possible, yet there are some cases
 that have been developed with specific controller implementations in mind,
-and are therefore tighly coupled to them. Specifically, many test cases make
+and are therefore tightly coupled to them. Specifically, many test cases make
 use of functionality and APIs provided by the OpenDaylight controller, such as
 acquiring information from its operational DataStore or changing the statistics
 requesting interval.
@@ -58,28 +58,48 @@ code.
 
 ## Code structure
 
-| Path                                | Description                                      |
-|:------------------------------------|:-------------------------------------------------|
-| `controllers/`                      | handlers for various controller implementations               |
-| `controllers/odl_helium_sr3_pb/`    | handlers for OpenDaylight Helium SR3 (prebuilt version)       |
-| `controllers/odl_lithium/`          | handlers for OpenDaylight Lithium SR1 (prebuilt version)      |
-| `emulators/`                        | handlers/implementation for various SouthBound emulators      |
-| `emulators/mt_cbench/`              | handlers and implementation for MT-Cbench                     |
-| `emulators/mininet/`                | handlers and implementation for Mininet custom topologies     |
-| `jenkins_jobs/`                     | Jenkins Jobs Builder (JJB) jobs specifications                |
-| `jenkins_jobs/common/`              | shell scripts for Jenkins jobs pre/post actions               |
-| `jenkins_jobs/sample_test_jobs/`    | JJB jobs specifications for functional tests                  |
-| `jenkins_jobs/stress_test_jobs/`    | JJB jobs specifications for stress tests                      |
-| `stress_test/`                      | test implementations and configurations                       |
-| `stress_test/stress_test_confs/`    | JSON configuration files for large-scale stress tests         |
-| `stress_test/sample_test_confs/`    | JSON configuration files for sample (functional) tests        |
-| `stress_test/stress_test_results/`  | JSON results from representative large-scale stress tests     |
-| `util/`                             | generic Python utility functions                              |
-| `util/unitests/`                    | unit tests for generic Python utility functions               |
-| `vagrant/`                          | Vagrantfiles for NSTAT VM image provisioning                  |
-| `vagrant/base/`                     | Vagrantfile for building NSTAT base image                     |
-| `vagrant/packaged/`                 | Vagrantfile for bringing up a single NSTAT VM instance        |
-| `vagrant/packaged_multi/`           | Vagrantfile for bringing up two  NSTAT VM instances           |
+| Path                                                     | Description                                                                          |
+|:---------------------------------------------------------|:-------------------------------------------------------------------------------------|
+| `controllers/`                                           | handlers for various controller implementations                                      |
+| `controllers/odl_helium_sr3_pb/`                         | handlers for OpenDaylight Helium SR3 (prebuilt version)                              |
+| `controllers/odl_lithium_sr1_pb/`                        | handlers for OpenDaylight Lithium SR1 (prebuilt version)                             |
+| `controllers/odl_lithium_sr2_pb/`                        | handlers for OpenDaylight Lithium SR2 (prebuilt version)                             |
+| `controllers/odl_lithium_sr3_pb/`                        | handlers for OpenDaylight Lithium SR3 (prebuilt version)                             |
+| `emulators/`                                             | handlers/implementation for various SouthBound emulators                             |
+| `emulators/mininet/`                                     | handlers and implementation for Mininet custom topologies                            |
+| `emulators/mt_cbench/`                                   | handlers and implementation for MT-Cbench                                            |
+| `emulators/nb_generator/`                                | handlers and implementation for generating flow modifications (add/delete operation) |
+| `jenkins_jobs/`                                          | Jenkins Jobs Builder (JJB) jobs specifications                                       |
+| `jenkins_jobs/common/`                                   | shell scripts for Jenkins jobs pre/post actions                                      |
+| `jenkins_jobs/sample_test_jobs/`                         | JJB jobs specifications for functional tests                                         |
+| `jenkins_jobs/sample_test_jobs/sample_tests_localhost`   | JJB jobs specifications for functional tests (multinode execution: localhost)        |
+| `jenkins_jobs/sample_test_jobs/sample_tests_remote   `   | JJB jobs specifications for functional tests (multinode execution: individual VMs)   |
+| `jenkins_jobs/stress_test_jobs/`                         | JJB jobs specifications for stress tests                                             |
+| `jenkins_jobs/stress_test_jobs/stress_tests_helium_sr3`  | JJB jobs specifications for stress tests with Helium SR3 prebuilt                    |
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1` | JJB jobs specifications for stress tests Lithium SR1 prebuilt                        |
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2` | JJB jobs specifications for stress tests Lithium SR2 prebuilt                        |
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3` | JJB jobs specifications for stress tests Lithium SR3 prebuilt                        |
+| `stress_test/`                                           | test implementations and configurations                                              |
+| `stress_test/sample_test_confs/`                         | JSON configuration files for sample functional end to end tests                      |
+| `stress_test/stress_test_confs/`                         | JSON configuration files for large-scale stress tests                                |
+| `stress_test/stress_test_confs/helium_sr3`               | JSON configuration files for large-scale stress tests with Helium SR3 prebuilt       |
+| `stress_test/stress_test_confs/lithium_sr1`              | JSON configuration files for large-scale stress tests with Lithium SR1 prebuilt      |
+| `stress_test/stress_test_confs/lithium_sr2`              | JSON configuration files for large-scale stress tests with Lithium SR2 prebuilt      |
+| `stress_test/stress_test_confs/lithium_sr3`              | JSON configuration files for large-scale stress tests with Lithium SR3 prebuilt      |
+| `stress_test/stress_test_results/`                       | JSON results from representative large-scale stress tests                            |
+| `stress_test/stress_test_results/helium_sr3`             | JSON results from representative large-scale stress tests with Helium SR3 prebuilt   |
+| `stress_test/stress_test_results/lithium_sr1`            | JSON results from representative large-scale stress tests with Lithium SR1 prebuilt  |
+| `util/`                                                  | generic Python utility functions                                                     |
+| `util/unitests/`                                         | unit tests for generic Python utility functions                                      |
+| `vagrant/`                                               | Vagrantfiles for NSTAT VM image provisioning                                         |
+| `vagrant/base/`                                          | Vagrantfile for building NSTAT base image                                            |
+| `vagrant/node_cbench/`                                   | Vagrantfile for bringing up a single node_cbench instance                               |
+| `vagrant/node_controller/`                               | Vagrantfile for bringing up a single node_controller instance                               |
+| `vagrant/node_mininet/`                                  | Vagrantfile for bringing up a single node_mininet instance                               |
+| `vagrant/nb_generator/`                                  | Vagrantfile for bringing up a single node_nb_generator instance                               |
+| `vagrant/node_nstat/`                                    | Vagrantfile for bringing up a single node_nstat instance                               |
+| `vagrant/packaged/`                                      | Vagrantfile for bringing up a single NSTAT VM instance                               |
+| `vagrant/packaged_multi/`                                | Vagrantfile for bringing up two NSTAT VM instances                                   |
 
 
 
@@ -101,11 +121,12 @@ The correspondence between NSTAT scenarios and implementation is shown below:
 | `stress_test/nb_active_mininet.py`  |   `nb_active_scalability_mininet`   |
 
 
-### OpenDaylight Lithium SR1/Helium SR3 handlers
+### OpenDaylight Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
 
-The folders `controllers/odl_helium_sr3_pb` and `controllers/odl_lithium_sr1_pb`
-contain the following handlers for OpenDaylight Helium SR3 and
-OpenDaylight Lithium SR1 respectively.
+The folders `controllers/odl_helium_sr3_pb`,~`controllers/odl_lithium_sr1_pb`,~
+`controllers/odl_lithium_sr2_pb`,~`controllers/odl_lithium_sr3_pb` contain the
+following handlers for OpenDaylight Helium SR3, OpenDaylight Lithium SR1
+, OpenDaylight Lithium SR2 and OpenDaylight Lithium SR3 respectively.
 
 - `build.sh`: downloads (if not already existing under `/opt`) and extracts in
   the same directory the zip file of the pre-built distribution

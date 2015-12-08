@@ -1,20 +1,36 @@
 # NSTAT features
 
-## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
-- **[NEW] Custom Mininet topologies**: the current release of NSTAT provides
+- **[NEW] Multi-node test execution**: the current release of NSTAT makes
+available for its basic components i.e controller, southbound generator and
+northbound generator, to be started, executed, orchestrated and monitored on
+different nodes. In this context, nodes are VMs that have been already launched,
+have established connectivity with each other and an identical workspace. NSTAT
+runs on a central node (i.e NSTAT node) from which it starts orchestrates and
+monitors the components on all other nodes, reporting finally the test results
+after a specific stress test is over.
+- **[NEW] Northbound generator handlers**: in the current release, northbound
+traffic generation logic has been decoupled from the northbound NSTAT tests.
+Separate northbound handlers have been implemented able to be executed from a
+separate node (northbound generator node). Therefore, northbound generation logic
+can run on a separate node as it happens with every other NSTAT component
+(see southbound traffic generation).
+
+
+- Custom Mininet topologies**: NSTAT provides
 logic for [configurable boot-up and management of well-known Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
 (disconnected, linear, mesh). This handling logic can be used in all stress test
 scenarios involving Mininet.
 
-- **[NEW] Flow scalability stress test**: a new test scenario has been implemented
+- Flow scalability stress test**: a new test scenario has been implemented
 for flow scalability. In this case, a configurable number of NorthBound
 clients (apps) install flows on the switches of a Mininet topology and at a
 configurable rate. Further details can be found at
 [Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches).
 
-- **[NEW] Vagrant setup environment**: a Vagrantfile along with provisioning
-scripts are provided as a means to offer an easy to configure, reproducible and
+- Vagrant setup environment**: a Vagrantfile along with provisioning scripts
+ are provided as a means to offer an easy to configure, reproducible and
 portable build- and runtime environment for NSTAT.
 
 - **Fully automated, end-to-end testing**: NSTAT is responsible for automating
@@ -69,5 +85,7 @@ See the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Fut
 
 
 ## Previous releases features
+
+See the [Release 1.1](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases) page
 
 See the [Release 1.0](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases) page

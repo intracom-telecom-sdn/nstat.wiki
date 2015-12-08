@@ -4,11 +4,6 @@ Some of the features we are thinking of providing in future releases
 are given below. We encourage to send any comments, proposals or new ideas at
 [nstat-support@intracom-telecom.com](mailto:nstat-support@intracom-telecom.com).
 
-- **Multi-node test execution**: currently, all test entities (controller,
-  generator, NSTAT) run on the same machine. With multi-node execution the
-  user will be able to schedule the controller and generator to run on
-  different machines.
-
 - **Integration of [OpenDaylight NorthBound performance tests](https://wiki.opendaylight.org/view/CrossProject:Integration_Group:Performance_Tests#RESTCONF_Performance_.26_Scale_Tools_2)**: these tests are developed within the OpenDaylight community and
   are used to benchmark the DataStore performance of controller.
   We will explore how we could integrate them in NSTAT to take additionally
