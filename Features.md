@@ -2,15 +2,20 @@
 
 ## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
-- **[NEW] Remote integration**: the current release of NSTAT makes available for
-its basic components i.e controller, southbound generator and northbound
-generator, to be started, executed, orchestrated and monitored on different
-nodes. In this context, nodes are VMs that have been already launched, have
-established connectivity with each other and an identical workspace. NSTAT runs
-on a central node (i.e NSTAT node) from which it starts orchestrates and
+- **[NEW] Multi-node test execution**: the current release of NSTAT makes
+available for its basic components i.e controller, southbound generator and
+northbound generator, to be started, executed, orchestrated and monitored on
+different nodes. In this context, nodes are VMs that have been already launched,
+have established connectivity with each other and an identical workspace. NSTAT
+runs on a central node (i.e NSTAT node) from which it starts orchestrates and
 monitors the components on all other nodes, reporting finally the test results
 after a specific stress test is over.
-- **[NEW]** Northbound generator
+- **[NEW] Northbound generator handlers**: in the current release, northbound
+traffic generation logic has been decoupled from the northbound NSTAT tests.
+Separate northbound handlers have been implemented able to be executed from a
+separate node (northbound generator node). Therefore, northbound generation logic
+can run on a separate node as it happens with every other NSTAT component
+(see southbound traffic generation).
 
 
 - Custom Mininet topologies**: NSTAT provides
