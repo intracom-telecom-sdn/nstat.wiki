@@ -185,13 +185,16 @@ Once the test is over, open the HTML report generated into the output directory:
 ```bash
 firefox results/report.html
 ```
-## Remote deployment
+## Multi-node test execution
 
-For running NSTAT components on multiple nodes, steps 4 to 5 should be repeated.
-In the example below three different nodes are assumed. All three nodes are
-running under individual hosts (physical machines).
+Purpose of the  multinode test execution is to have NSTAT components running on
+different individual nodes. In the example below, three different nodes will be
+utilized where three individual NSTAT components will run. NSTAT components are
+1) controller 2) cbench 3) nstat tool itself. All three nodes are running under
+individual hosts (physical machines).
 
-NSTAT nodes
+
+NSTAT nodes to be prepared are
 
 *  node_nstat (virtual machine running on physical host H1)
 *  node_controller (virtual machine running on physical host H2)
@@ -201,33 +204,54 @@ NSTAT nodes
 
 Physical hosts (host H1, host H2, host H3) are assumed to be connected under the
  same subnet. For creating node_nstat under subnet: 192.168.64., with
- ip:192.168.64.xxx within H1, edit Vagrantfile clone NSTAT under H1, end edit
-Vagrantfile located under
+ ip:192.168.64.xxx within H1,
+
 
 ```bash
-cd $NSTAT_SRC/vagrant/node_nstat/Vagrantfile
+export NSTAT_SRC=$HOME/nstat
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+cd $NSTAT_SRC/vagrant/node_nstat/
 ```
+edit Vagrantfile located under ```$NSTAT_SRC/vagrant/node_nstat/```
+
 by replacing provisioning action
 
 ```bash
 config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.64.xxx netmask 255.255.255.0 up'
 ```
-with i.e 192.168.64.18. Vagrantfile will also bridge eth1 adapter of nstat_node
-with  *eth_xx* adapter the physical host H1. Note that *eth_xx* adapter connects
+with ip: i.e 192.168.64.18.
+
+Note that Vagrantfile will also bridge eth1 adapter of nstat_node
+with  *eth_xx* adapter of physical host H1. *eth_xx* adapter connects
 H1 with H2, H3 etc. Therefore, variable ```nstat_vm_bridge_interface_name```,
-has to be set accordingly, ie ```nstat_vm_bridge_interface_name='eth0'```.
+has also to be set accordingly, i.e
+
+```rb
+nstat_vm_bridge_interface_name='eth0'
+```
+
+*    node_controller can be deployed either on H1 or on a different host i.e H2
+*    node_cbench can be deployed either on H1 or on a different host i.e H3
+*    node_mininet can be deployed either on H1 or on a different host i.e H4
+
+by properly editing the respective Vagrantfiles under
+
+*   ```$NSTAT_SRC/vagrant/node_controller/```
+*   ```$NSTAT_SRC/vagrant/node_cbench/```
+*   ```$NSTAT_SRC/vagrant/node_mininet/```
+
 
 ### Node resources
 
-To create a new VM instance from `nstat_vm_base` image, edit
-`$NSTAT_SRC/vagrant/node_xxxxx/Vagrantfile` as follows:
+When creating a new VM instance from `nstat_vm_base` image, compute resources can
+be edited within the Vagrantfile through variables
 
 ```rb
 nstat_vm_ram = 'xxxxx'
 nstat_vm_cpus = 'xx'
 ```
-Since for example controller requires demanding resources, recommended default
-values are
+Since for example node_controller requires demanding resources, recommended
+default values are
 
 ```rb
 nstat_vm_ram = '16384'
