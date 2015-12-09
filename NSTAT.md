@@ -21,19 +21,20 @@ HTML file.
 NSTAT currently supports the following stress test scenarios:
 
 - **sb_idle_scalability_mininet**: *switch scalability* test, with switches in
-  *idle mode* (not actively initiating traffic). Uses Mininet to emulate switches in
-  various topologies. The goal is to explore the maximum number of switches the
-  controller can sustain, and how a certain-sized topology should be connected
-  to the controller so that the latter can successfully discover it at the
-  minimum time.
+  *idle mode* (not actively initiating traffic). Uses Mininet to emulate
+  switches in various topologies. The goal is to explore the maximum number of
+  switches the controller can sustain, and how a certain-sized topology should
+  be connected to the controller so that the latter can successfully discover
+  it at the minimum time.
 - **sb_idle_scalability_cbench**: switch scalability test, with switches in idle
   mode. Uses Cbench to emulate switches.
-- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in idle
-  mode. Uses MT-Cbench to emulate switches.
+- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in
+idle mode. Uses MT-Cbench to emulate switches.
 - **sb_active_scalability_mtcbench**: switch scalability test, with switches in
-  *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to emulate
-  switches. The goal is to explore the maximum number of switches the controller
-  can sustain, and how the controller throughput scales with the topology size.
+  *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to
+  emulate switches. The goal is to explore the maximum number of switches the
+  controller can sustain, and how the controller throughput scales with the
+  topology size.
 - **sb_active_stability_mtcbench**: controller stability test, with switches in
   active mode. Uses MT-Cbench to emulate switches. The goal is to explore how
   controller throughput behaves in a large time window, with a fixed topology
@@ -108,7 +109,8 @@ The command-line options for NSTAT are:
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing southbound generator handlers (MT-Cbench, Mininet etc.)
+i.e. the directory containing southbound generator handlers (MT-Cbench, Mininet
+etc.)
 - `--nb-generator-base-dir` specifies the northbound generator base directory,
 i.e. the directory containing northbound generator handlers.
 - `--json-config` specifies the name of the JSON file containing the test
@@ -131,7 +133,9 @@ configuration parameters.
 ## Configuration keys
 
 A test is described end-to-end, from controller/generator management to report
-generation, with an input JSON file that contains the test **configuration keys**.
+generation, with an input JSON file that contains the test
+**configuration keys**.
+
 The configuration keys are test parameters that describe almost every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
 parameters, etc.
@@ -159,8 +163,8 @@ These values typically include:
 - secondary runtime statistics,
 - other test configuration parameters
 
-Again, the result keys for each test scenario are described at the
-corresponding wiki pages.
+Again, the result keys for each test scenario are described at the corresponding
+wiki pages.
 
 To produce customized plots on the results, refer to the
 [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/plotting) page

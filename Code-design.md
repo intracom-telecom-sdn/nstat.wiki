@@ -93,11 +93,11 @@ code.
 | `util/unitests/`                                         | unit tests for generic Python utility functions                                      |
 | `vagrant/`                                               | Vagrantfiles for NSTAT VM image provisioning                                         |
 | `vagrant/base/`                                          | Vagrantfile for building NSTAT base image                                            |
-| `vagrant/node_cbench/`                                   | Vagrantfile for bringing up a single node_cbench instance                               |
-| `vagrant/node_controller/`                               | Vagrantfile for bringing up a single node_controller instance                               |
-| `vagrant/node_mininet/`                                  | Vagrantfile for bringing up a single node_mininet instance                               |
-| `vagrant/nb_generator/`                                  | Vagrantfile for bringing up a single node_nb_generator instance                               |
-| `vagrant/node_nstat/`                                    | Vagrantfile for bringing up a single node_nstat instance                               |
+| `vagrant/node_cbench/`                                   | Vagrantfile for bringing up a single node_cbench instance                            |
+| `vagrant/node_controller/`                               | Vagrantfile for bringing up a single node_controller instance                        |
+| `vagrant/node_mininet/`                                  | Vagrantfile for bringing up a single node_mininet instance                           |
+| `vagrant/nb_generator/`                                  | Vagrantfile for bringing up a single node_nb_generator instance                      |
+| `vagrant/node_nstat/`                                    | Vagrantfile for bringing up a single node_nstat instance                             |
 | `vagrant/packaged/`                                      | Vagrantfile for bringing up a single NSTAT VM instance                               |
 | `vagrant/packaged_multi/`                                | Vagrantfile for bringing up two NSTAT VM instances                                   |
 
