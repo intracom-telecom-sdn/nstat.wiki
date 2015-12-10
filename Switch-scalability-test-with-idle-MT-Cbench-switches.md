@@ -146,16 +146,17 @@ subsequently to generate custom plots, are the following:
 | `date`                                 | string            | date this sample was taken                     |
 | `generator_internal_repeats`           | number            | number of internal iterations during traffic transmission where performance and other statistics were sampled |
 | `bootup_time_secs`                     | number            | __time (s) where the expected number of switches for this test were all discovered__ |
-| `discovered_switches`                  | number            | __number of switches discovered for this test sample__ |
-| `generator_simulated_hosts`            | number            | number of hosts (MACs) simulated by the generator |
-| `generator_switches`                   | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |
-| `generator_threads`                    | number            | number of total generator threads |
-| `generator_switches_per_thread`        | number            | number of OF switches simulated per generator thread |
-| `generator_thread_creation_delay_ms`   | number            | delay (in (ms)) between creation of consecutive threads |
-| `generator_delay_before_traffic_ms`    | number            | delay (in (ms)) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating trafic) |
-| `generator_ms_per_test`                | number            | duration (in (ms)) of generator internal iteration |
-| `generator_warmup`                     | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
-| `generator_mode`                       | string            | generator mode (Latency or Throughput) |
+| `cbench_switches`                      | number            | __number of switches discovered for this test sample__ |
+| `cbench_simulated_hosts`               | number            | number of hosts (MACs) simulated by the generator |
+| `cbench_switches`                      | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |
+| `cbench_threads`                       | number            | number of total generator threads |
+| `cbench_switches_per_thread`           | number            | number of OF switches simulated per generator thread |
+| `cbench_thread_creation_delay_ms`      | number            | delay (in (ms)) between creation of consecutive threads |
+| `cbench_delay_before_traffic_ms`       | number            | delay (in (ms)) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating trafic) |
+| `cbench_ms_per_test`                   | number            | duration (in (ms)) of generator internal iteration |
+| `cbench_warmup`                        | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
+| `cbench_mode`                          | string            | generator mode (Latency or Throughput) |
+| `cbench_cpu_shares`                    | number            | the percentage of CPU resources of the physical machine, allocated to the MT-Cbench process |
 | `controller_ip`                        | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
@@ -164,6 +165,7 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
+| `controller_cpu_shares`                | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |

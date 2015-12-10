@@ -135,6 +135,7 @@ subsequently to generate custom plots, are the following:
 | `cbench_ms_per_test`                   | number            | duration (in ms) of MT-Cbench internal iteration |
 | `cbench_warmup`                        | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_mode`                          | string            | generator mode (Latency or Throughput) |
+| `cbench_cpu_shares`                    | number            | the percentage of CPU resources of the physical machine, allocated to the MT-Cbench process |
 | `controller_node_ip`                   | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
@@ -143,6 +144,7 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
+| `controller_cpu_shares`                | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |
