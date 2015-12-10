@@ -1,6 +1,6 @@
 # Mininet custom topologies
 
-## Description
+## Motivation
 
 Mininet custom topologies functionality follows the same handling logic as with
 MT-Cbench. Mininet topology handlers are located under
@@ -26,9 +26,7 @@ provides NSTAT
     *  to use different types of software switches (other than OpenVSwitch:
     OpenFlow enabled software switch) as Mininet API allows.
 
-# Mininet REST server
-
-## Description and usage
+## Features
 
 The interface for creating Mininet custom network topologies is a REST server
 which can be started independently through
@@ -54,6 +52,8 @@ or requests for statistics.
 
 Below a short example of creating a Linear topology of 10 switches is
 presented
+
+## Usage
 
 1.  start OpenDaylight controller using one of the available handlers i.e
 ```bash
