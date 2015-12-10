@@ -100,6 +100,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
+| `nb_generator_cpu_shares`               | number                   | the persentage of CPU resurces of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -186,7 +187,7 @@ subsequently to generate custom plots, are the following:
 | `one_minute_load`                 | number            | one-minute average system load                 |
 | `five_minute_load`                | number            | five-minute average system load                |
 | `fifteen_minute_load`             | number            | fifteen-minute average system load             |
-| `controller_cpu_shares`                | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
+| `controller_cpu_shares`           | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`      | number            | CPU system time for controller  |
 | `controller_cpu_user_time`        | number            | CPU user time for controller  |
 | `controller_num_threads`          | number            | number of controller threads measured when this sample was taken  |
