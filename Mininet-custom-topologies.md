@@ -2,45 +2,89 @@
 
 ## Description
 
-This is a topology generator that has as a target to utilize Mininet Low-level API
-([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and provide a framework for customized boot of topologies. Mininet API provides
-a front end for creating virtual network topologies, with the use of OpenFlow
-enabled software switches and Linux OS networking features. In this way we can
-have networks with better approach to reality, as they support newer versions
-of OpenFlow protocol and have implementations of more of its features. This gives a
-significant advantage compared to Cbench or MT-Cbench, as these generators do not
-support newer versions of OpenFlow protocol, they implement a very limited subset of its
-features and they do not give the option of creating a variety of different topology types.
-Based on Mininet API we have created out custom topology generation tool, which provides a
-REST interface to allow interaction with external users or applications. In the next section we are going to see in more detail this  This
-Mininet topology generator gives the option to initialize different topology types. As a
-networking element of these topologies we use OpenVSwitch (OpenFlow enabled software switch),
-yet other types of software switches might also be used, as Mininet API supports a variety
-of software switches.
+Mininet custom topologies functionality follows the same handling logic as with
+MT-Cbench. Mininet topology handlers are located under
+```$NSTAT_SRC/emulators/mininet``` and their use is explained at
+[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
+
+Mininet custom topologies functionality provides a topology generator for booting
+customized network topologies with Openflow network switches. This functionality
+exploits the [Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
+which utilizes OpenFlow enabled software switches and Linux OS networking
+features. Customized topologies can either be "Disconnected" (switches directly
+connected with the controller and disconnected with each other), with "Linear"
+connected switches or with "Mesh" connected switches.
+
+Given the aforementioned features, custom topologies functionality in Mininet
+provides NSTAT
+
+    *  to create networks with better approach to reality, since Openflow
+    network switches support latest implementations of Openflow (significant
+    advantage compared with MT-Cbench since it supports switches up to
+    Openflow 1.0)
+    *  to create custom user defined topologies
+    *  to use different types of software switches (other than OpenVSwitch:
+    OpenFlow enabled software switch) as Mininet API allows.
 
 # Mininet REST server
 
-## Description
+## Description and usage
 
-In order to support the functionality of all Mininet tests, we have implemented
-a REST server that is designed to run on a separate node. It uses the
-**Mininet custom topologies** framework's methods, to perform operations such
-as starting a topology, with `OpenVSwitch` as network element and connect it on
-an active controller. These methods are exposed and can be called through REST
-requests. Note that only some of the public framework's methods can be used
-through REST calls. In our test implementation these requests can be done with
-the use of `handlers` that we analyze in next section. The implementation of
-the REST server can be found in folder `emulators/mininet`, file
-`mininet_custom_boot.py`.
+The interface for creating Mininet custom network topologies is a REST server
+which can be started independently through
+```$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py```.
 
-With the current implementation we can support only `idle` tests. By this we
-mean that topology switches respond on every request they receive by the
-controller (such as LLDP requests or requests for statistics), but they do not
-send any traffic to the controller, such as packet in events for flow modifications.
+an example of starting the Mininet rest server is shown below
+```bash
+sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+```
+Once the Mininet rest server is up, a custom topology must first be initiated
+and then started through the init_topology_handler.py and start_topology_handler.py
+respectively. Two more handlers have been implemented for handling a custom
+Mininet topology, the stop_topology_handler.py and the get_switches_handler.py
+their functionality of which is explained in
+[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section
 
+The current implementation of creating Mininet custom network topologies
+supports at the moment the execution of *idle tests* (in contrast with
+MT-Cbench) since topology switches do not send any traffic to the controller
+such as packet in events for flow modifications. In this case, topology switches
+respond on every request they receive by the controller, such as LLDP requests
+or requests for statistics.
 
-## Handlers
+Below a short example of creating a Linear topology of 10 switches is
+presented
+
+1.  start OpenDaylight controller using one of the available handlers i.e
+```bash
+$NSTAT_SRC/controllers/odl_lithium_sr3_pb/start_no_dlux.sh
+```
+2.  start Mininet server
+```bash
+sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+```
+
+3.  initialize Mininet topology
+```bash
+python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
+```
+
+4.  start Mininet topology
+```bash
+python start_topology_handler.py '192.168.64.17' '3333'
+```
+
+5.  get switches for Mininet topology
+```bash
+python get_switches_handler.py '192.168.64.17' '3333'
+```
+
+6.  stop Mininet topology
+```bash
+python stop_topology_handler.py '192.168.64.17' '3333'
+```
+
+## Mininet handlers
 
 For every operation on Mininet REST server we use specific handlers that make
 calls to the exposed methods. These handlers can be found under the path
