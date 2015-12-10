@@ -95,6 +95,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_name`                   | string                   | descriptive name for controller |
 | `controller_port`                   | number                   | controller port number where OF switches should connect |
 | `controller_statistics_period_ms`   | array of numbers         | __controller different statistics period values (in (ms))__ |
+| `controller_cpu_shares`             | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `cbench_build_handler`              | string                   | executable for building MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_run_handler`                | string                   | executable for running MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_clean_handler`              | string                   | executable for cleaning up MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
@@ -110,6 +111,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `cbench_warmup`                     | number                   | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_ms_per_test`                | number                   | duration (in ms) of generator internal iteration |
 | `cbench_internal_repeats`           | number                   | number of internal iterations during traffic transmission where performance and other statistics are sampled |
+| `cbench_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `java_opts`                         | array of strings         | Java options to initialize `JAVA_OPTS` env variable |
 | `test_repeats`                      | number                   | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
@@ -160,6 +162,7 @@ subsequently to generate custom plots, are the following:
 | `cbench_ms_per_test`                   | number            | duration (in ms) of MT-Cbench internal iteration |
 | `cbench_warmup`                        | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_mode`                          | string            | generator mode (Latency or Throughput) |
+| `cbench_cpu_shares`                    | number            | the percentage of CPU resources of the physical machine, allocated to the MT-Cbench process |
 | `controller_node_ip`                   | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
@@ -168,6 +171,7 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
+| `controller_cpu_shares`                | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |

@@ -40,41 +40,59 @@ files under the `stress_test/stress_test_confs/` directory.
 
 The configuration keys that must be specified in the JSON configuration file are:
 
-| Config key                             | type              | description                                      |
-|:---------------------------------------|:------------------|:--------------------------------------------------|
-| `controller_build_handler`             | string            | executable for building controller (relative to `ctrl-base-dir`) |
-| `controller_start_handler`             | string            | executable for starting controller (relative to `ctrl-base-dir`) |
-| `controller_stop_handler`              | string            | executable for stopping controller (relative to `ctrl-base-dir`) |
-| `controller_status_handler`            | string            | executable for querying controller status (relative to `ctrl-base-dir`) |
-| `controller_clean_handler`             | string            | executable for cleaning up controller directory (relative to `ctrl-base-dir`) |
-| `controller_statistics_handler`        | string            | executable for changing the period that the controller collects topology statistics (relative to `ctrl-base-dir`) |
-| `controller_logs_dir`                  | string            | controllers logs directory (relative to `ctrl-base-dir`) |
-| `controller_rebuild`                   | boolean           | whether to build controller during test initialization |
-| `controller_cleanup`                   | boolean           | whether to cleanup controller after test completion |
-| `controller_name`                      | string            | descriptive name for controller |
-| `controller_ip`                        | string            | controller IP address where OF switches should connect |
-| `controller_port`                      | number            | controller port number where OF switches should connect |
-| `controller_restconf_port`             | number            | controller RESTCONF port number |
-| `controller_restconf_user`             | string            | controller RESTCONF user name |
-| `controller_restconf_password`         | string            | controller RESTCONF password |
-| `minininet_boot_handler`               | string            | Executable that boots up a Mininet server at a remote Mininet VM |
-| `mininet_stop_switches_handler`        | string            | executable that stops a Mininet topology |
-| `minininet_get_switches_handler`       | string            | executable that retrieves the number of booted switches from the Mininet server |
-| `mininet_start_topo_handler`           | string            | executable that stops a Mininet topology |
-| `mininet_init_topo_handler`            | string            | executable that initializes a Mininet topology |
-| `minininet_server_rest_port`           | number            | the port that Mininet server will listen to |
-| `mininet_ip`                           | string            | Mininet IP address. There should be a Mininet VM up and running at this IP |
-| `mininet_ssh_port`                     | string            | ssh port of the Mininet vm|
-| `mininet_username`                     | string            | Mininet VM username for ssh login. |
-| `mininet_password`                     | string            | Mininet VM password for ssh login. |
-| `mininet_size`                         | array of numbers  | __number of Mininet switches__ |
-| `mininet_topology_type`                | array of strings  | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
-| `mininet_hosts_per_switch`             | array of numbers  | __number of Mininet hosts per switch__ |
-| `mininet_group_size`                   | array of numbers  | __size of a group of switches__  |
-| `mininet_group_delay_ms`               | array of numbers  | __delay between different switches groups (in (ms))__ |
-| `controller_statistics_period_ms`      | array of numbers  | __controller different statistics period values (in (ms))__ |
-| `java_opts`                            | array of strings  | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
-| `plots`                                | array of plot objects  | configurations for plots to be produced after the test |
+| config key                              | type                     | description                                       |
+|:----------------------------------------|:-------------------------|:--------------------------------------------------|
+| `nstat_node_spec`                       | string                   | Vagrant provisioning script for NSTAT VM |
+| `nstat_host_ip`                         | string                   | IP Address of the Host machine where the NSTAT VM will be created |
+| `nstat_node_ip`                         | string                   | IP Address of the NSTAT VM |
+| `nstat_node_ssh_port`                   | string                   | the ssh port of the NSTAT VM |
+| `nstat_node_username`                   | string                   | username for ssh login in the NSTAT VM |
+| `nstat_node_password`                   | string                   | password for ssh login in the NSTAT VM |
+| `controller_node_spec`                  | string                   | Vagrant provisioning script for Controller VM |
+| `controller_host_ip`                    | string                   | IP Address of the Host machine where the Controller VM will be created |
+| `controller_node_ip`                    | string                   | IP Address of the Controller VM |
+| `controller_node_ssh_port`              | string                   | The ssh port of the Controller VM |
+| `controller_node_username`              | string                   | Username for ssh login in the Controller VM |
+| `controller_node_password`              | string                   | Password for ssh login in the Controller VM |
+| `mininet_node_spec`                     | string                   | Vagrant provisioning script for Mininet VM |
+| `mininet_host_ip`                       | string                   | IP Address of the Host machine where the Mininet VM will be created |
+| `mininet_node_ip`                       | string                   | IP Address of the Mininet VM |
+| `mininet_node_ssh_port`                 | string                   | The ssh port of the Mininet VM |
+| `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
+| `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
+| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
+| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
+| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
+| `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_status_handler`             | string                   | executable for querying controller status (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_clean_handler`              | string                   | executable for cleaning up controller directory (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_statistics_handler`         | string                   | executable for changing the period that the controller collects topology statistics (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_logs_dir`                   | string                   | controllers logs directory (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_rebuild`                    | boolean                  | whether to build controller during test initialization |
+| `controller_cleanup`                    | boolean                  | whether to cleanup controller after test completion |
+| `controller_name`                       | string                   | descriptive name for controller |
+| `controller_restart`                    | boolean                  | whether to restart controller in every iteration of the test |
+| `controller_port`                       | number                   | controller port number where OF switches should connect |
+| `controller_restconf_port`              | number                   | controller RESTCONF port number |
+| `controller_restconf_user`              | string                   | controller RESTCONF user name |
+| `controller_restconf_password`          | string                   | controller RESTCONF password |
+| `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
+| `controller_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
+| `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
+| `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
+| `mininet_start_topo_handler`            | string                   | executable that stops a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `mininet_init_topo_handler`             | string                   | executable that initializes a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `minininet_server_rest_port`            | number                   | the port that Mininet server will listen to |
+| `mininet_size`                          | array of numbers         | __number of Mininet switches__ |
+| `mininet_topology_type`                 | array of strings         | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `mininet_hosts_per_switch`              | array of numbers         | __number of Mininet hosts per switch__ |
+| `mininet_group_size`                    | array of numbers         | __size of a group of switches__  |
+| `mininet_group_delay_ms`                | array of numbers         | __delay between different switches groups (in milliseconds)__ |
+| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
@@ -121,6 +139,7 @@ subsequently to generate custom plots, are the following:
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
 | `used_memory_bytes`                    | number            | system used memory in bytes                    |
 | `total_memory_bytes`                   | number            | system total memory in bytes                   |
+| `controller_cpu_shares`                | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`           | number            | CPU system time for controller  |
 | `controller_cpu_user_time`             | number            | CPU user time for controller  |
 | `controller_num_threads`               | number            | number of controller threads measured when this sample was taken  |

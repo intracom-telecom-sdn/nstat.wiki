@@ -100,6 +100,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
+| `nb_generator_cpu_shares`               | number                   | the persentage of CPU resurces of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -116,6 +117,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
+| `controller_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
 | `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
@@ -168,6 +170,7 @@ subsequently to generate custom plots, are the following:
 | `add_flows_time`                  | number            | __time in seconds needed to add total_flows__ |
 | `delete_flows_transmission_time`  | number            | total transmission time in seconds of rest call for flow deletions |
 | `delete_flows_time`               | number            | __time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false__ |
+| `nb_generator_cpu_shares`         | number            | the percentage of CPU resources of the physical machine, allocated to the Northbound generator process |
 | `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
@@ -184,6 +187,7 @@ subsequently to generate custom plots, are the following:
 | `one_minute_load`                 | number            | one-minute average system load                 |
 | `five_minute_load`                | number            | five-minute average system load                |
 | `fifteen_minute_load`             | number            | fifteen-minute average system load             |
+| `controller_cpu_shares`           | number            | the percentage of CPU resources of the physical machine, allocated to the controller process |
 | `controller_cpu_system_time`      | number            | CPU system time for controller  |
 | `controller_cpu_user_time`        | number            | CPU user time for controller  |
 | `controller_num_threads`          | number            | number of controller threads measured when this sample was taken  |
