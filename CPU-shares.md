@@ -2,8 +2,8 @@
 
 ## Rationale
 
-In Cbench-based tests, where the controller must co-exist with the Cbench/MT-Cbench
-generator on the same machine, NSTAT provides the ability to bind the controller
+In MT-Cbench and Northbound generator based tests, where the controller must co-exist with the MT-Cbench
+or Northbound generator on the same machine, NSTAT provides the ability to bind the controller
 and generator processes and their threads in user-specified, non-overlapping
 CPU subsets. The target is to emulate isolated environments, avoiding
 interference between the controller and generator. This feature will become
@@ -16,11 +16,22 @@ Configuration of CPU shares for controller and generator respectively is made
 through the
 
 - `controller_cpu_shares`
-- `generator_cpu_shares`
+- `cbench_cpu_shares`
+- `nb_generator_cpu_shares`
 
-configuration keys within the input JSON file.
+configuration keys within the input JSON file. These keys are optional and must be configured
+when we run both controller and generators on localhost. This is the case when we have
+the following values to the keys
 
-These keys accept a number which represents the percentage of total system CPUs
+- `"cbench_host_ip":"127.0.0.1"`
+- `"cbench_node_ip":"127.0.0.1"`
+- `"controller_host_ip":"127.0.0.1"`
+- `"controller_node_ip":"127.0.0.1"`
+- `"nb_generator_host_ip":"127.0.0.1"`
+- `"nb_generator_node_ip":"127.0.0.1"`
+
+
+The CPU shares keys accept a number which represents the percentage of total system CPUs
 that should be allocated for controller and generator respectively. The
 allocated CPUs are non-overlapping so that controller/generator co-allocation is
 avoided.
@@ -28,7 +39,7 @@ avoided.
 For example, in a 32-core system the following configuration:
 
 - `"controller_cpu_shares":75`
-- `"generator_cpu_shares":25`
+- `"cbench_cpu_shares":25`
 
 allocates 24 CPUs to the controller and 8 CPUs to the generator. The percentages
 should sum up to 100, otherwise an exception is thrown by NSTAT.
