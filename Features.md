@@ -17,7 +17,6 @@ separate node (northbound generator node). Therefore, northbound generation logi
 can run on a separate node as it happens with every other NSTAT component
 (see southbound traffic generation).
 
-
 - Custom Mininet topologies**: NSTAT provides
 logic for [configurable boot-up and management of well-known Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
 (disconnected, linear, mesh). This handling logic can be used in all stress test

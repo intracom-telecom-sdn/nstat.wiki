@@ -2,7 +2,8 @@
 
 ## Motivation
 
-MT-Cbench is an extended version of [Cbench emulator](https://github.com/andi-bigswitch/oflops/tree/master/cbench)
+[MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) is an extended
+version of [Cbench emulator](https://github.com/andi-bigswitch/oflops/tree/master/cbench)
 which uses threading (Posix threads) to generate OpenFlow from multiple streams
 in parallel.
 
@@ -71,7 +72,7 @@ The command line options supported by MT-Cbench are:
 
 In addition to thread related messages, the output of MT-Cbench is the same as
 the original Cbench. As described in the [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#generator-handlers-conventions)
-page, this is an essential requirement for the tests of NSTAT to be compatible 
+page, this is an essential requirement for the tests of NSTAT to be compatible
 with MT-Cbench.
 
 
