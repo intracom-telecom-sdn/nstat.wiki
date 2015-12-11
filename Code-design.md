@@ -8,12 +8,12 @@ the overall test complexity within a single entity, but distributing it across:
 - the controllers/generators **handling logic**
 
 The current NSTAT version has strived to keep most test cases as generic and
-independent from specific implementations as possible, yet there are some cases
-that have been developed with specific controller implementations in mind,
-and are therefore tightly coupled to them. Specifically, many test cases make
-use of functionality and APIs provided by the OpenDaylight controller, such as
-acquiring information from its operational DataStore or changing the statistics
-requesting interval.
+ independent from specific implementations as possible, yet there are some cases
+ that have been developed with specific controller implementations in mind
+ and are therefore tightly coupled to them. Specifically, many test cases make
+ use of functionality and APIs provided by the OpenDaylight controller, such as
+ acquiring information from its operational DataStore or changing the statistics
+ requesting interval.
 
 ## Controller handling logic
 
@@ -133,11 +133,15 @@ following handlers for OpenDaylight Helium SR3, OpenDaylight Lithium SR1
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using Mininet
-- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
+  perform tests using Mininet. In the features installed with this handler the
+   Dlux OpenDaylight feature is installed. This is done for debugging purposes.
+- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature to
+  perform tests using Mininet.
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
   in "DataStore mode", for testing with MT-Cbench generator
 - `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
   feature in "RPC mode" for testing with MT-Cbench generator
-- `status.sh`: queries controller's status
+- `status.sh`: queries controller's status. Returns:
+  1. `1` if the controller is up and running successfully
+  2. `0` otherwise
 - `stop.sh`: stops the controller
