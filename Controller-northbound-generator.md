@@ -9,6 +9,29 @@ MT-Cbench, the idea again is to have separate handlers so that northbound
 
 ## Features
 
+- **Multithreaded execution**: For the implementation of this generator we
+  have followed the model of **Master and Workers** threads. We have a
+  Flow-master thread that does the scheduling of flow operations to the
+  Flow-worker threads and synchronizes them, so traffic of RESTCALLS will
+  be sent simultaneously to the Northbound interface of the controller.
+  After the traffic generation procedure is finished by the Flow-worker
+  threads, they join inside the Flow-master thread and they return their
+  results in it (failed RESTCONF calls). Then the Flow-master thread polls
+  the controllers operational datastore to discover all the successfully
+  installed flows and measures the time it takes the controller to make the
+  installation procedures. This time is measured from the begining of RESTCALL
+  traffic transmission from the worker threads until the point that we
+  discover all the expected flows in the operational datastore of the
+  controller.
+
+- **Delay before each RESTCONF call**: in this way we control how fast the
+  requests are sent to the Northbound interface of the controller.
+
+- **Handler to start the generator and collect the returned results**: following
+  the principal of decoupled architecture of NSTAT, for the integration of
+  the Northbound generator in NSTAT, we have developed and use a handler
+  (<NSTAT_src>/emulators/nb_generator/run_handler.py).
+
 ## Usage
 
 For generating independently traffic to the controller's northbound interface
