@@ -145,3 +145,6 @@ following handlers for OpenDaylight Helium SR3, OpenDaylight Lithium SR1
   1. `1` if the controller is up and running successfully
   2. `0` otherwise
 - `stop.sh`: stops the controller
+
+### Multinode test execution
+
