@@ -15,42 +15,27 @@ These series of tests is called
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
 
-In the context of OpenDaylight, northbound traffic is
+In the context of OpenDaylight, Northbound traffic is
 translated in RESTCONF calls, that (in this test-case) triggers flow
-modifications on connected OpenFlow enabled software switches on controller's southbound
+modifications on connected OpenFlow enabled software switches on controller's Southbound
 interface. The performed type of flow modifications are flow additions and flow
 deletions. Flow additions are always performed, yet deletions of flows are
 performed only if this is defined in the `*.json` test configuration file
 (`flow_delete_flag` is set: true). Fundamental metric measured in this series of
 tests, is the time it takes the controller to perform the aforementioned
-operations.
+operations. In order to achieve an efficient execution of flow operations, the maximum
+capacity of controller's Northbound interface must be utilized. To make this
+possible, simultaneous RESTCONF calls are performed. For the creation of
+Northbound RESTCONF calls traffic, we have developed a
+[Northbound multithreaded traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator).
 
 For the creation of the network, on which the flow additions and flow deletions
 operators will performed, we make use of a custom Mininet based topology
 generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
-In order to achieve an efficient execution of flow operations, the maximum
-capacity of controller's northbound interface must be utilized. To make this
-possible, simultaneous RESTCONF calls are performed.
-
-The implementation selected to cover the above requirement, is the
-Master-Worker paradigm. In this case, a thread named `flow_master_thread`
-and a pool of threads named `flow_worker_threads` are available. The pool of
-`flow_worker_threads` work in parallel, making flow operations on the
-northbound interface of the controller. This pool of `flow_worker_threads` is
-created, controlled and terminated by the `flow_master_thread`. The
-`flow_master_thread` accepts arguments, coming from the `*.json` test
-configuration file, which defines:
-  * ```#flow_workers```: the size of `flow_worker_thread` pool
-  * ```#total_flows```: the total addition flow operations that will be send
-  to the controller's northbound interface.
-  * ```#flow_operations_delay_ms```: the delay between those operations.
-  * ```flow_delete_flag```: if there are going to be equivalent delete flow
-  operations (equal to the addition flow operations performed at the previous
-  step).
-
-Further details on the aforementioned  **configuration keys** are presented
-below, in the [Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#configuration-keys) section.
+Further details about how we configure the aforementioned operations, can be
+ found in **configuration keys** presentation below, in the
+ [Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#configuration-keys) section.
 
 # Usage
 
@@ -58,10 +43,8 @@ A NorthBound active scalability test with Mininet switches can be started by
 specifying the following options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
-- `--nb-generator-base-dir=<Northbound traffic generator dir>`
-- `--sb-generator-base-dir=<Mininet dir>`
-
-In this test we make use of a Northbound multithreaded traffic generator.
+- `--nb-generator-base-dir=<Northbound traffic generator base dir>`
+- `--sb-generator-base-dir=<Mininet base dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
 `_nb_active_scalability_mininet` can be handled as template configuration files
@@ -129,10 +112,10 @@ The configuration keys that must be specified in the JSON configuration file are
 | `mininet_hosts_per_switch`              | array of numbers         | __number of Mininet hosts per switch__ |
 | `mininet_group_size`                    | array of numbers         | __size of a group of switches__  |
 | `mininet_group_delay_ms`                | array of numbers         | __delay between different switches groups (in milliseconds)__ |
-| `flow_workers`                          | array of numbers         | __number of worker threads that will issue flow operations__ |
+| `flow_workers`                          | array of numbers         | __number of worker threads that will issue simultaneous flow operations__ |
 | `total_flows`                           | array of numbers         | __total flows that will be added to the network__ |
 | `flow_operations_delay_ms`              | array of numbers         | __delay between flow operations issued by workers__|
-| `flow_delete_flags`                     | boolean                  | __if true workers will also perform flow deletions and measure the deletion time__ |
+| `flow_delete_flags`                     | boolean                  | __if true workers will also perform the corresponded flow deletions and measure the deletion time__ |
 | `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
