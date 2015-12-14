@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 15:29
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 15:56
 entering extended mode
 **\input{ODLP_SST_Report.tex}
 (ODLP_SST_Report.tex (SelfArx.cls
@@ -561,52 +561,39 @@ LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
 \tf@toc=\write5
 (ODLP_Introduction/ODLP_Introduction.tex) (ODLP_Results_Summary/ODLP_Results_Summary.tex) (ODLP_Experimental_Setup/ODLP_
 Experimental_Setup.tex) (part_A_switch_scalability_tests/part_A_switch_scalability_tests.tex (part_A_switch_scalability_
-tests/mtcbench/part_A_active_mtcbench_ds.tex
+tests/mtcbench/part_A_active_mtcbench_ds.tex) (part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc.tex) 
+(part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc.tex) (part_A_switch_scalability_tests/mininet/part_A_
+idle_mininet_disconnected.tex) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_linear.tex) (part_A_switch_s
+calability_tests/mininet/part_A_idle_mininet_mesh.tex)) (part_B_controller_statbility_tests/part_B_controller_statbility
+_tests.tex (part_B_controller_statbility_tests/mtcbench/part_B_active_mtcbench_ds.tex) (part_B_controller_statbility_tes
+ts/mtcbench/part_B_active_mtcbench_rpc.tex
+Overfull \hbox (152.66476pt too wide) in paragraph at lines 22--19
+[][][]\T1/cmr/m/n/8 (-20) lithium_DS_sb_active_scalability_active_stability_mtcbench_no_restart_500switches_12Hoursjson[
+][]
+ []
 
-Package hyperref Warning: Suppressing link with empty target on input line 21.
 
-) (part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-) (part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_disconnected.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_linear.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_mesh.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-)) (part_B_controller_statbility_tests/part_B_controller_statbility_tests.tex (part_B_controller_statbility_tests/mtcben
-ch/part_B_active_mtcbench_ds.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-) (part_B_controller_statbility_tests/mtcbench/part_B_active_mtcbench_rpc.tex
-
-Package hyperref Warning: Suppressing link with empty target on input line 21.
-
-)) (part_C_flow_scalability_tests/part_C_flow_scalability_tests.tex (part_C_flow_scalability_tests/mininet/part_C_idle_m
-ininet_linear_10sw.tex) (part_C_flow_scalability_tests/mininet/part_C_idle_mininet_linear_100sw.tex)) (ODLP_Contributors
-/ODLP_Contributors.tex
-Underfull \hbox (badness 10000) in paragraph at lines 21--19
+Underfull \hbox (badness 10000) in paragraph at lines 22--19
 
  []
 
-)
+)) (part_C_flow_scalability_tests/part_C_flow_scalability_tests.tex
+Overfull \hbox (90.97375pt too wide) in paragraph at lines 22--19
+[][][]\T1/cmr/m/n/8 (-20) lithium_RPC_sb_active_stability_mtcbench_no_restart_500switches_12Hours.json[][]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--19
+
+ []
+
+(part_C_flow_scalability_tests/mininet/part_C_idle_mininet_linear_10sw.tex) (part_C_flow_scalability_tests/mininet/part_
+C_idle_mininet_linear_100sw.tex)) (ODLP_Contributors/ODLP_Contributors.tex)
 No file ODLP_SST_Report.bbl.
 No file ODLP_SST_Report.ind.
 
 AED: lastpage setting LastPage
-<ODLP_config/Figures/intracomLogo.png, id=135, 143.78719pt x 33.87656pt>
+<ODLP_config/Figures/intracomLogo.png, id=143, 143.78719pt x 33.87656pt>
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
 Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 54.
@@ -660,13 +647,13 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 54.
  ) 
 Here is how much of TeX's memory you used:
- 10485 strings out of 493673
- 161823 string characters out of 3143957
+ 10481 strings out of 493673
+ 161781 string characters out of 3143957
  306410 words of memory out of 3000000
  13528 multiletter control sequences out of 15000+200000
- 24755 words of font info for 74 fonts, out of 3000000 for 9000
+ 24639 words of font info for 72 fonts, out of 3000000 for 9000
  1025 hyphenation exceptions out of 8191
- 39i,23n,49p,405b,438s stack positions out of 5000i,500n,10000p,200000b,50000s
+ 39i,23n,49p,511b,438s stack positions out of 5000i,500n,10000p,200000b,50000s
 {C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/cm-super/cm-super-t1.enc}<C:/Program Files/MiKTeX 2.9/fonts/type1/public/
 amsfonts/cm/cmr5.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX 2.9
 /fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx0500.pfb><C:/Prog
@@ -679,9 +666,9 @@ cm-super/sfsx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/s
 /fonts/type1/public/cm-super/sfsx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1200.pfb><C:/Prog
 ram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1728.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/urw/zapfding/uzdr
 .pfb>
-Output written on ODLP_SST_Report.pdf (2 pages, 313766 bytes).
+Output written on ODLP_SST_Report.pdf (2 pages, 319363 bytes).
 PDF statistics:
- 235 PDF objects out of 1000 (max. 8388607)
+ 243 PDF objects out of 1000 (max. 8388607)
  25 named destinations out of 1000 (max. 500000)
  31910 words of extra memory for PDF output out of 35830 (max. 10000000)
 
