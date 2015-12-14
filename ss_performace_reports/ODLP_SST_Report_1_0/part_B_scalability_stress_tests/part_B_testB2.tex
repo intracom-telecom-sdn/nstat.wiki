@@ -1,0 +1,33 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Technical_Analysis.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Test B2: Active scalability test, RPC mode}
+\label{sec:part_B_testB2}
+%-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+    \item Controller: RPC mode
+    \item MT--Cbench generator: generator Latency mode, $50$ switches per thread,
+    $[1,2,4,8,16,20,30,40,50,60,$\newline$70,80,90,100]$ threads, $15sec$ inter--thread
+    creation delay
+\end{my_itemize}
+Although not as notable as in the DataStore active scalability case, Lithium
+exhibits better performance than Helium and maintains it for all switch numbers,
+see \figurename\ref{fig:Figure_06ab}.
+%-------------------------------------------------------------------------------
+% EOF  ODLP_Technical_Analysis.tex

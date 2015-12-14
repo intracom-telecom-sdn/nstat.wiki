@@ -1,0 +1,14 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}
+\contentsline {section}{\numberline {2}Results summary}{1}{section.2}
+\contentsline {section}{\numberline {3}Experimental setup}{1}{section.3}
+\contentsline {section}{\numberline {4}Part A -- Stability Stress Tests}{2}{section.4}
+\contentsline {subsection}{\numberline {4.1}Test A1: 500 Switches, DataStore mode, 1 hour running time}{2}{subsection.4.1}
+\contentsline {subsection}{\numberline {4.2}Test A2: 16 Switches, RPC mode, 1 hour running time}{2}{subsection.4.2}
+\contentsline {subsection}{\numberline {4.3}Test A3: 500 Switches, DataStore mode, 12 hours running time}{2}{subsection.4.3}
+\contentsline {subsection}{\numberline {4.4}Test A4: 16 Switches, RPC mode, 1 hour running time, external generator repeats}{3}{subsection.4.4}
+\contentsline {section}{\numberline {5}Part B -- Scalability Stress Tests}{3}{section.5}
+\contentsline {subsection}{\numberline {5.1}Test B1: Active scalability test, Datastore mode}{4}{subsection.5.1}
+\contentsline {subsection}{\numberline {5.2}Test B2: Active scalability test, RPC mode}{4}{subsection.5.2}
+\contentsline {subsection}{\numberline {5.3}Test B3: Idle scalability test, RPC mode}{5}{subsection.5.3}
+\contentsline {section}{\numberline {6}Future Releases}{5}{section.6}
+\contentsfinish 

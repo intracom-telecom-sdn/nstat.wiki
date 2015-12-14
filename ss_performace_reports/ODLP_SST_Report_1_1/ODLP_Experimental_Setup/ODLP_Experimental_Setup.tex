@@ -1,0 +1,71 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Question_Answers.tex|
+%
+%        USAGE:  ODLP_Notation.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.12.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\section{Experimental setup}
+\label{sec:ODLP_Experimental_Setup}
+%-------------------------------------------------------------------------------
+Details of the experimental setup are presented in
+Table~\ref{table:experimental_setup}.
+%-------------------------------------------------------------------------------
+\begin{table*}[!t]
+% \renewcommand{\arraystretch}{1.3}
+\caption{Stress tests experimental setup}
+\label{table:experimental_setup}
+\centering
+    \begin{tabular}{|c||c|}
+    \hline
+    Operating system & Centos 7, kernel 3.10.0 \\
+    \hline
+    Server platform & Dell R720 \\
+    \hline
+    Server platform & Intel Xeon CPU E5--2640 v2 \@ 2.00GHz\\
+    \hline
+    Total system CPUs & 32 \\
+    \hline
+    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core   \\
+    \hline
+    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+    \hline
+    Controller under test 1 &  OpenDaylight Lithium RC0  \\
+    \hline
+    Controller under test 2  &  OpenDaylight Helium SR3   \\
+    \hline
+    \end{tabular}
+\end{table*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Lithium throughput.]
+        {
+        %\def\svgwidth{0.5\textwidth}
+        \includegraphics[width=0.5\textwidth]{Figures/Figure_01a}
+        \label{fig:Figure_01a}
+        }
+        \subfigure[Helium throughput]
+        {
+        %\def\svgwidth{0.5\textwidth}
+        \includegraphics[width=0.5\textwidth]{Figures/Figure_01b}
+        \label{fig:Figure_01b}
+        }
+           }
+\caption{Test A1: comparison analysis for OpenDaylight (Lithium, Helium).}
+\label{fig:Figure_01ab}
+\end{figure*}
+%-------------------------------------------------------------------------------
+% EOF ODLP_Experimental_Setup

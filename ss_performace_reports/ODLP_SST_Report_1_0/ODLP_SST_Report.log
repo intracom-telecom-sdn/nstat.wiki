@@ -1,0 +1,766 @@
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 12:33
+entering extended mode
+**\input{ODLP_SST_Report.tex}
+(ODLP_SST_Report.tex (SelfArx.cls
+Document Class: SelfArx 25/01/2012, v1.0
+("C:\Program Files\MiKTeX 2.9\tex\latex\base\ifthen.sty"
+Package: ifthen 2014/09/29 v1.1c Standard LaTeX ifthen package (DPC)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\tools\calc.sty"
+Package: calc 2014/10/28 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count79
+\calc@Bcount=\count80
+\calc@Adimen=\dimen102
+\calc@Bdimen=\dimen103
+\calc@Askip=\skip41
+\calc@Bskip=\skip42
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count81
+\calc@Cskip=\skip43
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\base\article.cls"
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+("C:\Program Files\MiKTeX 2.9\tex\latex\base\size10.clo"
+File: size10.clo 2014/09/29 v1.4h Standard LaTeX file (size option)
+)
+\c@part=\count82
+\c@section=\count83
+\c@subsection=\count84
+\c@subsubsection=\count85
+\c@paragraph=\count86
+\c@subparagraph=\count87
+\c@figure=\count88
+\c@table=\count89
+\abovecaptionskip=\skip44
+\belowcaptionskip=\skip45
+\bibindent=\dimen104
+) ("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\ifpdf.sty"
+Package: ifpdf 2011/01/30 v2.3 Provides the ifpdf switch (HO)
+Package ifpdf Info: pdfTeX in PDF mode is detected.
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\base\fontenc.sty"
+Package: fontenc 2005/09/27 v1.99g Standard LaTeX package
+("C:\Program Files\MiKTeX 2.9\tex\latex\base\t1enc.def"
+File: t1enc.def 2005/09/27 v1.99g Standard LaTeX file
+LaTeX Font Info:    Redeclaring font encoding T1 on input line 48.
+)) ("C:\Program Files\MiKTeX 2.9\tex\latex\tools\array.sty"
+Package: array 2014/10/28 v2.4c Tabular extension package (FMi)
+\col@sep=\dimen105
+\extrarowheight=\dimen106
+\NC@list=\toks14
+\extratabsurround=\skip46
+\backup@length=\skip47
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\ms\ragged2e.sty"
+Package: ragged2e 2009/05/21 v2.1 ragged2e Package (MS)
+("C:\Program Files\MiKTeX 2.9\tex\latex\ms\everysel.sty"
+Package: everysel 2011/10/28 v1.2 EverySelectfont Package (MS)
+)
+\CenteringLeftskip=\skip48
+\RaggedLeftLeftskip=\skip49
+\RaggedRightLeftskip=\skip50
+\CenteringRightskip=\skip51
+\RaggedLeftRightskip=\skip52
+\RaggedRightRightskip=\skip53
+\CenteringParfillskip=\skip54
+\RaggedLeftParfillskip=\skip55
+\RaggedRightParfillskip=\skip56
+\JustifyingParfillskip=\skip57
+\CenteringParindent=\skip58
+\RaggedLeftParindent=\skip59
+\RaggedRightParindent=\skip60
+\JustifyingParindent=\skip61
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\graphics\graphicx.sty"
+Package: graphicx 2014/10/28 v1.0g Enhanced LaTeX Graphics (DPC,SPQR)
+("C:\Program Files\MiKTeX 2.9\tex\latex\graphics\keyval.sty"
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks15
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\graphics\graphics.sty"
+Package: graphics 2014/10/28 v1.0p Standard LaTeX Graphics (DPC,SPQR)
+("C:\Program Files\MiKTeX 2.9\tex\latex\graphics\trig.sty"
+Package: trig 1999/03/16 v1.09 sin cos tan (DPC)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\00miktex\graphics.cfg"
+File: graphics.cfg 2007/01/18 v1.5 graphics configuration of teTeX/TeXLive
+)
+Package graphics Info: Driver file: pdftex.def on input line 94.
+("C:\Program Files\MiKTeX 2.9\tex\latex\pdftex-def\pdftex.def"
+File: pdftex.def 2011/05/27 v0.06d Graphics/color for pdfTeX
+("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\infwarerr.sty"
+Package: infwarerr 2010/04/08 v1.3 Providing info/warning/error messages (HO)
+) ("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\ltxcmds.sty"
+Package: ltxcmds 2011/11/09 v1.22 LaTeX kernel commands for general use (HO)
+)
+\Gread@gobject=\count90
+))
+\Gin@req@height=\dimen107
+\Gin@req@width=\dimen108
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\xcolor\xcolor.sty"
+Package: xcolor 2007/01/21 v2.11 LaTeX color extensions (UK)
+("C:\Program Files\MiKTeX 2.9\tex\latex\00miktex\color.cfg"
+File: color.cfg 2007/01/18 v1.5 color configuration of teTeX/TeXLive
+)
+Package xcolor Info: Driver file: pdftex.def on input line 225.
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1337.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1341.
+Package xcolor Info: Model `RGB' extended on input line 1353.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1355.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1356.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1357.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1358.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1359.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1360.
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\booktabs\booktabs.sty"
+Package: booktabs 2005/04/14 v1.61803 publication quality tables
+\heavyrulewidth=\dimen109
+\lightrulewidth=\dimen110
+\cmidrulewidth=\dimen111
+\belowrulesep=\dimen112
+\belowbottomsep=\dimen113
+\aboverulesep=\dimen114
+\abovetopsep=\dimen115
+\cmidrulesep=\dimen116
+\cmidrulekern=\dimen117
+\defaultaddspace=\dimen118
+\@cmidla=\count91
+\@cmidlb=\count92
+\@aboverulesep=\dimen119
+\@belowrulesep=\dimen120
+\@thisruleclass=\count93
+\@lastruleclass=\count94
+\@thisrulewidth=\dimen121
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\geometry\geometry.sty"
+Package: geometry 2010/09/12 v5.6 Page Geometry
+("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\ifvtex.sty"
+Package: ifvtex 2010/03/01 v1.5 Detect VTeX and its facilities (HO)
+Package ifvtex Info: VTeX not detected.
+) ("C:\Program Files\MiKTeX 2.9\tex\generic\ifxetex\ifxetex.sty"
+Package: ifxetex 2010/09/12 v0.6 Provides ifxetex conditional
+)
+\Gm@cnth=\count95
+\Gm@cntv=\count96
+\c@Gm@tempcnt=\count97
+\Gm@bindingoffset=\dimen122
+\Gm@wd@mp=\dimen123
+\Gm@odd@mp=\dimen124
+\Gm@even@mp=\dimen125
+\Gm@layoutwidth=\dimen126
+\Gm@layoutheight=\dimen127
+\Gm@layouthoffset=\dimen128
+\Gm@layoutvoffset=\dimen129
+\Gm@dimlist=\toks16
+("C:\Program Files\MiKTeX 2.9\tex\latex\geometry\geometry.cfg")) ("C:\Program Files\MiKTeX 2.9\tex\latex\fancyhdr\fancyh
+dr.sty"
+\fancy@headwidth=\skip62
+\f@ncyO@elh=\skip63
+\f@ncyO@erh=\skip64
+\f@ncyO@olh=\skip65
+\f@ncyO@orh=\skip66
+\f@ncyO@elf=\skip67
+\f@ncyO@erf=\skip68
+\f@ncyO@olf=\skip69
+\f@ncyO@orf=\skip70
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\lastpage\lastpage.sty"
+Package: lastpage 2015/03/29 v1.2m Refers to last page's name (HMM; JPG)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\titlesec\titlesec.sty"
+Package: titlesec 2011/12/15 v2.10.0 Sectioning titles
+\ttl@box=\box26
+\beforetitleunit=\skip71
+\aftertitleunit=\skip72
+\ttl@plus=\dimen130
+\ttl@minus=\dimen131
+\ttl@toksa=\toks17
+\titlewidth=\dimen132
+\titlewidthlast=\dimen133
+\titlewidthfirst=\dimen134
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\titlesec\ttlkeys.def"
+File: ttlkeys.def 2011/12/15
+)
+\tocsep=\skip73
+("C:\Program Files\MiKTeX 2.9\tex\latex\titlesec\titletoc.sty"
+Package: titletoc 2011/12/15 v1.6 TOC entries
+\ttl@leftsep=\dimen135
+)
+\@authcnt=\count98
+\@tmpcnt=\count99
+("C:\Program Files\MiKTeX 2.9\tex\latex\enumitem\enumitem.sty"
+Package: enumitem 2011/09/28 v3.5.2 Customized lists
+\labelindent=\skip74
+\enit@outerparindent=\dimen136
+\enit@toks=\toks18
+\enit@inbox=\box27
+\enitdp@description=\count100
+)) ("C:\Program Files\MiKTeX 2.9\tex\latex\microtype\microtype.sty"
+Package: microtype 2013/05/23 v2.5a Micro-typographical refinements (RS)
+\MT@toks=\toks19
+\MT@count=\count101
+LaTeX Info: Redefining \textls on input line 766.
+\MT@outer@kern=\dimen137
+LaTeX Info: Redefining \textmicrotypecontext on input line 1285.
+\MT@listname@count=\count102
+("C:\Program Files\MiKTeX 2.9\tex\latex\microtype\microtype-pdftex.def"
+File: microtype-pdftex.def 2013/05/23 v2.5a Definitions specific to pdftex (RS)
+LaTeX Info: Redefining \lsstyle on input line 915.
+LaTeX Info: Redefining \lslig on input line 915.
+\MT@outer@space=\skip75
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+("C:\Program Files\MiKTeX 2.9\tex\latex\microtype\microtype.cfg"
+File: microtype.cfg 2013/05/23 v2.5a microtype main configuration file (RS)
+)) (ODLP_config/ODLP_config.tex ("C:\Program Files\MiKTeX 2.9\tex\latex\base\makeidx.sty"
+Package: makeidx 2014/09/29 v1.0m Standard LaTeX package
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\tools\multicol.sty"
+Package: multicol 2015/08/19 v1.8n multicolumn formatting (FMi)
+\c@tracingmulticols=\count103
+\mult@box=\box28
+\multicol@leftmargin=\dimen138
+\c@unbalance=\count104
+\c@collectmore=\count105
+\doublecol@number=\count106
+\multicoltolerance=\count107
+\multicolpretolerance=\count108
+\full@width=\dimen139
+\page@free=\dimen140
+\premulticols=\dimen141
+\postmulticols=\dimen142
+\multicolsep=\skip76
+\multicolbaselineskip=\skip77
+\partial@page=\box29
+\last@line=\box30
+\maxbalancingoverflow=\dimen143
+\mult@rightbox=\box31
+\mult@grightbox=\box32
+\mult@gfirstbox=\box33
+\mult@firstbox=\box34
+\@tempa=\box35
+\@tempa=\box36
+\@tempa=\box37
+\@tempa=\box38
+\@tempa=\box39
+\@tempa=\box40
+\@tempa=\box41
+\@tempa=\box42
+\@tempa=\box43
+\@tempa=\box44
+\@tempa=\box45
+\@tempa=\box46
+\@tempa=\box47
+\@tempa=\box48
+\@tempa=\box49
+\@tempa=\box50
+\@tempa=\box51
+\c@columnbadness=\count109
+\c@finalcolumnbadness=\count110
+\last@try=\dimen144
+\multicolovershoot=\dimen145
+\multicolundershoot=\dimen146
+\mult@nat@firstbox=\box52
+\colbreak@box=\box53
+\mc@col@check@num=\count111
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\hyperref\hyperref.sty"
+Package: hyperref 2012/11/06 v6.83m Hypertext links for LaTeX
+("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\hobsub-hyperref.sty"
+Package: hobsub-hyperref 2012/04/25 v1.12 Bundle oberdiek, subset hyperref (HO)
+("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\hobsub-generic.sty"
+Package: hobsub-generic 2012/04/25 v1.12 Bundle oberdiek, subset generic (HO)
+Package: hobsub 2012/04/25 v1.12 Construct package bundles (HO)
+Package hobsub Info: Skipping package `infwarerr' (already loaded).
+Package hobsub Info: Skipping package `ltxcmds' (already loaded).
+Package: ifluatex 2010/03/01 v1.3 Provides the ifluatex switch (HO)
+Package ifluatex Info: LuaTeX not detected.
+Package hobsub Info: Skipping package `ifvtex' (already loaded).
+Package: intcalc 2007/09/27 v1.1 Expandable calculations with integers (HO)
+Package hobsub Info: Skipping package `ifpdf' (already loaded).
+Package: etexcmds 2011/02/16 v1.5 Avoid name clashes with e-TeX commands (HO)
+Package etexcmds Info: Could not find \expanded.
+(etexcmds)             That can mean that you are not using pdfTeX 1.50 or
+(etexcmds)             that some package has redefined \expanded.
+(etexcmds)             In the latter case, load this package earlier.
+Package: kvsetkeys 2012/04/25 v1.16 Key value parser (HO)
+Package: kvdefinekeys 2011/04/07 v1.3 Define keys (HO)
+Package: pdftexcmds 2011/11/29 v0.20 Utility functions of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: LuaTeX not detected.
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+Package: pdfescape 2011/11/25 v1.13 Implements pdfTeX's escape features (HO)
+Package: bigintcalc 2012/04/08 v1.3 Expandable calculations on big integers (HO)
+Package: bitset 2011/01/30 v1.1 Handle bit-vector datatype (HO)
+Package: uniquecounter 2011/01/30 v1.2 Provide unlimited unique counter (HO)
+)
+Package hobsub Info: Skipping package `hobsub' (already loaded).
+Package: letltxmacro 2010/09/02 v1.4 Let assignment for LaTeX macros (HO)
+Package: hopatch 2011/06/24 v1.1 Wrapper for package hooks (HO)
+Package: xcolor-patch 2011/01/30 xcolor patch
+Package: atveryend 2011/06/30 v1.8 Hooks at the very end of document (HO)
+Package atveryend Info: \enddocument detected (standard20110627).
+Package: atbegshi 2011/10/05 v1.16 At begin shipout hook (HO)
+Package: refcount 2011/10/16 v3.4 Data extraction from label references (HO)
+Package: hycolor 2011/01/30 v1.7 Color options for hyperref/bookmark (HO)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\oberdiek\auxhook.sty"
+Package: auxhook 2011/03/04 v1.3 Hooks for auxiliary files (HO)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\oberdiek\kvoptions.sty"
+Package: kvoptions 2011/06/30 v3.11 Key value format for package options (HO)
+)
+\@linkdim=\dimen147
+\Hy@linkcounter=\count112
+\Hy@pagecounter=\count113
+("C:\Program Files\MiKTeX 2.9\tex\latex\hyperref\pd1enc.def"
+File: pd1enc.def 2012/11/06 v6.83m Hyperref: PDFDocEncoding definition (HO)
+)
+\Hy@SavedSpaceFactor=\count114
+("C:\Program Files\MiKTeX 2.9\tex\latex\00miktex\hyperref.cfg"
+File: hyperref.cfg 2002/06/06 v1.2 hyperref configuration of TeXLive
+)
+Package hyperref Info: Hyper figures OFF on input line 4443.
+Package hyperref Info: Link nesting OFF on input line 4448.
+Package hyperref Info: Hyper index ON on input line 4451.
+Package hyperref Info: Plain pages OFF on input line 4458.
+Package hyperref Info: Backreferencing OFF on input line 4463.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4688.
+\c@Hy@tempcnt=\count115
+("C:\Program Files\MiKTeX 2.9\tex\latex\url\url.sty"
+\Urlmuskip=\muskip10
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 5041.
+\XeTeXLinkMargin=\dimen148
+\Fld@menulength=\count116
+\Field@Width=\dimen149
+\Fld@charsize=\dimen150
+Package hyperref Info: Hyper figures OFF on input line 6295.
+Package hyperref Info: Link nesting OFF on input line 6300.
+Package hyperref Info: Hyper index ON on input line 6303.
+Package hyperref Info: backreferencing OFF on input line 6310.
+Package hyperref Info: Link coloring OFF on input line 6315.
+Package hyperref Info: Link coloring with OCG OFF on input line 6320.
+Package hyperref Info: PDF/A mode OFF on input line 6325.
+LaTeX Info: Redefining \ref on input line 6365.
+LaTeX Info: Redefining \pageref on input line 6369.
+\Hy@abspage=\count117
+\c@Item=\count118
+\c@Hfootnote=\count119
+)
+
+Package hyperref Message: Driver (autodetected): hpdftex.
+
+("C:\Program Files\MiKTeX 2.9\tex\latex\hyperref\hpdftex.def"
+File: hpdftex.def 2012/11/06 v6.83m Hyperref driver for pdfTeX
+\Fld@listcount=\count120
+\c@bookmark@seq@number=\count121
+("C:\Program Files\MiKTeX 2.9\tex\latex\oberdiek\rerunfilecheck.sty"
+Package: rerunfilecheck 2011/04/15 v1.7 Rerun checks for auxiliary files (HO)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 282.
+)
+\Hy@SectionHShift=\skip78
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 80.
+Package hyperref Info: Option `breaklinks' set `true' on input line 80.
+Package hyperref Info: Option `bookmarksopen' set `false' on input line 80.
+
+Package hyperref Warning: Option `latex2html' has already been used,
+(hyperref)                setting the option has no effect on input line 80.
+
+("C:\Program Files\MiKTeX 2.9\tex\latex\psnfss\pifont.sty"
+Package: pifont 2005/04/12 PSNFSS-v9.2a Pi font support (SPQR) 
+LaTeX Font Info:    Try loading font information for U+pzd on input line 63.
+("C:\Program Files\MiKTeX 2.9\tex\latex\psnfss\upzd.fd"
+File: upzd.fd 2001/06/04 font definitions for U/pzd.
+)
+LaTeX Font Info:    Try loading font information for U+psy on input line 64.
+("C:\Program Files\MiKTeX 2.9\tex\latex\psnfss\upsy.fd"
+File: upsy.fd 2001/06/04 font definitions for U/psy.
+)) ("C:\Program Files\MiKTeX 2.9\tex\latex\marvosym\marvosym.sty"
+Package: marvosym 2011/07/20 v2.2 Martin Vogel's Symbols font definitions
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\tools\indentfirst.sty"
+Package: indentfirst 1995/11/23 v1.03 Indent first paragraph (DPC)
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\caption\caption.sty"
+Package: caption 2015/09/17 v3.3-111 Customizing captions (AR)
+("C:\Program Files\MiKTeX 2.9\tex\latex\caption\caption3.sty"
+Package: caption3 2015/09/20 v1.7-115 caption3 kernel (AR)
+Package caption3 Info: TeX engine: e-TeX on input line 57.
+\captionmargin=\dimen151
+\captionmargin@=\dimen152
+\captionwidth=\dimen153
+\caption@tempdima=\dimen154
+\caption@indent=\dimen155
+\caption@parindent=\dimen156
+\caption@hangindent=\dimen157
+)
+\c@ContinuedFloat=\count122
+Package caption Info: hyperref package is loaded.
+) ("C:\Program Files\MiKTeX 2.9\tex\latex\subfigure\subfigure.sty"
+Package: subfigure 2002/07/30 v2.1.4 subfigure package
+\subfigtopskip=\skip79
+\subfigcapskip=\skip80
+\subfigcaptopadj=\dimen158
+\subfigbottomskip=\skip81
+\subfigcapmargin=\dimen159
+\subfiglabelskip=\skip82
+\c@subfigure=\count123
+\c@lofdepth=\count124
+\c@subtable=\count125
+\c@lotdepth=\count126
+****************************************
+* Local config file subfigure.cfg used *
+****************************************
+("C:\Program Files\MiKTeX 2.9\tex\latex\subfigure\subfigure.cfg")
+\subfig@top=\skip83
+\subfig@bottom=\skip84
+))
+\@indexfile=\write3
+Writing index file ODLP_SST_Report.idx
+(ODLP_SST_Report.aux)
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+ABD: EverySelectfont initializing macros
+LaTeX Info: Redefining \selectfont on input line 24.
+("C:\Program Files\MiKTeX 2.9\tex\context\base\supp-pdf.mkii"
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count127
+\scratchdimen=\dimen160
+\scratchbox=\box54
+\nofMPsegments=\count128
+\nofMParguments=\count129
+\everyMPshowfont=\toks20
+\MPscratchCnt=\count130
+\MPscratchDim=\dimen161
+\MPnumerator=\count131
+\makeMPintoPDFobject=\count132
+\everyMPtoPDFconversion=\toks21
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: letterpaper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(56.9055pt, 500.484pt, 56.9055pt)
+* v-part:(T,H,B)=(64.01869pt, 666.9326pt, 64.01869pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=500.484pt
+* \textheight=666.9326pt
+* \oddsidemargin=-15.36449pt
+* \evensidemargin=-15.36449pt
+* \topmargin=-44.2513pt
+* \headheight=11.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=15.6491pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package lastpage Info: Please have a look at the pageslts package at
+(lastpage)             https://www.ctan.org/pkg/pageslts
+(lastpage)             ! on input line 24.
+LaTeX Info: Redefining \microtypecontext on input line 24.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `basictext'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+("C:\Program Files\MiKTeX 2.9\tex\latex\microtype\mt-cmr.cfg"
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+\AtBeginShipoutBox=\box55
+Package hyperref Info: Link coloring ON on input line 24.
+("C:\Program Files\MiKTeX 2.9\tex\latex\hyperref\nameref.sty"
+Package: nameref 2012/10/27 v2.43 Cross-referencing by name of section
+("C:\Program Files\MiKTeX 2.9\tex\generic\oberdiek\gettitlestring.sty"
+Package: gettitlestring 2010/12/03 v1.4 Cleanup title references (HO)
+)
+\c@section@level=\count133
+)
+LaTeX Info: Redefining \ref on input line 24.
+LaTeX Info: Redefining \pageref on input line 24.
+LaTeX Info: Redefining \nameref on input line 24.
+(ODLP_SST_Report.out) (ODLP_SST_Report.out)
+\@outlinefile=\write4
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: subfigure package is loaded.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Font Info:    Try loading font information for T1+cmss on input line 27.
+("C:\Program Files\MiKTeX 2.9\tex\latex\base\t1cmss.fd"
+File: t1cmss.fd 2014/09/29 v2.5h Standard LaTeX font definitions
+)
+Package microtype Info: Loading generic settings for font family
+(microtype)             `cmss' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+LaTeX Font Warning: Font shape `T1/cmss/bx/n' in size <16> not available
+(Font)              size <17.28> substituted on input line 27.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 27.
+(ODLP_SST_Report.toc)
+\tf@toc=\write5
+(ODLP_Introduction/ODLP_Introduction.tex
+
+LaTeX Warning: Citation `bib01' on page 1 undefined on input line 27.
+
+
+LaTeX Warning: Citation `bib02' on page 1 undefined on input line 38.
+
+
+LaTeX Warning: Citation `bib03' on page 1 undefined on input line 39.
+
+) (ODLP_Results_Summary/ODLP_Results_Summary.tex) (ODLP_Experimental_Setup/ODLP_Experimental_Setup.tex <Figures/Figure_0
+1a.png, id=83, 803.0pt x 602.25pt>
+File: Figures/Figure_01a.png Graphic file (type png)
+<use Figures/Figure_01a.png>
+Package pdftex.def Info: Figures/Figure_01a.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_01b.png, id=85, 803.0pt x 602.25pt>
+File: Figures/Figure_01b.png Graphic file (type png)
+<use Figures/Figure_01b.png>
+Package pdftex.def Info: Figures/Figure_01b.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_A_stability_stress_tests/part_A_stability_stress_tests.tex <Figures/Figure_02a.png, id=86, 803.0pt x 602.25pt>
+File: Figures/Figure_02a.png Graphic file (type png)
+<use Figures/Figure_02a.png>
+Package pdftex.def Info: Figures/Figure_02a.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_02b.png, id=87, 803.0pt x 602.25pt>
+File: Figures/Figure_02b.png Graphic file (type png)
+<use Figures/Figure_02b.png>
+Package pdftex.def Info: Figures/Figure_02b.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_03a.png, id=88, 803.0pt x 602.25pt>
+File: Figures/Figure_03a.png Graphic file (type png)
+<use Figures/Figure_03a.png>
+Package pdftex.def Info: Figures/Figure_03a.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_03b.png, id=89, 803.0pt x 602.25pt>
+File: Figures/Figure_03b.png Graphic file (type png)
+<use Figures/Figure_03b.png>
+Package pdftex.def Info: Figures/Figure_03b.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_A_stability_stress_tests/part_A_testA1.tex <ODLP_config/Figures/intracomLogo.png, id=90, 143.78719pt x 33.87656p
+t>
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[1{C:/Users/konpap/AppData/Local/MiKTeX/2.9/pdftex/config/pdftex.map}
+
+
+ <./ODLP_config/Figures/intracomLogo.png>]) (part_A_stability_stress_tests/part_A_testA2.tex <Figures/Figure_04a.png, id
+=119, 803.0pt x 602.25pt>
+File: Figures/Figure_04a.png Graphic file (type png)
+<use Figures/Figure_04a.png>
+Package pdftex.def Info: Figures/Figure_04a.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_04b.png, id=120, 803.0pt x 602.25pt>
+File: Figures/Figure_04b.png Graphic file (type png)
+<use Figures/Figure_04b.png>
+Package pdftex.def Info: Figures/Figure_04b.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_05a.png, id=121, 803.0pt x 602.25pt>
+File: Figures/Figure_05a.png Graphic file (type png)
+<use Figures/Figure_05a.png>
+Package pdftex.def Info: Figures/Figure_05a.png used on input line 65.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_05b.png, id=122, 803.0pt x 602.25pt>
+File: Figures/Figure_05b.png Graphic file (type png)
+<use Figures/Figure_05b.png>
+Package pdftex.def Info: Figures/Figure_05b.png used on input line 65.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_A_stability_stress_tests/part_A_testA3.tex
+Overfull \hbox (2.30057pt too wide) in paragraph at lines 19--19
+ |[]\T1/cmss/bx/n/10 Test A3: 500 Switches, Data-S-tore mode, 12 hours
+ []
+
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 30.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[2 <./Figures/Figure_01a.png> <./Figures/Figure_01b.png>]) (part_A_stability_stress_tests/part_A_testA4.tex) (part_B_sca
+lability_stress_tests/part_B_scalability_stress_tests.tex) (part_B_scalability_stress_tests/part_B_testB1.tex
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[3 <./Figures/Figure_02a.png> <./Figures/Figure_02b.png> <./Figures/Figure_03a.png> <./Figures/Figure_03b.png>] <Figures
+/Figure_06a.png, id=158, 803.0pt x 602.25pt>
+File: Figures/Figure_06a.png Graphic file (type png)
+<use Figures/Figure_06a.png>
+Package pdftex.def Info: Figures/Figure_06a.png used on input line 47.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_06b.png, id=159, 803.0pt x 602.25pt>
+File: Figures/Figure_06b.png Graphic file (type png)
+<use Figures/Figure_06b.png>
+Package pdftex.def Info: Figures/Figure_06b.png used on input line 47.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_07a.png, id=160, 803.0pt x 602.25pt>
+File: Figures/Figure_07a.png Graphic file (type png)
+<use Figures/Figure_07a.png>
+Package pdftex.def Info: Figures/Figure_07a.png used on input line 67.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_07b.png, id=161, 803.0pt x 602.25pt>
+File: Figures/Figure_07b.png Graphic file (type png)
+<use Figures/Figure_07b.png>
+Package pdftex.def Info: Figures/Figure_07b.png used on input line 67.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_B_scalability_stress_tests/part_B_testB2.tex
+Overfull \hbox (5.02414pt too wide) in paragraph at lines 25--28
+\OT1/cmr/m/n/10 (-20) 50$ \T1/cmr/m/n/10 (-20) switches per thread, $\OT1/cmr/m/n/10 (-20) [1\OML/cmm/m/it/10 ; \OT1/cmr
+/m/n/10 (-20) 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 8\OML/cmm/m/it/10 ; \O
+T1/cmr/m/n/10 (-20) 16\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 20\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 30\OML/cmm/m/i
+t/10 ; \OT1/cmr/m/n/10 (-20) 40\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 50\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 60\OM
+L/cmm/m/it/10 ;$ 
+ []
+
+) (part_B_scalability_stress_tests/part_B_testB3.tex
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[4 <./Figures/Figure_04a.png> <./Figures/Figure_04b.png> <./Figures/Figure_05a.png> <./Figures/Figure_05b.png>]
+Overfull \hbox (4.83707pt too wide) in paragraph at lines 25--28
+\T1/cmr/m/n/10 (-20) mode, 50 switches per thread, $\OT1/cmr/m/n/10 (-20) [1\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 2\O
+ML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 8\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-2
+0) 16\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 20\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 30\OML/cmm/m/it/10 ; \OT1/cmr/m
+/n/10 (-20) 40\OML/cmm/m/it/10 ;$ 
+ []
+
+) (ODLP_Future_Releases/ODLP_Future_Releases.tex)
+No file ODLP_SST_Report.bbl.
+No file ODLP_SST_Report.ind.
+
+AED: lastpage setting LastPage
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 57.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[5 <./Figures/Figure_06a.png> <./Figures/Figure_06b.png> <./Figures/Figure_07a.png> <./Figures/Figure_07b.png>]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 57.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 57.
+(ODLP_SST_Report.aux)
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 57.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 57.
+Package rerunfilecheck Info: File `ODLP_SST_Report.out' has not changed.
+(rerunfilecheck)             Checksum: 3EFB4EA166CB568C2521617A6618A4FC;1078.
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.28pt have occurred.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 57.
+ ) 
+Here is how much of TeX's memory you used:
+ 10643 strings out of 493673
+ 163389 string characters out of 3143957
+ 310564 words of memory out of 3000000
+ 13611 multiletter control sequences out of 15000+200000
+ 27782 words of font info for 105 fonts, out of 3000000 for 9000
+ 1025 hyphenation exceptions out of 8191
+ 39i,23n,49p,295b,523s stack positions out of 5000i,500n,10000p,200000b,50000s
+{C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/cm-super/cm-super-t1.enc}<C:/Program Files/MiKTeX 2.9/fonts/type1/public/
+amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX 2.
+9/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Pro
+gram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx0500.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/
+sfbx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/ty
+pe1/public/cm-super/sfrm0500.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfrm0800.pfb><C:/Program Files
+/MiKTeX 2.9/fonts/type1/public/cm-super/sfrm1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsi0800.p
+fb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfss0600.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public
+/cm-super/sfss0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfss1000.pfb><C:/Program Files/MiKTeX 2.
+9/fonts/type1/public/cm-super/sfsx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx0900.pfb><C:/Pro
+gram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/
+sfsx1200.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1728.pfb><C:/Program Files/MiKTeX 2.9/fonts/ty
+pe1/public/cm-super/sfti1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on ODLP_SST_Report.pdf (5 pages, 941285 bytes).
+PDF statistics:
+ 270 PDF objects out of 1000 (max. 8388607)
+ 42 named destinations out of 1000 (max. 500000)
+ 34484 words of extra memory for PDF output out of 35830 (max. 10000000)
+

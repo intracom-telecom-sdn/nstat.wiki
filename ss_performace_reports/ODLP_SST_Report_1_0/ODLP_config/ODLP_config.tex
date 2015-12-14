@@ -1,0 +1,203 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_config.tex|
+%
+%        USAGE:  ODLP_config.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+%  COMMANDS for: defining newcommands
+%-------------------------------------------------------------------------------
+\newcommand{\paperTitle}{OpenDaylight Performance Stress Tests Report}
+\newcommand{\releaseNumber}{1.0}
+% \newcommand{\authors}{\textbf{Athens}:~
+%                       Nikos Anastopoulos,
+%                       Vaios Bitos,
+%                       Apostolos Glenis,
+%                       Andreas Pantelopoulos
+%                       \par \textbf{Thessaloniki}:~
+%                       Panagiotis Georgiopoulos,~
+%                       Konstantinos Papadopoulos~
+%             }
+\newcommand{\authors}{}
+\newcommand{\myCompany}{INTRACOM--TELECOM Greece}
+\newcommand{\thefilename}{}
+%-------------------------------------------------------------------------------
+%  COMMANDS for: customizing the double columns distance
+%-------------------------------------------------------------------------------
+\setlength{\columnsep}{0.55cm} % Distance between the two columns of text
+\setlength{\fboxrule}{0.75pt}  % Width of the border around the abstract
+%-------------------------------------------------------------------------------
+%  COMMANDS for: defining color codes used in hyperlinks etc.
+%-------------------------------------------------------------------------------
+\definecolor{color1}{RGB}{255,0,0}   % Color of the article title and sections
+\definecolor{color2}{RGB}{0,20,20}   % Color of the boxes behind the abstract and
+                                     % headings
+\definecolor{color3}{RGB}{204,0,0}   % Intracom red color
+%-------------------------------------------------------------------------------
+%  PACKAGES for: creating INDEX
+%-------------------------------------------------------------------------------
+\usepackage{makeidx}           % allows index generation
+\usepackage{multicol}          % used for the two-column index
+\makeatletter
+% redifining the INDEX environment for 2 COLUMNS support
+\renewenvironment{theindex}
+               {\section*{\indexname}%
+                \@mkboth{\MakeUppercase\indexname}%
+                        {\MakeUppercase\indexname}%
+                \thispagestyle{plain}\parindent\z@
+                \parskip\z@ \@plus .3\p@\relax
+                \columnseprule \z@
+                \columnsep 35\p@
+                \let\item\@idxitem}
+               {}
+\makeatother
+%-------------------------------------------------------------------------------
+%  PACKAGES for: HYPERLINKS
+%-------------------------------------------------------------------------------
+\usepackage{hyperref}              % Required for hyperlinks
+\hypersetup{hidelinks,
+            colorlinks,
+            breaklinks=true,
+            urlcolor=blue,
+            citecolor=blue,
+            linkcolor=blue,
+            bookmarksopen=false,
+            pdftitle={\paperTitle},
+            pdfauthor={nstat@intracom-telecom.com},
+            pdfstartpage=1,
+            latex2html
+            }
+%-------------------------------------------------------------------------------
+%  PACKAGES for: FONTS
+%-------------------------------------------------------------------------------
+% \usepackage{libertine}
+\usepackage{pifont}         % insert special characters
+\usepackage{marvosym}       % insert special characters
+%-------------------------------------------------------------------------------
+%  PACKAGES for: indentation (first paragraph)
+%-------------------------------------------------------------------------------
+\usepackage{indentfirst}    % package for indenting the first paragraph
+%-------------------------------------------------------------------------------
+%  PACKAGES for: customizing captions within Figures
+%-------------------------------------------------------------------------------
+\usepackage[font=footnotesize,
+            skip=6pt,
+            labelfont=bf,
+            format=hang,
+            tableposition=top]{caption}
+%-------------------------------------------------------------------------------
+%  PACKAGES for: enumerated lists
+%-------------------------------------------------------------------------------
+\usepackage{enumitem}
+\SetLabelAlign{parright}{\strut\smash{\parbox[t]{\labelwidth}{\raggedleft#1}}}
+\setlist[description]{style=multiline,leftmargin=2cm, align=parright,noitemsep}
+%-------------------------------------------------------------------------------
+%  PACKAGES for: customizing HEADERs and FOOTERs
+%-------------------------------------------------------------------------------
+\usepackage{fancyhdr}  % Needed to define custom headers/footers
+%-------------------------------------------------------------------------------
+%  PACKAGES for: adding more level of section environment
+%-------------------------------------------------------------------------------
+\usepackage{titlesec}
+\setcounter{secnumdepth}{4}
+\titleformat{\paragraph}
+{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+%-------------------------------------------------------------------------------
+% PACKAGES for: subfigures, and adding app
+%-------------------------------------------------------------------------------
+% \usepackage[titletoc]{appendix}
+%\usepackage[subrefformat=parens,labelformat=parens]{subfig}
+\usepackage[tight,footnotesize]{subfigure}
+%-------------------------------------------------------------------------------
+%  Line NUMBERING package
+%-------------------------------------------------------------------------------
+% \usepackage{lineno}
+% \modulolinenumbers[x]  % every [x] lines line numbering will be printed out
+% \linenumbers           % comment out to print out line numbers
+%-------------------------------------------------------------------------------
+%  ARTICLE INFORMATION
+%-------------------------------------------------------------------------------
+\JournalInfo{Intracom--Telecom, Software Development Center, Greece, \the\year} % Journal information
+\Archive{} % Additional notes (e.g. copyright, DOI, review/research article)
+
+\PaperTitle{\paperTitle}   % Article title
+
+\Authors{\small{\authors}} % Authors
+\affiliation{\textsuperscript{1}\textit{Intracom---Telecom,
+             SDC, Athens--Thessaloniki, Greece}} % Author affiliation
+\affiliation{*\textbf{Corresponding author}:
+              \href{mailto:nstat@intracom--telecom.com}{nstat@intracom--telecom.com}} % Corresponding author
+
+\Keywords{stress tests, northbound, southbound, controller performance
+}                 % Keywords - if you don't want any simply
+                                    % remove all the text between the curly brackets
+\newcommand{\keywordname}{Keywords} % Defines the keywords heading name
+\newcommand{\fileNAME}{ODLP\_SST\_Report.pdf}
+%-------------------------------------------------------------------------------
+%  ABSTRACT
+%-------------------------------------------------------------------------------
+\Abstract{Several performance aspects of the OpenDaylight controller are
+investigated in this report. An experimental comparison analysis is presented in
+ terms of the two different Helium and Lithium releases. The analysis focuses on
+ several objectives such as controller throughput, switch scalability and stability. }
+%-------------------------------------------------------------------------------
+%  NEW ENVIRONMENTS definition
+%-------------------------------------------------------------------------------
+\newenvironment{my_itemize}{
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}}{
+\end{itemize}
+}
+%\renewcommand{\labelitemi}{\ding{113}}
+\renewcommand{\labelitemi}{\ding{122}}
+\renewcommand{\labelitemii}{\ding{122}}
+%-------------------------------------------------------------------------------
+\newenvironment{my_enumerate}{
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}}{
+\end{enumerate}
+}
+\renewcommand{\figurename}{Fig.}
+\newcommand{\figurenames}{Figs.}
+%-------------------------------------------------------------------------------
+\newenvironment{VarDescription}[1]%
+  {\begin{list}{}{\renewcommand{\makelabel}[1]
+    {\textbf{\emph{##1}\hfill}}%
+    \settowidth{\labelwidth}{\textbf{#1:}}%
+    \setlength{\leftmargin}{\labelwidth}
+    \setlength{\parsep}{0pt}
+    \setlength{\itemsep}{1pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\labelindent}{2cm}
+                 }
+  }%
+  {\end{list}}
+%-------------------------------------------------------------------------------
+  \newenvironment{my_description}{
+\begin{description}
+  \setlength{\labelwidth}{0pt}
+  \setlength{\labelsep}{30pt}
+  \setlength{\itemsep}{1pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}}{
+\end{description}
+}
+%-------------------------------------------------------------------------------
+%EOF ODLP_config.tex

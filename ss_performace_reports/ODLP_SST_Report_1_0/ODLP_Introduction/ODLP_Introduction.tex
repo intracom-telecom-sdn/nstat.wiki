@@ -1,0 +1,48 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Introduction.tex|
+%
+%        USAGE:  ODLP_Introduction.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\section{Introduction}
+\label{sec:ODLP_Introduction}
+%-------------------------------------------------------------------------------
+In this report we investigate several performance aspects of the OpenDaylight controller
+and compare them between the Helium and Lithium releases. The investigation targets
+several objectives such as controller throughput, switch scalability and stability (sustained
+throughput).
+%-------------------------------------------------------------------------------
+\par For our evaluation we have used NSTAT \cite{bib01}, an open source environment written in Python
+for easily writing SDN controller stress tests and executing them in a fully automated and
+end--to--end manner. The key components in NSTAT tests are the SDN controller and the
+SouthBound OpenFlow traf\mbox{}fic generator. NSTAT is responsible for automating and
+sequencing every step of the testing procedure, including controller and generator
+lifecycle management and orchestration, test dimensioning (i.e. iterating over a large
+space of experimental parameters), online performance and statistics monitoring, and
+f\mbox{}inally reporting. NSTAT does exhaustive stress testing, which means it repeats the test
+over a multi-dimensional experimental space within the same run. In this way the user is
+able to execute multiple test cases within a single run.
+%-------------------------------------------------------------------------------
+\par In all tests we have used MT-Cbench \cite{bib02} as the SouthBound traf\mbox{}f\mbox{}ic generator. MT-Cbench is
+a direct extension of the Cbench emulator \cite{bib03} which uses threading to generate OpenFlow
+traf\mbox{}f\mbox{}ic from multiple streams in parallel. The motivation behind this extension was to be
+able to boot-up and operate network topologies with OpenDaylight much larger than
+those being able with the original Cbench. We note here that, as with the original Cbench,
+the switches emulated with MT-Cbench implement only a subset of the OpenFlow
+protocol, and therefore the results presented here are expected to vary in real conditions.
+In future releases of NSTAT we plan to provide improvements in our generator towards
+providing better OpenFlow protocol support.
+%-------------------------------------------------------------------------------
+% EOF ODLP_Introduction.tex

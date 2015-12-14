@@ -1,0 +1,33 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Technical_Analysis.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Test B3: Idle scalability test, RPC mode}
+\label{sec:part_B_testB3}
+%-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+    \item Controller: RPC mode
+    \item MT--Cbench Cbench generator: generator Latency mode, 50 switches per
+    thread, $[1,2,4,8,16,20,30,40,$\newline$50,60,70,80,90,100]$ threads, inter-thread
+    creation delay $[500,1000,2000,4000,8000,16000]$.
+\end{my_itemize}
+Helium achieves to successfully boot up large topologies with much less
+inter--thread inter delay than Lithium ($2s$) and hence in quite smaller total
+time. An inter--thread inter thread delay that always works for Lithium is that
+of $16s$, see \figurename\ref{fig:Figure_03ab}.
+% EOF  ODLP_Technical_Analysis.tex
