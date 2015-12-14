@@ -81,7 +81,7 @@
           \hline
           \includegraphics[scale=0.4]{ODLP_config/Figures/intracomLogo} &
           \centering{\tiny{\textbf{\paperTitle}}} & \tiny{ Date$:$~\textbf{\today}}\tabularnewline  \hline
-          \tiny{Revision$:$ 1.0} & \centering\tiny{\thepage/\pageref{LastPage}} &
+          \tiny{Revision$:$ \releaseNumber} & \centering\tiny{\thepage/\pageref{LastPage}} &
           \tiny{ {\raggedright filename$:$ \fileNAME}} \tabularnewline \hline
           \end{tabular}%
 }
@@ -96,14 +96,14 @@
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\arabic{section}. #1}}}
-	{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\arabic{section}. #1}}}
+  {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\arabic{section}. #1}}}
   []
 \titleformat{name=\section,numberless}
   {\color{color3}\large\sffamily\bfseries}
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering#1}}}
-	{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}}
+  {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}}
   []
 \titleformat{\subsection}
   {\color{color3}\sffamily\bfseries}
