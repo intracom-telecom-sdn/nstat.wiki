@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 15:56
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 16:40
 entering extended mode
 **\input{ODLP_SST_Report.tex}
 (ODLP_SST_Report.tex (SelfArx.cls
@@ -561,42 +561,85 @@ LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
 \tf@toc=\write5
 (ODLP_Introduction/ODLP_Introduction.tex) (ODLP_Results_Summary/ODLP_Results_Summary.tex) (ODLP_Experimental_Setup/ODLP_
 Experimental_Setup.tex) (part_A_switch_scalability_tests/part_A_switch_scalability_tests.tex (part_A_switch_scalability_
-tests/mtcbench/part_A_active_mtcbench_ds.tex) (part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc.tex) 
-(part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc.tex) (part_A_switch_scalability_tests/mininet/part_A_
-idle_mininet_disconnected.tex) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_linear.tex) (part_A_switch_s
-calability_tests/mininet/part_A_idle_mininet_mesh.tex)) (part_B_controller_statbility_tests/part_B_controller_statbility
-_tests.tex (part_B_controller_statbility_tests/mtcbench/part_B_active_mtcbench_ds.tex) (part_B_controller_statbility_tes
-ts/mtcbench/part_B_active_mtcbench_rpc.tex
-Overfull \hbox (152.66476pt too wide) in paragraph at lines 22--19
-[][][]\T1/cmr/m/n/8 (-20) lithium_DS_sb_active_scalability_active_stability_mtcbench_no_restart_500switches_12Hoursjson[
-][]
+tests/mtcbench/part_A_active_mtcbench_ds.tex
+<part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_scalability_mtcbench.png, id=126, 5
+78.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_scalability_mtcbench.png Graph
+ic file (type png)
+<use part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_scalability_mtcbench.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_scalability
+_mtcbench.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
  []
 
+) (part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc.tex
+<part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench.png, id=129, 
+578.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench.png Grap
+hic file (type png)
+<use part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalabilit
+y_mtcbench.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--19
-
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
  []
 
-)) (part_C_flow_scalability_tests/part_C_flow_scalability_tests.tex
-Overfull \hbox (90.97375pt too wide) in paragraph at lines 22--19
-[][][]\T1/cmr/m/n/8 (-20) lithium_RPC_sb_active_stability_mtcbench_no_restart_500switches_12Hours.json[][]
+) (part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc.tex
+<part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench.png, id=131, 5
+78.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench.png Graph
+ic file (type png)
+<use part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability
+_mtcbench.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
  []
 
+) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_disconnected.tex
+<part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability_min
+inet_DisconnectedTopo.png, id=133, 578.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalabilit
+y_mininet_DisconnectedTopo.png Graphic file (type png)
 
-Underfull \hbox (badness 10000) in paragraph at lines 22--19
+<use part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability
+_mininet_DisconnectedTopo.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3
+_sb_idle_scalability_mininet_DisconnectedTopo.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
 
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
  []
 
-(part_C_flow_scalability_tests/mininet/part_C_idle_mininet_linear_10sw.tex) (part_C_flow_scalability_tests/mininet/part_
-C_idle_mininet_linear_100sw.tex)) (ODLP_Contributors/ODLP_Contributors.tex)
-No file ODLP_SST_Report.bbl.
-No file ODLP_SST_Report.ind.
+) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_linear.tex
+<part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability_min
+inet_LinearTopo.png, id=135, 578.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalabilit
+y_mininet_LinearTopo.png Graphic file (type png)
 
-AED: lastpage setting LastPage
-<ODLP_config/Figures/intracomLogo.png, id=143, 143.78719pt x 33.87656pt>
+<use part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability
+_mininet_LinearTopo.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3
+_sb_idle_scalability_mininet_LinearTopo.png used on input line 25.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 25--27
+[][]
+ []
+
+) (part_A_switch_scalability_tests/mininet/part_A_idle_mininet_mesh.tex <ODLP_config/Figures/intracomLogo.png, id=136, 1
+43.78719pt x 33.87656pt>
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
-Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 54.
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
 (pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
 
 Underfull \hbox (badness 10000) has occurred while \output is active
@@ -611,7 +654,95 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
 [1{C:/Users/konpap/AppData/Local/MiKTeX/2.9/pdftex/config/pdftex.map}
 
 
- <./ODLP_config/Figures/intracomLogo.png>]
+ <./part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_scalability_mtcbench.png> <./par
+t_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench.png> <./ODLP_conf
+ig/Figures/intracomLogo.png>]
+<part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability_min
+inet_MeshTopo.png, id=169, 578.16pt x 433.62pt>
+File: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalabilit
+y_mininet_MeshTopo.png Graphic file (type png)
+
+<use part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability
+_mininet_MeshTopo.png>
+Package pdftex.def Info: part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3
+_sb_idle_scalability_mininet_MeshTopo.png used on input line 25.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 25--27
+[][]
+ []
+
+)) (part_B_controller_stability_tests/part_B_controller_statbility_tests.tex (part_B_controller_stability_tests/mtcbench
+/part_B_active_mtcbench_ds.tex
+<part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_stability_mtcbench_12Hours.png, i
+d=171, 578.16pt x 433.62pt>
+File: part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_stability_mtcbench_12Hours.p
+ng Graphic file (type png)
+
+<use part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_stability_mtcbench_12Hours.pn
+g>
+Package pdftex.def Info: part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_stability
+_mtcbench_12Hours.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
+ []
+
+) (part_B_controller_stability_tests/mtcbench/part_B_active_mtcbench_rpc.tex
+Overfull \hbox (155.44075pt too wide) in paragraph at lines 22--19
+[][][]\T1/cmr/m/n/8 (-20) lithium_DS_sb_active_scalability_active_stability-_mtcbench_no_restart_500switches_12Hoursjson
+[][]
+ []
+
+
+Underfull \vbox (badness 7308) has occurred while \output is active []
+
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[2 <./part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench.png> <./p
+art_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithiumSR3_sb_idle_scalability_minin
+et_DisconnectedTopo.png> <./part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet_group_delay_ms_lithium
+SR3_sb_idle_scalability_mininet_LinearTopo.png> <./part_A_switch_scalability_tests/mininet/Figures/throughput_vs_mininet
+_group_delay_ms_lithiumSR3_sb_idle_scalability_mininet_MeshTopo.png>]
+<part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_stability_mtcbench_no_restart.pn
+g, id=187, 578.16pt x 433.62pt>
+File: part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_stability_mtcbench_no_resta
+rt.png Graphic file (type png)
+
+<use part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_stability_mtcbench_no_restar
+t.png>
+Package pdftex.def Info: part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_stabilit
+y_mtcbench_no_restart.png used on input line 26.
+(pdftex.def)             Requested size: 250.24199pt x 187.67702pt.
+
+Overfull \hbox (7.82454pt too wide) in paragraph at lines 26--28
+[][]
+ []
+
+)) (part_C_flow_scalability_tests/part_C_flow_scalability_tests.tex
+Overfull \hbox (93.74974pt too wide) in paragraph at lines 22--19
+[][][]\T1/cmr/m/n/8 (-20) lithium_RPC_sb_active_stability_mtcbench_no_re-start_500switches_12Hours.json[][]
+ []
+
+(part_C_flow_scalability_tests/mininet/part_C_idle_mininet_linear_10sw.tex) (part_C_flow_scalability_tests/mininet/part_
+C_idle_mininet_linear_100sw.tex)) (ODLP_Contributors/ODLP_Contributors.tex)
+No file ODLP_SST_Report.bbl.
+No file ODLP_SST_Report.ind.
+
+AED: lastpage setting LastPage
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
 Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 54.
@@ -626,7 +757,9 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
  [][]| 
  []
 
-[2]
+[3 <./part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_DS_sb_active_stability_mtcbench_12Hours.p
+ng> <./part_B_controller_stability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_stability_mtcbench_no_rest
+art.png>]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 54.
 Package atveryend Info: Empty hook `AfterLastShipout' on input line 54.
 (ODLP_SST_Report.aux)
@@ -647,13 +780,13 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 54.
  ) 
 Here is how much of TeX's memory you used:
- 10481 strings out of 493673
- 161781 string characters out of 3143957
- 306410 words of memory out of 3000000
- 13528 multiletter control sequences out of 15000+200000
+ 10542 strings out of 493673
+ 167330 string characters out of 3143957
+ 307578 words of memory out of 3000000
+ 13569 multiletter control sequences out of 15000+200000
  24639 words of font info for 72 fonts, out of 3000000 for 9000
  1025 hyphenation exceptions out of 8191
- 39i,23n,49p,511b,438s stack positions out of 5000i,500n,10000p,200000b,50000s
+ 39i,23n,49p,518b,428s stack positions out of 5000i,500n,10000p,200000b,50000s
 {C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/cm-super/cm-super-t1.enc}<C:/Program Files/MiKTeX 2.9/fonts/type1/public/
 amsfonts/cm/cmr5.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX 2.9
 /fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx0500.pfb><C:/Prog
@@ -666,9 +799,9 @@ cm-super/sfsx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/s
 /fonts/type1/public/cm-super/sfsx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1200.pfb><C:/Prog
 ram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1728.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/urw/zapfding/uzdr
 .pfb>
-Output written on ODLP_SST_Report.pdf (2 pages, 319363 bytes).
+Output written on ODLP_SST_Report.pdf (3 pages, 621682 bytes).
 PDF statistics:
- 243 PDF objects out of 1000 (max. 8388607)
- 25 named destinations out of 1000 (max. 500000)
- 31910 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 273 PDF objects out of 1000 (max. 8388607)
+ 34 named destinations out of 1000 (max. 500000)
+ 31950 words of extra memory for PDF output out of 35830 (max. 10000000)
 
