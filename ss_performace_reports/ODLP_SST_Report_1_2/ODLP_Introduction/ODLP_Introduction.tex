@@ -19,64 +19,66 @@
 \section{Introduction}
 \label{sec:ODLP_Introduction}
 %-------------------------------------------------------------------------------
-In this report we investigate several performance aspects of the OpenDaylight 
-Lithium SR1 controller. The investigation targets several objectives such as 
-controller throughput, switch scalability and stability (sustained throughput), 
+In this report we investigate several performance aspects of the OpenDaylight
+Lithium SR3 controller. The investigation targets several objectives such as
+controller throughput, switch scalability and stability (sustained throughput),
 NorthBound scalability.
 %-------------------------------------------------------------------------------
-\par For our evaluation we have used NSTAT [1], an open source environment 
-written in Python for easily writing SDN controller stress tests and executing 
-them in a fully automated and end-to-end manner. The key components in NSTAT 
-tests are the SDN controller, the SouthBound OpenFlow traffic generator, a 
-NorthBound Restcall traffic generator and a custom Mininet API based topology 
-generator (Mininet topology generator). 
+\par For our evaluation we have used NSTAT \cite{bib01}, an open source environment
+written in Python for easily writing SDN controller stress tests and executing
+them in a fully automated and end-to-end manner. The key components in NSTAT
+tests are the SDN controller, the SouthBound OpenFlow traffic generator, a
+NorthBound Restcall traffic generator and a custom Mininet API based topology
+generator (Mininet topology generator).
 %-------------------------------------------------------------------------------
-NSTAT is responsible for automating and sequencing every step of the testing 
-procedure, including controller and generator lifecycle management and 
-orchestration, test dimensioning (i.e. iterating over a large space of 
-experimental parameters), online performance, statistics monitoring and finally 
-reporting. NSTAT does exhaustive stress testing, which means it repeats the test 
-over a multi-dimensional experimental space within the same run. In this way the 
+NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including controller and generator lifecycle management and
+orchestration, test dimensioning (i.e. iterating over a large space of
+experimental parameters), online performance, statistics monitoring and finally
+reporting. NSTAT does exhaustive stress testing, which means it repeats the test
+over a multi-dimensional experimental space within the same run. In this way the
 user is able to execute multiple test cases within a single run.
 %-------------------------------------------------------------------------------
-\par We have performed all active scalability test scenarios, all active 
-stability test scenarios and some idle scalability test scenarios using 
-MT-Cbench [2] as the SouthBound traffic generator. MT-Cbench is a direct 
-extension of the Cbench [3] traffic generator, which uses threading to generate 
-OpenFlow traffic from multiple streams in parallel. The motivation behind this 
-extension was to be able to boot-up and operate much larger network topologies 
-than those we could initialize with the original Cbench. We note here that, as 
-with the original Cbench, the switches emulated with MT-Cbench implement only a 
-subset of the OpenFlow protocol (version 1.0 of OpenFlow protocol is supported 
-by Cbench) and therefore the results presented here are expected to vary in 
-real conditions. In future releases of NSTAT we plan to provide our own traffic 
+\par We have performed all active scalability test scenarios, all active
+stability test scenarios and some idle scalability test scenarios, using
+MT-Cbench \cite{bib02} as the SouthBound traffic generator. MT-Cbench is a direct
+extension of the Cbench \cite{bib03} traffic generator, which uses threading to generate
+OpenFlow traffic from multiple streams in parallel. The motivation behind this
+extension was to be able to boot-up and operate much larger network topologies
+than those we could initialize with the original Cbench. We note here that, as
+with the original Cbench, the switches emulated with MT-Cbench implement only a
+subset of the OpenFlow protocol (version 1.0 of OpenFlow protocol is supported
+by Cbench) and therefore the results presented here are expected to vary in
+real conditions. In future releases of NSTAT we plan to provide our own traffic
 generator towards providing better OpenFlow protocol support.
 %-------------------------------------------------------------------------------
-\par The new release of NSTAT 1.2 includes a new generator, Mininet topology 
-generator. This generator is implemented with the use of Mininet API and allows 
-the creation and control of topologies that make use of OpenVSwitch as a 
-network element. This makes possible to emulate more realistic test scenarios, 
-which support more features and newer versions of the OpenFlow protocol. Custom 
-topology generator provides a REST interface and with the use of appropriate 
-Restcalls, someone can create and manipulate a topology. Through this interface 
-NSTAT can create a topology, connect it on a controller’s SouthBound interface 
-and control its lifecycle. The currently supported topology types are the 
+\par The new release of NSTAT 1.2 includes a new generator to create topologies,
+ Mininet topology generator and a Northbound traffic generator. The Mininet
+ topology generator generator is implemented with the use of Mininet API and allows
+the creation and control of topologies that have OpenVSwitch as a
+network element. This makes possible to emulate more realistic test scenarios,
+which support more features and newer versions of the OpenFlow protocol. Custom
+topology generator provides a REST interface and with the use of appropriate
+Restcalls, someone can create and manipulate a topology. Through this interface
+NSTAT can create a topology, connect it on a controller’s SouthBound interface
+and control its lifecycle. The currently supported topology types are the
 following.
 \begin{my_itemize}
    \item Disconnected topology
    \item Linear topology
    \item Mesh topology
 \end{my_itemize}
-The NorthBound Restcall traffic generator is also a new feature, implemented 
-inside the NSTAT and generates flow additions and deletions requests on the 
-controller. Another mechanism checks if these requests were processed by the 
-controller and the corresponded flows have been installed on switches connected 
-on the SouthBound interface of the controller. The above tools were used to 
-implement a new type of test scenario, the NorthBound scalability test scenario, 
-that is supported in NSTAT 1.1 and is the first time included in this report. 
 %-------------------------------------------------------------------------------
-\par Also in this report is the first time that we present idle scalability tests 
-that have been performed with Mininet topology generator. We use Mininet 
+\par The NorthBound Restcall traffic generator is also a new feature, implemented
+inside the NSTAT and generates flow additions and deletions requests on the
+controller. Another mechanism checks if these requests were processed by the
+controller and the corresponded flows have been installed on switches connected
+on the SouthBound interface of the controller. The above tools were used to
+implement a new type of test scenario, the NorthBound scalability test scenario,
+that is supported in NSTAT 1.1 and is the first time included in this report.
+%-------------------------------------------------------------------------------
+\par Also in this report is the first time that we present idle scalability tests
+that have been performed with Mininet topology generator. We use Mininet
 topology generator to run NorthBound scalability test scenario as well.
 %-------------------------------------------------------------------------------
 % EOF ODLP_Introduction.tex
