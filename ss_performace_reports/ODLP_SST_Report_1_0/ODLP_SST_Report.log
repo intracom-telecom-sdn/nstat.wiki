@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  14 DEC 2015 12:33
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2015.8.27)  15 DEC 2015 12:42
 entering extended mode
 **\input{ODLP_SST_Report.tex}
 (ODLP_SST_Report.tex (SelfArx.cls
@@ -525,53 +525,17 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <8> on input line 27.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 27.
+
+Overfull \hbox (15.0pt too wide) in paragraph at lines 27--27
+[][][][] 
+ []
+
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <12> on input line 27.
 (ODLP_SST_Report.toc)
 \tf@toc=\write5
-(ODLP_Introduction/ODLP_Introduction.tex
-
-LaTeX Warning: Citation `bib01' on page 1 undefined on input line 27.
-
-
-LaTeX Warning: Citation `bib02' on page 1 undefined on input line 38.
-
-
-LaTeX Warning: Citation `bib03' on page 1 undefined on input line 39.
-
-) (ODLP_Results_Summary/ODLP_Results_Summary.tex) (ODLP_Experimental_Setup/ODLP_Experimental_Setup.tex <Figures/Figure_0
-1a.png, id=83, 803.0pt x 602.25pt>
-File: Figures/Figure_01a.png Graphic file (type png)
-<use Figures/Figure_01a.png>
-Package pdftex.def Info: Figures/Figure_01a.png used on input line 66.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_01b.png, id=85, 803.0pt x 602.25pt>
-File: Figures/Figure_01b.png Graphic file (type png)
-<use Figures/Figure_01b.png>
-Package pdftex.def Info: Figures/Figure_01b.png used on input line 66.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-) (part_A_stability_stress_tests/part_A_stability_stress_tests.tex <Figures/Figure_02a.png, id=86, 803.0pt x 602.25pt>
-File: Figures/Figure_02a.png Graphic file (type png)
-<use Figures/Figure_02a.png>
-Package pdftex.def Info: Figures/Figure_02a.png used on input line 46.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_02b.png, id=87, 803.0pt x 602.25pt>
-File: Figures/Figure_02b.png Graphic file (type png)
-<use Figures/Figure_02b.png>
-Package pdftex.def Info: Figures/Figure_02b.png used on input line 46.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_03a.png, id=88, 803.0pt x 602.25pt>
-File: Figures/Figure_03a.png Graphic file (type png)
-<use Figures/Figure_03a.png>
-Package pdftex.def Info: Figures/Figure_03a.png used on input line 66.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_03b.png, id=89, 803.0pt x 602.25pt>
-File: Figures/Figure_03b.png Graphic file (type png)
-<use Figures/Figure_03b.png>
-Package pdftex.def Info: Figures/Figure_03b.png used on input line 66.
-(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-) (part_A_stability_stress_tests/part_A_testA1.tex <ODLP_config/Figures/intracomLogo.png, id=90, 143.78719pt x 33.87656p
-t>
+(ODLP_Introduction/ODLP_Introduction.tex) (ODLP_Results_Summary/ODLP_Results_Summary.tex <ODLP_config/Figures/intracomLo
+go.png, id=91, 143.78719pt x 33.87656pt>
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
 Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
@@ -586,51 +550,76 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
  [][]| 
  []
 
-[1{C:/Users/konpap/AppData/Local/MiKTeX/2.9/pdftex/config/pdftex.map}
+[1
+
+{C:/Users/konpap/AppData/Local/MiKTeX/2.9/pdftex/config/pdftex.map} <./ODLP_config/Figures/intracomLogo.png>]) (ODLP_Exp
+erimental_Setup/ODLP_Experimental_Setup.tex <Figures/Figure_01a.png, id=118, 803.0pt x 602.25pt>
+File: Figures/Figure_01a.png Graphic file (type png)
+<use Figures/Figure_01a.png>
+Package pdftex.def Info: Figures/Figure_01a.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_01b.png, id=119, 803.0pt x 602.25pt>
+File: Figures/Figure_01b.png Graphic file (type png)
+<use Figures/Figure_01b.png>
+Package pdftex.def Info: Figures/Figure_01b.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_A_stability_stress_tests/part_A_stability_stress_tests.tex <Figures/Figure_02a.png, id=120, 803.0pt x 602.25pt>
+File: Figures/Figure_02a.png Graphic file (type png)
+<use Figures/Figure_02a.png>
+Package pdftex.def Info: Figures/Figure_02a.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_02b.png, id=121, 803.0pt x 602.25pt>
+File: Figures/Figure_02b.png Graphic file (type png)
+<use Figures/Figure_02b.png>
+Package pdftex.def Info: Figures/Figure_02b.png used on input line 46.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_03a.png, id=122, 803.0pt x 602.25pt>
+File: Figures/Figure_03a.png Graphic file (type png)
+<use Figures/Figure_03a.png>
+Package pdftex.def Info: Figures/Figure_03a.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+<Figures/Figure_03b.png, id=123, 803.0pt x 602.25pt>
+File: Figures/Figure_03b.png Graphic file (type png)
+<use Figures/Figure_03b.png>
+Package pdftex.def Info: Figures/Figure_03b.png used on input line 66.
+(pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
+) (part_A_stability_stress_tests/part_A_testA1.tex
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 23.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
 
 
- <./ODLP_config/Figures/intracomLogo.png>]) (part_A_stability_stress_tests/part_A_testA2.tex <Figures/Figure_04a.png, id
-=119, 803.0pt x 602.25pt>
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[2 <./Figures/Figure_01a.png> <./Figures/Figure_01b.png>]) (part_A_stability_stress_tests/part_A_testA2.tex <Figures/Fig
+ure_04a.png, id=142, 803.0pt x 602.25pt>
 File: Figures/Figure_04a.png Graphic file (type png)
 <use Figures/Figure_04a.png>
 Package pdftex.def Info: Figures/Figure_04a.png used on input line 46.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_04b.png, id=120, 803.0pt x 602.25pt>
+<Figures/Figure_04b.png, id=143, 803.0pt x 602.25pt>
 File: Figures/Figure_04b.png Graphic file (type png)
 <use Figures/Figure_04b.png>
 Package pdftex.def Info: Figures/Figure_04b.png used on input line 46.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_05a.png, id=121, 803.0pt x 602.25pt>
+<Figures/Figure_05a.png, id=144, 803.0pt x 602.25pt>
 File: Figures/Figure_05a.png Graphic file (type png)
 <use Figures/Figure_05a.png>
 Package pdftex.def Info: Figures/Figure_05a.png used on input line 65.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_05b.png, id=122, 803.0pt x 602.25pt>
+<Figures/Figure_05b.png, id=145, 803.0pt x 602.25pt>
 File: Figures/Figure_05b.png Graphic file (type png)
 <use Figures/Figure_05b.png>
 Package pdftex.def Info: Figures/Figure_05b.png used on input line 65.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
 ) (part_A_stability_stress_tests/part_A_testA3.tex
-Overfull \hbox (2.30057pt too wide) in paragraph at lines 19--19
- |[]\T1/cmss/bx/n/10 Test A3: 500 Switches, Data-S-tore mode, 12 hours
- []
-
-File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
-<use ODLP_config/Figures/intracomLogo.png>
-Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 30.
-(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
-
-Underfull \hbox (badness 10000) has occurred while \output is active
-[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
- []
-
-
-Overfull \hbox (6.58644pt too wide) has occurred while \output is active
- [][]| 
- []
-
-[2 <./Figures/Figure_01a.png> <./Figures/Figure_01b.png>]) (part_A_stability_stress_tests/part_A_testA4.tex) (part_B_sca
-lability_stress_tests/part_B_scalability_stress_tests.tex) (part_B_scalability_stress_tests/part_B_testB1.tex
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
 Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
@@ -645,40 +634,47 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
  [][]| 
  []
 
-[3 <./Figures/Figure_02a.png> <./Figures/Figure_02b.png> <./Figures/Figure_03a.png> <./Figures/Figure_03b.png>] <Figures
-/Figure_06a.png, id=158, 803.0pt x 602.25pt>
+[3 <./Figures/Figure_02a.png> <./Figures/Figure_02b.png> <./Figures/Figure_03a.png> <./Figures/Figure_03b.png>]) (part_A
+_stability_stress_tests/part_A_testA4.tex) (part_B_scalability_stress_tests/part_B_scalability_stress_tests.tex
+File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
+<use ODLP_config/Figures/intracomLogo.png>
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+(pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/cmr/m/n/5 filename$\OT1/cmr/m/n/5 :$
+ []
+
+
+Overfull \hbox (6.58644pt too wide) has occurred while \output is active
+ [][]| 
+ []
+
+[4 <./Figures/Figure_04a.png> <./Figures/Figure_04b.png> <./Figures/Figure_05a.png> <./Figures/Figure_05b.png>]) (part_B
+_scalability_stress_tests/part_B_testB1.tex <Figures/Figure_06a.png, id=181, 803.0pt x 602.25pt>
 File: Figures/Figure_06a.png Graphic file (type png)
 <use Figures/Figure_06a.png>
 Package pdftex.def Info: Figures/Figure_06a.png used on input line 47.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_06b.png, id=159, 803.0pt x 602.25pt>
+<Figures/Figure_06b.png, id=182, 803.0pt x 602.25pt>
 File: Figures/Figure_06b.png Graphic file (type png)
 <use Figures/Figure_06b.png>
 Package pdftex.def Info: Figures/Figure_06b.png used on input line 47.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_07a.png, id=160, 803.0pt x 602.25pt>
+<Figures/Figure_07a.png, id=183, 803.0pt x 602.25pt>
 File: Figures/Figure_07a.png Graphic file (type png)
 <use Figures/Figure_07a.png>
 Package pdftex.def Info: Figures/Figure_07a.png used on input line 67.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-<Figures/Figure_07b.png, id=161, 803.0pt x 602.25pt>
+<Figures/Figure_07b.png, id=184, 803.0pt x 602.25pt>
 File: Figures/Figure_07b.png Graphic file (type png)
 <use Figures/Figure_07b.png>
 Package pdftex.def Info: Figures/Figure_07b.png used on input line 67.
 (pdftex.def)             Requested size: 250.24199pt x 187.67885pt.
-) (part_B_scalability_stress_tests/part_B_testB2.tex
-Overfull \hbox (5.02414pt too wide) in paragraph at lines 25--28
-\OT1/cmr/m/n/10 (-20) 50$ \T1/cmr/m/n/10 (-20) switches per thread, $\OT1/cmr/m/n/10 (-20) [1\OML/cmm/m/it/10 ; \OT1/cmr
-/m/n/10 (-20) 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 8\OML/cmm/m/it/10 ; \O
-T1/cmr/m/n/10 (-20) 16\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 20\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 30\OML/cmm/m/i
-t/10 ; \OT1/cmr/m/n/10 (-20) 40\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 50\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 60\OM
-L/cmm/m/it/10 ;$ 
- []
-
-) (part_B_scalability_stress_tests/part_B_testB3.tex
+) (part_B_scalability_stress_tests/part_B_testB2.tex) (part_B_scalability_stress_tests/part_B_testB3.tex
 File: ODLP_config/Figures/intracomLogo.png Graphic file (type png)
 <use ODLP_config/Figures/intracomLogo.png>
-Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 19.
+Package pdftex.def Info: ODLP_config/Figures/intracomLogo.png used on input line 28.
 (pdftex.def)             Requested size: 57.51385pt x 13.55037pt.
 
 Underfull \hbox (badness 10000) has occurred while \output is active
@@ -690,16 +686,8 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
  [][]| 
  []
 
-[4 <./Figures/Figure_04a.png> <./Figures/Figure_04b.png> <./Figures/Figure_05a.png> <./Figures/Figure_05b.png>]
-Overfull \hbox (4.83707pt too wide) in paragraph at lines 25--28
-\T1/cmr/m/n/10 (-20) mode, 50 switches per thread, $\OT1/cmr/m/n/10 (-20) [1\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 2\O
-ML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 8\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-2
-0) 16\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 20\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (-20) 30\OML/cmm/m/it/10 ; \OT1/cmr/m
-/n/10 (-20) 40\OML/cmm/m/it/10 ;$ 
- []
-
-) (ODLP_Future_Releases/ODLP_Future_Releases.tex)
-No file ODLP_SST_Report.bbl.
+[5 <./Figures/Figure_06a.png> <./Figures/Figure_06b.png>]) (ODLP_Future_Releases/ODLP_Future_Releases.tex) (ODLP_SST_Rep
+ort.bbl)
 No file ODLP_SST_Report.ind.
 
 AED: lastpage setting LastPage
@@ -717,39 +705,33 @@ Overfull \hbox (6.58644pt too wide) has occurred while \output is active
  [][]| 
  []
 
-[5 <./Figures/Figure_06a.png> <./Figures/Figure_06b.png> <./Figures/Figure_07a.png> <./Figures/Figure_07b.png>]
+[6 <./Figures/Figure_07a.png> <./Figures/Figure_07b.png>]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 57.
 Package atveryend Info: Empty hook `AfterLastShipout' on input line 57.
 (ODLP_SST_Report.aux)
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 57.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 57.
 Package rerunfilecheck Info: File `ODLP_SST_Report.out' has not changed.
-(rerunfilecheck)             Checksum: 3EFB4EA166CB568C2521617A6618A4FC;1078.
+(rerunfilecheck)             Checksum: D3277183E43ED050718B90A21755E9C9;1126.
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 1.28pt have occurred.
 
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 57.
  ) 
 Here is how much of TeX's memory you used:
- 10643 strings out of 493673
- 163389 string characters out of 3143957
- 310564 words of memory out of 3000000
- 13611 multiletter control sequences out of 15000+200000
- 27782 words of font info for 105 fonts, out of 3000000 for 9000
+ 10636 strings out of 493673
+ 163376 string characters out of 3143957
+ 301637 words of memory out of 3000000
+ 13618 multiletter control sequences out of 15000+200000
+ 27166 words of font info for 95 fonts, out of 3000000 for 9000
  1025 hyphenation exceptions out of 8191
- 39i,23n,49p,295b,523s stack positions out of 5000i,500n,10000p,200000b,50000s
+ 40i,24n,51p,295b,517s stack positions out of 5000i,500n,10000p,200000b,50000s
 {C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/cm-super/cm-super-t1.enc}<C:/Program Files/MiKTeX 2.9/fonts/type1/public/
 amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX 2.
 9/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Pro
 gram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx0500.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/
-sfbx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/ty
+sfbx0600.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfbx0800.pfb><C:/Program Files/MiKTeX 2.9/fonts/ty
 pe1/public/cm-super/sfrm0500.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfrm0800.pfb><C:/Program Files
 /MiKTeX 2.9/fonts/type1/public/cm-super/sfrm1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsi0800.p
 fb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfss0600.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public
@@ -758,9 +740,9 @@ fb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfss0600.pfb><C:/Pro
 gram Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/
 sfsx1200.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/cm-super/sfsx1728.pfb><C:/Program Files/MiKTeX 2.9/fonts/ty
 pe1/public/cm-super/sfti1000.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on ODLP_SST_Report.pdf (5 pages, 941285 bytes).
+Output written on ODLP_SST_Report.pdf (6 pages, 1058875 bytes).
 PDF statistics:
- 270 PDF objects out of 1000 (max. 8388607)
- 42 named destinations out of 1000 (max. 500000)
- 34484 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 289 PDF objects out of 1000 (max. 8388607)
+ 46 named destinations out of 1000 (max. 500000)
+ 34492 words of extra memory for PDF output out of 35830 (max. 10000000)
 
