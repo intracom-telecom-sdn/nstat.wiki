@@ -24,7 +24,7 @@ Lithium SR1 controller. The investigation targets several objectives such as
 controller throughput, switch scalability and stability (sustained throughput), 
 NorthBound scalability.
 %-------------------------------------------------------------------------------
-\par For our evaluation we have used NSTAT [1], an open source environment 
+\par For our evaluation we have used NSTAT \cite{bib01}, an open source environment 
 written in Python for easily writing SDN controller stress tests and executing 
 them in a fully automated and end-to-end manner. The key components in NSTAT 
 tests are the SDN controller, the SouthBound OpenFlow traffic generator, a 
@@ -41,8 +41,8 @@ user is able to execute multiple test cases within a single run.
 %-------------------------------------------------------------------------------
 \par We have performed all active scalability test scenarios, all active 
 stability test scenarios and some idle scalability test scenarios using 
-MT-Cbench [2] as the SouthBound traffic generator. MT-Cbench is a direct 
-extension of the Cbench [3] traffic generator, which uses threading to generate 
+MT-Cbench \cite{bib02} as the SouthBound traffic generator. MT-Cbench is a direct 
+extension of the Cbench \cite{bib03} traffic generator, which uses threading to generate 
 OpenFlow traffic from multiple streams in parallel. The motivation behind this 
 extension was to be able to boot-up and operate much larger network topologies 
 than those we could initialize with the original Cbench. We note here that, as 

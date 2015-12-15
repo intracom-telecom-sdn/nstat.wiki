@@ -22,9 +22,15 @@ ECHO Building ODLP_SST_Report:
 ECHO *******************************************************
 pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=ODLP_SST_Report "\input{ODLP_SST_Report.tex}"
 cls
+echo -----------------------------------------  
+echo  Building BIBLIOGRAPHY for ODLP_SST_Report to get cross references and TOC (Table of contents) right...
+echo -----------------------------------------
+bibtex "ODLP_SST_Report"
+
 ECHO *******************************************************
 ECHO Rebuilding ODLP_SST_Report to get cross references right...
 ECHO *******************************************************
+pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=ODLP_SST_Report "\input{ODLP_SST_Report.tex}"
 pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=batchmode --jobname=ODLP_SST_Report "\input{ODLP_SST_Report.tex}"
 echo --------------------------------------------------------------------------
 echo ODLP_SST_Report.pdf created...
