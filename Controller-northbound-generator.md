@@ -138,6 +138,25 @@ python stop_topology_handler.py '192.168.64.17' '3333'
 
 ## Northbound generator handlers
 
-The command line options supported by MT-Cbench are:
-
+The Northbound generator can be used by NSTAT through a handler. We have only
+one handler `run_handler.py` under the path `<NSTAT_src>/emulators/nb_generator/`.
+It takes the following command line arguments:
+  1. IP address of controller
+  2. controller REST interface port (port on which the Northbound
+    controller's interface listens for REST requests)
+  3. number of nodes (switches) to generate for which controller will generate
+    Flow modifications.
+  4. total number of requests for Flow modifications that will be performed.
+    The supported requests for Flow modifications are addition of new flows
+    and deletions of the corresponded flows. These requests are distributed
+    to the flow worker threads.
+  5. number of flow worker threads to create
+  7. delay between thread operations (in milliseconds)
+  8. whether to delete or not the added flows (can have the values 'True' or
+    'False')
+  9. deadline for validation of Flow modifications requests (in milliseconds)
+  10. controller NorthBound REST interface username
+  11. controller NorthBound REST interface password
+  12. Northbound generator logging level (Can be DEBUG, INFO or ERORR. The
+    default value is DEBUG)
 
