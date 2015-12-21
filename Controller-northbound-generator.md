@@ -118,7 +118,7 @@ optional arguments:
 ```
 The number of flows can be either added and deleted. This operation is managed
 by the ```--delete-flows``` flag. Once the northbound generator is over, the
-script either 3 or 5 results
+script either returns 3 or 5 results
 
 *   time interval between requested flow operations ('add flows' operation)
 *   total time for adding flows
