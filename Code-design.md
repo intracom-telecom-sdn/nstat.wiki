@@ -68,7 +68,7 @@ code.
 | `emulators/`                                             | handlers/implementation for various SouthBound emulators                             |
 | `emulators/mininet/`                                     | handlers and implementation for Mininet custom topologies                            |
 | `emulators/mt_cbench/`                                   | handlers and implementation for MT-Cbench                                            |
-| `emulators/nb_generator/`                                | handlers and implementation for generating flow modifications (add/delete operation) |
+| `emulators/nb_generator/`                                | handlers and Northbound traffic generator implementation for sending Northbound RESTCALLS to the controller, to perform flow operations on the connected switches (add new flows/delete existing flows) |
 | `jenkins_jobs/`                                          | Jenkins Jobs Builder (JJB) jobs specifications                                       |
 | `jenkins_jobs/common/`                                   | shell scripts for Jenkins jobs pre/post actions                                      |
 | `jenkins_jobs/sample_test_jobs/`                         | JJB jobs specifications for functional tests                                         |
@@ -96,7 +96,7 @@ code.
 | `vagrant/node_cbench/`                                   | Vagrantfile for bringing up a single node_cbench instance                            |
 | `vagrant/node_controller/`                               | Vagrantfile for bringing up a single node_controller instance                        |
 | `vagrant/node_mininet/`                                  | Vagrantfile for bringing up a single node_mininet instance                           |
-| `vagrant/nb_generator/`                                  | Vagrantfile for bringing up a single node_nb_generator instance                      |
+| `vagrant/node_nb_generator/`                             | Vagrantfile for bringing up a single node_nb_generator instance                      |
 | `vagrant/node_nstat/`                                    | Vagrantfile for bringing up a single node_nstat instance                             |
 | `vagrant/packaged/`                                      | Vagrantfile for bringing up a single NSTAT VM instance                               |
 | `vagrant/packaged_multi/`                                | Vagrantfile for bringing up two NSTAT VM instances                                   |
@@ -148,3 +148,41 @@ following handlers for OpenDaylight Helium SR3, OpenDaylight Lithium SR1
 
 ### Multinode test execution
 
+In this release of NSTAT, distributed execution support is added. At this
+point in the release 1.2 the deployment of nodes, on which NSTAT will run,
+must be made manually. We have distinguish five different node types.
+
+1. **node_nstat**: the node where the orchestration logic of NSTAT will be
+   executed and where results, reports and logs are gathered.
+2. **node_controller**: the node where the controller will run
+3. **node_cbench**: the node where
+   [MT-Cbench traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench)
+   will run
+4. **node_mininet**: the node where
+   [Mininet topology generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+   will run
+5. **node_nb_generator**: the node where
+   [Northbound traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator)
+   will run
+
+The implementation of NSTAT gives flexibility on the execution scheme that
+someone will decide to follow. For example, according to the configuration
+(see stress test pages),NSTAT could monolithically run on a single node,
+or controller could run separately on a dedicated node and all the rest
+components (MT-Cbench traffic generator, mininet topology generator,
+Northbound traffic generator) on another one.
+
+All the above nodes must have a common user with the ability to run root
+privileged commands passwordless and a common folder path, in which NSTAT is
+cloned from the git repository. In future releases
+[Automated node management and orchestration](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases)
+will be implemented.
+
+For a quick deployment of NSTAT nodes on Virtualbox VMs,
+[vagrant](https://www.vagrantup.com/) scripts are provided for each of the
+mentioned nodes. Also the provisioning script in folder
+[vagrant/base/provisioning](https://github.com/intracom-telecom-sdn/nstat/tree/master/vagrant/base/provisioning)
+ could be used for custom nodes implementation. More details about how to use
+ these scripts, can be found in the
+ [installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+ page.
