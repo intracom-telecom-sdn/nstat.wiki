@@ -1,11 +1,7 @@
-# Controller northbound generator
-
 ## Motivation
 
-Given the NSTAT handling logic regarding "traffic" generation (controller's
-southbound stress test) to the controller's southbound interface through
-MT-Cbench, the idea again is to have separate handlers so that northbound
-"traffic" can be generated independently (northbound stress tests).
+To provide a controllable and configurable method to generate and add flows 
+to the Config DataStore via the NorthBound interface.
 
 ## Features
 
