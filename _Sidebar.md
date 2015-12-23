@@ -17,7 +17,7 @@
 
 - [[MT Cbench]]
 - [[Mininet custom topologies]]
-- [[Controller northbound generator]]
+- [[NorthBound flow generator]]
 
 **Design**
 
