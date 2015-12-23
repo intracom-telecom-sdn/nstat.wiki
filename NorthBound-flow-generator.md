@@ -1,24 +1,9 @@
 ## Motivation
 
-To provide a controllable and configurable method to generate and add flows 
+To provide a controllable and configurable method for generating and adding flows 
 to the Config DataStore via the NorthBound interface.
 
 ## Features
-
-- **Multithreaded execution**: For the implementation of this generator we
-  have followed the model of **Master and Workers** threads. We have a
-  Flow-master thread that does the scheduling of flow operations to the
-  Flow-worker threads and synchronizes them, so traffic of RESTCALLS will
-  be sent simultaneously to the Northbound interface of the controller.
-  After the traffic generation procedure is finished by the Flow-worker
-  threads, they join inside the Flow-master thread and they return their
-  results in it (failed RESTCONF calls). Then the Flow-master thread polls
-  the controllers operational datastore to discover all the successfully
-  installed flows and measures the time it takes the controller to make the
-  installation procedures. This time is measured from the begining of RESTCALL
-  traffic transmission from the worker threads until the point that we
-  discover all the expected flows in the operational datastore of the
-  controller.
 
 - **Delay before each RESTCONF call**: in this way we control how fast the
   requests are sent to the Northbound interface of the controller.
@@ -30,44 +15,24 @@ to the Config DataStore via the NorthBound interface.
 
 ## Usage
 
-For generating independently traffic to the controller's northbound interface
-the following steps have to be followed:
+For generating traffic to the controller's Config DataStore via the 
+NorthBound interface, follow these steps:
 
-
-1.  start OpenDaylight controller using one of the available handlers i.e
-```bash
-$NSTAT_SRC/controllers/odl_lithium_sr3_pb/start_no_dlux.sh
-```
-2.  start Mininet server
-```bash
-sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
-```
-
-3.  initialize Mininet topology
-```bash
-python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
-```
-
-4.  start Mininet topology
-```bash
-python start_topology_handler.py '192.168.64.17' '3333'
-```
-
-5.  get switches for Mininet topology
-```bash
-python get_switches_handler.py '192.168.64.17' '3333'
-```
-
-6.  run northbound generator
+1. Start OpenDaylight controller
+2. Start a Mininet network and connect it to the controller
+3. Start the flow generator:
 
 ```bash
-nb_gen.py [-h] --controller-ip CTRL_IP --controller-port CTRL_PORT
-                 --number-of-flows NFLOWS --number-of-workers NWORKERS
-                 --operation-delay OP_DELAY_MS [--delete-flows]
-                 [--discovery-deadline DISCOVERY_DEADLINE_MS]
-                 [--restconf-user RESTCONF_USER]
-                 [--restconf-password RESTCONF_PASSWORD]
-                 [--logging-level LOGGING_LEVEL]
+nb_gen.py [-h] --controller-ip CTRL_IP 
+               --controller-port CTRL_PORT
+               --number-of-flows NFLOWS 
+               --number-of-workers NWORKERS
+               --operation-delay OP_DELAY_MS 
+               [--delete-flows]
+               [--discovery-deadline DISCOVERY_DEADLINE_MS]
+               [--restconf-user RESTCONF_USER]
+               [--restconf-password RESTCONF_PASSWORD]
+               [--logging-level LOGGING_LEVEL]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -112,21 +77,18 @@ optional arguments:
                         DEBUG (default)
                         ERROR
 ```
-The number of flows can be either added and deleted. This operation is managed
-by the ```--delete-flows``` flag. Once the northbound generator is over, the
-script either returns 3 or 5 results
 
-*   time interval between requested flow operations ('add flows' operation)
-*   total time for adding flows
-*   time interval between requested flow operations ('delete flows' operation)
-*   total time for deleting flows
-*   number failed flow operations
+If specified, the `--delete-flows` flag deletes all flows that have been 
+previously added. 
 
-if ```--delete-flows``` flag is not set then nortbound generator returns the 1)
-time interval between requested flow operations, 2) total time spent for adding
-flows 3) number of failed flow operations.
+The flow generator script returns the following values:
+- interval between "add flow" operations
+- total time between "add flow" operations initiation and their reflection on Operational DataStore
+- interval between "delete flow" operations (if `--delete-flows` flag set)
+- total time between "delete flow" operations initiation and their reflection on Operational DataStore (if `--delete-flows` flag set)
+- number of failed flow operations
 
-7.  stop Mininet topology
+4.  stop Mininet topology
 ```bash
 python stop_topology_handler.py '192.168.64.17' '3333'
 ```
@@ -156,3 +118,17 @@ It takes the following command line arguments:
   12. Northbound generator logging level (Can be DEBUG, INFO or ERORR. The
     default value is DEBUG)
 
+## Design
+
+A Flow-Master thread distributes all flow operations to a number of 
+Flow-Worker threads to write them to the controller's Config DataStore via 
+the NorthBound REST interface. The worker threads are synchronized so that the 
+REST requests are being sent simultaneously. After all flows have been sent, the 
+worker threads join inside the Flow-Master returning their partial results (the 
+number of failed REST requests). Subsequently, the Flow-Master polls the 
+Operational DataStore to discover the flows that have been successfully installed, 
+until the expected number is reached. 
+
+The time between the initiation of REST requests from the worker threads and the moment 
+when all flows have been reflected to the Operational DataStore, is considered the flow
+installation time.
