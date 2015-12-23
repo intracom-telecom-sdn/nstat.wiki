@@ -21,27 +21,24 @@ HTML file.
 NSTAT currently supports the following stress test scenarios:
 
 - **sb_idle_scalability_mininet**: *switch scalability* test, with switches in
-  *idle mode* (not actively initiating traffic). Uses Mininet to emulate switches in
-  various topologies. The goal is to explore the maximum number of switches the
-  controller can sustain, and how a certain-sized topology should be connected
-  to the controller so that the latter can successfully discover it at the
-  minimum time.
+  *idle mode* (not actively initiating traffic). Uses Mininet to emulate
+  switches in various topologies. The goal is to explore the maximum number of
+  switches the controller can sustain, and how a certain-sized topology should
+  be connected to the controller so that the latter can successfully discover
+  it at the minimum time.
 - **sb_idle_scalability_cbench**: switch scalability test, with switches in idle
   mode. Uses Cbench to emulate switches.
-- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in idle
-  mode. Uses MT-Cbench to emulate switches.
-- **sb_active_scalability_cbench**: switch scalability test, with switches in
-  *active mode* (consistently initiating Packet-In events). Uses Cbench to emulate
-  switches. The goal is to explore the maximum number of switches the controller
-  can sustain, and how the controller throughput scales with the topology size.
+- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in
+idle mode. Uses MT-Cbench to emulate switches.
 - **sb_active_scalability_mtcbench**: switch scalability test, with switches in
-  active mode. Uses MT-Cbench to emulate switches.
-- **sb_active_stability_cbench**: controller stability test, with switches in
-  active mode. Uses Cbench to emulate switches. The goal is to explore how
+  *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to
+  emulate switches. The goal is to explore the maximum number of switches the
+  controller can sustain, and how the controller throughput scales with the
+  topology size.
+- **sb_active_stability_mtcbench**: controller stability test, with switches in
+  active mode. Uses MT-Cbench to emulate switches. The goal is to explore how
   controller throughput behaves in a large time window, with a fixed topology
   connected and sending traffic to it.
-- **sb_active_stability_mtcbench**: controller stability test, with switches in
-  active mode. Uses MT-Cbench to emulate switches.
 - **nb_active_scalability_mininet**: *flow scalability* test, with NorthBound
   clients (apps) installing flows on the switches of a Mininet topology. The
   goal is to discover the maximum number of flows the controller can handle from
@@ -54,10 +51,9 @@ those components. The [code design](https://github.com/intracom-telecom-sdn/nsta
 section describes the conventions that the handling logic of a component should
 adhere to, in order for NSTAT to be able to execute tests with that component.
 Currently NSTAT provides handling logic for the following components:
-*  [OpenDaylight Helium SR3](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-lithium-sr1helium-sr3-handlers)
-   controller
-*  [OpenDaylight Lithium](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#opendaylight-lithium-sr1helium-sr3-handlers)
-controller
+*  OpenDaylight Helium SR3 controller
+*  OpenDaylight Lithium SR1 controller
+*  OpenDaylight Lithium SR2 controller
 *  [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
    generators
 *  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
@@ -76,11 +72,8 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 
   -h, --help            show this help message and exit
   --test TEST_TYPE      Test type:
-                                  {sb_active_scalability_cbench,
-                                  sb_active_scalability_mtcbench,
-                                  sb_active_stability_cbench,
+                                  {sb_active_scalability_mtcbench,
                                   sb_active_stability_mtcbench,
-                                  sb_idle_scalability_cbench,
                                   sb_idle_scalability_mtcbench,
                                   sb_idle_scalability_mininet,
                                   nb_active_scalability_mininet}
@@ -89,7 +82,9 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --ctrl-base-dir CTRL_BASE_DIR
                         Controller base directory
   --sb-generator-base-dir SB_GEN_BASE_DIR
-                        Cbench or Mininet generator base directory
+                        MT-Cbench or Mininet generator base directory
+  --nb-generator-base-dir SB_GEN_BASE_DIR
+                        Northbound traffic generator base directory
   --json-config JSON_CONFIG
                         Test configuration file (JSON)
   --json-output JSON_OUTPUT
@@ -114,7 +109,10 @@ The command-line options for NSTAT are:
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing generator handlers (Cbench, Mininet etc.)
+i.e. the directory containing southbound generator handlers (MT-Cbench, Mininet
+etc.)
+- `--nb-generator-base-dir` specifies the northbound generator base directory,
+i.e. the directory containing northbound generator handlers.
 - `--json-config` specifies the name of the JSON file containing the test
 configuration parameters.
 - `--json-output` specifies the name of the JSON output file produced after
@@ -135,7 +133,9 @@ configuration parameters.
 ## Configuration keys
 
 A test is described end-to-end, from controller/generator management to report
-generation, with an input JSON file that contains the test **configuration keys**.
+generation, with an input JSON file that contains the test
+**configuration keys**.
+
 The configuration keys are test parameters that describe almost every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
 parameters, etc.
@@ -163,8 +163,8 @@ These values typically include:
 - secondary runtime statistics,
 - other test configuration parameters
 
-Again, the result keys for each test scenario are described at the
-corresponding wiki pages.
+Again, the result keys for each test scenario are described at the corresponding
+wiki pages.
 
 To produce customized plots on the results, refer to the
 [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/plotting) page

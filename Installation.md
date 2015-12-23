@@ -5,8 +5,8 @@ target execution environment to be able to run its tests.
 
 The following sections provide instructions on how to install NSTAT dependencies
 and run the toolkit in dedicated VM-based environments using
-[Vagrant](https://www.vagrantup.com/). Vagrant offers an easy to configure,
-reproducible and portable way to create VM-based execution environments.
+[Vagrant](https://www.vagrantup.com/). Vagrant offers an easy way to create,
+configure and reproduce portable VM-based execution environments.
 
 In brief, the steps are:
 
@@ -128,7 +128,7 @@ and run
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged/
-vagrant up
+vagrant up --provision
 ```
 
 Then query the global status for all your Vagrant environments
@@ -184,4 +184,108 @@ Once the test is over, open the HTML report generated into the output directory:
 
 ```bash
 firefox results/report.html
+```
+## Multi-node test execution
+
+Purpose of the  multinode test execution is to have NSTAT components running on
+different individual nodes. In the example below, three different nodes will be
+utilized where three individual NSTAT components will run. NSTAT components are
+1) controller 2) cbench 3) node_mininet (is needed for the mininet related tests)
+ 4) node_nb_generator (is needed for the [Flow scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches))
+ 5) nstat tool itself. All three nodes are running under
+individual hosts (physical machines).
+
+
+NSTAT nodes to be prepared are
+
+*  node_nstat (virtual machine running on physical host H1)
+*  node_controller (virtual machine running on physical host H2)
+*  node_cbench (virtual machine running on physical host H3)
+*  node_mininet (virtual machine running on physical host H4)
+*  node_nb_generator (virtual machine running on physical host H5)
+
+### Node networking
+
+Physical hosts (host H1 - H5) are assumed to be connected under the
+ same subnet. For creating node_nstat under subnet: 192.168.64., with
+ ip:192.168.64.xxx within H1,
+
+
+```bash
+export NSTAT_SRC=$HOME/nstat
+git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
+cd $NSTAT_SRC/vagrant/node_nstat/
+```
+edit Vagrantfile located under ```$NSTAT_SRC/vagrant/node_nstat/```
+
+by replacing provisioning action
+
+```bash
+config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.64.xxx netmask 255.255.255.0 up'
+```
+with ip: i.e 192.168.64.18.
+
+Note that Vagrantfile will also bridge VM eth1 adapter of every VM node
+with  *eth_xx* adapter of physical hosts H1 - H5 respectively. The *eth_xx*
+ adapter that is different for each host H1 - H5, is the adapter through which
+ Host machines are interconnected. Therefore, variable
+ ```nstat_vm_bridge_interface_name```, has also to be set accordingly, i.e
+
+```rb
+nstat_vm_bridge_interface_name='eth_xx'
+```
+
+*    node_controller can be deployed either on H1 or on a different host i.e H2
+*    node_cbench can be deployed either on H1 or on a different host i.e H3
+*    node_mininet can be deployed either on H1 or on a different host i.e H4
+
+by properly editing the respective Vagrantfiles under
+
+*   ```$NSTAT_SRC/vagrant/node_controller/```
+*   ```$NSTAT_SRC/vagrant/node_cbench/```
+*   ```$NSTAT_SRC/vagrant/node_mininet/```
+
+
+### Node resources
+
+When creating a new VM instance from `nstat_vm_base` image, compute resources can
+be edited within the Vagrantfile through variables
+
+```rb
+nstat_vm_ram = 'xxxxx'
+nstat_vm_cpus = 'xx'
+```
+Since for example node_controller requires demanding resources, recommended
+default values are
+
+```rb
+nstat_vm_ram = '16384'
+nstat_vm_cpus = '6'
+```
+Resources for the rest of the nodes can be set accordingly. Recommended values
+are
+* node_cbench
+```rb
+nstat_vm_ram = '2048'
+nstat_vm_cpus = '1'
+```
+* node_mininet (depends on the number of mininet switches that will be up)
+```rb
+nstat_vm_ram = '1024'
+nstat_vm_cpus = '1'
+```
+* node_nstat
+```rb
+nstat_vm_ram = '512'
+nstat_vm_cpus = '1'
+```
+* node_nb_generator
+```rb
+nstat_vm_ram = '521'
+nstat_vm_cpus = '1'
+```
+* node_controller
+```rb
+nstat_vm_ram = '16384'
+nstat_vm_cpus = '6'
 ```

@@ -1,5 +1,23 @@
 # Previous releases
 
+## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+
+- Custom Mininet topologies**: NSTAT provides
+logic for [configurable boot-up and management of well-known Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+(disconnected, linear, mesh). This handling logic can be used in all stress test
+scenarios involving Mininet.
+
+- Flow scalability stress test**: a new test scenario has been implemented
+for flow scalability. In this case, a configurable number of NorthBound
+clients (apps) install flows on the switches of a Mininet topology and at a
+configurable rate. Further details can be found at
+[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches).
+
+- Vagrant setup environment**: a Vagrantfile along with provisioning scripts
+ are provided as a means to offer an easy to configure, reproducible and
+portable build- and runtime environment for NSTAT.
+
+
 ## Release 1.0 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 - **Fully automated, end-to-end testing**: The key components in NSTAT tests

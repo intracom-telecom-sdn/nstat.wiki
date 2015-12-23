@@ -1,23 +1,15 @@
 # Future Releases
 
-Some of the features we are thinking of providing in future releases
-are given below. We encourage to send any comments, proposals or new ideas at
+Future NSTAT features, within the coming releases are presented below. NSTAT
+users are encouraged to send comments/proposals or new ideas at
 [nstat-support@intracom-telecom.com](mailto:nstat-support@intracom-telecom.com).
 
-- **Multi-node test execution**: currently, all test entities (controller,
-  generator, NSTAT) run on the same machine. With multi-node execution the
-  user will be able to schedule the controller and generator to run on
-  different machines.
-
-- **Integration of [OpenDaylight NorthBound performance tests](https://wiki.opendaylight.org/view/CrossProject:Integration_Group:Performance_Tests#RESTCONF_Performance_.26_Scale_Tools_2)**: these tests are developed within the OpenDaylight community and
-  are used to benchmark the DataStore performance of controller.
-  We will explore how we could integrate them in NSTAT to take additionally
-  advantage of the automated experimental space exploration provided by the tool.
-
 - **Automated node management and orchestration**: apart from executing the test
-  on multiple nodes as mentioned above, NSTAT could additionally take over
-  the lifecycle management and orchestration of the nodes themselves, based on
-  some appropriate technology (e.g. virtual machines, containers, etc.).
+  on multiple nodes as mentioned at
+  [mutlinode test execution section](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#multinode-test-execution), NSTAT
+  could additionally take over the lifecycle management and orchestration of the
+  nodes themselves, based on some appropriate technology (e.g. virtual machines,
+  containers, etc.).
 
 - **Multi-node MT-Cbench implementation**: to emulate SDN networks at even larger
   scale, we intend to extend MT-Cbench to be able to run in a distributed
@@ -27,3 +19,21 @@ are given below. We encourage to send any comments, proposals or new ideas at
   seems to be a natural fit for this purpose, due to its event-driven
   and state-machine semantics, and its [out-of-the-box scale-up and
   scale-out](http://akka.io/) capabilities.
+
+-  **Multinet integration in NSTAT**: Multinet is a direct expansion of
+ [Mininet custom topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+ mininet topology generator. For more details visit [Multinet wiki page](https://github.com/intracom-telecom-sdn/multinet).
+
+-  **Profiling support for controller**: We are planning to integrate the
+automated usage of profiling tools for Java, such as
+[Java Mission Control JMC](http://www.oracle.com/technetwork/java/javaseproducts/mission-control/java-mission-control-1998576.html)
+ or [flamegraphs](http://www.brendangregg.com/flamegraphs.html), in order to get
+ a profiling report, integrated with the existing report.
+
+-  **Automated max values exploration**: Currently we try to explore the best
+operational parameters, by exhaustively exploring the cartesian product of all
+dimensions of the experiment. We are planning to integrate an optimization
+algorithm, for controller's performance max values exploration. In this way we
+will prune the investigation space of test dimensions. We will investigate which
+algorithm (i.e `Hill climbing` algorithm e.t.c.) fits better to the optimization
+problem we want to solve.

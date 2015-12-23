@@ -8,18 +8,16 @@
 
 - [[Flow scalability test with idle Mininet switches]]
 - [[Switch scalability test with active MT-Cbench switches]]
-- [[Switch scalability test with active Cbench switches]]
 - [[Controller stability test with active MT-Cbench switches]]
-- [[Controller stability test with active Cbench switches]]
 - [[Switch scalability test with idle Mininet switches]]
 - [[Switch scalability test with idle MT-Cbench switches]]
-- [[Switch scalability test with idle Cbench switches]]
 
 
 **Emulators**
 
 - [[MT Cbench]]
 - [[Mininet custom topologies]]
+- [[Controller northbound generator]]
 
 **Design**
 

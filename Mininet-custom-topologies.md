@@ -1,107 +1,90 @@
 # Mininet custom topologies
 
-## Description
+## Motivation
 
-This is a sub-project that has as a target to utilize Mininet Low-level API
-([Understanding the Mininet API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels))
-and provide a framework for customized boot of topologies. Mininet API provides 
-a front end for creating virtual network topologies, with the use of OpenFlow 
-enabled software switches and Linux OS networking features. In this way we can 
-have networks with better approach to reality, as they support newer versions 
-of OpenFlow protocol and have implementations of more of its features. This gives a 
-significant advantage compared to Cbench or MT-Cbench, as these generators do not 
-support newer versions of OpenFlow protocol, they implement a very limited subset of its 
-features and they do not give the option of creating a variety of different topology types. 
-Based on Mininet API we have created out custom topology generation tool, which provides a 
-REST interface to allow interaction with external users or applications. This 
-Mininet topology generator gives the option to initialize different topology types, 
-that are modeled as `classes` Each supported topology provides methods that 
-allow **management** and **modification** operations. We see these methods in detail 
-in the **Architecture** section.
+Mininet custom topologies functionality follows the same handling logic as with
+MT-Cbench. Mininet topology handlers are located under
+```$NSTAT_SRC/emulators/mininet``` and their use is explained at
+[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
 
-## Architecture
+Mininet custom topologies functionality provides a topology generator for booting
+customized network topologies with Openflow network switches. This functionality
+exploits the [Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
+which utilizes OpenFlow enabled software switches and Linux OS networking
+features. Customized topologies can either be "Disconnected" (switches directly
+connected with the controller and disconnected with each other), with "Linear"
+connected switches or with "Mesh" connected switches.
 
-### Files and class structure
+Given the aforementioned features, custom topologies functionality in Mininet
+provides NSTAT
 
-The Mininet custom topologies framework consists of the following files under
-the path `emulators/mininet`
-  * `CustomBootedTopo.py`: contains a `superclass` named `CustomBootedTopo`
-  with all topology common methods and attributes
-  * Topology classes: these are classes that extend `CustomBootedTopo`
-  superclass and implement specific topologies. Currently we support three main
-  topology types
-        *  `DisconnectedTopo`: creates a topology where there are no connections
-    (`Links`) between the network elements (`OpenVSwitches`). The implementation
-    of this class is in file `DisconnectedTopo.py`
-        *  `LinearTopo`: creates a topology where each network element is sequentially
-    connected to the next one. The implementation of this class is in file
-    `LinearTopo.py`
-        * `MeshTopo`: creates a topology where each network element has a
-    connection with all the other in the topology. The implementation of this
-    class is inside the `MeshTopo.py`
+    *  to create networks with better approach to reality, since Openflow
+    network switches support latest implementations of Openflow (significant
+    advantage compared with MT-Cbench since it supports switches up to
+    Openflow 1.0)
+    *  to create custom user defined topologies
+    *  to use different types of software switches (other than OpenVSwitch:
+    OpenFlow enabled software switch) as Mininet API allows.
 
-### Public methods
+## Features
 
-As mentioned above the methods are separated into 2 main categories:
-* **management methods**
-  * `init_topology()`: Initialization of a new topology with specified attributes.
-  In this state the network elements are inactive and disconnected from the
-  controller.
-  * `start_topology()`: Start of the topology. In this state the network elements
-  become activated and connected to the controller. The way this activation is
-  done, is defined through the attributes we set during the `initialization` phase.
-  * `stop_topology()`: Stop of the topology. The network elements become inactive
-  and destroyed, including their hosts.
-  * `ping_all()`: Each host pings all the other hosts of the topology.
-  * `get_switches()`: Returns the total number of network elements of the topology
-  (`OpenVSwitches`).
-* **modification methods**
-  * `add_switches()`: Addition of network elements with specified number of hosts
-  connected on them. The addition is performed in such a way so that the final
-  topology is the same type with the original.
-  * `remove_switches()`: Deletion of network elements, including the connected
-  hosts on them. The deletion is performed in such a way so that the final
-  topology is the same type with the original.
+The interface for creating Mininet custom network topologies is a REST server
+which can be started independently through
+```$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py```.
 
-### Attributes
+an example of starting the Mininet rest server is shown below
+```bash
+sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+```
+Once the Mininet rest server is up, a custom topology must first be initiated
+and then started through the init_topology_handler.py and start_topology_handler.py
+respectively. Two more handlers have been implemented for handling a custom
+Mininet topology, the stop_topology_handler.py and the get_switches_handler.py
+their functionality of which is explained in
+[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section
 
-Through the attributes, that can be modified through the constructor of the
-classes, we can specify the topology characteristics and operations of the
-methods.
-  * `controller_ip`: controller's IP address. Used to connect the topology
-  switches to the controller
-  * `controller_port`: controller's southbound port number. Used to connect the
-  topology switches to the controller
-  * `switches`: the total number of switches of the topology
-  * `group_size`: the number of switches in each addition group.
-  Switches are started in groups and not all in once. This attribute affects
-  both `start_topology()` and `add_switches()` methods.
-  * `group_delay_ms`: the delay between each group addition (in (ms)). This
-  attribute affects both `start_topology()` and `add_switches()` methods.
-  * `hosts_per_switch`: number of hosts per switch.
+The current implementation of creating Mininet custom network topologies
+supports at the moment the execution of *idle tests* (in contrast with
+MT-Cbench) since topology switches do not send any traffic to the controller
+such as packet in events for flow modifications. In this case, topology switches
+respond on every request they receive by the controller, such as LLDP requests
+or requests for statistics.
 
-# Mininet REST server
+Below a short example of creating a Linear topology of 10 switches is
+presented
 
-## Description
+## Usage
 
-In order to support the functionality of all Mininet tests, we have implemented
-a REST server that is designed to run on a separate node. It uses the
-**Mininet custom topologies** framework's methods, to perform operations such
-as starting a topology, with `OpenVSwitch` as network element and connect it on
-an active controller. These methods are exposed and can be called through REST
-requests. Note that only some of the public framework's methods can be used
-through REST calls. In our test implementation these requests can be done with
-the use of `handlers` that we analyze in next section. The implementation of
-the REST server can be found in folder `emulators/mininet`, file
-`mininet_custom_boot.py`.
+1.  start OpenDaylight controller using one of the available handlers i.e
+```bash
+$NSTAT_SRC/controllers/odl_lithium_sr3_pb/start_no_dlux.sh
+```
+2.  start Mininet server
+```bash
+sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+```
 
-With the current implementation we can support only `idle` tests. By this we
-mean that topology switches respond on every request they receive by the
-controller (such as LLDP requests or requests for statistics), but they do not
-send any traffic to the controller, such as packet in events for flow modifications.
+3.  initialize Mininet topology
+```bash
+python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
+```
 
+4.  start Mininet topology
+```bash
+python start_topology_handler.py '192.168.64.17' '3333'
+```
 
-## Handlers
+5.  get switches for Mininet topology
+```bash
+python get_switches_handler.py '192.168.64.17' '3333'
+```
+
+6.  stop Mininet topology
+```bash
+python stop_topology_handler.py '192.168.64.17' '3333'
+```
+
+## Mininet handlers
 
 For every operation on Mininet REST server we use specific handlers that make
 calls to the exposed methods. These handlers can be found under the path
@@ -110,21 +93,21 @@ we see these handlers and the arguments they get.
   * `get_switches_handler.py`: return the number of network elements of the
   topology and get the following parameters as command line arguments:
     1. IP address of the Mininet REST server
-    1. Port number of the Mininet REST server
+    2. Port number of the Mininet REST server
   * `init_topology_handler.py`: initializes all topology objects (switches and
   hosts connected to switches) but without starting them, so they are not
   connected to the controller. This handler gets the following command line arguments:
     1. IP address of the Mininet REST server
-    1. Port number of the Mininet REST server
-    1. IP address of the controller
-    1. Southbound port number of the controller
-    1. Mininet topology type (DisconnectedTopo, LinearTopo or MeshTopo). The
+    2. Port number of the Mininet REST server
+    3. IP address of the controller
+    4. Southbound port number of the controller
+    5. Mininet topology type (DisconnectedTopo, LinearTopo or MeshTopo). The
     value of this argument will define the corresponded topology class that is
     going to be instantiated.
     1. Mininet topology size (number of topology switches)
-    1. Mininet group size
-    1. Mininet group delay (in milliseconds)
-    1. Mininet hosts per switch
+    2. Mininet group size
+    3. Mininet group delay (in milliseconds)
+    4. Mininet hosts per switch
   * `start_topology_handler.py`: it starts all the network elements of the
   topology so they become visible from the controller. The topology network
   elements are not started all in once, but in group sizes defined as parameter
@@ -132,8 +115,8 @@ we see these handlers and the arguments they get.
   also defined in `init_topology_handler.py`. This handler gets the following
   command line arguments:
     1. IP address of the Mininet REST server
-    1. Port number of the Mininet REST server
+    2. Port number of the Mininet REST server
   * `stop_topology_handler.py`: it stops and destroys all topology elements
   (switches and hosts). This handler gets the following command line arguments:
     1. IP address of the Mininet REST server
-    1. Port number of the Mininet REST server
+    2. Port number of the Mininet REST server
