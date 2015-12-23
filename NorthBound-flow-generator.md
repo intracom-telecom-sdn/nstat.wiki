@@ -83,16 +83,12 @@ previously added.
 
 The flow generator script returns the following values:
 - interval between "add flow" operations
-- total time between "add flow" operations initiation and their reflection on Operational DataStore
+- total time between "add flow" operations initiation and their reflection 
+  on Operational DataStore
 - interval between "delete flow" operations (if `--delete-flows` flag set)
-- total time between "delete flow" operations initiation and their reflection on Operational DataStore (if `--delete-flows` flag set)
+- total time between "delete flow" operations initiation and their 
+  reflection on Operational DataStore (if `--delete-flows` flag set)
 - number of failed flow operations
-
-4.  stop Mininet topology
-```bash
-python stop_topology_handler.py '192.168.64.17' '3333'
-```
-
 
 ## Northbound generator handlers
 
