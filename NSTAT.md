@@ -2,19 +2,18 @@
 
 ## Work flow
 
-The general work flow of NSTAT is depicted in the figure below.
+The general work flow of NSTAT is depicted below.
 
 ![NSTAT flow](images/nstat_flow.png)
 
-The user provides a JSON input file containing all the required test
-configuration parameters. NSTAT parses the parameters, prepares and
-initiates the test components (controller, generator), and executes
-the test for all different values of test parameters specified.
-From each such iteration a set of performance results and statistics
-is produced, and all such sets are stored in an output JSON file.
-Subsequently, NSTAT scans the results and produces a detailed report and
-plots based on the user configuration, which are all stored in a single
-HTML file.
+The user provides a JSON input file with all the required test
+configuration parameters. NSTAT parses these parameters, prepares and
+initiates the test components (controller, generators), and repeats
+the test for all different parameter combinations.
+Each repetition produces a set of performance results and statistics
+which are stored in an output JSON file.
+At the end, NSTAT scans this file and produces a detailed report and
+plots based on user configuration, all in a single HTML file.
 
 ## NSTAT stress tests
 
@@ -26,10 +25,8 @@ NSTAT currently supports the following stress test scenarios:
   switches the controller can sustain, and how a certain-sized topology should
   be connected to the controller so that the latter can successfully discover
   it at the minimum time.
-- **sb_idle_scalability_cbench**: switch scalability test, with switches in idle
-  mode. Uses Cbench to emulate switches.
 - **sb_idle_scalability_mtcbench**: switch scalability test, with switches in
-idle mode. Uses MT-Cbench to emulate switches.
+  idle mode. Uses MT-Cbench to emulate switches.
 - **sb_active_scalability_mtcbench**: switch scalability test, with switches in
   *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to
   emulate switches. The goal is to explore the maximum number of switches the
@@ -54,8 +51,7 @@ Currently NSTAT provides handling logic for the following components:
 *  OpenDaylight Helium SR3 controller
 *  OpenDaylight Lithium SR1 controller
 *  OpenDaylight Lithium SR2 controller
-*  [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
-   generators
+*  MT-Cbench traffic generator
 *  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
 
 
