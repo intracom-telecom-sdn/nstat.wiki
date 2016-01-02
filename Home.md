@@ -10,7 +10,7 @@ Key features in brief:
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 - [Scalable traffic generation](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench),
   able to emulate networks in the order of [thousands of switches](https://github.com/intracom-telecom-sdn/NSTAT/wiki/OpenDaylight-scalability-results-lithium)
-- Unification of different stress tests, see below:
+- Unification of different stress tests:
   * Switch scalability test with idle [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) switches,
   and [Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches))
   * Switch scalability test with idle [MT-Cbench]https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Cbench-switches  switches
