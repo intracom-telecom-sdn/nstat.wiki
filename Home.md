@@ -8,14 +8,11 @@ SDN controller stress tests in a highly-configurable and modular manner.
 Key features in brief:
 - [Fully automated, end-to-end testing](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#work-flow) with exhaustive test cases
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
-- [Scalable traffic generation](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench),
-  able to emulate networks in the order of [thousands of switches](https://github.com/intracom-telecom-sdn/NSTAT/wiki/OpenDaylight-scalability-results-lithium)
 - Unification of different stress tests:
-  * Switch scalability test with idle [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) switches,
-  and [Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches))
-  * Switch scalability test with idle [MT-Cbench]https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Cbench-switches  switches
-  * Controller stability tests with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) switches
-  * [Flow scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches) with idle Mininet switches
+  * Switch scalability test with idle [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) and [Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches) switches
+  * Switch scalability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Cbench-switches) switches
+  * Controller stability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) switches
+  * [Flow scalability test](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches) with idle Mininet switches
 - Comprehensive reporting and configurable plotting
 
 For a detailed features list have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features) page.
@@ -34,7 +31,6 @@ page.
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
 - documentation for tests
-- [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
 - [plotting methodology](https://github.com/intracom-telecom-sdn/nstat/wiki/Plotting)
@@ -44,10 +40,9 @@ page.
 ## Browse performance results
 
 - [6/29/2015]: Performance stress tests report for **OpenDaylight Lithium release** ([pdf](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.0.pdf)).
-- Indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/OpenDaylight-scalability-results-lithium)
+- Indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/OpenDaylight-scalability-results-lithium)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/OpenDaylight-stability-results-lithium)
-test cases with OpenDaylight controller are provided. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Cpu-shares) page
-shows the performance effect of allocating different CPU partitions to test
+test cases with OpenDaylight controller are provided. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Cpu-shares) page shows the performance effect of allocating different CPU partitions to test
 components.
 
 -----------------------------------------------------------
