@@ -17,25 +17,25 @@ plots based on user configuration, all in a single HTML file.
 
 NSTAT currently supports the following stress test scenarios:
 
-- **sb_idle_scalability_mininet**: *switch scalability* test, with switches in
-  *idle mode* (not actively initiating traffic). Uses Mininet to emulate
+- `sb_idle_scalability_mininet`: __switch scalability__ test, with switches in
+  __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
   switches in various topologies. The goal is to explore the maximum number of
   switches the controller can sustain, and how a certain-sized topology should
   be connected to the controller so that the latter can successfully discover
   it at the minimum time.
-- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in
-  idle mode. Uses MT-Cbench to emulate switches.
-- **sb_active_scalability_mtcbench**: switch scalability test, with switches in
-  *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to
+- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __idle mode__. Uses __MT-Cbench__ to emulate switches.
+- `sb_active_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __active mode__ (consistently initiating Packet-In events). Uses __MT-Cbench__ to
   emulate switches. The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
-- **sb_active_stability_mtcbench**: controller stability test, with switches in
-  active mode. Uses MT-Cbench to emulate switches. The goal is to explore how
+- `sb_active_stability_mtcbench`: __controller stability__ test, with switches in
+  __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore how
   controller throughput behaves in a large time window, with a fixed topology
   connected and sending traffic to it.
-- **nb_active_scalability_mininet**: *flow scalability* test, with NorthBound
-  clients (apps) installing flows on the switches of a Mininet topology. The
+- `nb_active_scalability_mininet`: __flow scalability__ test, with NorthBound
+  clients (apps) installing flows on the switches of a __Mininet__ topology. The
   goal is to discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches
