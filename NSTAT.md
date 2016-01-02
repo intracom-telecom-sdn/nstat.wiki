@@ -1,13 +1,11 @@
-# NSTAT
-
 ## Work flow
 
 The general work flow of NSTAT is depicted below.
 
 ![NSTAT flow](images/nstat_flow.png)
 
-The user provides a JSON input file with all the required test
-configuration parameters. NSTAT parses these parameters, prepares and
+The user provides a JSON input file with the configuration parameters
+required by a test scenario. NSTAT parses these parameters, prepares and
 initiates the test components (controller, generators), and repeats
 the test for all different parameter combinations.
 Each repetition produces a set of performance results and statistics
@@ -95,13 +93,14 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                         INFO
                         DEBUG (default)
                         ERROR
-
-
 ```
 
 The command-line options for NSTAT are:
 
-- `--test` can be set to any of the supported test cases described above.
+- `--test` can be set to any of the supported test scenarios described above (`sb_active_scalability_mtcbench`, `sb_active_stability_mtcbench`, `sb_idle_scalability_mtcbench`, `sb_idle_scalability_mininet`, `nb_active_scalability_mininet`)
+- `--bypass-execution` (optional) if this option is specified, the test
+  execution stage from NSTAT work-flow will be bypassed and a previously
+  generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
@@ -115,28 +114,24 @@ configuration parameters.
   test execution.
 - `--html-report` specifies the name of the HTML report produced after result
   analysis.
-- `--output-dir` specifies the name of the directory where all produced files
-  (JSON output, plots, HTML report, controller logs) are stored at the
-  end.
 - `--log-file` (optional) specifies the name of the log file used to capture all
   output from  the test. If this option is not specified all output
   will be printed in the console.
-- `--bypass-execution` (optional) if this option is specified, the test
-  execution stage from NSTAT work-flow will be bypassed and a previously
-  generated JSON output will be used to produce the `*.html` report.
+- `--output-dir` specifies the name of the directory where all produced files
+  (JSON output, plots, HTML report, controller logs) are stored at the
+  end.
 
 
 ## Configuration keys
 
-A test is described end-to-end, from controller/generator management to report
-generation, with an input JSON file that contains the test
-**configuration keys**.
+A test is described end-to-end --from controller/generator management to report
+generation-- with an input JSON file that contains the test **configuration keys**.
 
 The configuration keys are test parameters that describe almost every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
 parameters, etc.
 
-The configuration keys for each test scenario are described at the
+The configuration keys for each test scenario are described in detail at the
 corresponding wiki pages.
 
 Of particular importance are the array-valued configuration keys, i.e. those
