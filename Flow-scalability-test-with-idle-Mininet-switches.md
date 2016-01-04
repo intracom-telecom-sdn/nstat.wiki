@@ -24,16 +24,16 @@ The supported types of flow operations are flow additions and flow
 deletions. Flow additions are always performed, while deletions are performed
 optionally (`flow_delete_flag` set to `true`). 
 
-For the creation of the network on which the flow operations are being 
-performed, the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
+Currently, for creating the network on which the flow operations will be 
+performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
-# Usage
+## Usage
 
-A NorthBound active scalability test with Mininet switches can be started by
-specifying the following options in NSTAT command line:
+A flow scalability test can be started by specifying the following 
+options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
-- `--nb-generator-base-dir=<Northbound traffic generator base dir>`
+- `--nb-generator-base-dir=<NorthBound flow generator base dir>`
 - `--sb-generator-base-dir=<Mininet base dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
@@ -115,11 +115,11 @@ of their values.
 
 The most important configuration keys are
 - `total_flows`: defines the total number of flow operations that will be
-   send as RESTCONF calls from the NorthBound interface.
-- `flow_workers`: defines the number of threads that will parallel send RESTCONF calls
+   issued as RESTCONF calls from the NorthBound interface
+- `flow_workers`: defines the number of worker threads that will concurrently issue RESTCONF calls
 - `flow_operations_delay_ms`: the delay (in ms) between RESTCONF calls
 
-The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive
+The values of `flow_workers` and `flow_operations_delay_ms` define how aggressive
 the transmission rate of RESTCONF calls will be.
 
 ### Plot configuration
@@ -167,7 +167,7 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result key in bold (`add_flows_time` and `delete_flows_time`) are the main performance
+The result keys in bold (`add_flows_time` and `delete_flows_time`) are the main performance
 metrics produced by this test scenario.
 
 ## Sample experimental results
