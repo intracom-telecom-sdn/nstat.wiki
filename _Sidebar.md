@@ -1,8 +1,8 @@
 **Intro**
 
 - [[Features]]
-- [[Installation]]
 - [[NSTAT]]
+- [[Installation]]
 
 **Stress Tests**
 
