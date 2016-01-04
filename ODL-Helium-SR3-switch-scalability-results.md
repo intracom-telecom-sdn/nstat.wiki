@@ -1,15 +1,13 @@
-# OpenDaylight scalability tests results
-
-In this section we present indicative results regarding the scalability 
-of OpenDaylight controller, both in idle and active tests. In the 
-first case we investigate the maximum size of switch topology
-that can be connected to the controller. In the second case we investigate
-how controller performance varies as topology scales.
+In this section we present indicative results regarding the switch scalability
+of OpenDaylight Helium SR3 controller with Cbench and MT-Cbench switches, both
+in idle and active tests. In the first case we investigate the maximum size of
+switch topology that can be connected to the controller. In the second case we
+investigate how controller performance varies as topology scales.
 
 
 ## Idle test results (Cbench vs MT-Cbench)
 
-- Configuration 1 (`stress_test/stress_test_confs/sb_idle/scalability_cbench.json`)
+- Configuration 1:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
     - Generator: **Cbench** ("Latency" mode)
@@ -19,7 +17,7 @@ how controller performance varies as topology scales.
 
 ![Boot up time with Cbench](images/bootup_time_cbench.png )
 
-- Configuration 2 (`stress_test/stress_test_confs/sb_idle/scalability_mtcbench.json`)
+- Configuration 2:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
@@ -30,7 +28,7 @@ how controller performance varies as topology scales.
 
 ![Boot up time with MT-Cbench](images/bootup_time_mtcbench.png )
 
-- Configuration 3 (`stress_test/stress_test_confs/sb_idle/scalability_mtcbench.json`)
+- Configuration 3:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight Helium SR3 ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
@@ -41,18 +39,18 @@ how controller performance varies as topology scales.
 
 ![Boot up time with MT-Cbench](images/bootup_largescale_idle_mt_cbench.png )
 
-- Conclusions: 
-    - with MT-Cbench we were able to successfully boot 
-      5000 switches at ~400 seconds best time. We might be able 
+- Conclusions:
+    - with MT-Cbench we were able to successfully boot
+      5000 switches at ~400 seconds best time. We might be able
       to boot switches beyond this number but we haven't tried this
-      yet. 
+      yet.
     - with Cbench we were able to successfully boot up to 400 switches
       only
 
 
 ## Active test results (Cbench vs MT-Cbench, Helium vs Hydrogen)
 
-- Configuration 1 (`stress_test/stress_test_confs/sb_active/scalability_cbench.json`)
+- Configuration 1:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Helium SR3** ("RPC drop-test" mode)
     - Generator: **Cbench** ("Latency" mode)
@@ -64,7 +62,7 @@ how controller performance varies as topology scales.
 ![Active scalability Cbench](images/throughput_active_scalability_cbench.png )
 
 
-- Configuration 2 (`stress_test/stress_test_confs/sb_active/scalability_mtcbench.json`)
+- Configuration 2:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Helium SR3** ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
@@ -76,7 +74,7 @@ how controller performance varies as topology scales.
 ![Active scalability MT-Cbench](images/throughput_active_scalability_mtcbench.png )
 
 
-- Configuration 3 (`stress_test/stress_test_confs/sb_active/scalability_mtcbench.json`)
+- Configuration 3:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Helium SR3** ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
@@ -88,7 +86,7 @@ how controller performance varies as topology scales.
 ![Active scalability MT-Cbench](images/throughput_largescale_active_mt_cbench.png )
 
 
-- Configuration 4
+- Configuration 4:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Hydrogen** ("RPC drop-test" mode)
     - Generator: **Cbench** ("Latency" mode)
@@ -100,7 +98,7 @@ how controller performance varies as topology scales.
 ![Active scalability Cbench Hydrogen](images/throughput_active_scalability_cbench_hydrogen.png )
 
 
-- Configuration 5 
+- Configuration 5:
     - 32-core server, 256GB RAM
     - Controller: OpenDaylight **Hydrogen** ("RPC drop-test" mode)
     - Generator: **MT-Cbench** ("Latency" mode)
@@ -117,5 +115,5 @@ how controller performance varies as topology scales.
     - Again, with MT-Cbench we were able to successfully get performance results
     for 5000 switches (without having tried for more), while with Cbench we got
     non-zero results for up to 400 switches.  
-    - In Hydrogen, MT-Cbench managed to successful generate traffic with up to 
+    - In Hydrogen, MT-Cbench managed to successful generate traffic with up to
     5000 switches. However, performance was almost 0.5x compared to Helium.

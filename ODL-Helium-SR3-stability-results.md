@@ -1,11 +1,9 @@
-# OpenDaylight stability tests results
-
-In this section we present indicative results regarding the stability 
-of OpenDaylight Helium SR3 controller. The objective is to investigate 
-controller performance trends as time passes. 
+In this section we present indicative results regarding the stability
+of OpenDaylight Helium SR3 controller with MT-Cbench switches. The objective is
+to investigate controller performance trends as time passes.
 
 We used the `stress_test/stress_test_confs/sb_active/stability_mtcbench.json`
-configuration file as a baseline, running it for 500 and 16 switches. 
+configuration file as a baseline, running it for 500 and 16 switches.
 
 ## 500 switches
 
@@ -18,7 +16,7 @@ Configuration:
 - 360 internal repeats, 10 seconds each (1h total running time)
 - 8 seconds delay between thread creation
 
-The plots below show performance and memory usage in time. 
+The plots below show performance and memory usage in time.
 
 ![Performance 500 switches Helium DS Drop test](images/throughput_stability_500_helium.png )
 ![Memory 500 switches Helium DS Drop test](images/memory_stability_500_helium.png )
@@ -58,21 +56,20 @@ Configuration:
 ![Performance 16 switches helium RPC Drop test](images/throughput_stability_16_helium_RPC_internal.png )
 ![Memory 16 switches helium RPC Drop test](images/memory_stability_16_helium_RPC_internal.png )
 
-## Discussion 
+## Discussion
 
-As we mentioned in [active tests](TODO) section, NSTAT makes accurate 
-stability measurements exactly because it uses a separate thread to track 
-performance online, at internal repeats boundaries, without having to 
-restart the network topology. 
+NSTAT makes accurate stability measurements exactly because it uses a separate
+thread to track performance online, at internal repeats boundaries, without having to
+restart the network topology.
 
-We have indeed observed significantly different performance between this 
-approach, and the approach of consistently restarting the generator 
-externally. The tests were ran with OpenDaylight Helium SR3 at 
+We have indeed observed significantly different performance between this
+approach, and the approach of consistently restarting the generator
+externally. The tests were ran with OpenDaylight Helium SR3 at
 "RPC drop-test" configuration. The NSTAT approach showed steady performance
-in time, while the external repeats approach showed declining throughput 
+in time, while the external repeats approach showed declining throughput
 (we will provide relevant results in some future update, yet both scenarios
-could be easily reproduced with NSTAT). We didn't investigate this issue in 
-depth, nevertheless we speculate that external repeats trigger somehow the 
-DataStore (e.g. due to remove's/add's of the topology info on the DS, as 
-a result of continuous topology dis/re-connections), giving the degrading 
-performance we saw above. 
+could be easily reproduced with NSTAT). We didn't investigate this issue in
+depth, nevertheless we speculate that external repeats trigger somehow the
+DataStore (e.g. due to remove's/add's of the topology info on the DS, as
+a result of continuous topology dis/re-connections), giving the degrading
+performance we saw above.
