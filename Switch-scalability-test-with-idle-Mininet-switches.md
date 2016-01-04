@@ -1,27 +1,35 @@
-# Switch scalability test with idle Mininet switches
-
 ## Test description
 
-Southbound idle tests with Mininet are implemented by the `sb_idle_mininet.py`
-module. The purpose of this test is to examine how many idle switches
-the Opendaylight controller can sustain.
+This is a switch scalability test with switches emulated using Mininet.
+The switches are in idle mode, meaning that they do not initiate any traffic
+to the controller but rather respond to messages sent by the controller.
+The goal of the test is to explore the maximum number of idle switches
+the controller can sustain, and how a certain-sized topology should be connected
+to the controller so that the latter can successfully discover it at the minimum time.
 
-These series of tests is called
-*  southbound: The topology of switches is connected on the southbound
-   interface of the controller
-*  idle: The switches do not generate any traffic to the controller. They just
-   respond on controller's standard requests (statistics, hello messages etc),
-   defined in the openflow specification
-*  scalability: We gradually have bigger number of switches in the topology.
-   We measure how efficiently the controller manages to discover these topologies
+Specifically, the objectives are:
+- to find the largest possible number of idle switches connections a controller
+  can **accept** and **maintain**
+- to find the combination of boot-up-related configuration keys that leads
+  to the **fastest successful network boot-up**. We consider a boot-up
+  as successful when all network switches have become visible in the
+  operational DataStore of the controller.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
+During main test execution Mininet switches respond to ECHO and MULTIPART messages
+sent by the controller at regular intervals. These types of messages dominate
+the total traffic volume during execution. In that sense, the switch scalability
+test with idle Mininet switches differs substantially to the corresponding test
+with idle MT-Cbench switches, where no traffic at all is being exchanged during
+execution.
 
-This test is identical to [`sb_idle_scalability_mtcbench`](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#test-description)
-test. The only difference is the generator used for the creation of network
-topology. We used a custom Mininet mininet based topology generator,
-[`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
+This test makes use of the [Mininet custom topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+to boot-up switches in a configurable and controllable manner.
+
+To find the number of switches visible to the controller we query its operational
+DataStore using RESTCONF calls from the NorthBound interface.
+
 
 ## Usage
 
@@ -156,5 +164,3 @@ must be the same with `mininet_size`.
 Sample experimental results for this test are shown below
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/bootuptime_lithium_sb_idle_scalability_mininet.png)
-
-

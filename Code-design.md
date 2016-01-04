@@ -1,5 +1,3 @@
-# Code Design
-
 NSTAT leverages the conciseness and flexibility of Python to quickly prototype
 and integrate new functionality. Its design approach aims at not centralizing
 the overall test complexity within a single entity, but distributing it across:
@@ -51,10 +49,6 @@ The current NSTAT version has strived to keep most test cases as generic and
     - input arguments: statistic period (in milliseconds)
     - exit status: not checked
 
-In future releases, all above limitations relevant to implementation
-dependencies for controller/generator handling logic are planned to be raised by
-transferring these dependencies from test code to controller/generator handling
-code.
 
 ## Code structure
 
@@ -62,33 +56,19 @@ code.
 |:---------------------------------------------------------|:-------------------------------------------------------------------------------------|
 | `controllers/`                                           | handlers for various controller implementations                                      |
 | `controllers/odl_helium_sr3_pb/`                         | handlers for OpenDaylight Helium SR3 (prebuilt version)                              |
-| `controllers/odl_lithium_sr1_pb/`                        | handlers for OpenDaylight Lithium SR1 (prebuilt version)                             |
-| `controllers/odl_lithium_sr2_pb/`                        | handlers for OpenDaylight Lithium SR2 (prebuilt version)                             |
-| `controllers/odl_lithium_sr3_pb/`                        | handlers for OpenDaylight Lithium SR3 (prebuilt version)                             |
-| `emulators/`                                             | handlers/implementation for various SouthBound emulators                             |
+| `controllers/odl_lithium_srX_pb/`                        | handlers for OpenDaylight Lithium SRX (prebuilt version)                             |
+| `emulators/`                                             | handlers/implementation for various SB/NB emulators or generators                    |
 | `emulators/mininet/`                                     | handlers and implementation for Mininet custom topologies                            |
-| `emulators/mt_cbench/`                                   | handlers and implementation for MT-Cbench                                            |
-| `emulators/nb_generator/`                                | handlers and Northbound traffic generator implementation for sending Northbound RESTCALLS to the controller, to perform flow operations on the connected switches (add new flows/delete existing flows) |
+| `emulators/mt_cbench/`                                   | handlers for MT-Cbench                                            |
+| `emulators/nb_generator/`                                | handlers and implementation for NB flow generator |
 | `jenkins_jobs/`                                          | Jenkins Jobs Builder (JJB) jobs specifications                                       |
 | `jenkins_jobs/common/`                                   | shell scripts for Jenkins jobs pre/post actions                                      |
 | `jenkins_jobs/sample_test_jobs/`                         | JJB jobs specifications for functional tests                                         |
-| `jenkins_jobs/sample_test_jobs/sample_tests_localhost`   | JJB jobs specifications for functional tests (multinode execution: localhost)        |
-| `jenkins_jobs/sample_test_jobs/sample_tests_remote   `   | JJB jobs specifications for functional tests (multinode execution: individual VMs)   |
 | `jenkins_jobs/stress_test_jobs/`                         | JJB jobs specifications for stress tests                                             |
-| `jenkins_jobs/stress_test_jobs/stress_tests_helium_sr3`  | JJB jobs specifications for stress tests with Helium SR3 prebuilt                    |
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1` | JJB jobs specifications for stress tests Lithium SR1 prebuilt                        |
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2` | JJB jobs specifications for stress tests Lithium SR2 prebuilt                        |
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3` | JJB jobs specifications for stress tests Lithium SR3 prebuilt                        |
 | `stress_test/`                                           | test implementations and configurations                                              |
 | `stress_test/sample_test_confs/`                         | JSON configuration files for sample functional end to end tests                      |
 | `stress_test/stress_test_confs/`                         | JSON configuration files for large-scale stress tests                                |
-| `stress_test/stress_test_confs/helium_sr3`               | JSON configuration files for large-scale stress tests with Helium SR3 prebuilt       |
-| `stress_test/stress_test_confs/lithium_sr1`              | JSON configuration files for large-scale stress tests with Lithium SR1 prebuilt      |
-| `stress_test/stress_test_confs/lithium_sr2`              | JSON configuration files for large-scale stress tests with Lithium SR2 prebuilt      |
-| `stress_test/stress_test_confs/lithium_sr3`              | JSON configuration files for large-scale stress tests with Lithium SR3 prebuilt      |
 | `stress_test/stress_test_results/`                       | JSON results from representative large-scale stress tests                            |
-| `stress_test/stress_test_results/helium_sr3`             | JSON results from representative large-scale stress tests with Helium SR3 prebuilt   |
-| `stress_test/stress_test_results/lithium_sr1`            | JSON results from representative large-scale stress tests with Lithium SR1 prebuilt  |
 | `util/`                                                  | generic Python utility functions                                                     |
 | `util/unitests/`                                         | unit tests for generic Python utility functions                                      |
 | `vagrant/`                                               | Vagrantfiles for NSTAT VM image provisioning                                         |
@@ -100,7 +80,6 @@ code.
 | `vagrant/node_nstat/`                                    | Vagrantfile for bringing up a single node_nstat instance                             |
 | `vagrant/packaged/`                                      | Vagrantfile for bringing up a single NSTAT VM instance                               |
 | `vagrant/packaged_multi/`                                | Vagrantfile for bringing up two NSTAT VM instances                                   |
-
 
 
 ### Test implementation under stress test folder
@@ -123,22 +102,18 @@ The correspondence between NSTAT scenarios and implementation is shown below:
 
 ### OpenDaylight Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
 
-The folders `controllers/odl_helium_sr3_pb`,~`controllers/odl_lithium_sr1_pb`,~
-`controllers/odl_lithium_sr2_pb`,~`controllers/odl_lithium_sr3_pb` contain the
-following handlers for OpenDaylight Helium SR3, OpenDaylight Lithium SR1
-, OpenDaylight Lithium SR2 and OpenDaylight Lithium SR3 respectively.
+The folders `controllers/odl_*` contain the
+following handlers for various releases of the OpenDaylight controller:
 
 - `build.sh`: downloads (if not already existing under `/opt`) and extracts in
   the same directory the zip file of the pre-built distribution
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using Mininet. In the features installed with this handler the
-   Dlux OpenDaylight feature is installed. This is done for debugging purposes.
-- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature to
-  perform tests using Mininet.
+  perform tests using Mininet
+- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode", for testing with MT-Cbench generator
+  in "DataStore mode" for testing with MT-Cbench generator
 - `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
   feature in "RPC mode" for testing with MT-Cbench generator
 - `status.sh`: queries controller's status. Returns:

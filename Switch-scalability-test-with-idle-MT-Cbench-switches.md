@@ -1,17 +1,24 @@
-# Switch scalability test with idle MT-Cbench switches
-
 ## Test description
 
-The sb_idle_scalability_mtcbench test boots gradually bigger topologies in
-idle mode and queries for installed switches, using NorthBound RESTCONF calls.
-Discovered switches and discovery (installation) times are then reported. The
-switches connected to the controller are idle in the sense that they do not
-initiate any OpenFlow traffic, but rather respond to messages sent by the
-controller (bootup functions, handshakes, statistics, etc.).
+This is a switch scalability test with switches emulated using MT-Cbench.
+The switches are in idle mode, meaning that they do not initiate any traffic
+to the controller. The goal is to explore the maximum number of idle switches
+the controller can sustain, and how a certain-sized topology should be connected
+to the controller so that the latter can successfully discover it at the minimum time.
+MT-Cbench switches typically sit idle during main test execution, without sending or receiving
+any kind of messages. The controller should be configured to start with the `drop-test`
+feature installed to be able to reply to initial OF messages. The emulated switches
+are arranged in a disconnected topology, meaning they do not have any interconnection between them.
+This, along with the limited protocol support, constitute MT-Cbench a special-purpose OF
+generator and not a full-fledged, realistic OF switch emulator.
+
+The test gradually boots bigger topologies and queries the controller
+operational DataStore for installed switches, via the NorthBound REST
+interface. Discovered switches and discovery (installation) times are then reported.
 
 ![](images/sample_results/switch_scalability_idle_mtcbench_switches/sb_idle_scalability_mtcbench.png)
 
-The goal of idle tests is to investigate the controller **idle switch
+The goal of this test is to investigate the controller **idle switch
 scalability**, i.e. the ability to sustain a switch topology for various
 switch numbers.
 Specifically, the objectives are:
@@ -20,33 +27,22 @@ Specifically, the objectives are:
 - to find the combination of boot-up-related configuration keys that leads
   to the **fastest successful network boot-up**. We consider a boot-up
   as successful when all network switches have become visible in the
-  operational datastore of the controller.
+  operational DataStore of the controller.
 
-In order to find the number of switches in the operational datastore of the
-controller we make queries, using NorthBound RESTCONF calls (RESTCONF API).
-Yet these RESTCONF calls are specific to OpenDaylight controller. Currently,
-sb_idle_scalability_mtcbench test supports only the OpenDaylight (Helium and Lithium)
-controllers, due to the way the controller is being queried for installed switches .
+To find the number of switches visible to the controller we query its operational
+DataStore using RESTCONF calls from the NorthBound interface.
 
-Note that both Cbench and MT-Cbench do not emulate realistic topologies,
-since emulated switches behave as they were isolated from each other,
-ignoring any LLDP messages from the controller. In this sense, results
-may vary from more realistic scenarios where complex generators could
-be used to emulate topologies. In order to create a more realistic testing
-environment we created a mininet based variation of this test. For more details
-see [sb_idle_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat#sb_idle_scalability_mininet)
-test.
 
 ## Usage
 
 A switch scalability test with active MT-Cbench switches can be started by
 specifying the following options in NSTAT command line:
 
-- `--test=sb_idle_scalability_cbench`
+- `--test=sb_idle_scalability_mtcbench`
 - `--sb-generator-base-dir=<Cbench dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_idle_scalability_cbench` can be handled as template configuration files
+`_sb_idle_scalability_mtcbench` can be handled as template configuration files
 for this kind of test scenario. You can specify them to the `--json-config` option to run
 a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
@@ -135,7 +131,8 @@ discovery deadline has ended.
 See the [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/plotting)
 page.
 
-## Result Keys
+
+## Result keys
 
 The result keys produced by this kind of test scenario and which can be used
 subsequently to generate custom plots, are the following:
@@ -193,4 +190,3 @@ DataStore (use of `start_droptestDS.sh` handlers)
 
 
 ![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
