@@ -1,41 +1,31 @@
-#  Flow scalability test with idle Mininet switches
-
 ## Test description
 
-Northbound tests investigate how OpenDaylight performs under heavy traffic on
-its **northbound** interface.
+This is a flow scalability test, with NorthBound clients (apps) installing 
+flows on the switches of a Mininet topology. With this test one can investigate
+both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
+interface. Specifically, the targets metrics that can be explored are: 
+- maximum number of flows the controller can handle from the NB interface
+- time required to install a certain number of flows (or alternatively, the flow installation throughput)
 
-These series of tests is called
-*  northbound: In this test we send RESTCONF calls on the NorthBound
-   controller's interface and measure its capacity to serve these calls
-*  active: As we send traffic to the controller and we expect processing on this traffic
-*  scalability: We gradually have bigger number of RESTCONF calls or a
-   more aggressive transmissions of Restconf calls
+This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner 
+(number of flows, delay between flow creation). To emulate conditions of 
+an ever increasing stressing towards the controller NB interface, the 
+generator issues flows concurrently from multiple worker threads, which 
+mimic real-world NorthBound clients. The number of these workers is also configurable. 
+
+The flows are being written to the controller configuration DataStore 
+via its NB (RESTCONF) interface, and then forwarded to an underlying 
+OpenFlow switch topology as flow modifications. The test verifies the 
+success or failure of flow operations via the controller's operational DataStore. 
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
+The supported types of flow operations are flow additions and flow
+deletions. Flow additions are always performed, while deletions are performed
+optionally (`flow_delete_flag` set to `true`). 
 
-In the context of OpenDaylight, Northbound traffic is
-translated in RESTCONF calls, that (in this test-case) triggers flow
-modifications on connected OpenFlow enabled software switches on controller's Southbound
-interface. The performed type of flow modifications are flow additions and flow
-deletions. Flow additions are always performed, yet deletions of flows are
-performed only if this is defined in the `*.json` test configuration file
-(`flow_delete_flag` is set: true). Fundamental metric measured in this series of
-tests, is the time it takes the controller to perform the aforementioned
-operations. In order to achieve an efficient execution of flow operations, the maximum
-capacity of controller's Northbound interface must be utilized. To make this
-possible, simultaneous RESTCONF calls are performed. For the creation of
-Northbound RESTCONF calls traffic, we have developed a
-[Northbound multithreaded traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator).
-
-For the creation of the network, on which the flow additions and flow deletions
-operators will performed, we make use of a custom Mininet based topology
-generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
-
-Further details about how we configure the aforementioned operations, can be
- found in **configuration keys** presentation below, in the
- [Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#configuration-keys) section.
+For the creation of the network on which the flow operations are being 
+performed, the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 # Usage
 
@@ -183,5 +173,4 @@ metrics produced by this test scenario.
 ## Sample experimental results
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/addition_time_lithium_nb_active_scalability_mininet.png)
-
 
