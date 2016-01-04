@@ -105,8 +105,8 @@ The configuration keys that must be specified in the JSON configuration file are
 | `flow_workers`                          | array of numbers         | __number of worker threads that will issue simultaneous flow operations__ |
 | `total_flows`                           | array of numbers         | __total flows that will be added to the network__ |
 | `flow_operations_delay_ms`              | array of numbers         | __delay between flow operations issued by workers__|
-| `flow_delete_flags`                     | boolean                  | __if true workers will also perform the corresponded flow deletions and measure the deletion time__ |
-| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `flow_delete_flags`                     | boolean                  | if true workers will also perform the corresponding flow deletions and measure the deletion time |
+| `java_opts`                             | array of strings         | options for the JVM |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
