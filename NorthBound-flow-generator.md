@@ -9,7 +9,7 @@ to the Config DataStore via the NorthBound interface.
   requests are sent to the Northbound interface of the controller.
 
 - **Handler to start the generator and collect the returned results**: following
-  the principal of decoupled architecture of NSTAT, for the integration of
+  the principle of decoupled architecture of NSTAT, for the integration of
   the Northbound generator in NSTAT, we have developed and use a handler
   (<NSTAT_src>/emulators/nb_generator/run_handler.py).
 
