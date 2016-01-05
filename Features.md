@@ -2,14 +2,14 @@
 
 - __Multi-node test execution__: the current release of NSTAT allows the execution
 of its basic components (controller, SouthBound generator, NorthBound generator) on
-different nodes. Every component can be built, started, executed and monitored on a 
-node (e.g. physical or virtual machine) specified in the configuration file, which is 
+different nodes. Every component can be built, started, executed and monitored on a
+node (e.g. physical or virtual machine) specified in the configuration file, which is
 assumed to be already up and running. NSTAT itself may run on a separate node from which
-it orchestrates and monitors all other components. To make this possible, nodes are 
+it orchestrates and monitors all other components. To make this possible, nodes are
 assumed to support SSH connectivity and have already checked out an identical instance
 of NSTAT source tree.
 
-- __NorthBound traffic generation handlers__: in the current release, NorthBound 
+- __NorthBound traffic generation handlers__: in the current release, NorthBound
 traffic generation logic has been decoupled from the flow scalability test.
 Separate NorthBound handlers have been implemented and can be executed from a
 separate node ("NorthBound generator node"), as it happens with every other NSTAT
@@ -29,7 +29,7 @@ and sequencing every single step of the testing procedure, including:
       results and runtime statistics
     - *reporting*: report generation and result plotting
 
- ![NSTAT features](images/nstat_architecture.png)
+ ![NSTAT features](images/nstat_1.2.png)
 
 - **Exhaustive stress testing**: within a single run, NSTAT repeats the test
 over an extensive experimental space defined by the cartesian product of all
