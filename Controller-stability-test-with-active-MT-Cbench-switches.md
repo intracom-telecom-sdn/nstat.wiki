@@ -1,48 +1,25 @@
-# Controller stability test with active MT-Cbench switches
-
 ## Test description
 
-In these tests the controller's stable performance through time is
-investigated, when the same performance test is executed repeatedly.
-
-These series of tests is called
-*  southbound: the topology of switches is connected on the southbound
-   interface of the controller
-*  active: the switches generate traffic, making requests to the controller
-   for Flow modifications (OpenFlow PacketIn events).
-*  stability: On every repetition of the test the parameters remain the
-   same, we have the same test case repeated in time. In this way we see how
-   stable remains the controller performance through time.
+This is a controller stability test with switches emulated using MT-Cbench.
+The goal is to explore how controller throughput behaves in a large time window, 
+having a fixed topology connected and sending traffic to it. The switches operate
+in active mode, sending artificial OF1.0 Packet-In messages to the controller, 
+which replies with also artificial OF1.0 Flow-Mod messages; these message types 
+dominate the traffic exchanged between the switches and the controller.
 
 ![](images/sample_results/switch_stability_active_mtcbench_switches/sb_active_stability_mtcbench.png)
 
-The parameter we use to make these repeats, is `generator_internal_repeats`
-[configuration key](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys),
-which determines how many times the generator will stress the controller
-with southbound traffic, using the same traffic generation parameters.
+MT-Cbench sends traffic to the controller in cycles, and at the end of each cycle
+the controller throughput is being sampled. The number of cycles is determined by the 
+`generator_internal_repeats` configuration key.
 
-Apart from `generator_internal_repeats` parameter, we also have as an option for
-repeating a test, to use the parameter of `test_repeats`. Yet, there is a significant
-difference between these two configuration parameters. When the generator is configured to run
-multiple internal loops (`generator_internal_repeats` key) without being
-externally restarted, it emulates a network topology that never changes. On
-the contrary, when it is being restarted externally (this happens when
-we use `test_repeats` configuration parameter), it emulates a
-scenario of continuous disconnections/reconnections of the whole network,
-which is not helpful for estimating stability. If we multiply the
-repeats of a test with `generator_ms_per_test`, we will get the overall test
-execution time. connection
-
-Using the `generator_internal_repeats` parameter, the only
-way to sample performance and other statistics at every internal iteration
-without extending the generator code, is to have a background thread "eavesdrop"
-the generator, take samples on behalf of it and communicate them to the main
-context. At every test iteration, a monitor thread is created to observe
-generator thread output. Whenever the generator thread reports some
-interesting output (e.g. controller throughput), after each internal
-iteration, the monitor thread records it and samples additional
-statistics. All this info makes up an experiment **sample** and is appended to
-a global samples list.
+Apart from the `generator_internal_repeats` parameter, the test provides the `test_repeats` 
+parameter which externally repeats MT-Cbench execution multiple times. This case
+essentially emulates a scenario of continuous disconnections and reconnections of the
+topology, so the user should be careful when translating the observed behaviours. 
+On the contrary, with the `generator_internal_repeats` parameter the test emulates a
+fixed topology that never changes nor gets mutated. We argue that the latter approach 
+is more accurate for estimating the controller stability as it resembles real-world cases.
 
 ## Usage
 
@@ -117,20 +94,16 @@ The configuration keys that must be specified in the JSON configuration file are
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
-test scenario. The stress test will be repeated over all possible combinations
-of their values.
+test scenario. Theoretically, the stress test will be repeated over all possible combinations
+of their values, yet for the purpose of stability test the user should resort to just a 
+single combination to study in time. Therefore we advise to handle those array-valued configuration
+keys as constant parameters, giving a single value to each of them.  
 
 The most important configuration keys are
 - `generator_threads`
 - `generator_switches_per_thread`
 - `generator_thread_creation_delay_ms`
 
-These keys determine the parameters for **progressively** booting switches
-into an SDN network, allowing in this way to find the combination of values for
-booting a topology of certain size, optimally. The values of
-`generator_threads` and `generator_switches_per_thread`, define the overall
-number of network nodes (topology size), connected on the controller. This number
-is equal to (`generator_threads` * `generator_switches_per_thread`).
 
 ### Plot configuration
 
