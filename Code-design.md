@@ -131,7 +131,7 @@ must be made manually. We have distinguish five different node types.
    executed and where results, reports and logs are gathered.
 2. **node_controller**: the node where the controller will run
 3. **node_cbench**: the node where
-   [MT-Cbench traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/MT-Cbench)
+   [MT-Cbench traffic generator](https://github.com/intracom-telecom-sdn/mtcbench)
    will run
 4. **node_mininet**: the node where
    [Mininet topology generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
