@@ -160,3 +160,51 @@ wiki pages.
 To produce customized plots on the results, refer to the
 [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/plotting) page
 for detailed info.
+
+
+### Multinode test execution
+
+In this release of NSTAT, distributed execution support is added. At this
+point in the release 1.2 the deployment of nodes, on which NSTAT will run,
+must be made manually. We have distinguish five different node types.
+
+1. **node_nstat**: the node where the orchestration logic of NSTAT will be
+   executed and where results, reports and logs are gathered.
+2. **node_controller**: the node where the controller will run
+3. **node_cbench**: the node where
+   [MT-Cbench traffic generator](https://github.com/intracom-telecom-sdn/mtcbench)
+   will run
+4. **node_mininet**: the node where
+   [Mininet topology generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+   will run
+5. **node_nb_generator**: the node where
+   [Northbound traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator)
+   will run
+
+We must also have the following conventions on every node mentioned above
+* NSTAT code must be cloned under the same path
+* all the nodes must have an SSH server running and a user with the ability to
+  open SSH connections, using its credentials and run root privileged commands
+  passwordless
+* all nodes will be interconnected.
+
+In future releases
+[Automated node management and orchestration](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases)
+will be implemented and all the some of the above conventions will be
+automatically orchestrated.
+
+The implementation of NSTAT gives flexibility on the execution scheme that
+someone will decide to follow. For example, according to the configuration
+(see stress test pages),NSTAT could monolithically run on a single node,
+or controller could run separately on a dedicated node and all the rest
+components (MT-Cbench traffic generator, mininet topology generator,
+Northbound traffic generator) on another one.
+
+For a quick deployment of NSTAT nodes on Virtualbox VMs,
+[vagrant](https://www.vagrantup.com/) scripts are provided for each of the
+mentioned nodes. Also the provisioning script in folder
+[vagrant/base/provisioning](https://github.com/intracom-telecom-sdn/nstat/tree/master/vagrant/base/provisioning)
+ could be used for custom nodes implementation. More details about how to use
+ these scripts, can be found in the
+ [installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+ page.
