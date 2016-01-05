@@ -1,6 +1,6 @@
 ## Motivation
 
-To provide a controllable and configurable method for generating and adding flows 
+To provide a controllable and configurable method for generating and adding flows
 to the Config DataStore via the NorthBound interface.
 
 ## Features
@@ -15,7 +15,7 @@ to the Config DataStore via the NorthBound interface.
 
 ## Usage
 
-For generating traffic to the controller's Config DataStore via the 
+For generating traffic to the controller's Config DataStore via the
 NorthBound interface, follow these steps:
 
 1. Start OpenDaylight controller
@@ -23,11 +23,11 @@ NorthBound interface, follow these steps:
 3. Start the flow generator:
 
 ```bash
-nb_gen.py [-h] --controller-ip CTRL_IP 
+nb_gen.py [-h] --controller-ip CTRL_IP
                --controller-port CTRL_PORT
-               --number-of-flows NFLOWS 
+               --number-of-flows NFLOWS
                --number-of-workers NWORKERS
-               --operation-delay OP_DELAY_MS 
+               --operation-delay OP_DELAY_MS
                [--delete-flows]
                [--discovery-deadline DISCOVERY_DEADLINE_MS]
                [--restconf-user RESTCONF_USER]
@@ -60,7 +60,7 @@ optional arguments:
                         The default value is False.
                         Example: --delete-flag
   --discovery-deadline DISCOVERY_DEADLINE_MS
-                        The deadline to discover switches (in ms).
+                        The deadline to discover flows (in ms).
                         The default value is '240000'.
                         Example: --discovery-deadline='240000'
   --restconf-user RESTCONF_USER
@@ -78,15 +78,15 @@ optional arguments:
                         ERROR
 ```
 
-If specified, the `--delete-flows` flag deletes all flows that have been 
-previously added. 
+If specified, the `--delete-flows` flag deletes all flows that have been
+previously added.
 
 The flow generator script returns the following values:
 - interval between "add flow" operations
-- total time between "add flow" operations initiation and their reflection 
+- total time between "add flow" operations initiation and their reflection
   on Operational DataStore
 - interval between "delete flow" operations (if `--delete-flows` flag set)
-- total time between "delete flow" operations initiation and their 
+- total time between "delete flow" operations initiation and their
   reflection on Operational DataStore (if `--delete-flows` flag set)
 - number of failed flow operations
 
@@ -116,15 +116,79 @@ It takes the following command line arguments:
 
 ## Design
 
-A Flow-Master thread distributes all flow operations to a number of 
-Flow-Worker threads to write them to the controller's Config DataStore via 
-the NorthBound REST interface. The worker threads are synchronized so that the 
-REST requests are being sent simultaneously. After all flows have been sent, the 
-worker threads join inside the Flow-Master returning their partial results (the 
-number of failed REST requests). Subsequently, the Flow-Master polls the 
-Operational DataStore to discover the flows that have been successfully installed, 
-until the expected number is reached. 
+A Flow-Master thread distributes all flow operations to a number of
+Flow-Worker threads to write them to the controller's Config DataStore via
+the NorthBound REST interface. The worker threads are synchronized so that the
+REST requests are being sent simultaneously. After all flows have been sent, the
+worker threads join inside the Flow-Master returning their partial results (the
+number of failed REST requests). Subsequently, the Flow-Master polls the
+Operational DataStore to discover the flows that have been successfully installed,
+until the expected number is reached.
 
-The time between the initiation of REST requests from the worker threads and the moment 
+The time between the initiation of REST requests from the worker threads and the moment
 when all flows have been reflected to the Operational DataStore, is considered the flow
 installation time.
+
+## Flows generation and operations scheduling
+
+The generated flows that are installed to switches are created based on the
+following json template:
+```json
+{
+        "flow-node-inventory:flow": [
+            {
+                "flow-node-inventory:cookie": %d,
+                "flow-node-inventory:cookie_mask": 4294967295,
+                "flow-node-inventory:flow-name": "%s",
+                "flow-node-inventory:hard-timeout": %d,
+                "flow-node-inventory:id": "%s",
+                "flow-node-inventory:idle-timeout": %d,
+                "flow-node-inventory:installHw": true,
+                "flow-node-inventory:instructions": {
+                    "flow-node-inventory:instruction": [
+                        {
+                            "flow-node-inventory:apply-actions": {
+                                "flow-node-inventory:action": [
+                                    {
+                                        "flow-node-inventory:drop-action": {},
+                                        "flow-node-inventory:order": 0
+                                    }
+                                ]
+                            },
+                            "flow-node-inventory:order": 0
+                        }
+                    ]
+                },
+                "flow-node-inventory:match": {
+                    "flow-node-inventory:ipv4-destination": "%s/32",
+                    "flow-node-inventory:ethernet-match": {
+                        "flow-node-inventory:ethernet-type": {
+                            "flow-node-inventory:type": 2048
+                        }
+                    }
+                },
+                "flow-node-inventory:priority": 1,
+                "flow-node-inventory:strict": false,
+                "flow-node-inventory:table_id": 0
+            }
+        ]
+       }
+```
+On the above template all elements with % are configurable parameters. For the
+above mentioned template as well as the generation installation and deletion
+functions of flows, we were based on
+[Jan Medved's](https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test)
+original scripts.
+
+The total number of flow operations, are distributed among the
+`Worker threads`. There is a scheduling function that distributes equally the
+total operations to `Workers`, following a round robin algorithm.
+
+Each `Worker` gets a python dictionary, which has elements of keys and flow
+operations. The key is the id of the switch, on witch the corresponded flow
+operation will be performed. Total flows are distributed equally among
+the total switches and can be either addition or deletion operations. This
+distribution is also made by the scheduling function that makes the
+distribution of flows to `Worker threads` and is made in a way that the
+same `Worker thread` will make additions and the equivalent deletion operations
+on the same switches.
