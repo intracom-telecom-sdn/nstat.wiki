@@ -34,7 +34,6 @@ nb_gen.py [-h] --controller-ip CTRL_IP
                [--restconf-password RESTCONF_PASSWORD]
                [--logging-level LOGGING_LEVEL]
 
-optional arguments:
   -h, --help            show this help message and exit
   --controller-ip CTRL_IP
                         The ip address of the controller.
@@ -129,7 +128,7 @@ The time between the initiation of REST requests from the worker threads and the
 when all flows have been reflected to the Operational DataStore, is considered the flow
 installation time.
 
-## Flows generation and operations scheduling
+### Flow operations generation and scheduling
 
 The generated flows that are installed to switches are created based on the
 following json template:
@@ -181,14 +180,14 @@ functions of flows, we were based on
 original scripts.
 
 The total number of flow operations, are distributed among the
-`Worker threads`. There is a scheduling function that distributes equally the
-total operations to `Workers`, following a round robin algorithm.
+Flow-Worker threads. There is a scheduling function that distributes equally the
+total operations among `Workers`, following a round robin algorithm.
 
-Each `Worker` gets a python dictionary, which has elements of keys and flow
+Each `Worker` gets a dictionary, which has elements of keys and flow
 operations. The key is the id of the switch, on witch the corresponded flow
 operation will be performed. Total flows are distributed equally among
 the total switches and can be either addition or deletion operations. This
 distribution is also made by the scheduling function that makes the
-distribution of flows to `Worker threads` and is made in a way that the
+distribution of flows to Flow-Worker threads and is made in a way that the
 same `Worker thread` will make additions and the equivalent deletion operations
 on the same switches.
