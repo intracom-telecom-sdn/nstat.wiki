@@ -130,8 +130,9 @@ installation time.
 
 ### Flow operations generation and scheduling
 
-The generated flows that are installed to switches are created based on the
-following json template:
+The generated flows are created based on the following json template and each
+has a unique flow id. These flows are added or deleted to a topology of switches
+connected on the SouthBound interface of the controller.
 ```json
 {
         "flow-node-inventory:flow": [
@@ -179,15 +180,21 @@ functions of flows, we were based on
 [Jan Medved's](https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test)
 original scripts.
 
-The total number of flow operations, are distributed among the
-Flow-Worker threads. There is a scheduling function that distributes equally the
-total operations among `Workers`, following a round robin algorithm.
+The total number of flows, are distributed among the Flow-Worker threads.
+There is a scheduling function that distributes equally the total operations
+among `Workers`, following a round robin algorithm.
 
-Each `Worker` gets a dictionary, which has elements of keys and flow
-operations. The key is the id of the switch, on witch the corresponded flow
-operation will be performed. Total flows are distributed equally among
-the total switches and can be either addition or deletion operations. This
+Each `Worker` gets a dictionary, which has elements of keys and flows. The key
+is the id of the switch, on witch the corresponded flow will be added or
+deleted. Total flows are distributed equally among the total switches. This
 distribution is also made by the scheduling function that makes the
 distribution of flows to Flow-Worker threads and is made in a way that the
 same `Worker thread` will make additions and the equivalent deletion operations
 on the same switches.
+
+An example of how distribution of flows is done on workers and switches is
+depicted in the following figure. In this case depicted, we have four workers,
+8 switches and n number of flows, which should be greater than the number of
+switches or else some switches will remain without flows.
+
+![Example of flow distribution and operation](images/nb_flow_gen.png)
