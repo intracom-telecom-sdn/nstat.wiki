@@ -1,14 +1,10 @@
-# Capping controller and generator CPU resources in collocated tests
-
 ## Rationale
 
-In MT-Cbench and Northbound generator based tests, where the controller must co-exist with the MT-Cbench
-or Northbound generator on the same machine, NSTAT provides the ability to bind the controller
-and generator processes and their threads in user-specified, non-overlapping
-CPU subsets. The target is to emulate isolated environments, avoiding
-interference between the controller and generator. This feature will become
-obsolete in future releases of NSTAT, where all involved components will run on
-a dedicated node.
+In tests where the controller must co-exist with other components such as the
+SouthBound or NorthBound generator on the same machine, NSTAT provides the ability
+to bind the controller and generator processes and their threads in user-specified,
+non-overlapping CPU subsets. The target is to emulate isolated environments, avoiding
+interference between the controller and generator.
 
 ## Configuring CPU shares
 

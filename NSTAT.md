@@ -1,46 +1,41 @@
-# NSTAT
-
 ## Work flow
 
-The general work flow of NSTAT is depicted in the figure below.
+The general work flow of NSTAT is depicted below.
 
 ![NSTAT flow](images/nstat_flow.png)
 
-The user provides a JSON input file containing all the required test
-configuration parameters. NSTAT parses the parameters, prepares and
-initiates the test components (controller, generator), and executes
-the test for all different values of test parameters specified.
-From each such iteration a set of performance results and statistics
-is produced, and all such sets are stored in an output JSON file.
-Subsequently, NSTAT scans the results and produces a detailed report and
-plots based on the user configuration, which are all stored in a single
-HTML file.
+The user provides a JSON input file with the configuration parameters
+required by a test scenario. NSTAT parses these parameters, prepares and
+initiates the test components (controller, generators), and repeats
+the test for all different parameter combinations.
+Each repetition produces a set of performance results and statistics
+which are stored in an output JSON file.
+At the end, NSTAT scans this file and produces a detailed report and
+plots based on user configuration, all in a single HTML file.
 
 ## NSTAT stress tests
 
 NSTAT currently supports the following stress test scenarios:
 
-- **sb_idle_scalability_mininet**: *switch scalability* test, with switches in
-  *idle mode* (not actively initiating traffic). Uses Mininet to emulate
+- `sb_idle_scalability_mininet`: __switch scalability__ test, with switches in
+  __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
   switches in various topologies. The goal is to explore the maximum number of
   switches the controller can sustain, and how a certain-sized topology should
   be connected to the controller so that the latter can successfully discover
   it at the minimum time.
-- **sb_idle_scalability_cbench**: switch scalability test, with switches in idle
-  mode. Uses Cbench to emulate switches.
-- **sb_idle_scalability_mtcbench**: switch scalability test, with switches in
-idle mode. Uses MT-Cbench to emulate switches.
-- **sb_active_scalability_mtcbench**: switch scalability test, with switches in
-  *active mode* (consistently initiating Packet-In events). Uses MT-Cbench to
+- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __idle mode__. Uses __MT-Cbench__ to emulate switches.
+- `sb_active_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __active mode__ (consistently initiating Packet-In events). Uses __MT-Cbench__ to
   emulate switches. The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
-- **sb_active_stability_mtcbench**: controller stability test, with switches in
-  active mode. Uses MT-Cbench to emulate switches. The goal is to explore how
+- `sb_active_stability_mtcbench`: __controller stability__ test, with switches in
+  __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore how
   controller throughput behaves in a large time window, with a fixed topology
   connected and sending traffic to it.
-- **nb_active_scalability_mininet**: *flow scalability* test, with NorthBound
-  clients (apps) installing flows on the switches of a Mininet topology. The
+- `nb_active_scalability_mininet`: __flow scalability__ test, with NorthBound
+  clients (apps) installing flows on the switches of a __Mininet__ topology. The
   goal is to discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches
@@ -54,8 +49,7 @@ Currently NSTAT provides handling logic for the following components:
 *  OpenDaylight Helium SR3 controller
 *  OpenDaylight Lithium SR1 controller
 *  OpenDaylight Lithium SR2 controller
-*  [Cbench/MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
-   generators
+*  MT-Cbench traffic generator
 *  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
 
 
@@ -99,13 +93,14 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                         INFO
                         DEBUG (default)
                         ERROR
-
-
 ```
 
 The command-line options for NSTAT are:
 
-- `--test` can be set to any of the supported test cases described above.
+- `--test` can be set to any of the supported test scenarios described above (`sb_active_scalability_mtcbench`, `sb_active_stability_mtcbench`, `sb_idle_scalability_mtcbench`, `sb_idle_scalability_mininet`, `nb_active_scalability_mininet`)
+- `--bypass-execution` (optional) if this option is specified, the test
+  execution stage from NSTAT work-flow will be bypassed and a previously
+  generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
@@ -119,28 +114,24 @@ configuration parameters.
   test execution.
 - `--html-report` specifies the name of the HTML report produced after result
   analysis.
-- `--output-dir` specifies the name of the directory where all produced files
-  (JSON output, plots, HTML report, controller logs) are stored at the
-  end.
 - `--log-file` (optional) specifies the name of the log file used to capture all
   output from  the test. If this option is not specified all output
   will be printed in the console.
-- `--bypass-execution` (optional) if this option is specified, the test
-  execution stage from NSTAT work-flow will be bypassed and a previously
-  generated JSON output will be used to produce the `*.html` report.
+- `--output-dir` specifies the name of the directory where all produced files
+  (JSON output, plots, HTML report, controller logs) are stored at the
+  end.
 
 
 ## Configuration keys
 
-A test is described end-to-end, from controller/generator management to report
-generation, with an input JSON file that contains the test
-**configuration keys**.
+A test is described end-to-end --from controller/generator management to report
+generation-- with an input JSON file that contains the test **configuration keys**.
 
 The configuration keys are test parameters that describe almost every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
 parameters, etc.
 
-The configuration keys for each test scenario are described at the
+The configuration keys for each test scenario are described in detail at the
 corresponding wiki pages.
 
 Of particular importance are the array-valued configuration keys, i.e. those

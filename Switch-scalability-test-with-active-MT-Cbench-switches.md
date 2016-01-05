@@ -1,5 +1,3 @@
-# Switch scalability test with active MT-Cbench switches
-
 ## Test description
 
 This is a switch scalability test with switches emulated using MT-Cbench. Its
@@ -169,4 +167,3 @@ DataStore (use of `start_droptestDS.sh` handlers)
 
 
 ![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
-

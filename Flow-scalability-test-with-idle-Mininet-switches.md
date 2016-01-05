@@ -1,49 +1,39 @@
-#  Flow scalability test with idle Mininet switches
-
 ## Test description
 
-Northbound tests investigate how OpenDaylight performs under heavy traffic on
-its **northbound** interface.
+This is a flow scalability test, with NorthBound clients (apps) installing 
+flows on the switches of a Mininet topology. With this test one can investigate
+both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
+interface. Specifically, the targets metrics that can be explored are: 
+- maximum number of flows the controller can handle from the NB interface
+- time required to install a certain number of flows (or alternatively, the flow installation throughput)
 
-These series of tests is called
-*  northbound: In this test we send RESTCONF calls on the NorthBound
-   controller's interface and measure its capacity to serve these calls
-*  active: As we send traffic to the controller and we expect processing on this traffic
-*  scalability: We gradually have bigger number of RESTCONF calls or a
-   more aggressive transmissions of Restconf calls
+This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner 
+(number of flows, delay between flow creation). To emulate conditions of 
+an ever increasing stressing towards the controller NB interface, the 
+generator issues flows concurrently from multiple worker threads, which 
+mimic real-world NorthBound clients. The number of these workers is also configurable. 
+
+The flows are being written to the controller configuration DataStore 
+via its NB (RESTCONF) interface, and then forwarded to an underlying 
+OpenFlow switch topology as flow modifications. The test verifies the 
+success or failure of flow operations via the controller's operational DataStore. 
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
+The supported types of flow operations are flow additions and flow
+deletions. Flow additions are always performed, while deletions are performed
+optionally (`flow_delete_flag` set to `true`). 
 
-In the context of OpenDaylight, Northbound traffic is
-translated in RESTCONF calls, that (in this test-case) triggers flow
-modifications on connected OpenFlow enabled software switches on controller's Southbound
-interface. The performed type of flow modifications are flow additions and flow
-deletions. Flow additions are always performed, yet deletions of flows are
-performed only if this is defined in the `*.json` test configuration file
-(`flow_delete_flag` is set: true). Fundamental metric measured in this series of
-tests, is the time it takes the controller to perform the aforementioned
-operations. In order to achieve an efficient execution of flow operations, the maximum
-capacity of controller's Northbound interface must be utilized. To make this
-possible, simultaneous RESTCONF calls are performed. For the creation of
-Northbound RESTCONF calls traffic, we have developed a
-[Northbound multithreaded traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator).
+Currently, for creating the network on which the flow operations will be 
+performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
-For the creation of the network, on which the flow additions and flow deletions
-operators will performed, we make use of a custom Mininet based topology
-generator, [`Mininet custom topologies`](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
+## Usage
 
-Further details about how we configure the aforementioned operations, can be
- found in **configuration keys** presentation below, in the
- [Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#configuration-keys) section.
-
-# Usage
-
-A NorthBound active scalability test with Mininet switches can be started by
-specifying the following options in NSTAT command line:
+A flow scalability test can be started by specifying the following 
+options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
-- `--nb-generator-base-dir=<Northbound traffic generator base dir>`
+- `--nb-generator-base-dir=<NorthBound flow generator base dir>`
 - `--sb-generator-base-dir=<Mininet base dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
@@ -115,8 +105,8 @@ The configuration keys that must be specified in the JSON configuration file are
 | `flow_workers`                          | array of numbers         | __number of worker threads that will issue simultaneous flow operations__ |
 | `total_flows`                           | array of numbers         | __total flows that will be added to the network__ |
 | `flow_operations_delay_ms`              | array of numbers         | __delay between flow operations issued by workers__|
-| `flow_delete_flags`                     | boolean                  | __if true workers will also perform the corresponded flow deletions and measure the deletion time__ |
-| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `flow_delete_flags`                     | boolean                  | if true workers will also perform the corresponding flow deletions and measure the deletion time |
+| `java_opts`                             | array of strings         | options for the JVM |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
@@ -125,11 +115,11 @@ of their values.
 
 The most important configuration keys are
 - `total_flows`: defines the total number of flow operations that will be
-   send as RESTCONF calls from the NorthBound interface.
-- `flow_workers`: defines the number of threads that will parallel send RESTCONF calls
+   issued as RESTCONF calls from the NorthBound interface
+- `flow_workers`: defines the number of worker threads that will concurrently issue RESTCONF calls
 - `flow_operations_delay_ms`: the delay (in ms) between RESTCONF calls
 
-The values of `flow_workers` and `flow_operations_delay_ms` defines how aggressive
+The values of `flow_workers` and `flow_operations_delay_ms` define how aggressive
 the transmission rate of RESTCONF calls will be.
 
 ### Plot configuration
@@ -177,11 +167,10 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result key in bold (`add_flows_time` and `delete_flows_time`) are the main performance
+The result keys in bold (`add_flows_time` and `delete_flows_time`) are the main performance
 metrics produced by this test scenario.
 
 ## Sample experimental results
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/addition_time_lithium_nb_active_scalability_mininet.png)
-
 
