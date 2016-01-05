@@ -99,7 +99,7 @@ optional arguments:
                         The default value is False.
                         Example: --delete-flag
   --discovery-deadline DISCOVERY_DEADLINE_MS
-                        The deadline to discover switches (in ms).
+                        The deadline to discover flows (in ms).
                         The default value is '240000'.
                         Example: --discovery-deadline='240000'
   --restconf-user RESTCONF_USER
@@ -134,6 +134,71 @@ flows 3) number of failed flow operations.
 ```bash
 python stop_topology_handler.py '192.168.64.17' '3333'
 ```
+
+
+## Flows generation and operations scheduling
+
+The generated flows that are installed to switches are created based on the
+following json template:
+```json
+{
+        "flow-node-inventory:flow": [
+            {
+                "flow-node-inventory:cookie": %d,
+                "flow-node-inventory:cookie_mask": 4294967295,
+                "flow-node-inventory:flow-name": "%s",
+                "flow-node-inventory:hard-timeout": %d,
+                "flow-node-inventory:id": "%s",
+                "flow-node-inventory:idle-timeout": %d,
+                "flow-node-inventory:installHw": true,
+                "flow-node-inventory:instructions": {
+                    "flow-node-inventory:instruction": [
+                        {
+                            "flow-node-inventory:apply-actions": {
+                                "flow-node-inventory:action": [
+                                    {
+                                        "flow-node-inventory:drop-action": {},
+                                        "flow-node-inventory:order": 0
+                                    }
+                                ]
+                            },
+                            "flow-node-inventory:order": 0
+                        }
+                    ]
+                },
+                "flow-node-inventory:match": {
+                    "flow-node-inventory:ipv4-destination": "%s/32",
+                    "flow-node-inventory:ethernet-match": {
+                        "flow-node-inventory:ethernet-type": {
+                            "flow-node-inventory:type": 2048
+                        }
+                    }
+                },
+                "flow-node-inventory:priority": 1,
+                "flow-node-inventory:strict": false,
+                "flow-node-inventory:table_id": 0
+            }
+        ]
+       }
+```
+On the above template all elements with % are configurable parameters. For the
+above mentioned template as well as the generation installation and deletion
+functions of flows, we were based on
+[Jan Medved's](https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test)
+original scripts.
+
+The total number of flow operations, are distributed among the
+`Worker threads`. There is a scheduling function that distributes equally the
+total operations to `Workers`, following a round robin algorithm.
+
+Each `Worker` gets a python dictionary, which has elements of keys and flow
+operations. The key is the id of the switch, on witch the corresponded flow
+operation will be performed. Total flows are distributed equally among
+the total switches and can be either addition or deletion operations. This
+distribution is also made by the scheduling function that makes the
+distribution of flows to `Worker threads` and is made in a way that the
+same `Worker thread` will make additions and the equivalent deletion operations
+on the same switches.
 
 
 ## Northbound generator handlers
