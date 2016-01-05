@@ -6,12 +6,12 @@ to the Config DataStore via the NorthBound interface.
 ## Features
 
 - **Delay before each RESTCONF call**: in this way we control how fast the
-  requests are sent to the Northbound interface of the controller.
+  requests are sent to the NorthBound interface of the controller.
 
 - **Handler to start the generator and collect the returned results**: following
   the principle of decoupled architecture of NSTAT, for the integration of
-  the Northbound generator in NSTAT, we have developed and use a handler
-  (<NSTAT_src>/emulators/nb_generator/run_handler.py).
+  the NorthBound generator in NSTAT, we have developed and use a handler
+  (`<NSTAT_src>/emulators/nb_generator/run_handler.py`).
 
 ## Usage
 
@@ -89,13 +89,13 @@ The flow generator script returns the following values:
   reflection on Operational DataStore (if `--delete-flows` flag set)
 - number of failed flow operations
 
-## Northbound generator handlers
+## NorthBound generator handlers
 
-The Northbound generator can be used by NSTAT through a handler. We have only
+The NorthBound generator can be used by NSTAT through a handler. We have only
 one handler `run_handler.py` under the path `<NSTAT_src>/emulators/nb_generator/`.
 It takes the following command line arguments:
   1. IP address of controller
-  2. controller REST interface port (port on which the Northbound
+  2. controller REST interface port (port on which the NorthBound
     controller's interface listens for REST requests)
   3. number of nodes (switches) to generate for which controller will generate
     Flow modifications.
@@ -110,7 +110,7 @@ It takes the following command line arguments:
   9. deadline for validation of Flow modifications requests (in milliseconds)
   10. controller NorthBound REST interface username
   11. controller NorthBound REST interface password
-  12. Northbound generator logging level (Can be DEBUG, INFO or ERORR. The
+  12. NorthBound generator logging level (Can be DEBUG, INFO or ERORR. The
     default value is DEBUG)
 
 ## Design

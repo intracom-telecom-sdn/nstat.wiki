@@ -208,3 +208,44 @@ mentioned nodes. Also the provisioning script in folder
  these scripts, can be found in the
  [installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
  page.
+
+
+### Configuration keys relevant to Multinode execution
+
+NSTAT must be able to initiate SSH connections on nodes that were mentioned on
+the previous section. For that reason some configuration keys are necessary
+and they are common on all test configuration files.
+
+| Config key                          | type                     | description                                      |
+|:------------------------------------|:-------------------------|:--------------------------------------------------|
+| `nstat_node_spec`                   | string                   | Vagrant provisioning script for NSTAT VM |
+| `nstat_host_ip`                     | string                   | IP Address of the Host machine where the NSTAT VM will be created |
+| `nstat_node_ip`                     | string                   | IP Address of the NSTAT VM |
+| `nstat_node_ssh_port`               | string                   | the ssh port of the NSTAT VM |
+| `nstat_node_username`               | string                   | username for ssh login in the NSTAT VM |
+| `nstat_node_password`               | string                   | password for ssh login in the NSTAT VM |
+| `controller_node_spec`              | string                   | Vagrant provisioning script for Controller VM |
+| `controller_host_ip`                | string                   | IP Address of the Host machine where the Controller VM will be created |
+| `controller_node_ip`                | string                   | IP Address of the Controller VM |
+| `controller_node_ssh_port`          | string                   | The ssh port of the Controller VM |
+| `controller_node_username`          | string                   | Username for ssh login in the Controller VM |
+| `controller_node_password`          | string                   | Password for ssh login in the Controller VM |
+| `cbench_node_spec`                  | string                   | Vagrant provisioning script for Mininet VM |
+| `cbench_host_ip`                    | string                   | IP Address of the Host machine where the MT-Cbench VM will be created |
+| `cbench_node_ip`                    | string                   | IP Address of the MT-Cbench VM |
+| `cbench_node_ssh_port`              | string                   | The ssh port of the MT-Cbench VM |
+| `cbench_node_username`              | string                   | username for ssh login in the MT-Cbench VM |
+| `cbench_node_password`              | string                   | password for ssh login in the MT-Cbench VM |
+| `mininet_node_spec`                 | string                   | Vagrant provisioning script for Mininet VM |
+| `mininet_host_ip`                   | string                   | IP Address of the Host machine where the Mininet VM will be created |
+| `mininet_node_ip`                   | string                   | IP Address of the Mininet VM |
+| `mininet_node_ssh_port`             | string                   | The ssh port of the Mininet VM |
+| `mininet_node_username`             | string                   | username for ssh login in the Mininet VM |
+| `mininet_node_password`             | string                   | password for ssh login in the Mininet VM |
+| `nb_generator_node_spec`            | string                   | Vagrant provisioning script for Northbound traffic generator VM |
+| `nb_generator_run_handler`          | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
+| `nb_generator_host_ip`              | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
+| `nb_generator_node_ip`              | string                   | IP Address of the Northbound traffic generator VM |
+| `nb_generator_node_ssh_port`        | string                   | the ssh port of the Northbound traffic generator VM |
+| `nb_generator_node_username`        | string                   | username for ssh login in the Northbound traffic generator VM |
+| `nb_generator_node_password`        | string                   | password for ssh login in the Northbound traffic generator VM |
