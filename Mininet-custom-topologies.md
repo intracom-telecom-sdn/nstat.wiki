@@ -139,12 +139,12 @@ we see these handlers and the arguments they get.
     3. IP address of the controller
     4. Southbound port number of the controller
     5. Mininet topology type (DisconnectedTopo, LinearTopo or MeshTopo). The
-    value of this argument will define the corresponded topology class that is
-    going to be instantiated.
-    1. Mininet topology size (number of topology switches)
-    2. Mininet group size
-    3. Mininet group delay (in milliseconds)
-    4. Mininet hosts per switch
+       value of this argument will define the corresponded topology class that is
+       going to be instantiated.
+    6. Mininet topology size (number of topology switches)
+    7. Mininet group size
+    8. Mininet group delay (in milliseconds)
+    9. Mininet hosts per switch
   * `start_topology_handler.py`: it starts all the network elements of the
   topology so they become visible from the controller. The topology network
   elements are not started all in once, but in group sizes defined as parameter
