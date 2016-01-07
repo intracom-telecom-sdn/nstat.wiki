@@ -2,9 +2,40 @@
 
 ## Motivation
 
+A basic tool for testing the controller capabilities, is a topology generator,
+which will create and connect a topology of switches on the SouthBound
+interface of the controller. A very useful and widely used topology generator
+ that provides this capability, is mininet. Among the features of mininet,
+ that covers the needs of our testing purposes, are:
+* the ability to create networks with better approach to reality, since:
+    1. mininet is a frontend tool that supports a great variety of
+       Openflow enabled software switches. Consequently the created topologies
+       do not just emulate a subset of an OpenFlow switch functionality,
+       like other tools do.
+    2. these Openflow enabled software switches support latest
+       implementations of OpenFlow protocol, which is a significant advantage
+       compared to other tools, such as Cbench or MT-Cbench which supports
+       functionality up to Openflow 1.0.
+* test not only the performance of the controller but also performance
+  enhancement with the use of different OpenFlow enabled switches.
+
+Despite these advantages there are also some limitations, which leaded us to
+the decision of implementing our own tool for the generation of network
+topologies. This tool is Mininet custom topologies. The main limitations were:
+* the need to have control over the starting and stopping of topology
+  switches gradually
+* also there was the need to have our topology running separately,
+  isolated in a different host machine, due to increased needs of resources.
+  This restriction imposes the requirement of having control over the
+  operations made on the topology remotely.
+
+
+## Features
+
 Mininet custom topologies is a topology generator for booting
-customized network topologies with Openflow network switches. This topology generator
-exploits the [Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
+customized network topologies with Openflow network switches. This topology
+generator exploits the
+[Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
 which utilizes OpenFlow enabled software switches and Linux OS networking
 features. With this tool we can initialize and start topologies of switches in
  a flexible and customizable way, concerning the
@@ -30,20 +61,6 @@ MT-Cbench. Mininet topology handlers are located under
 ```$NSTAT_SRC/emulators/mininet``` and their use is explained at
 [Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
 
-Given the aforementioned features, custom topologies functionality in Mininet
-provides NSTAT
-
-    *  to create networks with better approach to reality, since Openflow
-    network switches support latest implementations of Openflow (significant
-    advantage compared with MT-Cbench since it supports switches up to
-    Openflow 1.0)
-    *  to create custom user defined topologies
-    *  to use different types of software switches (other than OpenVSwitch:
-    OpenFlow enabled software switch) as Mininet API is a frontend decoupled of
-    \switch implementations.
-
-## Features
-
 The core component of topology generator is a REST server, through which we
 can send REST requests and manage the lifecycle of and the above mentioned
 attributes of a topology. The implementation of the server is inside the
@@ -62,7 +79,7 @@ interconnected machine in the same subnet with the host machine of the
 rest server, using for example `curl` Linux command line tool. Yet for that
 reason special `handlers` have been developed, for more details see the
 following sections,
-[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers)
+[Mininet handlers](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies#mininet-handlers)
 section.
 
 The current implementation of creating Mininet custom network topologies
