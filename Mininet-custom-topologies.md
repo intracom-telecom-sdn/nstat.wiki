@@ -65,7 +65,9 @@ The core component of topology generator is a REST server, through which we
 can send REST requests and manage the lifecycle of and the above mentioned
 attributes of a topology. The implementation of the server is inside the
 following file.
-```$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py```.
+```bash
+$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py
+```.
 
 If we suppose that the IP address of the host machine of the topology
 generator is 192.168.64.17, then in order to start the REST server we must
