@@ -2,18 +2,33 @@
 
 ## Motivation
 
-Mininet custom topologies functionality follows the same handling logic as with
+Mininet custom topologies is a topology generator for booting
+customized network topologies with Openflow network switches. This topology generator
+exploits the [Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
+which utilizes OpenFlow enabled software switches and Linux OS networking
+features. With this tool we can initialize and start topologies of switches in
+ a flexible and customizable way, concerning the
+* type of topology we want to initialize. Currently the supported topology
+  types are:
+    1. Disconnected topologies (low connectivity complexity - no links
+       between switches)
+    2. Linear topologies (medium connectivity complexity - one link per switch)
+    3. Mesh topologies (high connectivity complexity - each switch has a link
+       with all rest switches of the topology)
+* size of topology (number of switches and number of connected hosts per switch)
+* gradually start of topology by defining
+    1. **group size**: number of switches that start simultaneously
+    2. **group delay**: the amount of time in milliseconds that we wait between
+       each group start
+Additionally we have the advantage of utilizing the latest versions of
+OpenFlow protocol and with minor modifications we can adapt different types
+OpenFlow enabled software switches (In the current implementation we use
+OpenVSwitch).
+
+Mininet custom topologies functionality follows the same handling logic with
 MT-Cbench. Mininet topology handlers are located under
 ```$NSTAT_SRC/emulators/mininet``` and their use is explained at
 [Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
-
-Mininet custom topologies functionality provides a topology generator for booting
-customized network topologies with Openflow network switches. This functionality
-exploits the [Mininet Low-level API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#apilevels)
-which utilizes OpenFlow enabled software switches and Linux OS networking
-features. Customized topologies can either be "Disconnected" (switches directly
-connected with the controller and disconnected with each other), with "Linear"
-connected switches or with "Mesh" connected switches.
 
 Given the aforementioned features, custom topologies functionality in Mininet
 provides NSTAT
@@ -24,12 +39,15 @@ provides NSTAT
     Openflow 1.0)
     *  to create custom user defined topologies
     *  to use different types of software switches (other than OpenVSwitch:
-    OpenFlow enabled software switch) as Mininet API allows.
+    OpenFlow enabled software switch) as Mininet API is a frontend decoupled of
+    \switch implementations.
 
 ## Features
 
-The interface for creating Mininet custom network topologies is a REST server
-which can be started independently through
+The core component of topology generator is a REST server, through which we
+can send REST requests and manage the lifecycle of and the above mentioned
+attributes of a topology. In order to start the REST server we must provide
+the following command.
 ```$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py```.
 
 an example of starting the Mininet rest server is shown below
@@ -55,34 +73,30 @@ presented
 
 ## Usage
 
-1.  start OpenDaylight controller using one of the available handlers i.e
-```bash
-$NSTAT_SRC/controllers/odl_lithium_sr3_pb/start_no_dlux.sh
-```
-2.  start Mininet server
-```bash
-sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
-```
-
-3.  initialize Mininet topology
-```bash
-python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
-```
-
-4.  start Mininet topology
-```bash
-python start_topology_handler.py '192.168.64.17' '3333'
-```
-
-5.  get switches for Mininet topology
-```bash
-python get_switches_handler.py '192.168.64.17' '3333'
-```
-
-6.  stop Mininet topology
-```bash
-python stop_topology_handler.py '192.168.64.17' '3333'
-```
+1. start OpenDaylight controller using one of the available handlers i.e
+   ```bash
+   $NSTAT_SRC/controllers/odl_lithium_sr3_pb/start_no_dlux.sh
+   ```
+2. start Mininet server
+   ```bash
+   sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+   ```
+3. initialize Mininet topology
+   ```bash
+   python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
+   ```
+4. start Mininet topology
+   ```bash
+   python start_topology_handler.py '192.168.64.17' '3333'
+   ```
+5. get switches for Mininet topology
+   ```bash
+   python get_switches_handler.py '192.168.64.17' '3333'
+   ```
+6. stop Mininet topology
+   ```bash
+   python stop_topology_handler.py '192.168.64.17' '3333'
+   ```
 
 ## Mininet handlers
 
