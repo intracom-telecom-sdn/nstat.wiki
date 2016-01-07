@@ -220,12 +220,12 @@ and they are common on all test configuration files.
 
 | Config key                          | type                     | description                                      |
 |:------------------------------------|:-------------------------|:--------------------------------------------------|
-| `*_node_spec`                       | string                   | Vagrant provisioning script for NSTAT VM |
-| `*_host_ip`                         | string                   | IP Address of the Host machine where the NSTAT VM will be created |
-| `*_node_ip`                         | string                   | IP Address of the NSTAT VM |
-| `*_node_ssh_port`                   | string                   | the ssh port of the NSTAT VM |
-| `*_node_username`                   | string                   | username for ssh login in the NSTAT VM |
-| `*_node_password`                   | string                   | password for ssh login in the NSTAT VM |
+| `*_node_spec`                       | string                   | Vagrant provisioning script for VM or physical machine |
+| `*_host_ip`                         | string                   | IP Address of the physical machine |
+| `*_node_ip`                         | string                   | IP Address of the VM (if provisioning creates a VM) |
+| `*_node_ssh_port`                   | string                   | the ssh port of VM or physical machine |
+| `*_node_username`                   | string                   | username for ssh login in VM or physical machine |
+| `*_node_password`                   | string                   | password for ssh login in VM or physical machine |
 
 **where * can be one of the node types we defined earlier (nstat, controller,
 cbench, mininet or nb_generator)**
