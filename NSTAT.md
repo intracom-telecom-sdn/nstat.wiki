@@ -164,7 +164,7 @@ for detailed info.
 
 ### Multinode test execution
 
-In this release of NSTAT, distributed execution support is added. At this
+NSTAT supports distributed execution support is added. At this
 point in the release 1.2 the deployment of nodes, on which NSTAT will run,
 must be made manually. We have distinguish five different node types.
 
@@ -181,12 +181,14 @@ must be made manually. We have distinguish five different node types.
    [Northbound traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator)
    will run
 
-We must also have the following conventions on every node mentioned above
+With the term **node** we define either a Virtual Machine or a physical machine.
+On each node we must also have the following prerequisite conditions in order
+to run tests
 * NSTAT code must be cloned under the same path
 * all the nodes must have an SSH server running and a user with the ability to
   open SSH connections, using its credentials and run root privileged commands
   passwordless
-* all nodes will be interconnected.
+* all nodes will be interconnected and under the same subnet.
 
 In future releases
 [Automated node management and orchestration](https://github.com/intracom-telecom-sdn/nstat/wiki/Future-releases)
@@ -218,34 +220,12 @@ and they are common on all test configuration files.
 
 | Config key                          | type                     | description                                      |
 |:------------------------------------|:-------------------------|:--------------------------------------------------|
-| `nstat_node_spec`                   | string                   | Vagrant provisioning script for NSTAT VM |
-| `nstat_host_ip`                     | string                   | IP Address of the Host machine where the NSTAT VM will be created |
-| `nstat_node_ip`                     | string                   | IP Address of the NSTAT VM |
-| `nstat_node_ssh_port`               | string                   | the ssh port of the NSTAT VM |
-| `nstat_node_username`               | string                   | username for ssh login in the NSTAT VM |
-| `nstat_node_password`               | string                   | password for ssh login in the NSTAT VM |
-| `controller_node_spec`              | string                   | Vagrant provisioning script for Controller VM |
-| `controller_host_ip`                | string                   | IP Address of the Host machine where the Controller VM will be created |
-| `controller_node_ip`                | string                   | IP Address of the Controller VM |
-| `controller_node_ssh_port`          | string                   | The ssh port of the Controller VM |
-| `controller_node_username`          | string                   | Username for ssh login in the Controller VM |
-| `controller_node_password`          | string                   | Password for ssh login in the Controller VM |
-| `cbench_node_spec`                  | string                   | Vagrant provisioning script for Mininet VM |
-| `cbench_host_ip`                    | string                   | IP Address of the Host machine where the MT-Cbench VM will be created |
-| `cbench_node_ip`                    | string                   | IP Address of the MT-Cbench VM |
-| `cbench_node_ssh_port`              | string                   | The ssh port of the MT-Cbench VM |
-| `cbench_node_username`              | string                   | username for ssh login in the MT-Cbench VM |
-| `cbench_node_password`              | string                   | password for ssh login in the MT-Cbench VM |
-| `mininet_node_spec`                 | string                   | Vagrant provisioning script for Mininet VM |
-| `mininet_host_ip`                   | string                   | IP Address of the Host machine where the Mininet VM will be created |
-| `mininet_node_ip`                   | string                   | IP Address of the Mininet VM |
-| `mininet_node_ssh_port`             | string                   | The ssh port of the Mininet VM |
-| `mininet_node_username`             | string                   | username for ssh login in the Mininet VM |
-| `mininet_node_password`             | string                   | password for ssh login in the Mininet VM |
-| `nb_generator_node_spec`            | string                   | Vagrant provisioning script for Northbound traffic generator VM |
-| `nb_generator_run_handler`          | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_generator_host_ip`              | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
-| `nb_generator_node_ip`              | string                   | IP Address of the Northbound traffic generator VM |
-| `nb_generator_node_ssh_port`        | string                   | the ssh port of the Northbound traffic generator VM |
-| `nb_generator_node_username`        | string                   | username for ssh login in the Northbound traffic generator VM |
-| `nb_generator_node_password`        | string                   | password for ssh login in the Northbound traffic generator VM |
+| `*_node_spec`                       | string                   | Vagrant provisioning script for NSTAT VM |
+| `*_host_ip`                         | string                   | IP Address of the Host machine where the NSTAT VM will be created |
+| `*_node_ip`                         | string                   | IP Address of the NSTAT VM |
+| `*_node_ssh_port`                   | string                   | the ssh port of the NSTAT VM |
+| `*_node_username`                   | string                   | username for ssh login in the NSTAT VM |
+| `*_node_password`                   | string                   | password for ssh login in the NSTAT VM |
+
+**where * can be one of the node types we defined earlier (nstat, controller,
+cbench, mininet or nb_generator)**
