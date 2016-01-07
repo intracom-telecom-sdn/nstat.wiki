@@ -46,20 +46,24 @@ provides NSTAT
 
 The core component of topology generator is a REST server, through which we
 can send REST requests and manage the lifecycle of and the above mentioned
-attributes of a topology. In order to start the REST server we must provide
-the following command.
+attributes of a topology. The implementation of the server is inside the
+following file.
 ```$NSTAT_SRC/emulators/mininet/mininet_custom_boot.py```.
 
-an example of starting the Mininet rest server is shown below
+If we suppose that the IP address of the host machine of the topology
+generator is 192.168.64.17, then in order to start the REST server we must
+provide the following command.
 ```bash
 sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
 ```
-Once the Mininet rest server is up, a custom topology must first be initiated
-and then started through the init_topology_handler.py and start_topology_handler.py
-respectively. Two more handlers have been implemented for handling a custom
-Mininet topology, the stop_topology_handler.py and the get_switches_handler.py
-their functionality of which is explained in
-[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section
+
+At that point we can send REST requests to the REST server from any
+interconnected machine in the same subnet with the host machine of the
+rest server, using for example `curl` Linux command line tool. Yet for that
+reason special `handlers` have been developed, for more details see the
+following sections,
+[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers)
+section.
 
 The current implementation of creating Mininet custom network topologies
 supports at the moment the execution of *idle tests* (in contrast with
