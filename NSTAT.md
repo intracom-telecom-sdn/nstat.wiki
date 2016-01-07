@@ -227,5 +227,5 @@ and they are common on all test configuration files.
 | `*_node_username`                   | string                   | username for ssh login in VM or physical machine |
 | `*_node_password`                   | string                   | password for ssh login in VM or physical machine |
 
-**where * can be one of the node types we defined earlier (nstat, controller,
-cbench, mininet or nb_generator)**
+where * can be one of the node types we defined earlier (nstat, controller,
+cbench, mininet or nb_generator)
