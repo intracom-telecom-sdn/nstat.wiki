@@ -67,7 +67,8 @@ attributes of a topology. The implementation of the server is inside the
 following file.
 ```bash
 $NSTAT_SRC/emulators/mininet/mininet_custom_boot.py
-```.
+```
+.
 
 If we suppose that the IP address of the host machine of the topology
 generator is 192.168.64.17, then in order to start the REST server we must
