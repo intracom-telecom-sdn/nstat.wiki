@@ -127,33 +127,34 @@ For every operation on Mininet REST server we use specific handlers that make
 calls to the exposed methods. These handlers can be found under the path
 `emulators/mininet` and they all have the suffix `_handler`. In the next list
 we see these handlers and the arguments they get.
-  * `get_switches_handler.py`: return the number of network elements of the
+
+* `get_switches_handler.py`: return the number of network elements of the
   topology and get the following parameters as command line arguments:
-    1. IP address of the Mininet REST server
-    2. Port number of the Mininet REST server
-  * `init_topology_handler.py`: initializes all topology objects (switches and
+  1. IP address of the Mininet REST server
+  2. Port number of the Mininet REST server
+* `init_topology_handler.py`: initializes all topology objects (switches and
   hosts connected to switches) but without starting them, so they are not
   connected to the controller. This handler gets the following command line arguments:
-    1. IP address of the Mininet REST server
-    2. Port number of the Mininet REST server
-    3. IP address of the controller
-    4. Southbound port number of the controller
-    5. Mininet topology type (DisconnectedTopo, LinearTopo or MeshTopo). The
-       value of this argument will define the corresponded topology class that is
-       going to be instantiated.
-    6. Mininet topology size (number of topology switches)
-    7. Mininet group size
-    8. Mininet group delay (in milliseconds)
-    9. Mininet hosts per switch
-  * `start_topology_handler.py`: it starts all the network elements of the
+  1. IP address of the Mininet REST server
+  2. Port number of the Mininet REST server
+  3. IP address of the controller
+  4. Southbound port number of the controller
+  5. Mininet topology type (DisconnectedTopo, LinearTopo or MeshTopo). The
+     value of this argument will define the corresponded topology class that is
+     going to be instantiated.
+  6. Mininet topology size (number of topology switches)
+  7. Mininet group size
+  8. Mininet group delay (in milliseconds)
+  9. Mininet hosts per switch
+* `start_topology_handler.py`: it starts all the network elements of the
   topology so they become visible from the controller. The topology network
   elements are not started all in once, but in group sizes defined as parameter
   in the `init_topology_handler.py` and with delay between each group, which is
   also defined in `init_topology_handler.py`. This handler gets the following
   command line arguments:
-    1. IP address of the Mininet REST server
-    2. Port number of the Mininet REST server
-  * `stop_topology_handler.py`: it stops and destroys all topology elements
+  1. IP address of the Mininet REST server
+  2. Port number of the Mininet REST server
+* `stop_topology_handler.py`: it stops and destroys all topology elements
   (switches and hosts). This handler gets the following command line arguments:
-    1. IP address of the Mininet REST server
-    2. Port number of the Mininet REST server
+  1. IP address of the Mininet REST server
+  2. Port number of the Mininet REST server
