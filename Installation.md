@@ -286,9 +286,25 @@ We must have followed steps from 1 to 3 we described in `NSTAT installation
 section` first, in order to create the `base box`, which is used
 for the creation of all the rest Vagrant VMs.
 
-We are now ready to run the test by ssh into **node_nstat**, following step 4
-of NSTAT installation section`
-and then run inside it the following command.
+We are now ready to run the test by ssh into **node_nstat**. To do this we run
+the command
+```bash
+vagrant global-status
+```
+and we get an output similar to the following
+```bash
+id       name             provider     state      directory
+------------------------------------------------------------------------------------------
+xxxxxxx  vm_nstat         virtualbox   running    /<home_dir>/nstat/vagrant/node_nstat
+xxxxxxx  vm_cbench        virtualbox   running    /<home_dir>/nstat/vagrant/node_cbench
+xxxxxxx  vm_controller    virtualbox   running    /<home_dir>/nstat/vagrant/node_controller
+```
+We then use the `id` of the VM we want to connect with ssh, the `vm_nstat`,
+running the following command
+```bash
+vagrant ssh xxxxxxx
+```
+and after we connect we run inside it the following command.
 ```bash
 export PYTHONPATH=$NSTAT_SRC
 export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
@@ -302,6 +318,7 @@ python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
           --html-report=report.html \
           --output-dir=results/
 ```
+in order to run the test we want.
 
 In this example we see how we can run a multinode NSTAT execution using VMs
 as nodes for NSTAT components. We could use physical nodes instead and an
