@@ -161,8 +161,19 @@ export NSTAT_SRC=$HOME/nstat/
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
-and then run an active switch scalability test with MT-Cbench
-as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage) page.
+we must edit the configuration file of the test we want to run, in this case
+this file is
+```bash
+$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
+```
+and change the values of configuration keys that are responsible for the
+ssh connection establishment described in
+[NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#Configuration-keys-relevant-to-Multinode-execution)
+page (all `*_node_ip` configuration keys must have "127.0.0.1" value).
+
+Then run an active switch scalability test with MT-Cbench
+as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
+page, using the following command.
 
 ```bash
 export PYTHONPATH=$NSTAT_SRC
@@ -185,32 +196,42 @@ Once the test is over, open the HTML report generated into the output directory:
 ```bash
 firefox results/report.html
 ```
-## Multi-node test execution
+## Multi-node test execution (Running NSTAT on Virtual Machines)
 
-Purpose of the  multinode test execution is to have NSTAT components running on
-different individual nodes. In the example below, three different nodes will be
-utilized where three individual NSTAT components will run. NSTAT components are
-1) controller 2) cbench 3) node_mininet (is needed for the mininet related tests)
- 4) node_nb_generator (is needed for the [Flow scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches))
- 5) nstat tool itself. All three nodes are running under
-individual hosts (physical machines).
+NSTAT separates its components functionality so that it can run on different nodes, that
+can either be physical machines or Virtual Machines, VMs. In this section we
+will describe how to run NSTAT distributed in different VMs that run on the
+same physical machine, using the Vagrant provisioning scripts to create the desired VMs.
 
+Depending on the test we want to run and the components we need,
+NSTAT supports the following node types
 
-NSTAT nodes to be prepared are
+*  node_nstat (the node where the orchestration of NSTAT will run)
+*  node_controller (node where controller is going to run)
+*  node_cbench (node where MT-Cbench generator will run)
+*  node_mininet (node where
+   [custom mininet topology tool](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+   is going to run)
+*  node_nb_generator (node where
+   [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator))
+   is going to run)
 
-*  node_nstat (virtual machine running on physical host H1)
-*  node_controller (virtual machine running on physical host H2)
-*  node_cbench (virtual machine running on physical host H3)
-*  node_mininet (virtual machine running on physical host H4)
-*  node_nb_generator (virtual machine running on physical host H5)
+If we run the test
+```bash
+$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
+```
+The nodes we are going to need are
+*  **node_nstat**
+*  **node_controller**
+*  **node_cbench**
 
-### Node networking
+### Nodes networking configuration and test running
 
-Physical hosts (host H1 - H5) are assumed to be connected under the
- same subnet. For creating node_nstat under subnet: 192.168.64., with
- ip:192.168.64.xxx within H1,
+All node VMs must be interconnected and inside the same subnet. We assuming
+subnet 192.168.64.xx, is used for this purpose.
 
-
+First we must clone the NSTAT code inside the physical machine where the VMs
+are going to be created.
 ```bash
 export NSTAT_SRC=$HOME/nstat
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
@@ -223,28 +244,61 @@ by replacing provisioning action
 ```bash
 config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.64.xxx netmask 255.255.255.0 up'
 ```
-with ip: i.e 192.168.64.18.
+with ip: i.e 192.168.64.15.
 
 Note that Vagrantfile will also bridge VM eth1 adapter of every VM node
-with  *eth_xx* adapter of physical hosts H1 - H5 respectively. The *eth_xx*
- adapter that is different for each host H1 - H5, is the adapter through which
- Host machines are interconnected. Therefore, variable
- ```nstat_vm_bridge_interface_name```, has also to be set accordingly, i.e
+with  *eth_xx* adapter of physical machine. The *eth_xx*
+ adapter name depends on the setup of the physical machine and is the adapter
+ through which the physical machine has access to the internet or private
+ network. Therefore, variable ```nstat_vm_bridge_interface_name```, has also
+ to be set accordingly, i.e
 
 ```rb
 nstat_vm_bridge_interface_name='eth_xx'
 ```
-
-*    node_controller can be deployed either on H1 or on a different host i.e H2
-*    node_cbench can be deployed either on H1 or on a different host i.e H3
-*    node_mininet can be deployed either on H1 or on a different host i.e H4
-
-by properly editing the respective Vagrantfiles under
+The above steps were made for **node_nstat**, the VM where NSTAT orchestrator
+will run. Relevant actions must be made for **node_controller** and
+**node_cbench** by properly editing the respective Vagrantfiles under
 
 *   ```$NSTAT_SRC/vagrant/node_controller/```
 *   ```$NSTAT_SRC/vagrant/node_cbench/```
-*   ```$NSTAT_SRC/vagrant/node_mininet/```
 
+If we assume that we use the following ip addresses for the VMs in 192.168.64.xx
+subnet
+
+*  **node_nstat**: 192.168.64.15
+*  **node_controller**: 192.168.64.16
+*  **node_cbench**: 192.168.64.18
+
+then the same ip addresses must be put as values to all `*_node_ip`
+configuration keys in
+```bash
+$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
+```
+
+We are now ready to run the test by ssh into **node_nstat**
+```bash
+ssh vagrant@192.168.64.15
+```
+and using the following command.
+```bash
+export PYTHONPATH=$NSTAT_SRC
+export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
+
+python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
+          --test="sb_active_scalability_mtcbench" \
+          --ctrl-base-dir=$NSTAT_SRC \
+          --sb-generator-base-dir=$NSTAT_SRC \
+          --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json \
+          --json-output=results.json \
+          --html-report=report.html \
+          --output-dir=results/
+```
+
+In this example we see how we can run a multinode NSTAT execution using VMs
+as nodes for NSTAT components. We could use physical nodes instead and an
+example showing how to do this is presented
+[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#Multinode-test-execution-on-physical-nodes).
 
 ### Node resources
 
