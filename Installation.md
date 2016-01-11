@@ -168,7 +168,7 @@ $NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcben
 ```
 and change the values of configuration keys that are responsible for the
 ssh connection establishment described in
-[NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#Configuration-keys-relevant-to-Multinode-execution)
+[NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys-relevant-to-multinode-execution)
 page (all `*_node_ip` configuration keys must have "127.0.0.1" value).
 
 Then run an active switch scalability test with MT-Cbench
@@ -323,7 +323,7 @@ in order to run the test we want.
 In this example we see how we can run a multinode NSTAT execution using VMs
 as nodes for NSTAT components. We could use physical nodes instead and an
 example showing how to do this is presented
-[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#Multinode-test-execution-on-physical-nodes).
+[here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#multinode-test-execution-on-physical-nodes).
 
 ### Node resources
 
