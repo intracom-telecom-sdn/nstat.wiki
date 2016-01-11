@@ -279,7 +279,6 @@ $NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcben
 After we have finished all the configuration we can start all the VMs by
 running the command
 ```bash
-cd $NSTAT_SRC/vagrant/packaged/
 vagrant up --provision
 ```
 inside the directory path of the `Vagrantfile` of each VM we want to start.
