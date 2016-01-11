@@ -276,11 +276,20 @@ configuration keys in
 $NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
 ```
 
-We are now ready to run the test by ssh into **node_nstat**
+After we have finished all the configuration we can start all the VMs by
+running the command
 ```bash
-ssh vagrant@192.168.64.15
+cd $NSTAT_SRC/vagrant/packaged/
+vagrant up --provision
 ```
-and using the following command.
+inside the directory path of the `Vagrantfile` of each VM we want to start.
+We must have followed steps from 1 to 3 we described in `NSTAT installation
+section` first, in order to create the `base box`, which is used
+for the creation of all the rest Vagrant VMs.
+
+We are now ready to run the test by ssh into **node_nstat**, following step 4
+of NSTAT installation section`
+and then run inside it the following command.
 ```bash
 export PYTHONPATH=$NSTAT_SRC
 export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
