@@ -9,7 +9,7 @@ it orchestrates and monitors all other components. To make this possible, nodes 
 assumed to support SSH connectivity and have already checked out an identical instance
 of NSTAT source tree.
 
-- __NorthBound traffic generation handlers__: in the current release, NorthBound
+- __NorthBound flow generation handlers__: in the current release, NorthBound
 traffic generation logic has been decoupled from the flow scalability test.
 Separate NorthBound handlers have been implemented and can be executed from a
 separate node ("NorthBound generator node"), as it happens with every other NSTAT

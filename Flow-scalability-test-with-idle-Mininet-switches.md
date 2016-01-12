@@ -66,13 +66,13 @@ The configuration keys that must be specified in the JSON configuration file are
 | `mininet_node_ssh_port`                 | string                   | The ssh port of the Mininet VM |
 | `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
 | `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
-| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
-| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
-| `nb_generator_node_ip`                  | string                   | IP Address of the Northbound traffic generator VM |
-| `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
-| `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
-| `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
+| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for NorthBound flow generator VM |
+| `nb_generator_run_handler`              | string                   | executable for starting NorthBound flow generator (relative to `--nb-generator-base-dir` command line parameter) |
+| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the NorthBound flow generator VM will be created |
+| `nb_generator_node_ip`                  | string                   | IP Address of the NorthBound flow generator VM |
+| `nb_generator_node_ssh_port`            | string                   | the ssh port of the NorthBound flow generator VM |
+| `nb_generator_node_username`            | string                   | username for ssh login in the NorthBound flow generator VM |
+| `nb_generator_node_password`            | string                   | password for ssh login in the NorthBound flow generator VM |
 | `nb_generator_cpu_shares`               | number                   | the percentage of CPU resources of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |

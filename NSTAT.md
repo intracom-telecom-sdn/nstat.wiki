@@ -78,7 +78,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --sb-generator-base-dir SB_GEN_BASE_DIR
                         MT-Cbench or Mininet generator base directory
   --nb-generator-base-dir SB_GEN_BASE_DIR
-                        Northbound traffic generator base directory
+                        NorthBound flow generator base directory
   --json-config JSON_CONFIG
                         Test configuration file (JSON)
   --json-output JSON_OUTPUT
@@ -200,7 +200,7 @@ someone will decide to follow. For example, according to the configuration
 (see stress test pages),NSTAT could monolithically run on a single node,
 or controller could run separately on a dedicated node and all the rest
 components (MT-Cbench traffic generator, mininet topology generator,
-Northbound traffic generator) on another one.
+NorthBound flow generator) on another one.
 
 For a quick deployment of NSTAT nodes on Virtualbox VMs,
 [vagrant](https://www.vagrantup.com/) scripts are provided for each of the

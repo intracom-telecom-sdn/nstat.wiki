@@ -150,7 +150,7 @@ subsequently to generate custom plots, are the following:
 | `cbench_threads`                       | number            | number of total generator threads |
 | `cbench_switches_per_thread`           | number            | number of OF switches simulated per generator thread |
 | `cbench_thread_creation_delay_ms`      | number            | delay (in (ms)) between creation of consecutive threads |
-| `cbench_delay_before_traffic_ms`       | number            | delay (in (ms)) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating trafic) |
+| `cbench_delay_before_traffic_ms`       | number            | delay (in (ms)) before we start sending generated traffic (In this test we set this parameter to a big value and we stop the generator before it actually starts generating traffic) |
 | `cbench_ms_per_test`                   | number            | duration (in (ms)) of generator internal iteration |
 | `cbench_warmup`                        | number            | number of initial internal iterations that were treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_mode`                          | string            | generator mode (Latency or Throughput) |
