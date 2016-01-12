@@ -1,35 +1,35 @@
 ## Test description
 
-This is a flow scalability test, with NorthBound clients (apps) installing 
+This is a flow scalability test, with NorthBound clients (apps) installing
 flows on the switches of a Mininet topology. With this test one can investigate
 both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
-interface. Specifically, the targets metrics that can be explored are: 
+interface. Specifically, the targets metrics that can be explored are:
 - maximum number of flows the controller can handle from the NB interface
 - time required to install a certain number of flows (or alternatively, the flow installation throughput)
 
-This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner 
-(number of flows, delay between flow creation). To emulate conditions of 
-an ever increasing stressing towards the controller NB interface, the 
-generator issues flows concurrently from multiple worker threads, which 
-mimic real-world NorthBound clients. The number of these workers is also configurable. 
+This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner
+(number of flows, delay between flow creation). To emulate conditions of
+an ever increasing stressing towards the controller NB interface, the
+generator issues flows concurrently from multiple worker threads, which
+mimic real-world NorthBound clients. The number of these workers is also configurable.
 
-The flows are being written to the controller configuration DataStore 
-via its NB (RESTCONF) interface, and then forwarded to an underlying 
-OpenFlow switch topology as flow modifications. The test verifies the 
-success or failure of flow operations via the controller's operational DataStore. 
+The flows are being written to the controller configuration DataStore
+via its NB (RESTCONF) interface, and then forwarded to an underlying
+OpenFlow switch topology as flow modifications. The test verifies the
+success or failure of flow operations via the controller's operational DataStore.
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
 The supported types of flow operations are flow additions and flow
 deletions. Flow additions are always performed, while deletions are performed
-optionally (`flow_delete_flag` set to `true`). 
+optionally (`flow_delete_flag` set to `true`).
 
-Currently, for creating the network on which the flow operations will be 
+Currently, for creating the network on which the flow operations will be
 performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 ## Usage
 
-A flow scalability test can be started by specifying the following 
+A flow scalability test can be started by specifying the following
 options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
@@ -73,7 +73,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
-| `nb_generator_cpu_shares`               | number                   | the persentage of CPU resurces of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `nb_generator_cpu_shares`               | number                   | the persentage of CPU resources of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -90,7 +90,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
 | `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
