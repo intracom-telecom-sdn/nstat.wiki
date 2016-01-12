@@ -178,7 +178,7 @@ must be made manually. We have distinguish five different node types.
    [Mininet topology generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
    will run
 5. **node_nb_generator**: the node where
-   [Northbound traffic generator](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-northbound-generator)
+   [Northbound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator)
    will run
 
 With the term **node** we define either a Virtual Machine or a physical machine.
