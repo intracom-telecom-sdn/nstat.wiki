@@ -5,4 +5,4 @@
 - [Apostolis Glenis](https://github.com/aglenis)
 - [Andreas Pantelopoulos](https://github.com/panandr)
 - [Konstantinos Papadopoulos](https://github.com/konstantinos-papadopoulos)
-- [George Paraskevopoulos](https://github.com/georgear)
+- [George Paraskevopoulos](https://github.com/georgepar)
