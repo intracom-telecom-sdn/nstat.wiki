@@ -35,24 +35,24 @@ The configuration keys that must be specified in the JSON configuration file are
 
 | config key                              | type                     | description                                       |
 |:----------------------------------------|:-------------------------|:--------------------------------------------------|
-| `nstat_node_spec`                       | string                   | Vagrant provisioning script for NSTAT VM |
-| `nstat_host_ip`                         | string                   | IP Address of the Host machine where the NSTAT VM will be created |
-| `nstat_node_ip`                         | string                   | IP Address of the NSTAT VM |
-| `nstat_node_ssh_port`                   | string                   | the ssh port of the NSTAT VM |
-| `nstat_node_username`                   | string                   | username for ssh login in the NSTAT VM |
-| `nstat_node_password`                   | string                   | password for ssh login in the NSTAT VM |
-| `controller_node_spec`                  | string                   | Vagrant provisioning script for Controller VM |
-| `controller_host_ip`                    | string                   | IP Address of the Host machine where the Controller VM will be created |
-| `controller_node_ip`                    | string                   | IP Address of the Controller VM |
-| `controller_node_ssh_port`              | string                   | The ssh port of the Controller VM |
-| `controller_node_username`              | string                   | Username for ssh login in the Controller VM |
-| `controller_node_password`              | string                   | Password for ssh login in the Controller VM |
-| `topology_node_spec`                    | string                   | Vagrant provisioning script for Mininet VM |
-| `topology_host_ip`                      | string                   | IP Address of the Host machine where the Mininet VM will be created |
-| `topology_node_ip`                      | string                   | IP Address of the Mininet VM |
-| `topology_node_ssh_port`                | string                   | The ssh port of the Mininet VM |
-| `topology_node_username`                | string                   | username for ssh login in the Mininet VM |
-| `topology_node_password`                | string                   | password for ssh login in the Mininet VM |
+| `nstat_node_spec`                       | string                   | Vagrant provisioning script for NSTAT Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `nstat_host_ip`                         | string                   | IP Address of the NSTAT Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `nstat_node_ip`                         | string                   | IP Address of the NSTAT node |
+| `nstat_node_ssh_port`                   | string                   | the ssh port of the NSTAT node |
+| `nstat_node_username`                   | string                   | username for ssh login in the NSTAT node |
+| `nstat_node_password`                   | string                   | password for ssh login in the NSTAT node |
+| `controller_node_spec`                  | string                   | Vagrant provisioning script for Controller VM. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `controller_host_ip`                    | string                   | IP Address of the Host machine where the Controller VM will be created. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `controller_node_ip`                    | string                   | IP Address of the Controller node |
+| `controller_node_ssh_port`              | string                   | The ssh port of the Controller node |
+| `controller_node_username`              | string                   | Username for ssh login in the Controller node |
+| `controller_node_password`              | string                   | Password for ssh login in the Controller node |
+| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet Host |
+| `topology_host_ip`                      | string                   | IP Address of the Multinet Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `topology_node_ip`                      | string                   | IP Address of the Multinet node. Based on the [multinet](https://github.com/intracom-telecom-sdn/multinet) documentation, this is the IP address of the Multinet master node. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
+| `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |
+| `topology_node_username`                | string                   | username for ssh login in the Multinet node |
+| `topology_node_password`                | string                   | password for ssh login in the Multinet node |
 | `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
 | `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
 | `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
@@ -93,11 +93,16 @@ The configuration keys that must be specified in the JSON configuration file are
 | `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
+** All IP addresses described for the configuration keys in the previous table,
+ must be in the same subnet. Also all the ssh users must be able to execute
+ commands in privileged mode passwordless.**
+
 The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
 of their values.
 
-The most important configuration keys are
+The most important configuration keys, which affect the stressing level on the
+controller, are:
 - `topology_size`: defines the total number of switches in the network
   (controls switch scalability).
 - `topology_group_size`: defines the batch size of switches to be started
