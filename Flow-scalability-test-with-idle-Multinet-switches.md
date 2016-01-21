@@ -1,40 +1,40 @@
 ## Test description
 
-This is a flow scalability test, with NorthBound clients (apps) installing 
-flows on the switches of a Mininet topology. With this test one can investigate
+This is a flow scalability test, with NorthBound clients (apps) installing
+flows on the switches of a Multinet topology. With this test one can investigate
 both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
-interface. Specifically, the targets metrics that can be explored are: 
+interface. Specifically, the targets metrics that can be explored are:
 - maximum number of flows the controller can handle from the NB interface
 - time required to install a certain number of flows (or alternatively, the flow installation throughput)
 
-This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner 
-(number of flows, delay between flow creation). To emulate conditions of 
-an ever increasing stressing towards the controller NB interface, the 
-generator issues flows concurrently from multiple worker threads, which 
-mimic real-world NorthBound clients. The number of these workers is also configurable. 
+This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner
+(number of flows, delay between flow creation). To emulate conditions of
+an ever increasing stressing towards the controller NB interface, the
+generator issues flows concurrently from multiple worker threads, which
+mimic real-world NorthBound clients. The number of these workers is also configurable.
 
-The flows are being written to the controller configuration DataStore 
-via its NB (RESTCONF) interface, and then forwarded to an underlying 
-OpenFlow switch topology as flow modifications. The test verifies the 
-success or failure of flow operations via the controller's operational DataStore. 
+The flows are being written to the controller configuration DataStore
+via its NB (RESTCONF) interface, and then forwarded to an underlying
+OpenFlow switch topology as flow modifications. The test verifies the
+success or failure of flow operations via the controller's operational DataStore.
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
 The supported types of flow operations are flow additions and flow
 deletions. Flow additions are always performed, while deletions are performed
-optionally (`flow_delete_flag` set to `true`). 
+optionally (`flow_delete_flag` set to `true`).
 
-Currently, for creating the network on which the flow operations will be 
+Currently, for creating the network on which the flow operations will be
 performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 ## Usage
 
-A flow scalability test can be started by specifying the following 
+A flow scalability test can be started by specifying the following
 options in NSTAT command line:
 
-- `--test=nb_active_scalability_mininet`
+- `--test=nb_active_scalability_multinet`
 - `--nb-generator-base-dir=<NorthBound flow generator base dir>`
-- `--sb-generator-base-dir=<Mininet base dir>`
+- `--sb-generator-base-dir=<Multinet base dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
 `_nb_active_scalability_mininet` can be handled as template configuration files
@@ -60,12 +60,12 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller VM |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller VM |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller VM |
-| `mininet_node_spec`                     | string                   | Vagrant provisioning script for Mininet VM |
-| `mininet_host_ip`                       | string                   | IP Address of the Host machine where the Mininet VM will be created |
-| `mininet_node_ip`                       | string                   | IP Address of the Mininet VM |
-| `mininet_node_ssh_port`                 | string                   | The ssh port of the Mininet VM |
-| `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
-| `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
+| `topology_node_spec`                     | string                   | Vagrant provisioning script for Mininet VM |
+| `topology_host_ip`                       | string                   | IP Address of the Host machine where the Multinet VM will be created |
+| `topology_node_ip`                       | string                   | IP Address of the Multinet VM |
+| `topology_node_ssh_port`                 | string                   | The ssh port of the Multinet VM |
+| `topology_node_username`                 | string                   | username for ssh login in the Multinet VM |
+| `topology_node_password`                 | string                   | password for ssh login in the Multinet VM |
 | `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
 | `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
 | `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
