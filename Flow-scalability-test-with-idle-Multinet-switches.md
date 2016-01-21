@@ -156,7 +156,7 @@ subsequently to generate custom plots, are the following:
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
 | `multinet_size`                   | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`       | number            | number of switches created within a single worker node |
-| `multinet_topology_type`          | string            | the Multinet topology type we have created {ring, linear, disconnected, mesh} |
+| `multinet_topology_type`          | string            | Multinet network topology {ring, linear, disconnected, mesh} |
 | `multinet_hosts_per_switch`       | number            | number of Multinet hosts per switch |
 | `multinet_group_size`             | number            | size of a group of switches |
 | `multinet_group_delay_ms`         | number            | delay between different switches groups (in (ms)) |

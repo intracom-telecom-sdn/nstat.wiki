@@ -132,7 +132,7 @@ subsequently to generate custom plots, are the following:
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
-| `multinet_topology_type`               | string            | the Multinet topology type we have created {ring, linear, disconnected, mesh} |
+| `multinet_topology_type`               | string            | Multinet network topology type {ring, linear, disconnected, mesh} |
 | `multinet_hosts_per_switch`            | number            | number of Multinet hosts per switch               |
 | `multinet_group_size`                  | number            | size of a group of switches                       |
 | `multinet_group_delay_ms`              | number            | delay between different switches groups (in (ms)) |
