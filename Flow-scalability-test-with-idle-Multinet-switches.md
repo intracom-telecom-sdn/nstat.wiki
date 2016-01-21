@@ -155,13 +155,16 @@ subsequently to generate custom plots, are the following:
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
 | `multinet_size`                   | number            | number of Multinet switches connected to the controller |
+| `multinet_worker_topo_size`       | number            | number of switches created within a single worker node |
 | `multinet_topology_type`          | string            | the Multinet topology type we have created {ring, linear, disconnected, mesh} |
 | `multinet_hosts_per_switch`       | number            | number of Multinet hosts per switch |
 | `multinet_group_size`             | number            | size of a group of switches |
 | `multinet_group_delay_ms`         | number            | delay between different switches groups (in (ms)) |
 | `controller_node_ip`              | string            | controller IP address where OF switches were  connected |
 | `controller_port`                 | number            | controller port number where OF switches should connect |
+| `controller_vm_size`              | number            | controller virtual machine size |
 | `controller_java_xopts`           | array of strings  | controller Java optimization flags (`-X`)      |
+| `free_memory_bytes`               | number            | system free memory in bytes                    |
 | `used_memory_bytes`               | number            | system used memory in bytes                    |
 | `total_memory_bytes`              | number            | system total memory in bytes                   |
 | `one_minute_load`                 | number            | one-minute average system load                 |
