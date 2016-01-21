@@ -72,7 +72,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `topology_rest_server_boot`             | string                   | executable that boots up all REST servers on Multinet master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_start_topo_handler`           | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |

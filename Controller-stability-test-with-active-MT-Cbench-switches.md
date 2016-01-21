@@ -1,24 +1,24 @@
 ## Test description
 
 This is a controller stability test with switches emulated using MT-Cbench.
-The goal is to explore how controller throughput behaves in a large time window, 
+The goal is to explore how controller throughput behaves in a large time window,
 having a fixed topology connected and sending traffic to it. The switches operate
-in active mode, sending artificial OF1.0 Packet-In messages to the controller, 
-which replies with also artificial OF1.0 Flow-Mod messages; these message types 
+in active mode, sending artificial OF1.0 Packet-In messages to the controller,
+which replies with also artificial OF1.0 Flow-Mod messages; these message types
 dominate the traffic exchanged between the switches and the controller.
 
 ![](images/sample_results/switch_stability_active_mtcbench_switches/sb_active_stability_mtcbench.png)
 
 MT-Cbench sends traffic to the controller in cycles, and at the end of each cycle
-the controller throughput is being sampled. The number of cycles is determined by the 
+the controller throughput is being sampled. The number of cycles is determined by the
 `generator_internal_repeats` configuration key.
 
-Apart from the `generator_internal_repeats` parameter, the test provides the `test_repeats` 
+Apart from the `generator_internal_repeats` parameter, the test provides the `test_repeats`
 parameter which externally repeats MT-Cbench execution multiple times. This case
 essentially emulates a scenario of continuous disconnections and reconnections of the
-topology, so the user should be careful when translating the observed behaviours. 
+topology, so the user should be careful when translating the observed behaviour.
 On the contrary, with the `generator_internal_repeats` parameter the test emulates a
-fixed topology that never changes nor gets mutated. We argue that the latter approach 
+fixed topology that never changes nor gets mutated. We argue that the latter approach
 is more accurate for estimating the controller stability as it resembles real-world cases.
 
 ## Usage
@@ -72,7 +72,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_name`                   | string                   | descriptive name for controller |
 | `controller_port`                   | number                   | controller port number where OF switches should connect |
 | `controller_statistics_period_ms`   | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`             | number                   | the persentage of CPU resurces of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `controller_cpu_shares`             | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `cbench_build_handler`              | string                   | executable for building MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_run_handler`                | string                   | executable for running MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_clean_handler`              | string                   | executable for cleaning up MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
@@ -88,16 +88,16 @@ The configuration keys that must be specified in the JSON configuration file are
 | `cbench_warmup`                     | number                   | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_ms_per_test`                | number                   | duration (in ms) of generator internal iteration |
 | `cbench_internal_repeats`           | number                   | number of internal iterations during traffic transmission where performance and other statistics are sampled |
-| `cbench_cpu_shares`                 | number                   | the persentage of CPU resurces of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `cbench_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `java_opts`                         | array of strings         | Java options to initialize `JAVA_OPTS` env variable |
 | `test_repeats`                      | number                   | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. Theoretically, the stress test will be repeated over all possible combinations
-of their values, yet for the purpose of stability test the user should resort to just a 
+of their values, yet for the purpose of stability test the user should resort to just a
 single combination to study in time. Therefore we advise to handle those array-valued configuration
-keys as constant parameters, giving a single value to each of them.  
+keys as constant parameters, giving a single value to each of them.
 
 The most important configuration keys are
 - `generator_threads`
