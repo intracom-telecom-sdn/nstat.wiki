@@ -2,8 +2,9 @@
 
 This is a flow scalability test, with NorthBound clients (apps) installing
 flows on the switches of a Multinet topology. With this test one can investigate
-both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
-interface. Specifically, the targets metrics that can be explored are:
+both capacity and timing aspects of flows installation via the controller NB
+(RESTCONF) interface. Specifically, the targets metrics that can be explored
+are:
 - maximum number of flows the controller can handle from the NB interface
 - time required to install a certain number of flows (or alternatively, the flow installation throughput)
 
@@ -11,7 +12,8 @@ This test uses the [NorthBound flow generator](https://github.com/intracom-telec
 (number of flows, delay between flow creation). To emulate conditions of
 an ever increasing stressing towards the controller NB interface, the
 generator issues flows concurrently from multiple worker threads, which
-mimic real-world NorthBound clients. The number of these workers is also configurable.
+mimic real-world NorthBound clients. The number of these workers is also
+configurable.
 
 The flows are being written to the controller configuration DataStore
 via its NB (RESTCONF) interface, and then forwarded to an underlying
@@ -37,10 +39,10 @@ options in NSTAT command line:
 - `--sb-generator-base-dir=<Multinet base dir>`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_nb_active_scalability_mininet` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config` option to run
-a sample test. For larger-scale stress tests, have a look at the corresponding
-files under the `stress_test/stress_test_confs/` directory.
+`_nb_active_scalability_multinet` can be handled as template configuration files
+for this kind of test scenario. You can specify them to the `--json-config`
+option to run a sample test. For larger-scale stress tests, have a look at the
+corresponding files under the `stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
@@ -60,12 +62,12 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller VM |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller VM |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller VM |
-| `topology_node_spec`                     | string                   | Vagrant provisioning script for Mininet VM |
-| `topology_host_ip`                       | string                   | IP Address of the Host machine where the Multinet VM will be created |
-| `topology_node_ip`                       | string                   | IP Address of the Multinet VM |
-| `topology_node_ssh_port`                 | string                   | The ssh port of the Multinet VM |
-| `topology_node_username`                 | string                   | username for ssh login in the Multinet VM |
-| `topology_node_password`                 | string                   | password for ssh login in the Multinet VM |
+| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet VM |
+| `topology_host_ip`                      | string                   | IP Address of the Host machine where the Multinet VM will be created |
+| `topology_node_ip`                      | string                   | IP Address of the Multinet VM |
+| `topology_node_ssh_port`                | string                   | The ssh port of the Multinet VM |
+| `topology_node_username`                | string                   | username for ssh login in the Multinet VM |
+| `topology_node_password`                | string                   | password for ssh login in the Multinet VM |
 | `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
 | `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
 | `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
@@ -91,17 +93,22 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
 | `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
-| `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
-| `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
-| `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
-| `mininet_start_topo_handler`            | string                   | executable that stops a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
-| `mininet_init_topo_handler`             | string                   | executable that initializes a Mininet topology (relative to `--sb-generator-base-dir` command line parameter) |
-| `minininet_server_rest_port`            | number                   | the port that Mininet server will listen to |
-| `mininet_size`                          | array of numbers         | __number of Mininet switches__ |
-| `mininet_topology_type`                 | array of strings         | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
-| `mininet_hosts_per_switch`              | array of numbers         | __number of Mininet hosts per switch__ |
-| `mininet_group_size`                    | array of numbers         | __size of a group of switches__  |
-| `mininet_group_delay_ms`                | array of numbers         | __delay between different switches groups (in milliseconds)__ |
+| `topology_rest_server_boot`             | string                   | executable that boots up a Multinet server at a remote Multinet VM (relative to `--sb-generator-base-dir` command line parameter)|
+| `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology |
+| `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches from the Multinet server (relative to `--sb-generator-base-dir` command line parameter) |
+| `topology_start_topo_handler`           | string                   | executable that stops a Multinet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
+| `topology_size`                         | array of numbers         | __number of Multinet switches__ |
+| `topology_topology_type`                | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `topology_hosts_per_switch`             | array of numbers         | __number of Multinet hosts per switch__ |
+| `topology_group_size`                   | array of numbers         | __size of a group of switches__  |
+| `topology_group_delay_ms`               | array of numbers         | __delay between different switches groups (in milliseconds)__ |
+| `multinet_clean_handler`                | string                   | executable that cleans up locally Multinet files cloned from Multinet repository. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `multinet_build_handler`                | string                   | executable that clones locally Multinet files from Multinet repository. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `multinet_worker_ip_list`               | array of strings         | a list of all IP addresses of worker nodes |
+| `multinet_worker_port_list`             | array of numbers         | a list of port numbers of all REST servers on worker nodes |
+| `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
 | `flow_workers`                          | array of numbers         | __number of worker threads that will issue simultaneous flow operations__ |
 | `total_flows`                           | array of numbers         | __total flows that will be added to the network__ |
 | `flow_operations_delay_ms`              | array of numbers         | __delay between flow operations issued by workers__|
@@ -147,12 +154,12 @@ subsequently to generate custom plots, are the following:
 | `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
-| `mininet_size`                    | number            | number of Mininet switches connected to the controller |
-| `mininet_topology_type`           | string            | the Mininet topology type we have created {RingTopo, LinearTopo, DisconnectedTopo} |
-| `mininet_hosts_per_switch`        | number            | number of Mininet hosts per switch |
-| `mininet_group_size`              | number            | size of a group of switches |
-| `mininet_group_delay_ms`          | number            | delay between different switches groups (in (ms)) |
-| `controller_ip`                   | string            | controller IP address where OF switches were  connected |
+| `multinet_size`                   | number            | number of Multinet switches connected to the controller |
+| `multinet_topology_type`          | string            | the Multinet topology type we have created {ring, linear, disconnected, mesh} |
+| `multinet_hosts_per_switch`       | number            | number of Multinet hosts per switch |
+| `multinet_group_size`             | number            | size of a group of switches |
+| `multinet_group_delay_ms`         | number            | delay between different switches groups (in (ms)) |
+| `controller_node_ip`              | string            | controller IP address where OF switches were  connected |
 | `controller_port`                 | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`           | array of strings  | controller Java optimization flags (`-X`)      |
 | `used_memory_bytes`               | number            | system used memory in bytes                    |

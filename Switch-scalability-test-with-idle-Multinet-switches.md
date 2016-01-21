@@ -79,10 +79,10 @@ The configuration keys that must be specified in the JSON configuration file are
 | `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_rest_server_stop`             | string                   | executable that stop's all REST servers initiated by Multinet on master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_server_rest_port`             | number                   | the port that Mininet server will listen to |
-| `topology_size`                         | array of numbers         | __number of Mininet switches__ |
-| `topology_type`                         | array of strings         | __type of Mininet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
-| `topology_hosts_per_switch`             | array of numbers         | __number of Mininet hosts per switch__ |
+| `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
+| `topology_size`                         | array of numbers         | __number of Multinet switches__ |
+| `topology_type`                         | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `topology_hosts_per_switch`             | array of numbers         | __number of Multinet hosts per switch__ |
 | `topology_group_size`                   | array of numbers         | __size of a group of switches__  |
 | `topology_group_delay_ms`               | array of numbers         | __delay between different switches groups (in milliseconds)__ |
 | `multinet_clean_handler`                | string                   | executable that cleans up locally Multinet files cloned from Multinet repository. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
@@ -122,24 +122,23 @@ page.
 The result keys produced by this kind of test scenario and which can be used
 subsequently to generate custom plots, are the following:
 
-| Result key                             | type              | description                                      |
+| Result key                             | type              | description                                       |
 |:---------------------------------------|:------------------|:--------------------------------------------------|
-| `global_sample_id`                     | number            | unique (serial) ID for this sample             |
-| `timestamp`                            | number            | unique timestamp for this sample               |
-| `date`                                 | string            | date this sample was taken                     |
+| `global_sample_id`                     | number            | unique (serial) ID for this sample                |
+| `timestamp`                            | number            | unique timestamp for this sample                  |
+| `date`                                 | string            | date this sample was taken                        |
 | `bootup_time_secs`                     | number            | __Topology Bootup Time. This is the time interval (in seconds) between the start of topology elements until the controller topology discovery from datastore.__  |
-| `discovered_switches`                  | number            | __The number of discovered switches from controller__  |
+| `discovered_switches`                  | number            | __The number of discovered switches from controller__   |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
-| `multinet_worker_topo_size`            | number            | number of switches that are created by each worker node |
-| `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet |
+| `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
+| `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
 | `multinet_topology_type`               | string            | the Multinet topology type we have created {ring, linear, disconnected, mesh} |
-| `multinet_hosts_per_switch`            | number            | number of Multinet hosts per switch |
-| `multinet_group_size`                  | number            | size of a group of switches |
+| `multinet_hosts_per_switch`            | number            | number of Multinet hosts per switch               |
+| `multinet_group_size`                  | number            | size of a group of switches                       |
 | `multinet_group_delay_ms`              | number            | delay between different switches groups (in (ms)) |
-| `controller_ip`                        | string            | controller IP address where OF switches were  connected |
+| `controller_node_ip`                   | string            | controller IP address where OF switches were  connected |
 | `controller_port`                      | number            | controller port number where OF switches should connect |
 | `controller_java_xopts`                | array of strings  | controller Java optimization flags (`-X`)      |
-| `controller_cwd`                       | number            | controller current working directory           |
 | `one_minute_load`                      | number            | one-minute average system load                 |
 | `five_minute_load`                     | number            | five-minute average system load                |
 | `fifteen_minute_load`                  | number            | fifteen-minute average system load             |
