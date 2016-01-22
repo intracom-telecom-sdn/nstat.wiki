@@ -21,13 +21,22 @@ If you want to run NSTAT natively on your host machine, the provisioning scripts
 located under `/vagrant/base/provisioning` provide guidelines regarding the
 third-party software you need to install to satisfy NSTAT's dependencies.
 
-### Step 1 - VirtualBox and Vagrant installation
+### Step 1 - VirtualBox/Libvirt Vagrant installation
 
 To install VirtualBox, refer to [VirtualBox.org](https://www.virtualbox.org/)
 (ver. 5.0 or higher).
 
+To install [libvirt](http://libvirt.org/), refer to [libvirt installation manual](https://help.ubuntu.com/lts/serverguide/libvirt.html)
+
 To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/v2/installation/index.html)
 (ver. 1.7.1 or higher).
+
+#### Essential vagrant plugins
+
+-    vagrant-mutate (1.0.4) or higher
+-    vagrant-proxyconf (1.5.2) or higher
+-    vagrant-scp (0.5.7) or higher
+-    vagrant-share (1.1.5, system)  or higher
 
 
 ### Step 2 - Clone NSTAT code in the host machine
@@ -40,6 +49,17 @@ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
 ### Step 3 - Create a Vagrant base image ("base box") with the necessary dependencies
+
+These steps will create a Vagrant base image ("base box") with the necessary 
+dependencies using the VirtualBox hypervisor. For using the kvm hypervisor,
+make sure you convert the "ubuntu/trusty64" or the `nstat_vm_base`
+
+
+
+https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility
+https://github.com/erik-smit/one-liners/blob/master/qemu-img.vmdk3.hack.sh
+http://172.28.40.15/intracom-odlp/odlp2/wikis/pages?page=2
+http://172.28.40.15/intracom-odlp/odlp2/wikis/Vagrant-Tutorial
 
 Edit the `Vagrantfile` located under `$NSTAT_SRC/vagrant/base` to specify the
 default amount of memory and CPUs for the corresponding VM:
@@ -368,3 +388,12 @@ nstat_vm_cpus = '1'
 nstat_vm_ram = '16384'
 nstat_vm_cpus = '6'
 ```
+
+### Prepare Vagrant box for libvirt
+
+```bash
+You have qemu 1.6.2 installed. This version cannot read some virtualbox boxes.
+If conversion fails, see below for recommendations.
+https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility
+```
+
