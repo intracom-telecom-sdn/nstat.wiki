@@ -10,7 +10,7 @@ configure and reproduce portable VM-based execution environments.
 
 In brief, the steps are:
 
-1. Install VirtualBox and Vagrant
+1. Install VirtualBox/Libvirt and Vagrant
 2. Clone NSTAT code in the host machine
 3. Create a Vagrant base image with the necessary dependencies
 4. Create a VM instance from the base image
@@ -36,7 +36,7 @@ To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/
 -    vagrant-mutate (1.0.4) or higher
 -    vagrant-proxyconf (1.5.2) or higher
 -    vagrant-scp (0.5.7) or higher
--    vagrant-share (1.1.5, system)  or higher
+-    vagrant-share (1.1.5, system) or higher
 
 
 ### Step 2 - Clone NSTAT code in the host machine
@@ -50,16 +50,6 @@ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 
 ### Step 3 - Create a Vagrant base image ("base box") with the necessary dependencies
 
-These steps will create a Vagrant base image ("base box") with the necessary 
-dependencies using the VirtualBox hypervisor. For using the kvm hypervisor,
-make sure you convert the "ubuntu/trusty64" or the `nstat_vm_base`
-
-
-
-https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility
-https://github.com/erik-smit/one-liners/blob/master/qemu-img.vmdk3.hack.sh
-http://172.28.40.15/intracom-odlp/odlp2/wikis/pages?page=2
-http://172.28.40.15/intracom-odlp/odlp2/wikis/Vagrant-Tutorial
 
 Edit the `Vagrantfile` located under `$NSTAT_SRC/vagrant/base` to specify the
 default amount of memory and CPUs for the corresponding VM:
@@ -94,6 +84,13 @@ To build the base image, simply run:
 cd $NSTAT_SRC/vagrant/base/
 vagrant up
 ```
+
+If you are running this script for first time, this step will
+
+1.    download a 'virtualbox' base image 'ubuntu/trusty64'
+2.    and based on the 'ubuntu/trusty64' image, it will run all provisioning
+actions i.e setting of hardware resources, provisioning actions at the end of
+the script.
 
 Once the image setup and provisioning is over, consult the Vagrant global status
 
@@ -134,6 +131,37 @@ vagrant box list
 ```
 
 and the `nstat_vm_base` should now appear in the list.
+
+By default, Vagrantfile uses the  'virtualbox' provider as mentioned at the
+beginning of this step. However, once the 'virtualbox' base image
+'ubuntu/trusty64' exists locally on your disk, you can mutate 'ubuntu/trusty64'
+for using the 'libvirt' provider. To do this
+
+```bash
+vagrant mutate trusty64 libvirt
+```
+If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
+issues then run the steps below. The idea is to patch the *.vmdk file (that
+corresponds to 'ubuntu/trusty64' box) to VMDK2 format and then patch it back
+to VMDK3. To do this
+
+```bash
+wget https://raw.githubusercontent.com/erik-smit/one-liners/master/qemu-img.vmdk3.hack.sh
+bash ./qemu-img.vmdk3.hack.sh ~/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk
+> /home/$username/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk is VMDK3.
+> Patching to VMDK2.
+> Run this script again when you're done to patch it back.
+bash ./qemu-img.vmdk3.hack.sh ~/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk
+```
+
+Once this step is over
+
+```bash
+vagrant box list
+```
+
+you should see
+
 
 ### Step 4 - Create a VM instance from the base box
 
