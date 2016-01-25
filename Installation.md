@@ -143,25 +143,44 @@ vagrant mutate trusty64 libvirt
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
 issues then run the steps below. The idea is to patch the *.vmdk file (that
 corresponds to 'ubuntu/trusty64' box) to VMDK2 format and then patch it back
-to VMDK3. To do this
+to VMDK3. To do this find all your local *.vmdk files
+
+```bash
+sudo find . -print |  grep -i '.*[.]vmdk'
+```
+
 
 ```bash
 wget https://raw.githubusercontent.com/erik-smit/one-liners/master/qemu-img.vmdk3.hack.sh
-bash ./qemu-img.vmdk3.hack.sh ~/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk
+bash ./qemu-img.vmdk3.hack.sh <file path to the vmdk file you want to patch>
 > /home/$username/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk is VMDK3.
 > Patching to VMDK2.
-> Run this script again when you're done to patch it back.
-bash ./qemu-img.vmdk3.hack.sh ~/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk
+```
+Once patching to VMDK2 is over, perform the mutation action to the corresponding
+box, i.e
+
+```bash
+vagrant mutate trusty64 libvirt
+```
+Run this script again when you're done to patch it back to VMDK3.
+
+```bash
+./qemu-img.vmdk3.hack.sh <file path to the vmdk file you want to patch>
 ```
 
-Once this step is over
+Once this step is over, take a
 
 ```bash
 vagrant box list
 ```
+where you should see something like
 
-you should see
-
+```bash
+nstat_vm_base   (libvirt, 0)
+nstat_vm_base   (virtualbox, 0)
+```
+which says that there are two boxes of ```nstat_vm_base```, one with virtualbox
+support and one with ```libvirt```.
 
 ### Step 4 - Create a VM instance from the base box
 
@@ -170,9 +189,11 @@ To create a new VM instance from `nstat_vm_base` image, edit
 
 ```rb
 nstat_vm_basebox = 'nstat_vm_base'
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'virtualbox'
+#ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 ```
 
-and run
+comment out for the proper vagratn default provider and run
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged/
