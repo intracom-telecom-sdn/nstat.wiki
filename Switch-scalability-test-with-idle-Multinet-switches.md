@@ -53,9 +53,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |
 | `topology_node_username`                | string                   | username for ssh login in the Multinet node |
 | `topology_node_password`                | string                   | password for ssh login in the Multinet node |
-| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
-| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
