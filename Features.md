@@ -1,3 +1,12 @@
+## Release 1.3 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+
+- __Scalable southbound generator__:
+
+- __Mininet based southBound idle stability tests__:
+
+- __Mininet based southBound active stability tests__:
+
+
 ## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 - __Multi-node test execution__: the current release of NSTAT allows the execution
