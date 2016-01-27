@@ -1,9 +1,8 @@
 ## Rationale
 
 In tests where the controller must co-exist with other components such as the
-SouthBound or NorthBound generator on the same machine, NSTAT provides the ability
-to bind the controller and generator processes and their threads in user-specified,
-non-overlapping CPU subsets. The target is to emulate isolated environments, avoiding
+SouthBound or NorthBound generator on the same machine, NSTAT provides the 
+ability to bind the controller and generator processes and their threads in user-specified, non-overlapping CPU subsets. The target is to emulate isolated environments, avoiding
 interference between the controller and generator.
 
 ## Configuring CPU shares
