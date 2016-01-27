@@ -1,46 +1,51 @@
 ## Test description
 
-This is a flow scalability test, with NorthBound clients (apps) installing 
+This is a flow scalability test, with NorthBound clients (apps) installing
 flows on the switches of a Mininet topology. With this test one can investigate
-both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
-interface. Specifically, the targets metrics that can be explored are: 
+both capacity and timing aspects of flows installation via the controller NB
+(RESTCONF) interface. Specifically, the targets metrics that can be explored
+are:
 - maximum number of flows the controller can handle from the NB interface
-- time required to install a certain number of flows (or alternatively, the flow installation throughput)
+- time required to install a certain number of flows (or alternatively, the flow
+installation throughput)
 
-This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator) to create flows in a scalable and configurable manner 
-(number of flows, delay between flow creation). To emulate conditions of 
-an ever increasing stressing towards the controller NB interface, the 
-generator issues flows concurrently from multiple worker threads, which 
-mimic real-world NorthBound clients. The number of these workers is also configurable. 
+This test uses the [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator)
+to create flows in a scalable and configurable manner
+(number of flows, delay between flow creation). To emulate conditions of
+an ever increasing stressing towards the controller NB interface, the
+generator issues flows concurrently from multiple worker threads, which
+mimic real-world NorthBound clients. The number of these workers is also
+configurable.
 
-The flows are being written to the controller configuration DataStore 
-via its NB (RESTCONF) interface, and then forwarded to an underlying 
-OpenFlow switch topology as flow modifications. The test verifies the 
-success or failure of flow operations via the controller's operational DataStore. 
+The flows are being written to the controller configuration DataStore
+via its NB (RESTCONF) interface, and then forwarded to an underlying
+OpenFlow switch topology as flow modifications. The test verifies the
+success or failure of flow operations via the controller's operational DataStore.
 
 ![](images/sample_results/flow_scalability_idle_mininet_switches/flow_scalability_idle_mininet_switches.png)
 
-The supported types of flow operations are flow additions and flow
-deletions. Flow additions are always performed, while deletions are performed
-optionally (`flow_delete_flag` set to `true`). 
+The supported types of flow operations are flow additions and flow deletions.
+Flow additions are always performed, while deletions are performed
+optionally (`flow_delete_flag` set to `true`).
 
-Currently, for creating the network on which the flow operations will be 
+Currently, for creating the network on which the flow operations will be
 performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
 
 ## Usage
 
-A flow scalability test can be started by specifying the following 
+A flow scalability test can be started by specifying the following
 options in NSTAT command line:
 
 - `--test=nb_active_scalability_mininet`
 - `--nb-generator-base-dir=<NorthBound flow generator base dir>`
 - `--sb-generator-base-dir=<Mininet base dir>`
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_nb_active_scalability_mininet` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config` option to run
-a sample test. For larger-scale stress tests, have a look at the corresponding
-files under the `stress_test/stress_test_confs/` directory.
+Under the `stress_test/sample_test_confs/` directory, the JSON files ending
+in `_nb_active_scalability_mininet` can be handled as template configuration
+files for this kind of test scenario. You can specify them to the
+`--json-config` option to run a sample test. For larger-scale stress tests,
+have a look at the corresponding files under the
+`stress_test/stress_test_confs/` directory.
 
 ## Configuration keys
 
