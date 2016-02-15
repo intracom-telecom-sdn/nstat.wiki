@@ -37,6 +37,7 @@ To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/
 -    vagrant-proxyconf (1.5.2) or higher
 -    vagrant-scp (0.5.7) or higher
 -    vagrant-share (1.1.5, system) or higher
+-    vagrant-libvirt (0.0.32) or higher
 
 
 ### Step 2 - Clone NSTAT code in the host machine
@@ -189,8 +190,7 @@ To create a new VM instance from `nstat_vm_base` image, edit
 
 ```rb
 nstat_vm_basebox = 'nstat_vm_base'
-ENV['VAGRANT_DEFAULT_PROVIDER'] = 'virtualbox'
-#ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 ```
 
 comment out for the proper vagratn default provider and run
@@ -297,7 +297,7 @@ The nodes we are going to need are
 ### Nodes networking configuration and test running
 
 All node VMs must be interconnected and inside the same subnet. We assuming
-subnet 192.168.64.xx, is used for this purpose.
+subnet 192.168.10.xx, is used for this purpose.
 
 First we must clone the NSTAT code inside the physical machine where the VMs
 are going to be created.
@@ -311,9 +311,9 @@ edit Vagrantfile located under ```$NSTAT_SRC/vagrant/node_nstat/```
 by replacing provisioning action
 
 ```bash
-config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.64.xxx netmask 255.255.255.0 up'
+config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.10.xxx netmask 255.255.255.0 up'
 ```
-with ip: i.e 192.168.64.15.
+with ip: i.e 192.168.10.15.
 
 Note that Vagrantfile will also bridge VM eth1 adapter of every VM node
 with  *eth_xx* adapter of physical machine. The *eth_xx*
@@ -332,12 +332,12 @@ will run. Relevant actions must be made for **node_controller** and
 *   ```$NSTAT_SRC/vagrant/node_controller/```
 *   ```$NSTAT_SRC/vagrant/node_cbench/```
 
-If we assume that we use the following ip addresses for the VMs in 192.168.64.xx
+If we assume that we use the following ip addresses for the VMs in 192.168.10.xx
 subnet
 
-*  **node_nstat**: 192.168.64.15
-*  **node_controller**: 192.168.64.16
-*  **node_cbench**: 192.168.64.18
+*  **node_nstat**: 192.168.10.15
+*  **node_controller**: 192.168.10.16
+*  **node_cbench**: 192.168.10.18
 
 then the same ip addresses must be put as values to all `*_node_ip`
 configuration keys in
