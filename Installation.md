@@ -193,7 +193,7 @@ nstat_vm_basebox = 'nstat_vm_base'
 ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 ```
 
-comment out for the proper vagratn default provider and run
+comment out for the proper vagrant default provider and run
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged/
@@ -267,12 +267,12 @@ firefox results/report.html
 ```
 ## Multi-node test execution (Running NSTAT on Virtual Machines)
 
-NSTAT separates its components functionality so that it can run on different nodes, that
-can either be physical machines or Virtual Machines, VMs. In this section we
-will describe how to run NSTAT distributed in different VMs that run on the
-same physical machine, using the Vagrant provisioning scripts to create the desired VMs.
+NSTAT separates its components functionality so that it can run on different
+nodes, that can either be physical machines or Virtual Machines, VMs. In this
+section we describe how to run NSTAT distributed in different VMs that run on
+the same physical machine, using the Vagrant provisioning script to create the
+desired VMs.
 
-Depending on the test we want to run and the components we need,
 NSTAT supports the following node types
 
 *  node_nstat (the node where the orchestration of NSTAT will run)
@@ -285,95 +285,116 @@ NSTAT supports the following node types
    [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator))
    is going to run)
 
-If we run the test
+which can be deployed depending on the test we want to run. For example, the
+test
 ```bash
 $NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
 ```
-The nodes we are going to need are
+can run within independent nodes
+
 *  **node_nstat**
 *  **node_controller**
 *  **node_cbench**
 
+ where NSTAT itself, SDN controller and MT-Cbench generator can run respectively.
+
 ### Nodes networking configuration and test running
 
-All node VMs must be interconnected and inside the same subnet. We assuming
-subnet 192.168.10.xx, is used for this purpose.
-
-First we must clone the NSTAT code inside the physical machine where the VMs
-are going to be created.
+Clone the NSTAT code within the physical machine where the VMs are going to be
+deployed.
 ```bash
 export NSTAT_SRC=$HOME/nstat
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/node_nstat/
 ```
-edit Vagrantfile located under ```$NSTAT_SRC/vagrant/node_nstat/```
-
-by replacing provisioning action
-
-```bash
-config.vm.provision :shell, privileged: true, inline: 'sudo ifconfig eth1 192.168.10.xxx netmask 255.255.255.0 up'
-```
-with ip: i.e 192.168.10.15.
-
-Note that Vagrantfile will also bridge VM eth1 adapter of every VM node
-with  *eth_xx* adapter of physical machine. The *eth_xx*
- adapter name depends on the setup of the physical machine and is the adapter
- through which the physical machine has access to the internet or private
- network. Therefore, variable ```nstat_vm_bridge_interface_name```, has also
- to be set accordingly, i.e
+Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
+there exist
 
 ```rb
-nstat_vm_bridge_interface_name='eth_xx'
+nstat_node_names = ['ndcntrlr', 'ndmininet', 'ndnstat', 'ndcbench']
+nstat_node_vm_ram_arr = [16384, 2048 , 2048 , 2048]
+nstat_node_vm_cpu_arr = [2, 2, 2, 2]
 ```
-The above steps were made for **node_nstat**, the VM where NSTAT orchestrator
-will run. Relevant actions must be made for **node_controller** and
-**node_cbench** by properly editing the respective Vagrantfiles under
+parameters. There, the user can specify all necessary nodes for an NSTAT test.
+For deploying
 
-*   ```$NSTAT_SRC/vagrant/node_controller/```
-*   ```$NSTAT_SRC/vagrant/node_cbench/```
+*  **node_nstat**: 2CPUs, 2Gb RAM
+*  **node_controller** : 32CPUs, 32Gb RAM
+*  **node_cbench**: 8CPUs, 8Gb RAM
 
-If we assume that we use the following ip addresses for the VMs in 192.168.10.xx
-subnet
+the aforementioned parameters are defined as follows
 
-*  **node_nstat**: 192.168.10.15
-*  **node_controller**: 192.168.10.16
-*  **node_cbench**: 192.168.10.18
+```rb
+nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
+nstat_node_vm_ram_arr = [2048, 32768 , 8192]
+nstat_node_vm_cpu_arr = [2, 32, 8]
+```
+After finish editing the Vagrantfile and running
 
-then the same ip addresses must be put as values to all `*_node_ip`
-configuration keys in
 ```bash
-$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
+vagrant up
+```
+all three nodes will be deployed under the private network
+
+```rb
+nstat_nodes_private_network_ip = '192.168.10.xx'
 ```
 
-After we have finished all the configuration we can start all the VMs by
-running the command
+The Vagrantfile script assigns consecutive IP addresses for each node starting
+from
+
+```rb
+nstat_nodes_private_network_ip = '192.168.10.xx'
+```
+Therefore once ```vagrant up``` is over, all three nodes will have the
+characteristics shown below
+
+*  **node_nstat**: 2CPUs, 2Gb RAM, '192.168.10.xx'
+*  **node_controller** : 32CPUs, 32Gb RAM, '192.168.10.xx' + 1
+*  **node_cbench**: 8CPUs, 8Gb RAM, '192.168.10.xx' + 2
+
+Make sure to add the phycical host under the same private network
+
 ```bash
-vagrant up --provision
+sudo ip address add 192.168.10.xx/24 dev eth0
 ```
-inside the directory path of the `Vagrantfile` of each VM we want to start.
-We must have followed steps from 1 to 3 we described in `NSTAT installation
-section` first, in order to create the `base box`, which is used
-for the creation of all the rest Vagrant VMs.
 
-We are now ready to run the test by ssh into **node_nstat**. To do this we run
-the command
+Taking
 ```bash
 vagrant global-status
 ```
-and we get an output similar to the following
+we get an output similar to the following
+
 ```bash
-id       name             provider     state      directory
+id       name                                         provider  state      directory
 ------------------------------------------------------------------------------------------
-xxxxxxx  vm_nstat         virtualbox   running    /<home_dir>/nstat/vagrant/node_nstat
-xxxxxxx  vm_cbench        virtualbox   running    /<home_dir>/nstat/vagrant/node_cbench
-xxxxxxx  vm_controller    virtualbox   running    /<home_dir>/nstat/vagrant/node_controller
+xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndnstat  libvirt   running    /<home_dir>/nstat/vagrant/packaged_multi
+xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcntrlr libvirt   running    /<home_dir>/nstat/vagrant/packaged_multi
+xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcbench libvirt   running    /<home_dir>/nstat/vagrant/packaged_multi
+
 ```
-We then use the `id` of the VM we want to connect with ssh, the `vm_nstat`,
-running the following command
+We then use the `id` of the VM we want to connect with ssh
+
 ```bash
 vagrant ssh xxxxxxx
 ```
-and after we connect we run inside it the following command.
+
+or
+
+```bash
+ssh vagrant@192.168.10.xx
+```
+
+Once connected to the VM i.e 'nstat_ubuntu_box_'$username'_'$ip'_ndnstat
+```$NSTAT_SRC``` is by default cloned under
+
+```bash
+/home/vagrant/$NSTAT_SRC
+```
+
+Make sure that you ping all other nodes with IPs '192.168.10.xx' + 1,
+'192.168.10.xx' + 2, plus the physical host with IP '192.168.10.xx'.
+
 ```bash
 export PYTHONPATH=$NSTAT_SRC
 export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
@@ -389,54 +410,9 @@ python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
 ```
 in order to run the test we want.
 
-In this example we see how we can run a multinode NSTAT execution using VMs
-as nodes for NSTAT components. We could use physical nodes instead and an
-example showing how to do this is presented
+We could use physical nodes instead and an example showing how to do this is
+presented
 [here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#multinode-test-execution-on-physical-nodes).
-
-### Node resources
-
-When creating a new VM instance from `nstat_vm_base` image, compute resources can
-be edited within the Vagrantfile through variables
-
-```rb
-nstat_vm_ram = 'xxxxx'
-nstat_vm_cpus = 'xx'
-```
-Since for example node_controller requires demanding resources, recommended
-default values are
-
-```rb
-nstat_vm_ram = '16384'
-nstat_vm_cpus = '6'
-```
-Resources for the rest of the nodes can be set accordingly. Recommended values
-are
-* node_cbench
-```rb
-nstat_vm_ram = '2048'
-nstat_vm_cpus = '1'
-```
-* node_mininet (depends on the number of mininet switches that will be up)
-```rb
-nstat_vm_ram = '1024'
-nstat_vm_cpus = '1'
-```
-* node_nstat
-```rb
-nstat_vm_ram = '512'
-nstat_vm_cpus = '1'
-```
-* node_nb_generator
-```rb
-nstat_vm_ram = '521'
-nstat_vm_cpus = '1'
-```
-* node_controller
-```rb
-nstat_vm_ram = '16384'
-nstat_vm_cpus = '6'
-```
 
 ### Prepare Vagrant box for libvirt
 
