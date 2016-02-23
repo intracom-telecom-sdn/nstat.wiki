@@ -1,3 +1,8 @@
+## Markdown is WYSIWYG
+The phisolophy of Markdown is that the unrendered text should be visually
+similar to the rendered output. So take care and don't pollute the 
+Markdown file with non-WYSIWYG content (e.g. comments in HTML).
+
 ## Line width
 __80 chars__, so that the text can be readable
 
@@ -107,8 +112,7 @@ _Don't do this:_
 | Row 3 foo bar | Row 3 foo bar |
 ```
 
-The phisolophy of Markdown is that the unrendered text should be visually
-similar to the rendered output
+You should respect the WYSIWYG philosophy of Markdown. 
 
 
 ## Inline code
