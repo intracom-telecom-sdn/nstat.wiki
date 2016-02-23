@@ -1,4 +1,4 @@
-# OpenDaylight Performance Stres Test Report v1.2: Berrylium vs Lithium SR3
+# OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
 ## Introduction
 
