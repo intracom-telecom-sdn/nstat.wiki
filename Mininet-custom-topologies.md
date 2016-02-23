@@ -59,7 +59,7 @@ OpenVSwitch).
 Mininet custom topologies functionality follows the same handling logic with
 MT-Cbench. Mininet topology handlers are located under
 ```$NSTAT_SRC/emulators/mininet``` and their use is explained at
-[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
+[Mininet handlers](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies#mininet-handlers) section.
 
 The core component of topology generator is a REST server, through which we
 can send REST requests and manage the lifecycle of and the above mentioned
