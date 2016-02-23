@@ -1,5 +1,3 @@
-# Conventions for Markdown editing
-
 ## Line width
 __80 chars__, so that the text can be readable
 
