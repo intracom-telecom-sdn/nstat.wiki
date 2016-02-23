@@ -59,13 +59,15 @@ Each stress test scenario features a rich set of parameters that determine the i
 ## Experimental Setup & Configurations
 The setup used in all experiments included in this report is summarized in the 
 following table:
-| Host operating system    | Centos 7, kernel 3.10.0  | 
-|:-------------------------|:-------------------------|
-| Server platform          | Dell R720|
-| Processor model          | Intel Xeon CPU E5-2640 v2 @ 2.00GHz|
-| Total system CPUs        | 32|
-| CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core|
-| Main memory              | 256 GB, 1.6 GHz RDIMM|
+
+
+| Host operating system    | Centos 7, kernel 3.10.0                         | 
+|:-------------------------|:------------------------------------------------|
+| Server platform          | Dell R720                                       |
+| Processor model          | Intel Xeon CPU E5-2640 v2 @ 2.00GHz             | 
+| Total system CPUs        | 32                                              |
+| CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
+| Main memory              | 256 GB, 1.6 GHz RDIMM                           |
 | Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
 | OpenDaylight distribution| Beryllium RC2 [0.3.3-SNAPSHOT](https://nexus.opendaylight.org/content/repositories/opendaylight.snapshot/org/opendaylight/integration/distribution-karaf/0.3.3-SNAPSHOT/)|
 
