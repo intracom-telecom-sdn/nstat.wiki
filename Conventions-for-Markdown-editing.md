@@ -1,6 +1,11 @@
 ## Line width
 __80 chars__, so that the text can be readable
 
+## Paragraphs
+Leave a single empty line to start a new paragraph. 
+
+This is a new paragraph. 
+
 ## Headings
 Use `#`s:
 - Level 1 heading: `# Heading 1`
