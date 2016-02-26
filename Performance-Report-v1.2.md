@@ -291,6 +291,7 @@ will give the optimal boot-up time.
 
 
 ## Stability Stress Tests
+
 Stability tests explore how controller throughput behaves in a large time window
 with a fixed topology connected to it. The goal is to detect performance
 fluctuations over time.  The controller accepts a standard rate of incoming
@@ -318,6 +319,8 @@ each other, the CPU shares feature of NSTAT was used.
 threads, 8 seconds between thread creation)
 -4320 internal generator repeats, 10 seconds each (12h total running time)
 
+![NSTAT flow](images/performance_report_1_2/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+
 
 #### RPC mode, 12 hours running time
 
@@ -325,6 +328,8 @@ threads, 8 seconds between thread creation)
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
 threads, 8 seconds between thread creation)
 - 4320 internal generator repeats, 10 seconds each (12h total running time)
+
+![NSTAT flow](images/performance_report_1_2/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 #### RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
 
