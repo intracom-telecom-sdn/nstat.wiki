@@ -1,3 +1,12 @@
+<style>
+.markdown-body table {
+    display: block;
+    width: 100%;
+    #overflow: auto;
+    word-break: keep-all;
+}
+</style>
+
 # OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
 ## Introduction
@@ -108,7 +117,7 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-<table border="0" cellspacing="0" cellpadding="0" width="100%">
+<table border="0" cellspacing="0" cellpadding="0">
 <tr>
 <td align="center" valign="center">
 <img src="images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500">
