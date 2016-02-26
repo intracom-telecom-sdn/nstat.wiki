@@ -128,6 +128,7 @@ controller.
 -  Test duration for each case: 20sec
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_2/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
 #### DataStore mode, “Lithium-design” OpenFlow plugin
 -  Controller: DataStore mode, “Lithium-design” OpenFlow plugin
@@ -250,6 +251,7 @@ each other, the CPU shares feature of NSTAT was used.
 
 
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_2/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
 
 ### Conclusions
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” is
@@ -323,7 +325,7 @@ threads, 8 seconds between thread creation)
 -4320 internal generator repeats, 10 seconds each (12h total running time)
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
-
+![NSTAT flow](images/performance_report_1_2/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 #### RPC mode, 12 hours running time
 
@@ -333,6 +335,7 @@ threads, 8 seconds between thread creation)
 - 4320 internal generator repeats, 10 seconds each (12h total running time)
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![NSTAT flow](images/performance_report_1_2/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 #### RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
 
