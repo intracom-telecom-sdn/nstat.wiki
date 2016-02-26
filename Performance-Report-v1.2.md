@@ -111,7 +111,7 @@ controller.
 
 |                                                                                                               |                                                                                                               |
 |:--------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------|
-|![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png =500x) | ![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png =500x)  |
+|<img src="images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500"> | <img src="images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500"> |
 
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
