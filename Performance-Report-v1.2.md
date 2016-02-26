@@ -52,7 +52,7 @@ with system and application health state and profiling statistics. Each of these
 steps is highly configurable using a rich and simple JSON-based configuration
 system.
 
-![NSTAT flow](images/performance_report_1_2/NSTAT_architecture.png)
+![NSTAT flow](images/performance_report_1_3/NSTAT_architecture.png)
 
 Each stress test scenario features a rich set of parameters that determine the interaction of the SB and NB components with the controller, and subsequently trigger varying controller behavior. Such parameters are for example the number of OpenFlow switches, the way they connect to the controller, the number of NB application instances, the rate of NB/SB traffic, and others, and in a sense they define the “dimensions” of a stress test scenario. One of NSTAT’s key features is that it allows the user to specify multiple values for one or more such dimensions at the same time, and the tool itself takes care to repeat the test over all their combinations in a single session. This kind of exhaustive exploration of the multi-dimensional experimental space offers a comprehensive overview of the controller’s behavior on a wide range of conditions, making it possible to easily discover scaling trends, performance bounds and pathological cases.
 
@@ -88,7 +88,7 @@ rate at which the controller replies back to the switch-initiated messages.
 Therefore, in this case, we also get an overview of how controller throughput
 scales as the topology scales.
 
-![NSTAT flow](images/performance_report_1_2/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
+![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
 
 
 ### Active MT-Cbench Switches
@@ -108,7 +108,7 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-![NSTAT flow](images/performance_report_1_2/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
 - Controller: RPC mode, “Lithium-design” OpenFlow plugin
@@ -124,7 +124,7 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-![NSTAT flow](images/performance_report_1_2/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
 #### DataStore mode, “Lithium-design” OpenFlow plugin
 -  Controller: DataStore mode, “Lithium-design” OpenFlow plugin
@@ -190,7 +190,7 @@ when all network switches have become visible in the operational data store of
 the controller. NSTAT reports the number of switches finally discovered by the
 controller, and the discovery time.
 
-![NSTAT flow](images/performance_report_1_2/switch_scalability_stress_test_with_idle_Mininet_switches.png)
+![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
 
 
 During main test execution Mininet switches respond to ECHO and MULTIPART
@@ -246,7 +246,7 @@ each other, the CPU shares feature of NSTAT was used.
 8000,16000] msec
 
 
-![NSTAT flow](images/performance_report_1_2/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
 
 ### Conclusions
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” is
