@@ -109,9 +109,9 @@ controller.
 -  Test duration for each case: 20sec
 
 
-|                                                                                                         |                                                                                                         |
-|:--------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------|
-|![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png) | ![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)  |
+|                                                                                                               |                                                                                                               |
+|:--------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------|
+|![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png =500x) | ![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png =500x)  |
 
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
