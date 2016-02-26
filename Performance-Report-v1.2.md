@@ -1,4 +1,3 @@
-
 # OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
 ## Introduction
@@ -109,16 +108,9 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-<table border="0" cellspacing="0" cellpadding="0" style="overflow:visible;">
-<tr>
-<td align="center" valign="center">
-<img src="images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500">
-</td>
-<td align="center" valign="center">
-<img src="images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500">
-</td>
-</tr>
-</table>
+
+![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
