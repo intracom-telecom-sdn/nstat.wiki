@@ -108,10 +108,16 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-
-|                                                                                                               |                                                                                                               |
-|:--------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------|
-|<img src="images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500"> | <img src="images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500"> |
+<table border="0" cellspacing="0" cellpadding="0" width="100%">
+<tr>
+<td align="center" valign="center">
+<img src="images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500">
+</td>
+<td align="center" valign="center">
+<img src="images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png" alt="image" width="500">
+</td>
+</tr>
+</table>
 
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
