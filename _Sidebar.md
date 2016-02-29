@@ -8,6 +8,7 @@
 
 - [[Flow scalability test with idle Mininet switches]]
 - [[Switch scalability test with active MT-Cbench switches]]
+- [[Switch scalability test with active Mininet switches]]
 - [[Controller stability test with active MT-Cbench switches]]
 - [[Switch scalability test with idle Mininet switches]]
 - [[Switch scalability test with idle MT-Cbench switches]]
