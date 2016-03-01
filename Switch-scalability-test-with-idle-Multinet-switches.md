@@ -87,7 +87,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_worker_ip_list`               | array of strings         | a list of all IP addresses of worker nodes |
 | `multinet_worker_port_list`             | array of numbers         | a list of port numbers of all REST servers on worker nodes |
 | `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
-| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 ** All IP addresses described for the configuration keys in the previous table,
