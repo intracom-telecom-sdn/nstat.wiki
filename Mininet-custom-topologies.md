@@ -59,7 +59,7 @@ OpenVSwitch).
 Mininet custom topologies functionality follows the same handling logic with
 MT-Cbench. Mininet topology handlers are located under
 ```$NSTAT_SRC/emulators/mininet``` and their use is explained at
-[Mininet handlers](https://github.com/mininet/mininet/wiki/Mininet-custom-topologies#mininet-handlers) section.
+[Mininet handlers](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies#mininet-handlers) section.
 
 The core component of topology generator is a REST server, through which we
 can send REST requests and manage the lifecycle of and the above mentioned
@@ -71,10 +71,10 @@ $NSTAT_SRC/emulators/mininet/mininet_custom_boot.py
 .
 
 If we suppose that the IP address of the host machine of the topology
-generator is 192.168.64.17, then in order to start the REST server we must
+generator is 192.168.10.17, then in order to start the REST server we must
 provide the following command.
 ```bash
-sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+sudo python mininet_custom_boot.py --rest-host 192.168.10.17 --rest-port 3333
 ```
 
 At that point we can send REST requests to the REST server from any
@@ -103,23 +103,23 @@ presented
    ```
 2. start Mininet server
    ```bash
-   sudo python mininet_custom_boot.py --rest-host 192.168.64.17 --rest-port 3333
+   sudo python mininet_custom_boot.py --rest-host 192.168.10.17 --rest-port 3333
    ```
 3. initialize Mininet topology
    ```bash
-   python init_topology_handler.py '192.168.64.17' '3333' '192.168.64.16' '6653' 'LinearTopo' '3' '1' '10' '2'
+   python init_topology_handler.py '192.168.10.17' '3333' '192.168.10.16' '6653' 'LinearTopo' '3' '1' '10' '2'
    ```
 4. start Mininet topology
    ```bash
-   python start_topology_handler.py '192.168.64.17' '3333'
+   python start_topology_handler.py '192.168.10.17' '3333'
    ```
 5. get switches for Mininet topology
    ```bash
-   python get_switches_handler.py '192.168.64.17' '3333'
+   python get_switches_handler.py '192.168.10.17' '3333'
    ```
 6. stop Mininet topology
    ```bash
-   python stop_topology_handler.py '192.168.64.17' '3333'
+   python stop_topology_handler.py '192.168.10.17' '3333'
    ```
 
 ## Mininet handlers

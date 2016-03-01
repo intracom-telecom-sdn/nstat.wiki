@@ -68,9 +68,9 @@ The configuration keys that must be specified in the JSON configuration file are
 | `mininet_node_ssh_port`                 | string                   | The ssh port of the Mininet VM |
 | `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
 | `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
-| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for Northbound traffic generator VM |
-| `nb_generator_run_handler`              | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the Northbound traffic generator VM will be created |
+| `nb_generator_node_spec`                | string                   | Vagrant provisioning script for NorthBound flow generator VM |
+| `nb_generator_run_handler`              | string                   | executable for starting NorthBound flow generator (relative to `--nb-generator-base-dir` command line parameter) |
+| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the NorthBound flow generator VM will be created |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -87,7 +87,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) |
 | `mininet_rest_server_boot`              | string                   | executable that boots up a Mininet server at a remote Mininet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `mininet_stop_switches_handler`         | string                   | executable that stops a Mininet topology |
 | `minininet_get_switches_handler`        | string                   | executable that retrieves the number of booted switches from the mininet server (relative to `--sb-generator-base-dir` command line parameter) |
@@ -108,7 +108,7 @@ of their values.
 
 The most important configuration keys are
 - `mininet_size`: defines the total number of switches in the network
-  (controlls switch scalability).
+  (controls switch scalability).
 - `mininet_group_size`: defines the batch size of switches to be started
 - `mininet_group_delay_ms`: defines the delay between batches of switches
 
