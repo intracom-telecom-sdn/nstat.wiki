@@ -52,30 +52,49 @@ The current NSTAT version has strived to keep most test cases as generic and
 
 ## Code structure
 
-| Path                                                     | Description                                                                          |
-|:-----------------------------------|:--------------------------------------------------------------------------------|
-| `controllers/`                     | handlers for various controller implementations|
-| `controllers/odl_beryllium_pb/`    | handlers for OpenDaylight Beryllium (prebuilt version)|
-| `controllers/odl_beryllium_rc2_pb/`| handlers for OpenDaylight Beryllium RC2 (prebuilt version)|
-| `controllers/odl_helium_sr3_pb/`   | handlers for OpenDaylight Helium SR3 (prebuilt version)|
-| `controllers/odl_lithium_srX_pb/`  | handlers for OpenDaylight Lithium SRX (prebuilt version)|
-| `emulators/`                       | handlers/implementation for various SB/NB emulators or generators|
-| `emulators/mininet/`               | handlers and implementation for Mininet custom topologies|
-| `emulators/mt_cbench/`             | handlers for MT-Cbench|
-| `emulators/nb_generator/`          | handlers and implementation for NB flow generator |
-| `jenkins_jobs/`                    | Jenkins Jobs Builder (JJB) jobs specifications|
-| `jenkins_jobs/common/`             | shell scripts for Jenkins jobs pre/post actions|
-| `jenkins_jobs/sample_test_jobs/`   | JJB jobs specifications for functional tests|
-| `jenkins_jobs/stress_test_jobs/`   | JJB jobs specifications for stress tests|
-| `stress_test/`                     | test implementations and configurations|
-| `stress_test/sample_test_confs/`   | JSON configuration files for sample functional end to end tests|
-| `stress_test/stress_test_confs/`   | JSON configuration files for large-scale stress tests|
-| `stress_test/stress_test_results/` | JSON results from representative large-scale stress tests|
-| `util/`                            | generic Python utility functions|
-| `util/unitests/`                   | unit tests for generic Python utility functions|
-| `vagrant/`                         | Vagrantfiles for NSTAT VM image provisioning|
-| `vagrant/base/`                    | Vagrantfile for building NSTAT base image|
-| `vagrant/packaged_multi/`          | Vagrantfile for bringing up two NSTAT VM instances|
+| Path                                                       | Description                                                                          |
+|:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
+| `controllers/`                                             | handlers for various controller implementations|
+| `controllers/odl_beryllium_pb/`                            | handlers for OpenDaylight Beryllium (prebuilt version)|
+| `controllers/odl_beryllium_rc2_pb/`                        | handlers for OpenDaylight Beryllium RC2 (prebuilt version)|
+| `controllers/odl_helium_sr3_pb/`                           | handlers for OpenDaylight Helium SR3 (prebuilt version)|
+| `controllers/odl_lithium_srX_pb/`                          | handlers for OpenDaylight Lithium SRX (prebuilt version)|
+| `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
+| `emulators/mininet/`                                       | handlers and implementation for Mininet custom topologies|
+| `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
+| `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
+| `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
+| `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
+| `jenkins_jobs/common/`                                     | shell scripts for Jenkins jobs pre/post actions|
+| `jenkins_jobs/sample_test_jobs/`                           | JJB jobs specifications for functional tests|
+| `jenkins_jobs/sample_test_jobs/sample_tests_beryllium_rc2` | JJB jobs specifications for functional tests using OpenDaylight Beryllium RC2|
+| `jenkins_jobs/sample_test_jobs/sample_tests_lithium_sr3`   | JJB jobs specifications for functional tests using OpenDaylight Lithium SR3|
+| `jenkins_jobs/stress_test_jobs/`                           | JJB jobs specifications for stress tests|
+| `jenkins_jobs/stress_test_jobs/stress_tests_beryllium`     | JJB jobs specifications for stress tests using OpenDaylight Beryllium|
+| `jenkins_jobs/stress_test_jobs/stress_tests_beryllium_rc2` | JJB jobs specifications for stress tests using OpenDaylight Beryllium RC2|
+| `jenkins_jobs/stress_test_jobs/stress_tests_helium_sr3`    | JJB jobs specifications for stress tests using OpenDaylight Helium SR3 |
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR1|
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR2|
+| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR3|
+| `monitors/oftraf/`                                         | JJB jobs specifications for stress tests using OpenDaylight |
+| `stress_test/`                                             | test implementations and configurations|
+| `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
+| `stress_test/sample_test_confs/beryllium`                  | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium|
+| `stress_test/sample_test_confs/beryllium_rc2`              | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium RC2|
+| `stress_test/sample_test_confs/lithium_sr3`                | JSON configuration files for sample functional end to end tests using OpenDaylight Lithium SR3|
+| `stress_test/stress_test_confs/`                           | JSON configuration files for large-scale stress tests |
+| `stress_test/stress_test_confs/beryllium`                  | JSON configuration files for large-scale stress tests using Beryllium    |
+| `stress_test/stress_test_confs/beryllium_rc2`              | JSON configuration files for large-scale stress tests using Beryllium RC2|
+| `stress_test/stress_test_confs/helium_sr3`                 | JSON configuration files for large-scale stress tests using Helium SR3   |
+| `stress_test/stress_test_confs/lithium_sr1`                | JSON configuration files for large-scale stress tests using Lithium SR1  |
+| `stress_test/stress_test_confs/lithium_sr2`                | JSON configuration files for large-scale stress tests using Lithium SR2  |
+| `stress_test/stress_test_confs/lithium_sr3`                | JSON configuration files for large-scale stress tests using Lithium SR3  |
+| `stress_test/stress_test_results/`                         | JSON results from representative large-scale stress tests|
+| `util/`                                                    | generic Python utility functions|
+| `util/unitests/`                                           | unit tests for generic Python utility functions|
+| `vagrant/`                                                 | Vagrantfiles for NSTAT VM image provisioning|
+| `vagrant/base/`                                            | Vagrantfile for building NSTAT base image|
+| `vagrant/packaged_multi/`                                  | Vagrantfile for bringing up two NSTAT VM instances|
 
 
 ### Test implementation under stress test folder
@@ -87,19 +106,20 @@ same implementation might provide more than one scenarios.
 The correspondence between NSTAT scenarios and implementation is shown below:
 
 
-| Test implementation                 | Test scenario                   |
-|:------------------------------------|:------------------------------- |
-| `stress_test/sb_active_cbench.py`    |   `sb_active_scalability_mtcbench`  |
-|                                          |   `sb_active_stability_mtcbench`    |
-| `stress_test/sb_idle_cbench.py`      |   `sb_idle_scalability_mtcbench`    |
-| `stress_test/sb_idle_mininet.py`     |   `sb_idle_scalability_mininet`     |
-| `stress_test/sb_idle_multinet.py`    |   `sb_idle_scalability_multinet`     |
-| `stress_test/stability_sb_idle_multinet.py`   |   `sb_idle_stability_multinet`     |
-| `stress_test/nb_active_mininet.py`   |   `nb_active_scalability_mininet`   |
-| `stress_test/nb_active_multinet.py`  |   `nb_active_scalability_multinet`   |
+| Test implementation                             | Test scenario                     |
+|:------------------------------------------------|:--------------------------------- |
+| `stress_test/nb_active_scalability_mininet.py`  |   `nb_active_scalability_mininet` |
+| `stress_test/nb_active_scalability_multinet.py` |   `nb_active_scalability_multinet`|
+| `stress_test/sb_active_scalability_cbench.py`   |   `sb_active_scalability_cbench`  |
+| `stress_test/sb_active_scalability_multinet.py` |   `sb_active_scalability_multinet`|
+| `stress_test/sb_active_stability_cbench.py`     |   `sb_active_stability_cbench`    |
+| `stress_test/sb_idle_scalability_cbench.py`     |   `sb_idle_scalability_cbench`    |
+| `stress_test/sb_idle_scalability_mininet.py`    |   `sb_idle_scalability_mininet`   |
+| `stress_test/sb_idle_scalability_multinet.py`   |   `sb_idle_scalability_multinet`  |
+| `stress_test/sb_idle_stability_multinet.py`     |   `sb_idle_stability_multinet`    |
 
 
-### OpenDaylight Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
+### OpenDaylight Beryllium/Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
 
 The folders `controllers/odl_*` contain the
 following handlers for various releases of the OpenDaylight controller:
@@ -109,7 +129,7 @@ following handlers for various releases of the OpenDaylight controller:
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using Mininet
+  perform tests using Mininet/Multinet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
   in "DataStore mode" for testing with MT-Cbench generator
