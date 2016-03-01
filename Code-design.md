@@ -128,6 +128,10 @@ following handlers for various releases of the OpenDaylight controller:
   the same directory the zip file of the pre-built distribution
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
+- `configure_for_flowmods`: sets the he minimum idle and hard flow timeouts in
+   the controller's configuration file `58-l2switchmain.xml` and unsets proactive
+   flow mod  within `54-arphandler.xml` controller's configuration file. Handler
+   used for `sb_active_scalability` tests.
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
   perform tests using Mininet/Multinet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
