@@ -99,7 +99,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `mininet_hosts_per_switch`              | array of numbers         | __number of Mininet hosts per switch__ |
 | `mininet_group_size`                    | array of numbers         | __size of a group of switches__  |
 | `mininet_group_delay_ms`                | array of numbers         | __delay between different switches groups (in milliseconds)__ |
-| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the

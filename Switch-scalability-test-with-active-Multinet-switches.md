@@ -1,28 +1,43 @@
 ## Test description
 
 
-The purpose of this test is to test the stability of controller in sending
-outgoing responses to idle OpenFlow switches, switches that do not send
-OpenFlow PacketIn packets to trigger flow installations from the controller.
-We want to see how efficiently the controller performs under situations where
-switch topology scales to thousands of idle switches. For that reason, the
-topology generator we use for this test is
-[multinet](https://github.com/intracom-telecom-sdn/multinet), which allows
-creation of largescale distributed topologies. In addition we need a tool that
-will measure the traffic generated from controller towards to the switches. To
-perform this measurement we use
-[oftraf](https://github.com/intracom-telecom-sdn/oftraf) network monitoring tool.
+This is a switch scalability test with switches emulated using Multinet. Its
+target is to explore the maximum number of switches the controller can sustain
+while they consistently initiate traffic to it (_active_), and how the controller servicing
+throughput scales as more switches are being added. This test is equivalent to
+[Switch sclability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches).
+The main difference between the 2 tests is the generator used to create the topology.
+This test uses [Multinet](https://github.com/intracom-telecom-sdn/multinet) as
+the generator of the topology. Multinet uses clustering in order to generate
+largescale topologies and in addition it has the capability to generate
+traffic of Packet_IN events to the controller that trigger Flow_Mods from the
+controller to the switches. For more details about this functionality see the
+[Generate PACKET_IN events with ARP payload](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
+Multinet section. Apart from the feature of traffic generation, Multinet also
+provides some significant advantages, compared to MT-Cbench.
+- It supports newer implementations of OpenFlow protocol (currently Multinet
+  supports version OF1.3, while MT-Cbench supports only a basic subset of OF1.0).
+- Multinet can test a wider range of Controller functionality and emulates a
+  more close to reality operational environment.
+- Multinet supports real topologies, unlike MT-Cbench where switches are not
+  connected with each other in a network topology. Currently Multinet supports Linear,
+  Ring, Mesh and Disconnected topologies.
+
+![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
+
+The integration of Multinet in NSTAT, makes possible a more efficient
+stressing of the controller.
 
 
 ## Usage
 
-A switch scalability test with Multinet topology generator, can be started by
-specifying the following options in NSTAT command line:
+An active switch scalability test with Multinet topology generator, can be
+started by specifying the following options in NSTAT command line:
 
-- `--test=sb_idle_stability_multinet`
+- `--test=sb_active_scalability_multinet`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_idle_stability_multinet` can be handled as template configuration files
+`_sb_active_scalability_multinet` can be handled as template configuration files
 for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
@@ -45,7 +60,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller node |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller node |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller node |
-| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet Host |
+| `topology_node_spec`                    | string                   |  |
 | `topology_host_ip`                      | string                   | IP Address of the Multinet Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ip`                      | string                   | IP Address of the Multinet node. Based on the [multinet](https://github.com/intracom-telecom-sdn/multinet) documentation, this is the IP address of the Multinet master node. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |
@@ -69,13 +84,13 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
 | `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `topology_rest_server_boot`             | string                   | executable that boots up all REST servers on Multinet master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_start_topo_handler`           | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_rest_server_stop`             | string                   | executable that stop's all REST servers initiated by Multinet on master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
-| `topology_size`                         | array of numbers         | __number of Multinet switches__ |
+| `topology_init_handler`                 | string                   | executable that initializes a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_start_switches_handler`       | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_size`                         | array of numbers         | __number of Multinet switches per Worker. Total switches is equal to topology_size * number_of_workers__ |
 | `topology_type`                         | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
 | `topology_hosts_per_switch`             | array of numbers         | __number of Multinet hosts per switch__ |
 | `topology_group_size`                   | array of numbers         | __size of a group of switches__  |
@@ -85,10 +100,10 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_worker_ip_list`               | array of strings         | a list of all IP addresses of worker nodes |
 | `multinet_worker_port_list`             | array of numbers         | a list of port numbers of all REST servers on worker nodes |
 | `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
-| `oftraf_test_interval_ms`               | number                   | the time interval during which oftraff will monitor the Southbound interface of the controller |
-| `oftraf_rest_server_port`               | number                   | the port number of the REST interface of oftraf. This is the port where oftraf listens for rest requests |
-| `number_of_samples`                     | number                   | The total number of repeated test executions, during which we take oftraf traffic measurements for the test report |
-| `java_opts`                             | array of strings         | __java options parameters (we use this usually to define java VM memory and garbage collector configuration)__ |
+| `traffic_generation_duration_ms`        | number                   | the amount of time in milliseconds, during which generation of traffic will occur |
+| `interpacket_delay_ms`                  | number                   | the delay in milliseconds between a pair of generated Packet_IN events |
+| `oftraf_rest_server_port`               | number                   | the port number of the REST server of OpenFlow traffic monitoring tool, [Oftraf](https://github.com/intracom-telecom-sdn/oftraf) |
+| `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 ** All IP addresses described for the configuration keys in the previous table,
@@ -125,8 +140,9 @@ subsequently to generate custom plots, are the following:
 | `global_sample_id`                     | number            | unique (serial) ID for this sample                |
 | `timestamp`                            | number            | unique timestamp for this sample                  |
 | `date`                                 | string            | date this sample was taken                        |
-| `of_out_packets_per_sec`               | number            | __the outgoing packets per second, from controller to switches__  |
-| `of_out_bytes_per_sec`                 | number            | __the outgoing bytes per second, from controller to switches__   |
+| `of_out_bytes_per_sec`                 | number            | __the openflow traffic measurement we get from Oftraf (OpenFlow traffic monitoring tool)__  |
+| `traffic_generation_duration_ms`       | number            | the amount of time in milliseconds, during which generation of traffic will occur |
+| `interpacket_delay_ms`                 | number            | the delay in milliseconds between a pair of generated Packet_IN events |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
@@ -149,13 +165,9 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result keys in bold (`of_out_packets_per_sec`, `of_out_bytes_per_sec`) are
-the main performance metrics, produced by this test scenario, showing the
-performance of controller to sustain regular communication with switches
-through time over large topologies.
+The result key in bold (`of_out_bytes_per_sec`) is the main performance
+metric produced by this test scenario.
 
 ## Sample experimental results
 
-Sample experimental results for this test are shown below
-
-![](images/sample_results/switch_scalability_idle_mininet_switches/bootuptime_lithium_sb_idle_scalability_mininet.png)
+(Not yet exist)
