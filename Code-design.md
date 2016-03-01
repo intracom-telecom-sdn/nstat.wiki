@@ -53,33 +53,29 @@ The current NSTAT version has strived to keep most test cases as generic and
 ## Code structure
 
 | Path                                                     | Description                                                                          |
-|:------------------------------------------------|:--------------------------------------------------------------------------------|
-| `controllers/`                                | handlers for various controller implementations|
-| `controllers/odl_helium_sr3_pb/`            | handlers for OpenDaylight Helium SR3 (prebuilt version)|
-|`controllers/odl_lithium_srX_pb/`           | handlers for OpenDaylight Lithium SRX (prebuilt version)|
-| `emulators/`                                  | handlers/implementation for various SB/NB emulators or generators|
-| `emulators/mininet/`                         | handlers and implementation for Mininet custom topologies|
-| `emulators/mt_cbench/`                       | handlers for MT-Cbench|
-| `emulators/nb_generator/`                   | handlers and implementation for NB flow generator |
-| `jenkins_jobs/`                              | Jenkins Jobs Builder (JJB) jobs specifications|
-| `jenkins_jobs/common/`                      | shell scripts for Jenkins jobs pre/post actions|
-| `jenkins_jobs/sample_test_jobs/`           | JJB jobs specifications for functional tests|
-| `jenkins_jobs/stress_test_jobs/`           | JJB jobs specifications for stress tests|
-| `stress_test/`                               | test implementations and configurations|
-| `stress_test/sample_test_confs/`           | JSON configuration files for sample functional end to end tests|
-| `stress_test/stress_test_confs/`           | JSON configuration files for large-scale stress tests|
-| `stress_test/stress_test_results/`         | JSON results from representative large-scale stress tests|
-| `util/`                                       | generic Python utility functions|
-| `util/unitests/`                             | unit tests for generic Python utility functions|
-| `vagrant/`                                    | Vagrantfiles for NSTAT VM image provisioning|
-| `vagrant/base/`                              | Vagrantfile for building NSTAT base image|
-| `vagrant/node_cbench/`                       | Vagrantfile for bringing up a single node_cbench instance|
-| `vagrant/node_controller/`                  | Vagrantfile for bringing up a single node_controller instance|
-| `vagrant/node_mininet/`                      | Vagrantfile for bringing up a single node_mininet instance|
-| `vagrant/node_nb_generator/`                | Vagrantfile for bringing up a single node_nb_generator instance|
-| `vagrant/node_nstat/`                       | Vagrantfile for bringing up a single node_nstat instance|
-| `vagrant/packaged/`                          | Vagrantfile for bringing up a single NSTAT VM instance|
-| `vagrant/packaged_multi/`                    | Vagrantfile for bringing up two NSTAT VM instances|
+|:-----------------------------------|:--------------------------------------------------------------------------------|
+| `controllers/`                     | handlers for various controller implementations|
+| `controllers/odl_beryllium_pb/`    | handlers for OpenDaylight Beryllium (prebuilt version)|
+| `controllers/odl_beryllium_rc2_pb/`| handlers for OpenDaylight Beryllium RC2 (prebuilt version)|
+| `controllers/odl_helium_sr3_pb/`   | handlers for OpenDaylight Helium SR3 (prebuilt version)|
+| `controllers/odl_lithium_srX_pb/`  | handlers for OpenDaylight Lithium SRX (prebuilt version)|
+| `emulators/`                       | handlers/implementation for various SB/NB emulators or generators|
+| `emulators/mininet/`               | handlers and implementation for Mininet custom topologies|
+| `emulators/mt_cbench/`             | handlers for MT-Cbench|
+| `emulators/nb_generator/`          | handlers and implementation for NB flow generator |
+| `jenkins_jobs/`                    | Jenkins Jobs Builder (JJB) jobs specifications|
+| `jenkins_jobs/common/`             | shell scripts for Jenkins jobs pre/post actions|
+| `jenkins_jobs/sample_test_jobs/`   | JJB jobs specifications for functional tests|
+| `jenkins_jobs/stress_test_jobs/`   | JJB jobs specifications for stress tests|
+| `stress_test/`                     | test implementations and configurations|
+| `stress_test/sample_test_confs/`   | JSON configuration files for sample functional end to end tests|
+| `stress_test/stress_test_confs/`   | JSON configuration files for large-scale stress tests|
+| `stress_test/stress_test_results/` | JSON results from representative large-scale stress tests|
+| `util/`                            | generic Python utility functions|
+| `util/unitests/`                   | unit tests for generic Python utility functions|
+| `vagrant/`                         | Vagrantfiles for NSTAT VM image provisioning|
+| `vagrant/base/`                    | Vagrantfile for building NSTAT base image|
+| `vagrant/packaged_multi/`          | Vagrantfile for bringing up two NSTAT VM instances|
 
 
 ### Test implementation under stress test folder

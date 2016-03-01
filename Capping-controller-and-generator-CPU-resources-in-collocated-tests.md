@@ -1,9 +1,10 @@
 ## Rationale
 
 In tests where the controller must co-exist with other components such as the
-SouthBound or NorthBound generator on the same machine, NSTAT provides the 
-ability to bind the controller and generator processes and their threads in user-specified, non-overlapping CPU subsets. The target is to emulate isolated environments, avoiding
-interference between the controller and generator.
+SouthBound or NorthBound generator on the same machine, NSTAT provides the
+ability to bind the controller and generator processes and their threads in
+user-specified, non-overlapping CPU subsets. The target is to emulate isolated
+environments, avoiding interference between the controller and generator.
 
 ## Configuring CPU shares
 
@@ -14,9 +15,9 @@ through the
 - `cbench_cpu_shares`
 - `nb_generator_cpu_shares`
 
-configuration keys within the input JSON file. These keys are optional and must be configured
-when we run both controller and generators on localhost. This is the case when we have
-the following values to the keys
+configuration keys within the input JSON file. These keys are optional and must
+be configured when both controller and generators run on localhost. This is the
+case when the following values are set to the keys below
 
 - `"cbench_host_ip":"127.0.0.1"`
 - `"cbench_node_ip":"127.0.0.1"`
@@ -26,10 +27,10 @@ the following values to the keys
 - `"nb_generator_node_ip":"127.0.0.1"`
 
 
-The CPU shares keys accept a number which represents the percentage of total system CPUs
-that should be allocated for controller and generator respectively. The
-allocated CPUs are non-overlapping so that controller/generator co-allocation is
-avoided.
+The CPU shares keys accept a number which represents the percentage of total
+system CPUs that should be allocated for controller and generator respectively.
+The allocated CPUs are non-overlapping so that controller/generator
+co-allocation is avoided.
 
 For example, in a 32-core system the following configuration:
 
