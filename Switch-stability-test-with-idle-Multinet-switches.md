@@ -85,7 +85,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_worker_ip_list`               | array of strings         | a list of all IP addresses of worker nodes |
 | `multinet_worker_port_list`             | array of numbers         | a list of port numbers of all REST servers on worker nodes |
 | `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
-| `oftraf_test_interval_ms`               | number                   | the time interval during which oftraff will monitor the Southbound interface of the controller |
+| `oftraf_test_interval_ms`               | number                   | the time interval during which oftraf will monitor the Southbound interface of the controller |
 | `oftraf_rest_server_port`               | number                   | the port number of the REST interface of oftraf. This is the port where oftraf listens for rest requests |
 | `number_of_samples`                     | number                   | The total number of repeated test executions, during which we take oftraf traffic measurements for the test report |
 | `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |

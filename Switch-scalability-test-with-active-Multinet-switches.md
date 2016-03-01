@@ -102,7 +102,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
 | `traffic_generation_duration_ms`        | number                   | the amount of time in milliseconds, during which generation of traffic will occur |
 | `interpacket_delay_ms`                  | number                   | the delay in milliseconds between a pair of generated Packet_IN events |
-| `oftraf_rest_server_port`               | number                   | the port number of the REST server of OpenFlow traffic monitoring tool, [Oftraf](https://github.com/intracom-telecom-sdn/oftraf) |
+| `oftraf_rest_server_port`               | number                   | the port number of the REST server of OpenFlow traffic monitoring tool, [oftraf](https://github.com/intracom-telecom-sdn/oftraf) |
 | `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
@@ -140,7 +140,7 @@ subsequently to generate custom plots, are the following:
 | `global_sample_id`                     | number            | unique (serial) ID for this sample                |
 | `timestamp`                            | number            | unique timestamp for this sample                  |
 | `date`                                 | string            | date this sample was taken                        |
-| `of_out_bytes_per_sec`                 | number            | __the openflow traffic measurement we get from Oftraf (OpenFlow traffic monitoring tool)__  |
+| `of_out_bytes_per_sec`                 | number            | __the openflow traffic measurement we get from oftraf (OpenFlow traffic monitoring tool)__  |
 | `traffic_generation_duration_ms`       | number            | the amount of time in milliseconds, during which generation of traffic will occur |
 | `interpacket_delay_ms`                 | number            | the delay in milliseconds between a pair of generated Packet_IN events |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
