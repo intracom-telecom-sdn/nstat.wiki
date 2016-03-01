@@ -75,7 +75,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_rest_server_stop`             | string                   | executable that stop's all REST servers initiated by Multinet on master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
-| `topology_size`                         | array of numbers         | __number of Multinet switches__ |
+| `topology_size`                         | array of numbers         | __number of Multinet switches per Worker. Total switches is equal to topology_size * number_of_workers__ |
 | `topology_type`                         | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
 | `topology_hosts_per_switch`             | array of numbers         | __number of Multinet hosts per switch__ |
 | `topology_group_size`                   | array of numbers         | __size of a group of switches__  |

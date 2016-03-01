@@ -77,7 +77,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `topology_start_switches_handler`       | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `topology_size`                         | array of numbers         | __number of Multinet switches__ |
+| `topology_size`                         | array of numbers         | __number of Multinet switches per Worker. Total switches is equal to topology_size * number_of_workers__ |
 | `topology_type`                         | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
 | `topology_hosts_per_switch`             | array of numbers         | __number of Multinet hosts per switch__ |
 | `topology_group_size`                   | array of numbers         | __size of a group of switches__  |
