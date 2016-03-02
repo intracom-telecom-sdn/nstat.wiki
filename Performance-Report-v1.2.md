@@ -213,9 +213,10 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 #### Disconnected and Linear topologies
 
--  Topology size (number of topology switches) [50, 100, 200]
--  Group size: [50, 20, 5]
--  Group delay: [100, 500, 2000] msec
+-  Topology size (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
+-  Number of worker nodes: 10
+-  Group size: [1, 5]
+-  Group delay: [5000] msec
 
 ##### Linear topology bootup time
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
