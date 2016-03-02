@@ -136,20 +136,20 @@ and the `nstat_vm_base` should now appear in the list.
 By default, Vagrantfile uses the  'virtualbox' provider as mentioned at the
 beginning of this step. However, once the 'virtualbox' base image
 'ubuntu/trusty64' exists locally on your disk, you can mutate 'ubuntu/trusty64'
-for using the 'libvirt' provider. To do this
+for using the 'libvirt' provider. To do this, run
 
 ```bash
 vagrant mutate trusty64 libvirt
 ```
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
-issues then run the steps below. The idea is to patch the *.vmdk file (that
+issues you have to patch the *.vmdk file (that
 corresponds to 'ubuntu/trusty64' box) to VMDK2 format and then patch it back
-to VMDK3. To do this find all your local *.vmdk files
+to VMDK3. To do this find, from your root folder ```/``` all your local ```*.vmdk``` files
 
 ```bash
 sudo find . -print |  grep -i '.*[.]vmdk'
 ```
-
+and run the commands below for patching the necessary ```*.vmdk``` files.
 
 ```bash
 wget https://raw.githubusercontent.com/erik-smit/one-liners/master/qemu-img.vmdk3.hack.sh
@@ -163,7 +163,7 @@ box, i.e
 ```bash
 vagrant mutate trusty64 libvirt
 ```
-Run this script again when you're done to patch it back to VMDK3.
+Run this script again when you're done, to patch it back to VMDK3.
 
 ```bash
 ./qemu-img.vmdk3.hack.sh <file path to the vmdk file you want to patch>
@@ -174,14 +174,14 @@ Once this step is over, take a
 ```bash
 vagrant box list
 ```
-where you should see something like
+which should return
 
 ```bash
 nstat_vm_base   (libvirt, 0)
 nstat_vm_base   (virtualbox, 0)
 ```
-which says that there are two boxes of ```nstat_vm_base```, one with virtualbox
-support and one with ```libvirt```.
+This means that two boxes of ```nstat_vm_base``` are now available. One box with
+virtualbox and one with ```libvirt``` provider support respectively.
 
 ### Step 4 - Create a VM instance from the base box
 
@@ -290,13 +290,14 @@ test
 ```bash
 $NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
 ```
-can run within independent nodes
+can run within
 
 *  **node_nstat**
 *  **node_controller**
 *  **node_cbench**
 
- where NSTAT itself, SDN controller and MT-Cbench generator can run respectively.
+independent nodes, where NSTAT itself, SDN controller and MT-Cbench generator
+ can run respectively.
 
 ### Nodes networking configuration and test running
 
@@ -308,15 +309,16 @@ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/node_nstat/
 ```
 Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
-there exist
+the lines
 
 ```rb
 nstat_node_names = ['ndcntrlr', 'ndmininet', 'ndnstat', 'ndcbench']
 nstat_node_vm_ram_arr = [16384, 2048 , 2048 , 2048]
 nstat_node_vm_cpu_arr = [2, 2, 2, 2]
 ```
-parameters. There, the user can specify all necessary nodes for an NSTAT test.
-For deploying
+are responsible for defining the nodes' names and the ram plus cpu resources
+that will be reserved for each node (Virtual Machine). There, the user can
+specify all necessary nodes for an NSTAT test.  For deploying
 
 *  **node_nstat**: 2CPUs, 2Gb RAM
 *  **node_controller** : 32CPUs, 32Gb RAM
@@ -341,7 +343,7 @@ nstat_nodes_private_network_ip = '192.168.10.xx'
 ```
 
 The Vagrantfile script assigns consecutive IP addresses for each node starting
-from
+from the first node of the array ```nstat_node_names```.
 
 ```rb
 nstat_nodes_private_network_ip = '192.168.10.xx'
@@ -352,12 +354,6 @@ characteristics shown below
 *  **node_nstat**: 2CPUs, 2Gb RAM, '192.168.10.xx'
 *  **node_controller** : 32CPUs, 32Gb RAM, '192.168.10.xx' + 1
 *  **node_cbench**: 8CPUs, 8Gb RAM, '192.168.10.xx' + 2
-
-Make sure to add the phycical host under the same private network
-
-```bash
-sudo ip address add 192.168.10.xx/24 dev eth0
-```
 
 Taking
 ```bash
@@ -373,7 +369,8 @@ xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcntrlr libvirt   running    /<hom
 xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcbench libvirt   running    /<home_dir>/nstat/vagrant/packaged_multi
 
 ```
-We then use the `id` of the VM we want to connect with ssh
+Make sure that you can ping successfully from the host machine to all nodes and
+vice versa. We then use the `id` of the VM we want to connect with ssh
 
 ```bash
 vagrant ssh xxxxxxx
@@ -393,7 +390,9 @@ Once connected to the VM i.e 'nstat_ubuntu_box_'$username'_'$ip'_ndnstat
 ```
 
 Make sure that you ping all other nodes with IPs '192.168.10.xx' + 1,
-'192.168.10.xx' + 2, plus the physical host with IP '192.168.10.xx'.
+'192.168.10.xx' + 2, plus the physical host with IP '192.168.10.xx'. In order
+to run the test we want we simply need to clone NSTAT withi the ```ndnstat```
+node
 
 ```bash
 export PYTHONPATH=$NSTAT_SRC
@@ -408,7 +407,7 @@ python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
           --html-report=report.html \
           --output-dir=results/
 ```
-in order to run the test we want.
+
 
 We could use physical nodes instead and an example showing how to do this is
 presented
