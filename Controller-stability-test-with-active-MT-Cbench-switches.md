@@ -35,9 +35,9 @@ specifying the following options in NSTAT command line:
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
 `_sb_active_stability_mtcbench` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config` option to run
-a sample test. For larger-scale stress tests, have a look at the corresponding
-files under the `stress_test/stress_test_confs/` directory.
+for this kind of test scenario. You can specify them to the `--json-config`
+option to run a sample test. For larger-scale stress tests, have a look at the
+corresponding files under the `stress_test/stress_test_confs/` directory.
 
 
 ## Configuration keys
@@ -46,21 +46,21 @@ The configuration keys that must be specified in the JSON configuration file are
 
 | Config key                          | type                     | description                                      |
 |:------------------------------------|:-------------------------|:--------------------------------------------------|
-| `nstat_node_spec`                   | string                   | Vagrant provisioning script for NSTAT VM |
-| `nstat_host_ip`                     | string                   | IP Address of the Host machine where the NSTAT VM will be created |
-| `nstat_node_ip`                     | string                   | IP Address of the NSTAT VM |
+| `nstat_node_spec`                   | string                   | vagrant provisioning script for NSTAT VM |
+| `nstat_host_ip`                     | string                   | IP address of the Host machine where the NSTAT VM will be created |
+| `nstat_node_ip`                     | string                   | IP address of the NSTAT VM |
 | `nstat_node_ssh_port`               | string                   | the ssh port of the NSTAT VM |
 | `nstat_node_username`               | string                   | username for ssh login in the NSTAT VM |
 | `nstat_node_password`               | string                   | password for ssh login in the NSTAT VM |
-| `controller_node_spec`              | string                   | Vagrant provisioning script for Controller VM |
-| `controller_host_ip`                | string                   | IP Address of the Host machine where the Controller VM will be created |
-| `controller_node_ip`                | string                   | IP Address of the Controller VM |
-| `controller_node_ssh_port`          | string                   | The ssh port of the Controller VM |
+| `controller_node_spec`              | string                   | vagrant provisioning script for Controller VM |
+| `controller_host_ip`                | string                   | IP address of the Host machine where the Controller VM will be created |
+| `controller_node_ip`                | string                   | IP address of the Controller VM |
+| `controller_node_ssh_port`          | string                   | the ssh port of the Controller VM |
 | `controller_node_username`          | string                   | username for ssh login in the Controller VM |
-| `controller_node_password`          | string                   | Password for ssh login in the Controller VM |
-| `cbench_node_spec`                  | string                   | Vagrant provisioning script for Mininet VM |
-| `cbench_host_ip`                    | string                   | IP Address of the Host machine where the MT-Cbench VM will be created |
-| `cbench_node_ip`                    | string                   | IP Address of the MT-Cbench VM |
+| `controller_node_password`          | string                   | password for ssh login in the Controller VM |
+| `cbench_node_spec`                  | string                   | vagrant provisioning script for Mininet VM |
+| `cbench_host_ip`                    | string                   | IP address of the Host machine where the MT-Cbench VM will be created |
+| `cbench_node_ip`                    | string                   | IP address of the MT-Cbench VM |
 | `cbench_node_ssh_port`              | string                   | The ssh port of the MT-Cbench VM |
 | `cbench_node_username`              | string                   | username for ssh login in the MT-Cbench VM |
 | `cbench_node_password`              | string                   | password for ssh login in the MT-Cbench VM |
@@ -98,10 +98,11 @@ The configuration keys that must be specified in the JSON configuration file are
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
-test scenario. Theoretically, the stress test will be repeated over all possible combinations
-of their values, yet for the purpose of stability test the user should resort to just a
-single combination to study in time. Therefore we advise to handle those array-valued configuration
-keys as constant parameters, giving a single value to each of them.
+test scenario, see `sb_active_stability_cbench.py`. Theoretically, the stress
+test will be repeated over all possible combinations of their values, yet for
+the purpose of stability test the user should resort to just a single
+combination to study in time. Therefore we advise to handle those array-valued
+configuration keys as constant parameters, giving a single value to each of them.
 
 The most important configuration keys are
 - `generator_threads`

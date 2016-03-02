@@ -2,8 +2,8 @@
 
 This is a flow scalability test, with NorthBound clients (apps) installing
 flows on the switches of a Mininet topology. With this test one can investigate
-both capacity and timing aspects of flows installation via the controller NB (RESTCONF)
-interface. Specifically, the targets metrics that can be explored are:
+both capacity and timing aspects of flows installation via the controller NB
+(RESTCONF) interface. Specifically, the targets metrics that can be explored are:
 
 - maximum number of flows the controller can handle from the NB interface
 - time required to install a certain number of flows (or alternatively, the flow
@@ -52,27 +52,27 @@ The configuration keys that must be specified in the JSON configuration file are
 | config key                              | type                     | description                                      |
 |:----------------------------------------|:-------------------------|:--------------------------------------------------|
 | `nstat_node_spec`                       | string                   | Vagrant provisioning script for NSTAT VM |
-| `nstat_host_ip`                         | string                   | IP Address of the Host machine where the NSTAT VM will be created |
-| `nstat_node_ip`                         | string                   | IP Address of the NSTAT VM |
+| `nstat_host_ip`                         | string                   | IP address of the Host machine where the NSTAT VM will be created |
+| `nstat_node_ip`                         | string                   | IP address of the NSTAT VM |
 | `nstat_node_ssh_port`                   | string                   | the ssh port of the NSTAT VM |
 | `nstat_node_username`                   | string                   | username for ssh login in the NSTAT VM |
 | `nstat_node_password`                   | string                   | password for ssh login in the NSTAT VM |
 | `controller_node_spec`                  | string                   | Vagrant provisioning script for Controller VM |
-| `controller_host_ip`                    | string                   | IP Address of the Host machine where the Controller VM will be created |
-| `controller_node_ip`                    | string                   | IP Address of the Controller VM |
+| `controller_host_ip`                    | string                   | IP address of the Host machine where the Controller VM will be created |
+| `controller_node_ip`                    | string                   | IP address of the Controller VM |
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller VM |
-| `controller_node_username`              | string                   | Username for ssh login in the Controller VM |
+| `controller_node_username`              | string                   | username for ssh login in the Controller VM |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller VM |
 | `mininet_node_spec`                     | string                   | Vagrant provisioning script for Mininet VM |
-| `mininet_host_ip`                       | string                   | IP Address of the Host machine where the Mininet VM will be created |
-| `mininet_node_ip`                       | string                   | IP Address of the Mininet VM |
+| `mininet_host_ip`                       | string                   | IP address of the Host machine where the Mininet VM will be created |
+| `mininet_node_ip`                       | string                   | IP address of the Mininet VM |
 | `mininet_node_ssh_port`                 | string                   | The ssh port of the Mininet VM |
 | `mininet_node_username`                 | string                   | username for ssh login in the Mininet VM |
 | `mininet_node_password`                 | string                   | password for ssh login in the Mininet VM |
 | `nb_generator_node_spec`                | string                   | Vagrant provisioning script for NorthBound flow generator VM |
 | `nb_generator_run_handler`              | string                   | executable for starting NorthBound flow generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_generator_host_ip`                  | string                   | IP Address of the Host machine where the NorthBound flow generator VM will be created |
-| `nb_generator_node_ip`                  | string                   | IP Address of the NorthBound flow generator VM |
+| `nb_generator_host_ip`                  | string                   | IP address of the Host machine where the NorthBound flow generator VM will be created |
+| `nb_generator_node_ip`                  | string                   | IP address of the NorthBound flow generator VM |
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the NorthBound flow generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the NorthBound flow generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the NorthBound flow generator VM |

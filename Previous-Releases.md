@@ -1,5 +1,24 @@
 # Previous releases
 
+## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+
+
+- Multi-node test execution: NSTAT allows the execution of its basic components
+(controller, SouthBound generator, NorthBound generator) on different nodes.
+Every component can be built, started, executed and monitored on a node (e.g.
+physical or virtual machine) specified in the configuration file, which is
+assumed to be already up and running. NSTAT itself may run on a separate node
+from which it orchestrates and monitors all other components. To make this
+possible, nodes are assumed to support SSH connectivity and have already checked
+out an identical instance of NSTAT source tree.
+
+- NorthBound flow generation handlers: NorthBound traffic generation logic is
+decoupled from the flow scalability test. Separate NorthBound handlers are
+supported and can be executed from a separate node ("NorthBound generator node"),
+as it happens with every other NSTAT component.
+
+
+
 ## Release 1.1 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 - Custom Mininet topologies**: NSTAT provides

@@ -2,9 +2,20 @@
 
 - __Scalable southbound generator__:
 
-- __Mininet based southBound idle stability tests__:
+- __Mininet based southBound idle stability tests__: the current release of
+NSTAT allows for monitoring the controller response throughput to the SouthBound
+devices connected to it. The rationale is to be able to track the throughput at
+a given time while a stress test still runs. This is achieved by sniffing the OF
+packets sent by the controller to the switches using external tools i.e `tcpdump`,
+`pcap` libraries.
 
-- __Mininet based southBound active stability tests__:
+- __Mininet based southBound active stability tests__: the current NSTAT release
+supports initiating OpenFlow traffic transmission from Mininet switches to the
+controller's southbound interface. Each switch initiates traffic by having one
+of its attached hosts to generate traffic ([Mausezahn](http://www.perihel.at/sec/mz/mzguide.html), etc) towards another
+attached host on the same switch. Controller is able to learn the switches
+topology and forwards the packets along with their corresponding flows via the
+L2swicth feature.
 
 
 ## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
@@ -79,5 +90,6 @@ See the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Fut
 
 ## Previous releases features
 
+- [Release 1.2](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-12-eunomia-features)
 - [Release 1.1](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-11-eunomia-features)
 - [Release 1.0](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-10-eunomia-features)
