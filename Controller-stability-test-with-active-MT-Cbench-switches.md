@@ -13,13 +13,17 @@ MT-Cbench sends traffic to the controller in cycles, and at the end of each cycl
 the controller throughput is being sampled. The number of cycles is determined by the
 `generator_internal_repeats` configuration key.
 
-Apart from the `generator_internal_repeats` parameter, the test provides the `test_repeats`
-parameter which externally repeats MT-Cbench execution multiple times. This case
-essentially emulates a scenario of continuous disconnections and reconnections of the
-topology, so the user should be careful when translating the observed behaviour.
-On the contrary, with the `generator_internal_repeats` parameter the test emulates a
-fixed topology that never changes nor gets mutated. We argue that the latter approach
-is more accurate for estimating the controller stability as it resembles real-world cases.
+Apart from the `generator_internal_repeats` parameter, the test provides the
+`test_repeats` parameter which externally repeats MT-Cbench execution multiple
+times. This case essentially emulates a scenario of continuous disconnections
+and reconnections of the topology, so the user should be careful when
+translating the observed behaviour.
+
+
+On the contrary, with the `generator_internal_repeats` parameter, the test
+emulates a fixed topology that never changes nor gets mutated. We argue that the
+latter approach is more accurate for estimating the controller stability as it
+resembles real-world cases.
 
 ## Usage
 
@@ -52,7 +56,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_host_ip`                | string                   | IP Address of the Host machine where the Controller VM will be created |
 | `controller_node_ip`                | string                   | IP Address of the Controller VM |
 | `controller_node_ssh_port`          | string                   | The ssh port of the Controller VM |
-| `controller_node_username`          | string                   | Username for ssh login in the Controller VM |
+| `controller_node_username`          | string                   | username for ssh login in the Controller VM |
 | `controller_node_password`          | string                   | Password for ssh login in the Controller VM |
 | `cbench_node_spec`                  | string                   | Vagrant provisioning script for Mininet VM |
 | `cbench_host_ip`                    | string                   | IP Address of the Host machine where the MT-Cbench VM will be created |
@@ -90,7 +94,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `cbench_internal_repeats`           | number                   | number of internal iterations during traffic transmission where performance and other statistics are sampled |
 | `cbench_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
 | `java_opts`                         | array of strings         | Java options to initialize `JAVA_OPTS` env variable |
-| `test_repeats`                      | number                   | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
+| `test_repeats`                      | number                   | __number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.)__ |
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
 
 The array-valued configuration keys shown in bold are the test dimensions of the
