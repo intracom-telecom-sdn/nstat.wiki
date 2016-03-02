@@ -217,6 +217,11 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 -  Group size: [50, 20, 5]
 -  Group delay: [100, 500, 2000] msec
 
+##### Linear topology bootup time
+![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
+
+##### Disconnected topology bootup time
+![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
 #### Mesh topology
 
