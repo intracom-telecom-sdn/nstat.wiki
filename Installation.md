@@ -10,12 +10,12 @@ configure and reproduce portable VM-based execution environments.
 
 In brief, the steps are:
 
-1. Install VirtualBox/Libvirt and Vagrant
-2. Clone NSTAT code in the host machine
-3. Create a Vagrant base image with the necessary dependencies
-4. Create a VM instance from the base image
-5. Clone NSTAT code in the VM and run a stress test
-6. Inspect results
+1. [Install VirtualBox/Libvirt and Vagrant](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-1---virtualboxlibvirt-vagrant-installation)
+2. [Clone NSTAT code in the host machine](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-2---clone-nstat-code-in-the-host-machine)
+3. [Create a Vagrant base image with the necessary dependencies](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-3---create-a-vagrant-base-image-base-box-with-the-necessary-dependencies)
+4. [Create a VM instance from the base image](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-4---create-a-vm-instance-from-the-base-box)
+5. [Clone NSTAT code in the VM and run a stress test](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-5---clone-nstat-code-in-vm-and-run-a-sample-stress-test)
+6. [Inspect results](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-6---inspect-results)
 
 If you want to run NSTAT natively on your host machine, the provisioning scripts
 located under `/vagrant/base/provisioning` provide guidelines regarding the
@@ -26,12 +26,12 @@ third-party software you need to install to satisfy NSTAT's dependencies.
 To install VirtualBox, refer to [VirtualBox.org](https://www.virtualbox.org/)
 (ver. 5.0 or higher).
 
-To install [libvirt](http://libvirt.org/), refer to [libvirt installation manual](https://help.ubuntu.com/lts/serverguide/libvirt.html)
+To install [libvirt](http://libvirt.org/), refer to [libvirt installation manual](https://libvirt.org/compiling.html)
 
 To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/v2/installation/index.html)
 (ver. 1.7.1 or higher).
 
-#### Essential vagrant plugins
+#### [Essential vagrant plugins](https://www.vagrantup.com/docs/plugins/usage.html)
 
 -    vagrant-mutate (1.0.4) or higher
 -    vagrant-proxyconf (1.5.2) or higher
