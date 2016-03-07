@@ -55,6 +55,7 @@ steps is highly configurable using a rich and simple JSON-based configuration
 system.
 
 ![NSTAT flow](images/performance_report_1_3/NSTAT_architecture.png)
+
 *Figure 1:*
 
 Each stress test scenario features a rich set of parameters that determine the interaction of the SB and NB components with the controller, and subsequently trigger varying controller behavior. Such parameters are for example the number of OpenFlow switches, the way they connect to the controller, the number of NB application instances, the rate of NB/SB traffic, and others, and in a sense they define the “dimensions” of a stress test scenario. One of NSTAT’s key features is that it allows the user to specify multiple values for one or more such dimensions at the same time, and the tool itself takes care to repeat the test over all their combinations in a single session. This kind of exhaustive exploration of the multi-dimensional experimental space offers a comprehensive overview of the controller’s behavior on a wide range of conditions, making it possible to easily discover scaling trends, performance bounds and pathological cases.
