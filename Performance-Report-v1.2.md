@@ -405,6 +405,8 @@ executed within a virtual machine.
 - Flow creation delay: [0,5,10] msec
 - Flow worker threads:  [1,10,20]
 
+![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
+
 #### 10 switches, “Lithium-design” OpenFlow plugin
 
 -  Controller: “Lithium-design” OpenFlow plugin
