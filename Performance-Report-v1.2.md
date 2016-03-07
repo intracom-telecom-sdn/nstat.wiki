@@ -56,9 +56,21 @@ system.
 
 ![NSTAT flow](images/performance_report_1_3/NSTAT_architecture.png)
 
-*Figure 1:*
+*__Figure 1__:NSTAT architecture*
 
-Each stress test scenario features a rich set of parameters that determine the interaction of the SB and NB components with the controller, and subsequently trigger varying controller behavior. Such parameters are for example the number of OpenFlow switches, the way they connect to the controller, the number of NB application instances, the rate of NB/SB traffic, and others, and in a sense they define the “dimensions” of a stress test scenario. One of NSTAT’s key features is that it allows the user to specify multiple values for one or more such dimensions at the same time, and the tool itself takes care to repeat the test over all their combinations in a single session. This kind of exhaustive exploration of the multi-dimensional experimental space offers a comprehensive overview of the controller’s behavior on a wide range of conditions, making it possible to easily discover scaling trends, performance bounds and pathological cases.
+Each stress test scenario features a rich set of parameters that determine the
+interaction of the SB and NB components with the controller, and subsequently
+trigger varying controller behavior. Such parameters are for example the number
+of OpenFlow switches, the way they connect to the controller, the number of NB
+application instances, the rate of NB/SB traffic, and others, and in a sense
+they define the “dimensions” of a stress test scenario. One of NSTAT’s key
+features is that it allows the user to specify multiple values for one or more
+such dimensions at the same time, and the tool itself takes care to repeat the
+test over all their combinations in a single session. This kind of exhaustive
+exploration of the multi-dimensional experimental space offers a comprehensive
+overview of the controller’s behavior on a wide range of conditions, making it
+possible to easily discover scaling trends, performance bounds and pathological
+cases.
 
 ## Experimental Setup & Configurations
 The setup used in all experiments included in this report is summarized in the
@@ -73,27 +85,28 @@ following table:
 | CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
 | Main memory              | 256 GB, 1.6 GHz RDIMM                           |
 | Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
-| OpenDaylight distribution| Beryllium RC2 [0.3.3-SNAPSHOT](https://nexus.opendaylight.org/content/repositories/opendaylight.snapshot/org/opendaylight/integration/distribution-karaf/0.3.3-SNAPSHOT/)|
+| OpenDaylight distribution| Beryllium RC2 [0.3.3-SNAPSHOT](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)|
 
 
 ## Switch Scalability Stress Tests
 Switch scalability tests aim at exploring the maximum number of switches the
-controller can sustain, when switches are being gradually added either in idle
-or active mode. Apart from the maximum number of switches the controller can
+controller can sustain, when switches are being gradually added either in __idle__
+or __active__ mode. Apart from the maximum number of switches the controller can
 successfully see, a few more additional metrics are reported.
 
-In idle mode tests, NSTAT also reports the topology boot-up time for different
+*   In __idle__ mode tests, NSTAT also reports the topology boot-up time for different
 policies of connecting switches to the controller. From these results we can
 deduce how to optimally boot-up a certain-sized topology and connect it to the
 controller, so that the latter can successfully discover it at the minimum time.
 
-In active mode tests, NSTAT also reports the controller throughput, i.e. the
-rate at which the controller replies back to the switch-initiated messages.
+*   In __active__ mode tests, NSTAT also reports the controller throughput, i.e.
+the rate at which the controller replies back to the switch-initiated messages.
 Therefore, in this case, we also get an overview of how controller throughput
 scales as the topology scales.
 
 ![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
 
+*__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
 ### Active MT-Cbench Switches
 
