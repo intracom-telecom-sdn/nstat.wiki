@@ -11,12 +11,13 @@ objectives:
 - controller stability (sustained throughput)
 - flow scalability and provisioning time
 
-For our evaluation we have used NSTAT , an open source environment written in
-Python for easily writing SDN controller stress tests and executing them in a
-fully automated and end-to-end manner.
+For our evaluation we have used [NSTAT](https://github.com/intracom-telecom-sdn/nstat) ,
+an open source environment written in Python for easily writing SDN controller
+stress tests and executing them in a fully automated and end-to-end manner.
 
-For SouthBound (SB) traffic generation NSTAT uses both MT-Cbench  and Mininet.
-MT-Cbench is a direct extension of the Cbench  emulator which uses threading to
+For SouthBound (SB) traffic generation NSTAT uses both [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)  and Mininet.
+
+*    MT-Cbench is a direct extension of the Cbench  emulator which uses threading to
 generate OpenFlow traffic from multiple streams in parallel. The motivation
 behind this extension was to be able to boot-up and operate network topologies
 with OpenDaylight much larger than those with the original Cbench, by gradually
@@ -25,24 +26,25 @@ MT-Cbench switches implement only a minimal subset of the OpenFlow 1.0 protocol,
 and therefore the results presented here are expected to vary in real-world
 deployments.
 
-This gap is largely filled using Mininet in NSTAT as an additional SB traffic
-generator, as it uses OVS virtual switches that accurately emulate the OpenFlow
-1.3 protocol. NSTAT provides custom handling logic for Mininet for better control
-over the lifecycle management of the topology. Specifically, as with MT-Cbench,
-the main goal was to be able to control the boot-up phase of switches by
-gradually adding them in groups.
+*    This gap is largely filled using [Mininet](http://mininet.org/) in NSTAT as
+an additional SB traffic generator, as it uses OVS virtual switches that
+accurately emulate the OpenFlow 1.3 protocol. NSTAT provides custom handling
+logic for Mininet for better control over the lifecycle management of the
+topology. Specifically, as with MT-Cbench, the main goal was to be able to
+control the boot-up phase of switches by gradually adding them in groups.
 
 For NorthBound (NB) traffic generation NSTAT uses custom scripts, originally
 developed by the OpenDaylight community , for creating and writing flows to the
 controller configuration data store.
 
 ## NSTAT Toolkit
-The key components in NSTAT tests are the SDN controller node, the SB traffic
-generator node that emulates OpenFlow switches, and optionally a NB node
-generating RESTCONF traffic towards the controller. The NSTAT node lies at the
-heart of the environment and controls all others. The general architecture is
-depicted in Figure 1. Every node is mapped on one or more physical or virtual
-interconnected machines.
+The key components in NSTAT tests are
+*    the SDN controller node,
+*    the SB traffic generator node that emulates OpenFlow switches, and
+*    optionally a NB node generating RESTCONF traffic towards the controller.
+The NSTAT node lies at the heart of the environment and controls all others.
+The general architecture is depicted in Figure 1. Every node is mapped on one or
+more physical or virtual interconnected machines.
 
 NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
