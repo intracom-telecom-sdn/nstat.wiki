@@ -1,27 +1,14 @@
 ## Test description
 
 
-This is a switch scalability test with switches emulated using Multinet. Its
-target is to explore the maximum number of switches the controller can sustain
-while they consistently initiate traffic to it (_active_), and how the controller servicing
-throughput scales as more switches are being added. This test is equivalent to
-[Switch sclability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches).
-The main difference between the 2 tests is the generator used to create the topology.
-This test uses [Multinet](https://github.com/intracom-telecom-sdn/multinet) as
-the generator of the topology. Multinet uses clustering in order to generate
-largescale topologies and in addition it has the capability to generate
-traffic of Packet_IN events to the controller that trigger Flow_Mods from the
-controller to the switches. For more details about this functionality see the
-[Generate PACKET_IN events with ARP payload](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
-Multinet section. Apart from the feature of traffic generation, Multinet also
-provides some significant advantages, compared to MT-Cbench.
-- It supports newer implementations of OpenFlow protocol (currently Multinet
-  supports version OF1.3, while MT-Cbench supports only a basic subset of OF1.0).
-- Multinet can test a wider range of Controller functionality and emulates a
-  more close to reality operational environment.
-- Multinet supports real topologies, unlike MT-Cbench where switches are not
-  connected with each other in a network topology. Currently Multinet supports Linear,
-  Ring, Mesh and Disconnected topologies.
+This test is an expansion of
+[Switch scalability test with idle mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches).
+The only difference is that instead of using the mininet based topology
+generator, [Mininet custom topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
+in order to generate the topology of idle switches, we use
+[multinet](https://github.com/intracom-telecom-sdn/multinet). Multinet is
+also a mininet basis topology generator, which can generate much larger
+topologies, using clustering.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
@@ -31,13 +18,13 @@ stressing of the controller.
 
 ## Usage
 
-An active switch scalability test with Multinet topology generator, can be
-started by specifying the following options in NSTAT command line:
+A switch scalability test with Multinet topology generator, can be started by
+specifying the following options in NSTAT command line:
 
-- `--test=sb_active_scalability_multinet`
+- `--test=sb_idle_scalability_multinet`
 
 Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_active_scalability_multinet` can be handled as template configuration files
+`_sb_idle_scalability_multinet` can be handled as template configuration files
 for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
@@ -100,9 +87,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_worker_ip_list`               | array of strings         | a list of all IP addresses of worker nodes |
 | `multinet_worker_port_list`             | array of numbers         | a list of port numbers of all REST servers on worker nodes |
 | `multinet_switch_type`                  | string                   | the type of software switch, that will be used from our Multinet topology |
-| `traffic_generation_duration_ms`        | number                   | the amount of time in milliseconds, during which generation of traffic will occur |
-| `interpacket_delay_ms`                  | number                   | the delay in milliseconds between a pair of generated Packet_IN events |
-| `oftraf_rest_server_port`               | number                   | the port number of the REST server of OpenFlow traffic monitoring tool, [oftraf](https://github.com/intracom-telecom-sdn/oftraf) |
 | `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
@@ -140,9 +124,8 @@ subsequently to generate custom plots, are the following:
 | `global_sample_id`                     | number            | unique (serial) ID for this sample                |
 | `timestamp`                            | number            | unique timestamp for this sample                  |
 | `date`                                 | string            | date this sample was taken                        |
-| `of_out_bytes_per_sec`                 | number            | __the openflow traffic measurement we get from oftraf (OpenFlow traffic monitoring tool)__  |
-| `traffic_generation_duration_ms`       | number            | the amount of time in milliseconds, during which generation of traffic will occur |
-| `interpacket_delay_ms`                 | number            | the delay in milliseconds between a pair of generated Packet_IN events |
+| `bootup_time_secs`                     | number            | __Topology Bootup Time. This is the time interval (in seconds) between the start of topology elements until the controller topology discovery from datastore.__  |
+| `discovered_switches`                  | number            | __The number of discovered switches from controller__   |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
@@ -165,9 +148,13 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result key in bold (`of_out_bytes_per_sec`) is the main performance
-metric produced by this test scenario.
+The result key in bold (`bootup_time_secs`) is the main performance
+metric produced by this test scenario. Another important parameter is
+`discovered_switches`. In success test cases the value of this result key
+must be the same with `mininet_size`.
 
 ## Sample experimental results
 
-(Not yet exist)
+Sample experimental results for this test are shown below
+
+![](images/sample_results/switch_scalability_idle_mininet_switches/bootuptime_lithium_sb_idle_scalability_mininet.png)

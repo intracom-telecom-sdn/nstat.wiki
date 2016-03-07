@@ -220,9 +220,11 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 ##### Linear topology bootup time
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
+![NSTAT flow](images/performance_report_1_3/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 ##### Disconnected topology bootup time
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
+![NSTAT flow](images/performance_report_1_3/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 #### Mesh topology
 
