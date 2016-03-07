@@ -127,32 +127,47 @@ controller.
 
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+
+*__Figure 3.1__: Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)*
+
 ![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
+
+*__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
 
 
 #### RPC mode, “Lithium-design” OpenFlow plugin
+
 - Controller: RPC mode, “Lithium-design” OpenFlow plugin
 - MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
 - Test duration for each case: 20sec
 
 
+*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
 
 #### DataStore mode
+
 -  Controller: DataStore mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
+
+*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+
 ![NSTAT flow](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
+*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+
 #### DataStore mode, “Lithium-design” OpenFlow plugin
+
 -  Controller: DataStore mode, “Lithium-design” OpenFlow plugin
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
+*__Figure 6__: Switch scalability with active MT-Cbench switches (DataStore mode, ?Lithium-design? OF plugin)*
 
 #### Native vs virtualized execution
 In this section we investigate the impact of virtualization on the performance
