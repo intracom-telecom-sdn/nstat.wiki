@@ -167,9 +167,10 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-*__Figure 6__: Switch scalability with active MT-Cbench switches (DataStore mode, ?Lithium-design? OF plugin)*
+*__Figure 6__: Switch scalability with active MT-Cbench switches (DataStore mode, 'Lithium-design' OF plugin)*
 
 #### Native vs virtualized execution
+
 In this section we investigate the impact of virtualization on the performance
 observed for the switch scalability test case with active MT-Cbench. Two
 different scenarios are evaluated:
@@ -194,6 +195,10 @@ NSTAT configuration:
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1, 2, 4, 8]
 threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
+
+*__Figure 7__: Native execution*
+
+*__Figure 8__: Virtualized execution*
 
 As we can see, controller suffers a significant performance degradation in the
 virtualized case. In an effort to bridge this performance discrepancy we
@@ -228,6 +233,7 @@ controller, and the discovery time.
 
 ![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
 
+*__Figure 9__: Switch scalability stress test with idle Mininet switches*
 
 During main test execution Mininet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
@@ -252,11 +258,23 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 ##### Linear topology bootup time
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
+
+*__Figure 10.1__: Beryllium RC2,Switch scalability with idle Mininet switches (disconnected topology)*
+
 ![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
+*__Figure 10.2__: Switch scalability with idle Mininet switches (linear topology)*
+
+
 ##### Disconnected topology bootup time
+
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
+
+*__Figure 11.1__: Switch scalability with idle Mininet switches (disconnected topology)*
+
 ![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
+
+*__Figure 11.1__: Switch scalability with idle Mininet switches (disconnected topology)*
 
 #### Mesh topology
 
