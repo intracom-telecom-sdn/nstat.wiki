@@ -39,6 +39,30 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
+### Deployment
+
+*  Edit json file as follows:
+
+
+*  Edit Vagrant file as follows:
+   *   localhost deployment
+   *   remote deployment
+*  Run the test
+
+```bash
+export CONFIG_FILENAME="beryllium_DS_sb_active_stability_mtcbench"
+export CONFIG_FILENAME="beryllium_RPC_sb_active_stability_mtcbench"
+python3.4 ./stress_test/nstat_orchestrator.py \
+    --test="sb_active_stability_mtcbench" \
+    --ctrl-base-dir=$WORKSPACE/controllers/odl_beryllium_rc2_pb/ \
+    --sb-generator-base-dir=$WORKSPACE/emulators/mt_cbench/ \
+    --json-config=$WORKSPACE/stress_test/sample_test_confs/beryllium_rc2/$CONFIG_FILENAME".json" \
+    --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
+    --html-report=$WORKSPACE/report.html \
+    --output-dir=$WORKSPACE/$RESULTS_DIR/
+```
+
+*  Inspect results
 
 ## Configuration keys
 
