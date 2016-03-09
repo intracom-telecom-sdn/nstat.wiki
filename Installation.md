@@ -60,24 +60,34 @@ nstat_vm_ram = '2048'
 nstat_vm_cpus = '2'
 ```
 
-If you sit behind a proxy, set the `RUNNING_ENV` variable in `Vagrantfile`
-as follows:
+If you sit behind a proxy, edit the vagrant base provisioning script
 
-```rb
-RUNNING_ENV = 'with-proxy'
+```bash
+vim $NSTAT_SRC/vagrant/base/provisioning/provision.sh
 ```
 
-and specify the address of your own proxy server:
+remove the comments from the following lines
 
-```rb
-http_proxy = 'http://x.x.x.x:xxxx'
+```bash
+#export http_proxy='x.x.x.x:xxxx'
+#export https_proxy='x.x.x.x:xxxx'
+#printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
+
+#echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
+#echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
+#echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
+#echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
+#echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
 ```
 
-If no proxy is used, `RUNNING_ENV` should be set as follows:
+and change the values of the lines
 
-```rb
-RUNNING_ENV = 'no-proxy'
+```bash
+export http_proxy='x.x.x.x:xxxx'
+export https_proxy='x.x.x.x:xxxx'
 ```
+
+to match your proxy configuration settings.
 
 To build the base image, simply run:
 
@@ -143,25 +153,25 @@ vagrant mutate trusty64 libvirt
 ```
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
 issues you have to patch the *.vmdk file (that
-corresponds to 'ubuntu/trusty64' box) to VMDK2 format and then patch it back
+corresponds to 'nstat_vm_base' box) to VMDK2 format and then patch it back
 to VMDK3. To do this find, from your root folder ```/``` all your local ```*.vmdk``` files
 
 ```bash
-sudo find . -print |  grep -i '.*[.]vmdk'
+sudo find / -print |  grep -i '.*[.]vmdk'
 ```
 and run the commands below for patching the necessary ```*.vmdk``` files.
 
 ```bash
 wget https://raw.githubusercontent.com/erik-smit/one-liners/master/qemu-img.vmdk3.hack.sh
 bash ./qemu-img.vmdk3.hack.sh <file path to the vmdk file you want to patch>
-> /home/$username/.vagrant.d/boxes/trusty64/0/virtualbox/box-disk1.vmdk is VMDK3.
+> /home/$username/.vagrant.d/boxes/nstat_vm_base/0/virtualbox/box-disk1.vmdk is VMDK3.
 > Patching to VMDK2.
 ```
 Once patching to VMDK2 is over, perform the mutation action to the corresponding
 box, i.e
 
 ```bash
-vagrant mutate trusty64 libvirt
+vagrant mutate nstat_vm_base libvirt
 ```
 Run this script again when you're done, to patch it back to VMDK3.
 
@@ -193,7 +203,10 @@ nstat_vm_basebox = 'nstat_vm_base'
 ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 ```
 
-comment out for the proper vagrant default provider and run
+if you want virtualbox provider, which is the default vagrant provider, then
+comment out the above line.
+
+To create the VMs, run the following command.
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged/
