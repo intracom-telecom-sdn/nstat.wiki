@@ -193,92 +193,28 @@ nstat_vm_base   (virtualbox, 0)
 This means that two boxes of ```nstat_vm_base``` are now available. One box with
 virtualbox and one with ```libvirt``` provider support respectively.
 
-### Step 4 - Create a VM instance from the base box
+### Step 4 - Create VM instances from the base box
 
-To create a new VM instance from `nstat_vm_base` image, edit
-`$NSTAT_SRC/vagrant/packaged/Vagrantfile` as follows:
-
-```rb
-nstat_vm_basebox = 'nstat_vm_base'
-ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
-```
-
-if you want virtualbox provider, which is the default vagrant provider, then
-comment out the above line.
-
-To create the VMs, run the following command.
+At that point we can create multiple VM instances with libvirt provider,
+having as base the `nstat_vm_base` box. These VMs have all the necessary
+components needed from NSTAT to perform stress tests. NSTAT gives the flexibility
+to follow many different node schemes. This capability is described in in detail in the next sections.
+Nodes can either be virtual or physical machines. This gives a very wide range of
+possible schemes, yet we will only present some sample predefined setups as a
+paradigm of the test functionality. The VMs and their resources are described as lists inside
+the file `$NSTAT_SRC/vagrant/packaged/Vagrantfile` and according to the test we
+want to run we modify this file, to create the desired VMs. After preparing
+the Vagrantfile we will run the following commands:
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged/
 vagrant up --provision
 ```
 
-Then query the global status for all your Vagrant environments
+to create the VMs.
 
-```bash
-vagrant global-status
-```
 
-which should return
-
-```bash
-id       name                  provider     state    directory
---------------------------------------------------------------------------------
-xxxxxxx  nstat_vm_base         virtualbox   poweroff   nstat/vagrant/base
-xxxxxxx  nstat_vm_packaged     virtualbox   running    nstat/vagrant/base
-```
-
-Now, you can connect to the `nstat_vm_packaged` VM instance by running
-
-```bash
-vagrant ssh nstat_vm_packaged
-```
-
-### Step 5 - Clone NSTAT code in VM and run a sample stress test
-
-Once logged in into the VM clone the NSTAT code as follows:
-
-```bash
-export NSTAT_SRC=$HOME/nstat/
-git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
-```
-
-we must edit the configuration file of the test we want to run, in this case
-this file is
-```bash
-$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json
-```
-and change the values of configuration keys that are responsible for the
-ssh connection establishment described in
-[NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys-relevant-to-multinode-execution)
-page (all `*_node_ip` configuration keys must have "127.0.0.1" value).
-
-Then run an active switch scalability test with MT-Cbench
-as described in [NSTAT usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#usage)
-page, using the following command.
-
-```bash
-export PYTHONPATH=$NSTAT_SRC
-export MAVEN_OPTS="-Xmx1048m -XX:MaxPermSize=512m"
-
-python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
-          --test="sb_active_scalability_mtcbench" \
-          --ctrl-base-dir=$NSTAT_SRC \
-          --sb-generator-base-dir=$NSTAT_SRC \
-          --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_DS_sb_active_scalability_mtcbench.json \
-          --json-output=results.json \
-          --html-report=report.html \
-          --output-dir=results/
-```
-
-### Step 6 - Inspect results
-
-Once the test is over, open the HTML report generated into the output directory:
-
-```bash
-firefox results/report.html
-```
-## Multi-node test execution (Running NSTAT on Virtual Machines)
+## Multi-node test execution (Running NSTAT distributed on many Virtual or physical Machines)
 
 NSTAT separates its components functionality so that it can run on different
 nodes, that can either be physical machines or Virtual Machines, VMs. In this
