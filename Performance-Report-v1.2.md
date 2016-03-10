@@ -511,8 +511,8 @@ executed within a virtual machine.
 *__Figure 22.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches, 'Lithium-design', OF plugin)*
 
 
-
 ### Conclusions
+
 A first conclusion is that the number of underlying switches clearly affects the
 flows installation time. In general, the 10 switches topology requires much less
 time for installation of the same number of flows as compared to the 100
