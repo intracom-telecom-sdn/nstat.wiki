@@ -143,7 +143,7 @@ controller.
 - Test duration for each case: 20sec
 
 
-*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 #### 4.1.3  DataStore mode
 
@@ -154,11 +154,11 @@ controller.
 
 ![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 ![NSTAT flow](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 #### 4.1.4 DataStore mode, “Lithium-design” OpenFlow plugin
 
@@ -264,6 +264,10 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 ![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 10.2__: Switch scalability with idle Mininet switches (linear topology)*
+
+| Multinet Size      | Discovered switches  | Max Discovered switches | Time to discover switches (sec) | Successful bootup time (sec)|
+|:-------------------|:---------------------|:------------------------|---------------------------------|-----------------------------|
+| `nstat_node_spec`  | string               | Vagrant                 |                                 |                             |
 
 
 ##### 4.2.1.2 Disconnected topology bootup time
