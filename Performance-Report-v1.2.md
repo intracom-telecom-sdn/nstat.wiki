@@ -303,7 +303,7 @@ MT-Cbench switches is expected to be much larger than the case of using
 realistic OpenFlow switches.
 
 
-![](images/performance_report_1_3/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
+![](images/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
 
 *__Figure 13.__: Switch scalability stress test with idle MT-Cbench switches*
 
@@ -394,7 +394,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
-![](images/performance_report_1_3/controller_stability_test_with_active_mtcbench_switches.png)
+![](images/controller_stability_test_with_active_mtcbench_switches.png)
 *__Figure 15__: Controller stability stress test with active MT-Cbench switches*
 
 #### 5.1.1 DataStore mode, 12 hours running time
@@ -470,7 +470,7 @@ flow modifications. The test verifies that the specified number of flows have
 been successfully installed on the switches by checking the controller's
 operational data store.
 
-![](images/performance_report_1_2/flow_scalability_stress_test.png)
+![](images/flow_scalability_stress_test.png)
 
 *__Figure 19__: Flow scalability stress test*
 
