@@ -337,11 +337,12 @@ nstat_nodes_private_network_ip = '192.168.100.xx'
 ```
 
 The Vagrantfile script assigns consecutive IP addresses for each node starting
-from the first node of the array, the `nstat_node`, having the name
-```ndnstat```.
+from the first node of the array, the `nstat_node`, having the name ```ndnstat```.
+
 
 The base IP address, which is the IP address of the first deployed VM in the
 list of VMs, is defined in the following line of the Vagrantfile.
+
 
 ```rb
 nstat_nodes_private_network_ip = '192.168.100.xx'
