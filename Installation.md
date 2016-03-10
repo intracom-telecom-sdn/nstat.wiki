@@ -208,10 +208,12 @@ present a working example we have created a configuration of VMs. To create
 those VMs:
 
 *  edit the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile`
+
    ```bash
    vim $NSTAT_SRC/vagrant/packaged_multi/Vagrantfile
    ```
 *  remove comments from the following lines
+
    ```rb
    # VMs setup for installation example
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
@@ -219,6 +221,7 @@ those VMs:
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
 *  add comments to the following lines
+
    ```rb
    # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
