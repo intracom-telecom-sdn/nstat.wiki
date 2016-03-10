@@ -213,14 +213,14 @@ those VMs:
    ```
 *  remove comments from the following lines
    ```rb
-   # VMs setup for installation example--------------------------------------------
+   # VMs setup for installation example
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
 *  add comments to the following lines
    ```rb
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
@@ -299,10 +299,13 @@ cd $NSTAT_SRC/vagrant/node_nstat/
 Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
 the lines
 
-```rb
-# VMs setup for installation example--------------------------------------------
+
+# VMs setup for installation example
+
 Inside the Vagrant file, all VMs and their resources are defined in the following
 lists:
+
+```rb
 nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
 nstat_node_vm_ram_arr = [2048, 16384, 2048]
 nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -414,7 +417,7 @@ and they are common on all test configuration files.
 
 where * can be one of the node types we defined earlier (nstat, controller,
 cbench, mininet or nb_generator)
-
+konpap
 ### Running the test
 
 Now we are ready to run the NSTAT test. For the needs of this installation
@@ -439,6 +442,16 @@ options based on the default setup.
              --html-report=report.html \
              --output-dir=results/
    ```
+*  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
+*  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#deployment)
+*  [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#deployment)
+*  [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#deployment)
+*  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
+
 
 ## Multi-node test execution - on physical nodes
 
