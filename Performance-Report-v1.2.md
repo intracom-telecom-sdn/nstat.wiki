@@ -1,6 +1,6 @@
 # OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
-## Introduction
+## 1 Introduction
 
 In this report we investigate several performance and scalability aspects of the
 OpenDaylight Beryllium RC2 controller. The investigation targets the following
@@ -37,7 +37,7 @@ For NorthBound (NB) traffic generation NSTAT uses custom scripts, originally
 developed by the OpenDaylight community , for creating and writing flows to the
 controller configuration data store.
 
-## NSTAT Toolkit
+## 2 NSTAT Toolkit
 The key components in NSTAT tests are
 *    the SDN controller node,
 *    the SB traffic generator node that emulates OpenFlow switches, and
@@ -72,7 +72,7 @@ overview of the controller’s behavior on a wide range of conditions, making it
 possible to easily discover scaling trends, performance bounds and pathological
 cases.
 
-## Experimental Setup & Configurations
+## 3 Experimental Setup & Configurations
 The setup used in all experiments included in this report is summarized in the
 following table:
 
@@ -88,7 +88,7 @@ following table:
 | OpenDaylight distribution| Beryllium RC2 [0.3.3-SNAPSHOT](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)|
 
 
-## Switch Scalability Stress Tests
+## 4 Switch Scalability Stress Tests
 Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in __idle__
 or __active__ mode. Apart from the maximum number of switches the controller can
@@ -108,7 +108,7 @@ scales as the topology scales.
 
 *__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
-### Active MT-Cbench Switches
+### 4.1 Active MT-Cbench Switches
 
 This is a switch scalability test with switches in active mode emulated using
 MT-Cbench. Its target is to explore the maximum number of switches the
@@ -119,7 +119,7 @@ controller, which replies with also artificial OF1.0 Flow-Mod messages; these
 message types dominate the traffic exchanged between the switches and the
 controller.
 
-#### RPC Mode
+#### 4.1.1  RPC Mode
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
@@ -135,7 +135,7 @@ controller.
 *__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
 
 
-#### RPC mode, “Lithium-design” OpenFlow plugin
+#### 4.1.2 RPC mode, “Lithium-design” OpenFlow plugin
 
 - Controller: RPC mode, “Lithium-design” OpenFlow plugin
 - MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -145,7 +145,7 @@ controller.
 
 *__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
 
-#### DataStore mode
+#### 4.1.3  DataStore mode
 
 -  Controller: DataStore mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -160,7 +160,7 @@ controller.
 
 *__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
 
-#### DataStore mode, “Lithium-design” OpenFlow plugin
+#### 4.1.4 DataStore mode, “Lithium-design” OpenFlow plugin
 
 -  Controller: DataStore mode, “Lithium-design” OpenFlow plugin
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -169,7 +169,7 @@ controller.
 
 *__Figure 6__: Switch scalability with active MT-Cbench switches (DataStore mode, 'Lithium-design' OF plugin)*
 
-#### Native vs virtualized execution
+#### 4.1.5 Native vs virtualized execution
 
 In this section we investigate the impact of virtualization on the performance
 observed for the switch scalability test case with active MT-Cbench. Two
@@ -219,7 +219,7 @@ overheads, and second, we will have a comprehensive comparison of different
 virtualization technologies and options as regards performance.
 
 
-### Idle Multinet Switches
+### 4.2 Idle Multinet Switches
 
 This is a switch scalability test with idle switches emulated using Mininet. The
 objectives of this test are: first, to find the largest number of idle switches
@@ -249,14 +249,14 @@ types currently supported are:
 In order to push the controller performance to its limits, the controller node
 was executed on bare metal. Mininet was executed within a virtual machine.
 
-#### Disconnected and Linear topologies
+#### 4.2.1 Disconnected and Linear topologies
 
 -  Topology size (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 10
 -  Group size: [1, 5]
 -  Group delay: [5000] msec
 
-##### Linear topology bootup time
+##### 4.2.1.1 Linear topology bootup time
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 10.1__: Beryllium RC2,Switch scalability with idle Mininet switches (disconnected topology)*
@@ -266,7 +266,7 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 *__Figure 10.2__: Switch scalability with idle Mininet switches (linear topology)*
 
 
-##### Disconnected topology bootup time
+##### 4.2.1.2 Disconnected topology bootup time
 
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
@@ -276,7 +276,7 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 *__Figure 11.2__: Switch scalability with idle Mininet switches (disconnected topology)*
 
-#### Mesh topology
+#### 4.2.2 Mesh topology
 
 -  Topology size (number of topology switches): [10 ,15, 20, 25]
 -  Group size: [1]
@@ -286,7 +286,7 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 *__Figure 12.2__: Switch scalability with idle Mininet switches (mesh topology)*
 
-### Idle MT-Cbench Switches
+### 4.3 Idle MT-Cbench Switches
 
 This is a switch scalability test with idle switches emulated using MT-Cbench.
 As in the Mininet case, the goal is to explore the maximum number of idle
@@ -312,7 +312,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
-#### RPC mode
+#### 4.3.1 RPC mode
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
@@ -324,7 +324,7 @@ each other, the CPU shares feature of NSTAT was used.
 *__Figure 14.2__: Lithium SR3, switch scalability with idle MT-Cbench switches (RPC mode)*
 
 
-### Conclusions
+### 4.4 Conclusions
 
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” is
 saturated at about 85K-90K responses/sec for switch counts larger than 500. The
@@ -367,7 +367,7 @@ certain case, but we can also derive the group size/group delay parameters that
 will give the optimal boot-up time.
 
 
-## Stability Stress Tests
+## 5 Stability Stress Tests
 
 Stability tests explore how controller throughput behaves in a large time window
 with a fixed topology connected to it. The goal is to detect performance
@@ -375,7 +375,7 @@ fluctuations over time.  The controller accepts a standard rate of incoming
 traffic and its response throughput is being sampled periodically. NSTAT reports
 these samples in a time series.
 
-### Active MT-Cbench Switches
+### 5.1 Active MT-Cbench Switches
 
 In this series of experiments NSTAT uses a fixed topology of active MT-Cbench
 switches to generate traffic. The switches send artificial OpenFlow 1.0 Packet-In
@@ -390,7 +390,7 @@ each other, the CPU shares feature of NSTAT was used.
 
 *__Figure 15__: Controller stability stress test with active MT-Cbench switches*
 
-#### DataStore mode, 12 hours running time
+#### 5.1.1 DataStore mode, 12 hours running time
 
 - Controller: DataStore mode
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
@@ -405,7 +405,7 @@ threads, 8 seconds between thread creation)
 
 *__Figure 16.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches ((Datastore mode))*
 
-#### RPC mode, 12 hours running time
+#### 5.1.2 RPC mode, 12 hours running time
 
 - Controller: RPC mode
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
@@ -420,7 +420,7 @@ threads, 8 seconds between thread creation)
 
 *__Figure 17.2__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode)*
 
-#### RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
+#### 5.1.3 RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
 
 -  Controller: RPC mode, “Lithium-design” OpenFlow plugin
 -  MT-Cbench generator: Latency mode, 50 switches per thread, 10 threads, 8
@@ -429,7 +429,7 @@ seconds between thread creation
 
 *__Figure 18__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
-### Conclusions
+### 5.2 Conclusions
 
 The OpenDaylight Lithium SR3 release exhibits in general stable sustained
 throughput within a large 12-hour time window. This is a clear improvement over
@@ -440,7 +440,7 @@ cases should be attributed probably to periodic external system loads. The
 “Lithium-design” OF plugin implementation performs stably and with improved
 throughput, as we have already seen in the switch scalability tests.
 
-## Flow Scalability Stress Tests
+## 6 Flow Scalability Stress Tests
 
 In flow scalability stress tests an increasing number of NB clients install
 flows on the switches of an underlying OpenFlow switch topology. With this test
@@ -465,7 +465,7 @@ operational data store.
 
 *__Figure 19__: Flow scalability stress test*
 
-### Idle Mininet Switches
+### 6.1 Idle Mininet Switches
 
 This is a flow scalability test with flows being installed on an idle Mininet
 topology. A varying number of NB clients send configuration traffic as described
@@ -476,7 +476,7 @@ execution. In order to push the controller performance to its limits, the
 controller and NB generator nodes were executed on bare metal. Mininet was
 executed within a virtual machine.
 
-#### 10 switches
+#### 6.1.1 10 switches
 
 - Mininet topology: 10 switches, linear, 1 host per switch
 - Total flows to be added: [1000,10000,100000]
@@ -490,7 +490,7 @@ executed within a virtual machine.
 *__Figure 20.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches)*
 
 
-#### 10 switches, “Lithium-design” OpenFlow plugin
+#### 6.1.2 10 switches, “Lithium-design” OpenFlow plugin
 
 -  Controller: “Lithium-design” OpenFlow plugin
 -  Mininet topology: 10 switches, linear, 1 host per switch
@@ -504,14 +504,14 @@ executed within a virtual machine.
 
 
 
-#### 100 switches
+#### 6.1.3 100 switches
 
 *__Figure 22.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (100 switches, 'Lithium-design', OF plugin)*
 
 *__Figure 22.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches, 'Lithium-design', OF plugin)*
 
 
-### Conclusions
+### 6.2 Conclusions
 
 A first conclusion is that the number of underlying switches clearly affects the
 flows installation time. In general, the 10 switches topology requires much less
@@ -531,7 +531,7 @@ most cases is that few workers with small flow creation delay yield the best
 installation times.
 
 
-## Contributors
+## 7 Contributors
 - [Nikos Anastopoulos](nanastop@intracom-telecom.com)
 - [Panagiotis Georgiopoulos](panageo@intracom-telecom.com)
 - [Konstantinos Papadopoulos](konpap@intracom-telecom.com)
