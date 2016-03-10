@@ -456,11 +456,3 @@ nodes instead. These physical nodes must have the following charachteristics:
 *  Run the provisioning actions of the script `$NSTAT_SRC/vagrant/base/provisioning/provision.sh`
    on each node.
 
-### Prepare Vagrant box for libvirt
-
-```bash
-You have qemu 1.6.2 installed. This version cannot read some virtualbox boxes.
-If conversion fails, see below for recommendations.
-https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility
-```
-
