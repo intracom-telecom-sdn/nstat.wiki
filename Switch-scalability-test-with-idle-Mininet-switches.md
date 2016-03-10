@@ -44,6 +44,54 @@ for this kind of test scenario. You can specify them to the `--json-config` opti
 a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
 
+
+### Deployment
+
+*  Edit json file as follows:
+    *  if running with remote nodes
+```json
+    "nstat_node_ip":"127.0.0.1",
+    "controller_node_ip:"127.0.0.1",
+    "topology_node_ip:"127.0.0.1",
+    "multinet_worker_ip_list:["192.168.100.20", "192.168.100.21", "192.168.100.22"],
+    "multinet_worker_port_list":[3333, 3333, 3333],
+```
+
+    *  if running with localhost:
+
+```json
+    "controller_node_ip:"127.0.0.1",
+    "topology_node_ip:"127.0.0.1",
+    "multinet_worker_ip_list:["192.168.100.20", "192.168.100.21", "192.168.100.22"],
+    "multinet_worker_port_list":[3333, 3333, 3333],
+```
+
+
+*  Edit Vagrant file as follows:
+   *   localhost deployment
+   *   remote deployment
+*  Run the test
+
+```bash
+export CONFIG_FILENAME="beryllium_sb_idle_scalability_mininet"
+export WORKSPACE='/home/vagrant/nstat'
+export PYTHONPATH=$WORKSPACE
+export OUTPUT_FILENAME=$CONFIG_FILENAME
+export RESULTS_DIR=results_"$CONFIG_FILENAME
+
+python3.4 ./stress_test/nstat_orchestrator.py \
+    --test="sb_idle_scalability_mininet" \
+    --ctrl-base-dir=$WORKSPACE/controllers/odl_beryllium_rc2_pb/ \
+    --sb-generator-base-dir=$WORKSPACE/emulators/mininet/ \
+    --json-config=$WORKSPACE/stress_test/sample_test_confs/beryllium_rc2/$CONFIG_FILENAME".json" \
+    --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
+    --html-report=$WORKSPACE/report.html \
+    --output-dir=$WORKSPACE/$RESULTS_DIR/
+```
+
+*  Inspect results
+
+
 ## Configuration keys
 
 The configuration keys that must be specified in the JSON configuration file are:
