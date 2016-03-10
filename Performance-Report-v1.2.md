@@ -267,7 +267,7 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 
 | Multinet Size      | Discovered switches  | Max Discovered switches | Time to discover switches (sec) | Successful bootup time (sec)|
 |:-------------------|:---------------------|:------------------------|---------------------------------|-----------------------------|
-| `nstat_node_spec`  | string               | Vagrant                 |                                 |                             |
+| ``                 |                |                  |                                 |                             |
 
 
 ##### 4.2.1.2 Disconnected topology bootup time
@@ -305,11 +305,7 @@ realistic OpenFlow switches.
 
 ![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
 
-*__Figure 13.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
-
-![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 13.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+*__Figure 13.__: Switch scalability stress test with idle MT-Cbench switches*
 
 
 In order to push the controller performance to its limits, all test nodes
@@ -323,9 +319,15 @@ each other, the CPU shares feature of NSTAT was used.
 40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
 8000,16000] msec
 
-*__Figure 14.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches (RPC mode)*
 
-*__Figure 14.2__: Lithium SR3, switch scalability with idle MT-Cbench switches (RPC mode)*
+![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 14.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
+
+![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 14.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+
 
 
 ### 4.4 Conclusions
