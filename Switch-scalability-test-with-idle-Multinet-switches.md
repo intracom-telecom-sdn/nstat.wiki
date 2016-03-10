@@ -42,7 +42,6 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 ```bash
 export CONFIG_FILENAME="beryllium_sb_idle_scalability_multinet"
 export WORKSPACE='/home/vagrant/nstat'
-
 export PYTHONPATH=$WORKSPACE
 export OUTPUT_FILENAME=$CONFIG_FILENAME
 export RESULTS_DIR=results_"$CONFIG_FILENAME

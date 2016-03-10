@@ -32,7 +32,14 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 ### Deployment
 
 *  Edit json file as follows:
-
+    *  if running with remote nodes
+```json
+    controller_node_ip:"127.0.0.1",
+    topology_node_ip:"127.0.0.1",
+    multinet_worker_ip_list:["192.168.100.20", "192.168.100.21", "192.168.100.22"],
+    multinet_worker_port_list":[3333, 3333, 3333],
+```
+    *  if running with localhost:
 
 *  Edit Vagrant file as follows:
    *   localhost deployment
@@ -42,7 +49,6 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 ```bash
 export CONFIG_FILENAME="beryllium_sb_active_scalability_multinet"
 export WORKSPACE='/home/vagrant/nstat'
-
 export PYTHONPATH=$WORKSPACE
 export OUTPUT_FILENAME=$CONFIG_FILENAME
 export RESULTS_DIR=results_"$CONFIG_FILENAME
