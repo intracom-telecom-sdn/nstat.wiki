@@ -57,6 +57,13 @@ have a look at the corresponding files under the
 
 ```bash
 export CONFIG_FILENAME="beryllium_nb_active_scalability_mininet"
+export WORKSPACE='/home/vagrant/nstat'
+
+export PYTHONPATH=$WORKSPACE
+export OUTPUT_FILENAME=$CONFIG_FILENAME
+export RESULTS_DIR=results_"$CONFIG_FILENAME
+
+
 python3.4 ./stress_test/nstat_orchestrator.py \
     --test="nb_active_scalability_mininet" \
     --ctrl-base-dir=$WORKSPACE/controllers/odl_beryllium_rc2_pb/ \
