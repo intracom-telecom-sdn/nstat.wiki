@@ -33,6 +33,20 @@ files under the `stress_test/stress_test_confs/` directory.
 ### Deployment
 
 *  Edit json file as follows:
+    *  if running with remote nodes
+```json
+    "nstat_node_ip":"127.0.0.1",
+    "controller_node_ip:"127.0.0.1",
+    "cbench_node_ip:"127.0.0.1",
+```
+
+    *  if running with localhost:
+
+```json
+    "nstat_node_ip":"127.0.0.1",
+    "controller_node_ip:"127.0.0.1",
+    "cbench_node_ip:"127.0.0.1",
+```
 
 
 *  Edit Vagrant file as follows:

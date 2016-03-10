@@ -50,6 +50,23 @@ files under the `stress_test/stress_test_confs/` directory.
 ### Deployment
 
 *  Edit json file as follows:
+    *  if running with remote nodes
+```json
+    "nstat_node_ip":"127.0.0.1",
+    "controller_node_ip:"127.0.0.1",
+    "topology_node_ip:"127.0.0.1",
+    "cbench_node_ip:"127.0.0.1",
+```
+
+    *  if running with localhost:
+
+```json
+    "nstat_node_ip":"127.0.0.1",
+    "controller_node_ip:"127.0.0.1",
+    "topology_node_ip:"127.0.0.1",
+    "multinet_worker_ip_list:["192.168.100.20", "192.168.100.21", "192.168.100.22"],
+    "multinet_worker_port_list":[3333, 3333, 3333],
+```
 
 
 *  Edit Vagrant file as follows:
