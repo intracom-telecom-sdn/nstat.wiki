@@ -13,7 +13,7 @@ In brief, the steps are:
 1. [Install VirtualBox/Libvirt and Vagrant](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-1---virtualboxlibvirt-vagrant-installation)
 2. [Clone NSTAT code in the host machine](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-2---clone-nstat-code-in-the-host-machine)
 3. [Create a Vagrant base image with necessary dependencies](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-3---create-a-vagrant-base-image-base-box-with-necessary-dependencies)
-4. [Create VM instances from base box]()
+4. [Create VM instances from base box](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-4---create-vm-instances-from-base-box)
 
 If you want to run NSTAT natively on your host machine, the provisioning scripts
 located under `/vagrant/base/provisioning` provide guidelines regarding the
