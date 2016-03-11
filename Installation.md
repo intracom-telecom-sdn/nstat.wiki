@@ -69,15 +69,26 @@ vim $NSTAT_SRC/vagrant/base/provisioning/provision.sh
 remove the comments from the following lines
 
 ```bash
-#export http_proxy='x.x.x.x:xxxx'
-#export https_proxy='x.x.x.x:xxxx'
-#printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
+# Remove comments from the following lines to make proxy settings persistent
+# ------------------------------------------------------------------------------
+export http_proxy='172.28.40.9:3128'
+export https_proxy='172.28.40.9:3128'
+export ftp_proxy='172.28.40.9:3128'
+printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
 
-#echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
-#echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
-#echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
-#echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
-#echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
+echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
+echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
+echo "ftp_proxy="$ftp_proxy | sudo tee -a /etc/environment
+echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
+echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
+echo "FTP_PROXY="$ftp_proxy | sudo tee -a /etc/environment
+echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
+if [ ! -f /etc/apt/apt.conf ]; then
+    sudo touch /etc/apt/apt.conf
+fi
+echo 'Acquire::http::Proxy "http://'$http_proxy'/";' | sudo tee -a /etc/apt/apt.conf
+echo 'Acquire::ftp::Proxy "ftp://'$ftp_proxy'/";' | sudo tee -a /etc/apt/apt.conf
+echo 'Acquire::https::Proxy "https://'$https_proxy'/";' | sudo tee -a /etc/apt/apt.conf
 ```
 
 and change the values of the lines
@@ -85,6 +96,7 @@ and change the values of the lines
 ```bash
 export http_proxy='x.x.x.x:xxxx'
 export https_proxy='x.x.x.x:xxxx'
+export ftp_proxy='x.x.x.x:xxxx'
 ```
 
 to match your proxy configuration settings.
@@ -215,7 +227,7 @@ those VMs:
 *  remove comments from the following lines
 
    ```rb
-   # VMs setup for installation example
+   # VMs setup for sample MT-Cbench tests------------------------------------------
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -223,7 +235,17 @@ those VMs:
 *  add comments to the following lines
 
    ```rb
-   # VMs setup for non multinet tests
+   # VMs setup for sample Mininet tests--------------------------------------------
+   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
+   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 4, 1]
+
+   # VMs setup for sample Multinet tests-------------------------------------------
+   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
+   #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
+
+   # VMs setup for non multinet tests----------------------------------------------
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
@@ -394,6 +416,8 @@ or
 ssh vagrant@192.168.100.xx
 ```
 
+the password to connect is `vagrant`.
+
 Once connected to the VM make sure that NSTAT is correctly cloned in the home
 directory of vagrant user. This cloning is done during the provisioning
 actions of `nstat_vm_base`. The path:
@@ -433,6 +457,7 @@ options based on the default setup.
    ```bash
    ssh vagrant@192.168.100.xx
    ```
+   using password `vagrant` to connect.
 *  Run the command to execute the sample stress test
    ```bash
    export PYTHONPATH=$NSTAT_SRC
@@ -447,19 +472,9 @@ options based on the default setup.
              --html-report=report.html \
              --output-dir=results/
    ```
-*  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
-*  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
-*  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
-*  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)
-*  [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#deployment)
-*  [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#deployment)
-*  [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#deployment)
-*  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#deployment)
-*  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
-
 
 The above example was created for the needs of presentation of this
-installation guide.If you want to run other sample tests too please refere to
+installation guide.For running other sample tests, please refere to
 the following links for each NSTAT supported test type:
 
 *  [Sample test for Switch scalability test with active MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
