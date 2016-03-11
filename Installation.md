@@ -187,26 +187,22 @@ virtualbox and one with ```libvirt``` provider support respectively.
 
 ### Step 4 - Create VM instances from base box
 
-At that point we can create multiple VM instances with libvirt provider,
-having as base the `nstat_vm_base` box. These VMs are equipped with all necessary
-NSTAT components. NSTAT gives the flexibility to follow many different node
-schemes. This capability is described in in detail in the next sections.
+At this step necessary pre actions for multi-node test execution are
+presented, see [Release 1.2](https://github.com/intracom-telecom-sdn/nstat/wiki/Features#release-12-eunomia-features)
+Nodes preparation is supported by a Vagrantfile under
 
-Nodes can either be virtual or physical machines. This gives a very wide range of
-possible schemes, yet we will only present some sample predefined setups as a
-paradigm of the test functionality. The VMs and their resources are described as
-arrays within the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile`.
-
-According to the test we want to run we modify this file, to create the desired VMs. In order to
-present a working example we have created a configuration of VMs. To create
-those VMs:
+```bash
+$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile
+```
+Instructions of how this file is modified to create all necessary nodes are
+presented below
 
 *  edit the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile`
 
    ```bash
    vim $NSTAT_SRC/vagrant/packaged_multi/Vagrantfile
    ```
-*  remove comments from the following lines
+*  uncomment the lines below
 
    ```rb
    # VMs setup for installation example
@@ -214,7 +210,7 @@ those VMs:
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
-*  add comments to the following lines
+*  comment out lines below
 
    ```rb
    # VMs setup for non multinet tests
@@ -227,30 +223,25 @@ those VMs:
    #nstat_node_vm_cpu_arr = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
    ```
 
-After preparing the Vagrantfile we will run the following commands:
+This means that the Vagrantfile will launch three nodes __ndnstat__,
+__ndcntrlr__, __ndcbench__ with RAM __2048__, __16384__, __2048__ and CPU __1__,
+__4__, __1__ resources respectively. You can now run
 
 ```bash
 cd $NSTAT_SRC/vagrant/packaged_multi/
 vagrant up
 ```
 
-to create the VMs. To make sure that the described VMs have successfully
-started run the command:
+to create the aforementioned VMs. To make sure that the described VMs are
+successfully launched, run
 
 ```bash
 vagrant global-status
 ```
 
-and you should see a list of all VMs and their state (More details are
-presented in the following section).
+which should return a list of all VMs along with their state (running etc.).
 
-## Multi-node test execution (Running NSTAT distributed on many Virtual or physical Machines)
-
-NSTAT separates its components functionality so that it can run on different
-nodes, that can either be physical machines or Virtual Machines, VMs. In this
-section we describe how to run NSTAT distributed in different VMs that run on
-the same physical machine, using the Vagrant provisioning script to create the
-desired VMs.
+## Multi-node test execution - virtual machines
 
 NSTAT supports the following node types
 
@@ -284,70 +275,41 @@ is configured to run on 3 nodes.
 *  **node_cbench**: The node where [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
    will run. This node will have IP address 192.168.100.22.
 
-### Nodes networking configuration and test running
+### Nodes setup
 
-Clone the NSTAT code within the physical machine where the VMs are going to be
-deployed.
-```bash
-export NSTAT_SRC=$HOME/nstat
-git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
-cd $NSTAT_SRC/vagrant/node_nstat/
-```
-Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
-the lines
-
-
-# VMs setup for installation example
-
-Inside the Vagrant file, all VMs and their resources are defined in the following
-lists:
+VMs names and hardware resources are defined within the Vagrant file:
 
 ```rb
 nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
 nstat_node_vm_ram_arr = [2048, 16384, 2048]
 nstat_node_vm_cpu_arr = [1, 4, 1]
 ```
-these lists are responsible for defining the
+these arrays are responsible for determining
 *  nodes' names
-*  reserved RAM memory
-*  reserved CPU resources
-for each node (Virtual Machine) and in there, the user, can specify all necessary
-nodes for an NSTAT test. The aforementioned parameters are responsible for the
-deployment of the following nodes and their resources.
+*  nodes'reserved RAM memory
+*  nodes' reserved CPU resources
+
+In the case above, allocated resources are
 
 *  **node_nstat**: 1CPUs, 2Gb RAM
 *  **node_controller** : 4CPUs, 16Gb RAM
 *  **node_cbench**: 1CPUs, 2Gb RAM
 
-Running the command (we did this step in the previous section)
+### Nodes networking
 
-```bash
-vagrant up
-```
-all three nodes will be deployed and interconnected, under the private network
+Within the Vagrant file in line
 
 ```rb
 nstat_nodes_private_network_ip = '192.168.100.xx'
 ```
+the nodes private network is defined. The Vagrantfile script assigns consecutive
+IP addresses for each node starting from the first node of the array
+```nstat_node_names```. Therefore once ```vagrant up``` is over, all three nodes
+will have the characteristics shown below
 
-The Vagrantfile script assigns consecutive IP addresses for each node starting
-from the first node of the array, the `nstat_node`, having the name ```ndnstat```.
-
-
-The base IP address, which is the IP address of the first deployed VM in the
-list of VMs, is defined in the following line of the Vagrantfile.
-
-
-```rb
-nstat_nodes_private_network_ip = '192.168.100.xx'
-```
-
-Therefore once ```vagrant up``` is over, all three nodes will have the
-characteristics shown below
-
-*  **node_nstat**: 2CPUs, 2Gb RAM, '192.168.100.xx'
-*  **node_controller** : 32CPUs, 32Gb RAM, '192.168.100.xx' + 1
-*  **node_cbench**: 8CPUs, 8Gb RAM, '192.168.100.xx' + 2
+*  **ndnstat**: 2CPUs, 2Gb RAM, '192.168.100.xx'
+*  **ndcntrlr** : 32CPUs, 32Gb RAM, '192.168.100.xx' + 1
+*  **ndcbench**: 8CPUs, 8Gb RAM, '192.168.100.xx' + 2
 
 By default in the Vagrantfile we start from IP 192.168.100.20. Also, having
 this as the base IP address for provisioning, we have define the IP addresses
@@ -375,7 +337,7 @@ xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcntrlr libvirt   running    /<hom
 xxxxxxx  'nstat_ubuntu_box_'$username'_'$ip'_ndcbench libvirt   running    /<home_dir>/nstat/vagrant/packaged_multi
 ```
 
-Make sure that you can ping successfully from the host machine to all nodes and
+Make sure that you ping successfully from the host machine to all nodes and
 vice versa. We then use the `id` of the VM we want to connect with ssh
 
 ```bash
@@ -388,15 +350,11 @@ or
 ssh vagrant@192.168.100.xx
 ```
 
-Once connected to the VM make sure that NSTAT is correctly cloned in the home
-directory of vagrant user. This cloning is done during the provisioning
-actions of `nstat_vm_base`. The path:
+Once connected to all nodes make sure that NSTAT exists under
 
 ```bash
 /home/vagrant/nstat
 ```
-
-must exist in all VMs.
 
 ### Configuration json keys relevant to Multinode execution
 
@@ -404,43 +362,25 @@ NSTAT must be able to initiate SSH connections on nodes that were mentioned on
 the previous section. For that reason some configuration keys are necessary
 and they are common on all test configuration files.
 
-| Config key                          | type                     | description                                      |
-|:------------------------------------|:-------------------------|:--------------------------------------------------|
-| `*_node_spec`                       | string                   | Vagrant provisioning script for VM or physical machine (reserved for future releases of NSTAT to support automated provisioning)|
-| `*_host_ip`                         | string                   | IP Address of the physical machine where provision script is going to run (reserved for future releases of NSTAT to support automated provisioning)|
-| `*_node_ip`                         | string                   | IP Address of the VM (if provisioning creates a VM), or physical machine where NSTAT components are going to run |
-| `*_node_ssh_port`                   | string                   | the ssh port of VM or physical machine where NSTAT components are going to run |
-| `*_node_username`                   | string                   | username for ssh login in VM or physical machine |
-| `*_node_password`                   | string                   | password for ssh login in VM or physical machine |
+| Config key        | type   | description                                      |
+|:------------------|:-------|:--------------------------------------------------|
+| `*_node_spec`     | string | Vagrant provisioning script for VM or physical machine (reserved for future releases of NSTAT to support automated provisioning)|
+| `*_host_ip`       | string | IP Address of the physical machine where provision script is going to run (reserved for future releases of NSTAT to support automated provisioning)|
+| `*_node_ip`       | string | IP Address of the VM (if provisioning creates a VM), or physical machine where NSTAT components are going to run |
+| `*_node_ssh_port` | string | the ssh port of VM or physical machine where NSTAT components are going to run |
+| `*_node_username` | string | username for ssh login in VM/physical machine |
+| `*_node_password` | string | password for ssh login in VM/physical machine |
 
 
-where * can be one of the following (nstat, controller,
-cbench, topology or nb_generator)
+where * can be one of the following (nstat, controller, cbench, topology or
+nb_generator)
 
 ### Running the test
 
-Now we are ready to run the NSTAT test. For the needs of this installation
-guide we have created an example test configuration file with configuration
-options based on the default setup.
+For running a sample test refer to the usage section of each all NSTAT
+available stress tests
 
-*  SSH in the nstat_node
-   ```bash
-   ssh vagrant@192.168.100.xx
-   ```
-*  Run the command to execute the sample stress test
-   ```bash
-   export PYTHONPATH=$NSTAT_SRC
-   export NSTAT_SRC=$HOME/nstat
 
-   python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
-             --test="sb_active_scalability_mtcbench" \
-             --ctrl-base-dir=$NSTAT_SRC \
-             --sb-generator-base-dir=$NSTAT_SRC \
-             --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_sr3/lithium_DS_sb_active_scalability_mtcbench_installation_example.json \
-             --json-output=results.json \
-             --html-report=report.html \
-             --output-dir=results/
-   ```
 *  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
 *  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
 *  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
@@ -452,22 +392,7 @@ options based on the default setup.
 *  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
 
 
-The above example was created for the needs of presentation of this
-installation guide.If you want to run other sample tests too please refere to
-the following links for each NSTAT supported test type:
-
-*  [Sample test for Switch scalability test with active MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
-*  [Sample test for Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#deployment)
-*  [Sample test for Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)
-*  [Sample test for Switch scalability test with idle MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#deployment)
-*  [Sample test for Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#deployment)
-*  [Sample test for Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
-*  [Sample test for Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
-*  [Sample test for Controller stability test with active MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#deployment)
-*  [Sample test for Controller stability test with idle multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
-
-
-## Multi-node test execution - on physical nodes
+## Multi-node test execution - physical machines
 
 In this installation example we made use of VMs. Yet we could use physical
 nodes instead. These physical nodes must have the following charachteristics:
