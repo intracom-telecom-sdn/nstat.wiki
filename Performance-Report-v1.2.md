@@ -104,7 +104,7 @@ the rate at which the controller replies back to the switch-initiated messages.
 Therefore, in this case, we also get an overview of how controller throughput
 scales as the topology scales.
 
-![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
+![](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
 
 *__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
@@ -126,11 +126,11 @@ controller.
 -  Test duration for each case: 20sec
 
 
-![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
 
 *__Figure 3.1__: Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)*
 
-![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
+![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
 *__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
 
@@ -143,7 +143,7 @@ controller.
 - Test duration for each case: 20sec
 
 
-*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 #### 4.1.3  DataStore mode
 
@@ -152,13 +152,13 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
+![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
-![NSTAT flow](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
+![](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, ?Lithium-design? OF plugin)*
+*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 #### 4.1.4 DataStore mode, “Lithium-design” OpenFlow plugin
 
@@ -231,7 +231,7 @@ when all network switches have become visible in the operational data store of
 the controller. NSTAT reports the number of switches finally discovered by the
 controller, and the discovery time.
 
-![NSTAT flow](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
+![](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
 
 *__Figure 9__: Switch scalability stress test with idle Mininet switches*
 
@@ -257,22 +257,26 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 -  Group delay: [5000] msec
 
 ##### 4.2.1.1 Linear topology bootup time
-![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 10.1__: Beryllium RC2,Switch scalability with idle Mininet switches (disconnected topology)*
 
-![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 10.2__: Switch scalability with idle Mininet switches (linear topology)*
+
+| Multinet Size      | Discovered switches  | Max Discovered switches | Time to discover switches (sec) | Successful bootup time (sec)|
+|:-------------------|:---------------------|:------------------------|---------------------------------|-----------------------------|
+| ``                 |                |                  |                                 |                             |
 
 
 ##### 4.2.1.2 Disconnected topology bootup time
 
-![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
+![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
 *__Figure 11.1__: Switch scalability with idle Mininet switches (disconnected topology)*
 
-![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 11.2__: Switch scalability with idle Mininet switches (disconnected topology)*
 
@@ -299,13 +303,9 @@ MT-Cbench switches is expected to be much larger than the case of using
 realistic OpenFlow switches.
 
 
-![NSTAT flow](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+![](images/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
 
-*__Figure 13.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
-
-![NSTAT flow](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 13.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+*__Figure 13.__: Switch scalability stress test with idle MT-Cbench switches*
 
 
 In order to push the controller performance to its limits, all test nodes
@@ -319,9 +319,15 @@ each other, the CPU shares feature of NSTAT was used.
 40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
 8000,16000] msec
 
-*__Figure 14.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches (RPC mode)*
 
-*__Figure 14.2__: Lithium SR3, switch scalability with idle MT-Cbench switches (RPC mode)*
+![](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 14.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
+
+![](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 14.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+
 
 
 ### 4.4 Conclusions
@@ -388,6 +394,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
+![](images/controller_stability_test_with_active_mtcbench_switches.png)
 *__Figure 15__: Controller stability stress test with active MT-Cbench switches*
 
 #### 5.1.1 DataStore mode, 12 hours running time
@@ -397,11 +404,11 @@ each other, the CPU shares feature of NSTAT was used.
 threads, 8 seconds between thread creation)
 -4320 internal generator repeats, 10 seconds each (12h total running time)
 
-![NSTAT flow](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 *__Figure 16.1__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (Datastore mode)*
 
-![NSTAT flow](images/performance_report_1_2/throughput_lithium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![](images/performance_report_1_2/throughput_lithium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 *__Figure 16.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches ((Datastore mode))*
 
@@ -412,11 +419,11 @@ threads, 8 seconds between thread creation)
 threads, 8 seconds between thread creation)
 - 4320 internal generator repeats, 10 seconds each (12h total running time)
 
-![NSTAT flow](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 *__Figure 17.1__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode)*
 
-![NSTAT flow](images/performance_report_1_2/throughput_lithium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
 *__Figure 17.2__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode)*
 
@@ -463,6 +470,8 @@ flow modifications. The test verifies that the specified number of flows have
 been successfully installed on the switches by checking the controller's
 operational data store.
 
+![](images/flow_scalability_stress_test.png)
+
 *__Figure 19__: Flow scalability stress test*
 
 ### 6.1 Idle Mininet Switches
@@ -483,7 +492,7 @@ executed within a virtual machine.
 - Flow creation delay: [0,5,10] msec
 - Flow worker threads:  [1,10,20]
 
-![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
+![](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
 
 *__Figure 20.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (10 switches)*
 
