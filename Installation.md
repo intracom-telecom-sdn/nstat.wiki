@@ -12,10 +12,8 @@ In brief, the steps are:
 
 1. [Install VirtualBox/Libvirt and Vagrant](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-1---virtualboxlibvirt-vagrant-installation)
 2. [Clone NSTAT code in the host machine](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-2---clone-nstat-code-in-the-host-machine)
-3. [Create a Vagrant base image with the necessary dependencies](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-3---create-a-vagrant-base-image-base-box-with-the-necessary-dependencies)
-4. [Create a VM instance from the base image](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-4---create-a-vm-instance-from-the-base-box)
-5. [Clone NSTAT code in the VM and run a stress test](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-5---clone-nstat-code-in-vm-and-run-a-sample-stress-test)
-6. [Inspect results](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-6---inspect-results)
+3. [Create a Vagrant base image with necessary dependencies](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation#step-3---create-a-vagrant-base-image-base-box-with-necessary-dependencies)
+4. [Create VM instances from base box]()
 
 If you want to run NSTAT natively on your host machine, the provisioning scripts
 located under `/vagrant/base/provisioning` provide guidelines regarding the
@@ -49,7 +47,7 @@ export NSTAT_SRC=$HOME/nstat
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 ```
 
-### Step 3 - Create a Vagrant base image ("base box") with the necessary dependencies
+### Step 3 - Create a Vagrant base image ("base box") with necessary dependencies
 
 
 Edit the `Vagrantfile` located under `$NSTAT_SRC/vagrant/base` to specify the
@@ -66,7 +64,7 @@ If you sit behind a proxy, edit the vagrant base provisioning script
 vim $NSTAT_SRC/vagrant/base/provisioning/provision.sh
 ```
 
-remove the comments from the following lines
+remove the uncomment the lines below
 
 ```bash
 # Remove comments from the following lines to make proxy settings persistent
@@ -99,21 +97,19 @@ export https_proxy='x.x.x.x:xxxx'
 export ftp_proxy='x.x.x.x:xxxx'
 ```
 
-to match your proxy configuration settings.
-
-To build the base image, simply run:
+to match your proxy configuration settings. To build the base image, run
 
 ```bash
 cd $NSTAT_SRC/vagrant/base/
 vagrant up
 ```
 
-If you are running this script for first time, this step will
+If you are running this script for first time, the above command will
 
 1.    download a 'virtualbox' base image 'ubuntu/trusty64'
-2.    and based on the 'ubuntu/trusty64' image, it will run all provisioning
+2.    this 'ubuntu/trusty64' base image, will be enhanced with all provisioning
 actions i.e setting of hardware resources, provisioning actions at the end of
-the script.
+the script defined under ```$NSTAT_SRC/vagrant/base/provisioning/provision.sh```.
 
 Once the image setup and provisioning is over, consult the Vagrant global status
 
@@ -121,16 +117,14 @@ Once the image setup and provisioning is over, consult the Vagrant global status
 vagrant global-status
 ```
 
-and verify that `nstat_vm_base` is listed under the Vagrant environments list.
-
-The VM that had been started in order to build the image can be now stopped as
-follows:
+and verify that `nstat_vm_base` virtual machine is listed under the Vagrant
+environments list. This running VM can now be shut down after running
 
 ```bash
 vagrant halt nstat_vm_base
 ```
 
-To package the created base box, run:
+You can now package the ```nstat_vm_base``` base box by running
 
 ```bash
 vagrant package --output my_nstat_base.box
@@ -138,7 +132,6 @@ vagrant package --output my_nstat_base.box
 
 This command will save the `my_nstat_base.box` locally under
 `$NSTAT_SRC/vagrant/base`. This box is the image with all NSTAT dependencies.
-You can move it around and store it wherever you desire.
 
 To add the newly created box to Vagrant's boxes list, run
 
@@ -153,20 +146,19 @@ into Vagrant. To see the installed boxes, run
 vagrant box list
 ```
 
-and the `nstat_vm_base` should now appear in the list.
-
-By default, Vagrantfile uses the  'virtualbox' provider as mentioned at the
-beginning of this step. However, once the 'virtualbox' base image
-'ubuntu/trusty64' exists locally on your disk, you can mutate 'ubuntu/trusty64'
-for using the 'libvirt' provider. To do this, run
+`nstat_vm_base` should now appear in the list. By default, Vagrantfile uses the
+'virtualbox' provider as mentioned at the beginning of this step. However, once
+the 'virtualbox' base image 'ubuntu/trusty64' exists locally on your disk, you
+can mutate 'ubuntu/trusty64' for using the 'libvirt' provider. To do this, run
 
 ```bash
 vagrant mutate trusty64 libvirt
 ```
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
-issues you have to patch the *.vmdk file (that
+issues you have to patch the ```*.vmdk``` file (that
 corresponds to 'nstat_vm_base' box) to VMDK2 format and then patch it back
-to VMDK3. To do this find, from your root folder ```/``` all your local ```*.vmdk``` files
+to VMDK3. To do this find, from your root folder ```/``` all your local
+```*.vmdk``` files.
 
 ```bash
 sudo find / -print |  grep -i '.*[.]vmdk'
@@ -205,17 +197,19 @@ nstat_vm_base   (virtualbox, 0)
 This means that two boxes of ```nstat_vm_base``` are now available. One box with
 virtualbox and one with ```libvirt``` provider support respectively.
 
-### Step 4 - Create VM instances from the base box
+### Step 4 - Create VM instances from base box
 
 At that point we can create multiple VM instances with libvirt provider,
-having as base the `nstat_vm_base` box. These VMs have all the necessary
-components needed from NSTAT to perform stress tests. NSTAT gives the flexibility
-to follow many different node schemes. This capability is described in in detail in the next sections.
+having as base the `nstat_vm_base` box. These VMs are equipped with all necessary
+NSTAT components. NSTAT gives the flexibility to follow many different node
+schemes. This capability is described in in detail in the next sections.
+
 Nodes can either be virtual or physical machines. This gives a very wide range of
 possible schemes, yet we will only present some sample predefined setups as a
-paradigm of the test functionality. The VMs and their resources are described as lists inside
-the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile` and according to the test we
-want to run we modify this file, to create the desired VMs. In order to
+paradigm of the test functionality. The VMs and their resources are described as
+arrays within the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile`.
+
+According to the test we want to run we modify this file, to create the desired VMs. In order to
 present a working example we have created a configuration of VMs. To create
 those VMs:
 
