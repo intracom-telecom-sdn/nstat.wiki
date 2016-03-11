@@ -421,6 +421,8 @@ available stress tests
    ```bash
    export PYTHONPATH=$NSTAT_SRC
    export NSTAT_SRC=$HOME/nstat
+   ```
+
 
 *  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
 *  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
