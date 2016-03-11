@@ -208,19 +208,22 @@ present a working example we have created a configuration of VMs. To create
 those VMs:
 
 *  edit the file `$NSTAT_SRC/vagrant/packaged_multi/Vagrantfile`
+
    ```bash
    vim $NSTAT_SRC/vagrant/packaged_multi/Vagrantfile
    ```
 *  remove comments from the following lines
+
    ```rb
-   # VMs setup for installation example--------------------------------------------
+   # VMs setup for installation example
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
 *  add comments to the following lines
+
    ```rb
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
@@ -299,10 +302,13 @@ cd $NSTAT_SRC/vagrant/node_nstat/
 Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
 the lines
 
-```rb
-# VMs setup for installation example--------------------------------------------
+
+# VMs setup for installation example
+
 Inside the Vagrant file, all VMs and their resources are defined in the following
 lists:
+
+```rb
 nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
 nstat_node_vm_ram_arr = [2048, 16384, 2048]
 nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -331,11 +337,12 @@ nstat_nodes_private_network_ip = '192.168.100.xx'
 ```
 
 The Vagrantfile script assigns consecutive IP addresses for each node starting
-from the first node of the array, the `nstat_node`, having the name
-```ndnstat```.
+from the first node of the array, the `nstat_node`, having the name ```ndnstat```.
+
 
 The base IP address, which is the IP address of the first deployed VM in the
 list of VMs, is defined in the following line of the Vagrantfile.
+
 
 ```rb
 nstat_nodes_private_network_ip = '192.168.100.xx'
@@ -412,6 +419,7 @@ and they are common on all test configuration files.
 | `*_node_username`                   | string                   | username for ssh login in VM or physical machine |
 | `*_node_password`                   | string                   | password for ssh login in VM or physical machine |
 
+
 where * can be one of the following (nstat, controller,
 cbench, topology or nb_generator)
 
@@ -439,6 +447,16 @@ options based on the default setup.
              --html-report=report.html \
              --output-dir=results/
    ```
+*  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
+*  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#deployment)
+*  [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#deployment)
+*  [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#deployment)
+*  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
+
 
 The above example was created for the needs of presentation of this
 installation guide.If you want to run other sample tests too please refere to
