@@ -397,7 +397,7 @@ actions of `nstat_vm_base`. The path:
 
 must exist in all VMs.
 
-### Configuration keys relevant to Multinode execution
+### Configuration json keys relevant to Multinode execution
 
 NSTAT must be able to initiate SSH connections on nodes that were mentioned on
 the previous section. For that reason some configuration keys are necessary
@@ -412,8 +412,8 @@ and they are common on all test configuration files.
 | `*_node_username`                   | string                   | username for ssh login in VM or physical machine |
 | `*_node_password`                   | string                   | password for ssh login in VM or physical machine |
 
-where * can be one of the node types we defined earlier (nstat, controller,
-cbench, mininet or nb_generator)
+where * can be one of the following (nstat, controller,
+cbench, topology or nb_generator)
 
 ### Running the test
 
@@ -439,6 +439,21 @@ options based on the default setup.
              --html-report=report.html \
              --output-dir=results/
    ```
+
+The above example was created for the needs of presentation of this
+installation guide.If you want to run other sample tests too please refere to
+the following links for each NSTAT supported test type:
+
+*  [Sample test for Switch scalability test with active MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
+*  [Sample test for Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#deployment)
+*  [Sample test for Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Sample test for Switch scalability test with idle MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#deployment)
+*  [Sample test for Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Sample test for Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
+*  [Sample test for Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
+*  [Sample test for Controller stability test with active MT Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#deployment)
+*  [Sample test for Controller stability test with idle multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#deployment)
+
 
 ## Multi-node test execution - on physical nodes
 

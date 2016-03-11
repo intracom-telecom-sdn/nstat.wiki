@@ -14,7 +14,7 @@
 - [[Switch scalability test with active Multinet switches]]
 - [[Switch scalability test with idle Multinet switches]]
 - [[Controller stability test with active MT-Cbench switches]]
-- [[Switch stability test with idle Multinet switches]]
+- [[Controller stability test with idle Multinet switches]]
 
 
 **Emulators**
