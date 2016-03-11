@@ -64,7 +64,7 @@ If you sit behind a proxy, edit the vagrant base provisioning script
 vim $NSTAT_SRC/vagrant/base/provisioning/provision.sh
 ```
 
-remove the comments from the following lines
+remove the uncomment the lines below
 
 ```bash
 #export http_proxy='x.x.x.x:xxxx'
@@ -92,12 +92,12 @@ cd $NSTAT_SRC/vagrant/base/
 vagrant up
 ```
 
-If you are running this script for first time, this step will
+If you are running this script for first time, the above command will
 
 1.    download a 'virtualbox' base image 'ubuntu/trusty64'
 2.    this 'ubuntu/trusty64' base image, will be enhanced with all provisioning
 actions i.e setting of hardware resources, provisioning actions at the end of
-the script defined under ```$NSTAT_SRC/vagrant/base/provisioning/provision.sh```
+the script defined under ```$NSTAT_SRC/vagrant/base/provisioning/provision.sh```.
 
 Once the image setup and provisioning is over, consult the Vagrant global status
 
@@ -112,7 +112,7 @@ environments list. This running VM can now be shut down after running
 vagrant halt nstat_vm_base
 ```
 
-To package the created base box, run:
+You can now package the ```nstat_vm_base``` base box by running
 
 ```bash
 vagrant package --output my_nstat_base.box
@@ -120,7 +120,6 @@ vagrant package --output my_nstat_base.box
 
 This command will save the `my_nstat_base.box` locally under
 `$NSTAT_SRC/vagrant/base`. This box is the image with all NSTAT dependencies.
-You can move it around and store it wherever you desire.
 
 To add the newly created box to Vagrant's boxes list, run
 
@@ -144,9 +143,10 @@ can mutate 'ubuntu/trusty64' for using the 'libvirt' provider. To do this, run
 vagrant mutate trusty64 libvirt
 ```
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
-issues you have to patch the *.vmdk file (that
+issues you have to patch the ```*.vmdk``` file (that
 corresponds to 'nstat_vm_base' box) to VMDK2 format and then patch it back
-to VMDK3. To do this find, from your root folder ```/``` all your local ```*.vmdk``` files
+to VMDK3. To do this find, from your root folder ```/``` all your local
+```*.vmdk``` files.
 
 ```bash
 sudo find / -print |  grep -i '.*[.]vmdk'
