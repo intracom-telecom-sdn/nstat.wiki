@@ -67,15 +67,26 @@ vim $NSTAT_SRC/vagrant/base/provisioning/provision.sh
 remove the uncomment the lines below
 
 ```bash
-#export http_proxy='x.x.x.x:xxxx'
-#export https_proxy='x.x.x.x:xxxx'
-#printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
+# Remove comments from the following lines to make proxy settings persistent
+# ------------------------------------------------------------------------------
+export http_proxy='172.28.40.9:3128'
+export https_proxy='172.28.40.9:3128'
+export ftp_proxy='172.28.40.9:3128'
+printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
 
-#echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
-#echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
-#echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
-#echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
-#echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
+echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
+echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
+echo "ftp_proxy="$ftp_proxy | sudo tee -a /etc/environment
+echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
+echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
+echo "FTP_PROXY="$ftp_proxy | sudo tee -a /etc/environment
+echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
+if [ ! -f /etc/apt/apt.conf ]; then
+    sudo touch /etc/apt/apt.conf
+fi
+echo 'Acquire::http::Proxy "http://'$http_proxy'/";' | sudo tee -a /etc/apt/apt.conf
+echo 'Acquire::ftp::Proxy "ftp://'$ftp_proxy'/";' | sudo tee -a /etc/apt/apt.conf
+echo 'Acquire::https::Proxy "https://'$https_proxy'/";' | sudo tee -a /etc/apt/apt.conf
 ```
 
 and change the values of the lines
@@ -83,6 +94,7 @@ and change the values of the lines
 ```bash
 export http_proxy='x.x.x.x:xxxx'
 export https_proxy='x.x.x.x:xxxx'
+export ftp_proxy='x.x.x.x:xxxx'
 ```
 
 to match your proxy configuration settings. To build the base image, run
@@ -205,7 +217,7 @@ presented below
 *  uncomment the lines below
 
    ```rb
-   # VMs setup for installation example
+   # VMs setup for sample MT-Cbench tests------------------------------------------
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -213,7 +225,17 @@ presented below
 *  comment out lines below
 
    ```rb
-   # VMs setup for non multinet tests
+   # VMs setup for sample Mininet tests--------------------------------------------
+   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
+   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 4, 1]
+
+   # VMs setup for sample Multinet tests-------------------------------------------
+   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
+   #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
+
+   # VMs setup for non multinet tests----------------------------------------------
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
@@ -380,6 +402,15 @@ nb_generator)
 For running a sample test refer to the usage section of each all NSTAT
 available stress tests
 
+*  SSH in the nstat_node
+   ```bash
+   ssh vagrant@192.168.100.xx
+   ```
+   using password `vagrant` to connect.
+*  Run the command to execute the sample stress test
+   ```bash
+   export PYTHONPATH=$NSTAT_SRC
+   export NSTAT_SRC=$HOME/nstat
 
 *  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
 *  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
