@@ -75,25 +75,26 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                                   sb_idle_stability_multinet,
                                   nb_active_scalability_mininet,
                                   nb_active_scalability_multinet}
-  --bypass-execution    Bypass test execution and proceed to report
+  --bypass-execution    bypass test execution and proceed to report
                         generation, based on a previous output.
   --ctrl-base-dir CTRL_BASE_DIR
-                        Controller base directory
+                        controller base directory
   --sb-generator-base-dir SB_GEN_BASE_DIR
-                        MT-Cbench or Mininet generator base directory
+                        southbound traffic generator base directory,
+                        supported generators: MT-Cbench, Mininet or Multinet
   --nb-generator-base-dir SB_GEN_BASE_DIR
-                        NorthBound flow generator base directory
+                        northbound traffic generator base directory
   --json-config JSON_CONFIG
-                        Test configuration file (JSON)
+                        json test input (configuration) file name
   --json-output JSON_OUTPUT
-                        Output JSON file
+                        json test output (results) file name
   --html-report HTML_REPORT
-                        Generated HTML report file
-  --log-file LOG_FILE   File to keep test logs
+                        html report file name
+  --log-file LOG_FILE   log file name
   --output-dir OUTPUT_DIR
-                        Output directory to store produced files
+                        result files output directory
   --logging-level LOGGING_LEVEL
-                        Setting the level of the logging messages.Can have one of the following values:
+                        log level set.possible values are:
                         INFO
                         DEBUG (default)
                         ERROR
@@ -135,7 +136,7 @@ configuration parameters.
 A test is described end-to-end --from controller/generator management to report
 generation-- with an input JSON file that contains the test **configuration keys**.
 
-The configuration keys are test parameters that describe almost every aspect of
+The configuration keys are test parameters that describe every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
 parameters, etc.
 
@@ -145,9 +146,8 @@ corresponding wiki pages.
 Of particular importance are the array-valued configuration keys, i.e. those
 encoded as JSON arrays. These define the **test dimensions** in a test scenario.
 Essentially, a test dimension affects the output of a stress test and that is
-why NSTAT repeats the test for every value of the array.
-We are used to say that the test dimensions determine the **experimental space**
-of a test scenario.
+why NSTAT repeats the test for every value of the array. We are used to saying
+that the test dimensions determine the **experimental space** of a test scenario.
 
 
 ## Result keys
