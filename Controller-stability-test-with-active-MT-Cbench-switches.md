@@ -129,6 +129,11 @@ test we want to run. This action must be done in nstat_node.
 
 In order to run the test
 
+*  cd into /home/vagrant/nstat
+
+   ```bash
+   cd /home/vagrant/nstat
+   ```
 *  Execute the following command
 
    ```bash
