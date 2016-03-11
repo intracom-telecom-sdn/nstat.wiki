@@ -46,6 +46,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    up to step 3.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
+
    ```bash
    # VMs setup for sample MT-Cbench tests------------------------------------------
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
@@ -74,10 +75,13 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    #nstat_node_vm_cp
    ```
 *  cd into path <NSTAT base dir>/vagrant/packaged_multi
+
    ```bash
    cd <NSTAT base dir>/vagrant/packaged_multi
    ```
+
    and run command:
+
    ```bash
    vagrant up
    ```
@@ -89,12 +93,15 @@ connections, must be configured in the json configuration file of the sample
 test we want to run. This action must be done in nstat_node.
 
 *  SSH into nstat_node
+
    ```bash
    ssh vagrant@192.168.100.20
    ```
+
    the password to connect is vagrant.
 *  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_RPC_sb_active_stability_mtcbench.json
    and change the following lines changing IP addresses and SSH credentials:
+
    ```json
    "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
    "nstat_host_ip":"127.0.0.1",
@@ -123,6 +130,7 @@ test we want to run. This action must be done in nstat_node.
 In order to run the test
 
 *  Execute the following command
+
    ```bash
    export CONFIG_FILENAME="lithium_RPC_sb_active_stability_mtcbench"
    export WORKSPACE='/home/vagrant/nstat'

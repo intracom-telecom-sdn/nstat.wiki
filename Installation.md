@@ -53,7 +53,7 @@ git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 Edit the `Vagrantfile` located under `$NSTAT_SRC/vagrant/base` to specify the
 default amount of memory and CPUs for the corresponding VM:
 
-```
+```rb
 nstat_vm_ram = '2048'
 nstat_vm_cpus = '2'
 ```
@@ -154,6 +154,7 @@ can mutate 'ubuntu/trusty64' for using the 'libvirt' provider. To do this, run
 ```bash
 vagrant mutate trusty64 libvirt
 ```
+
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
 issues you have to patch the ```*.vmdk``` file (that
 corresponds to 'nstat_vm_base' box) to VMDK2 format and then patch it back
@@ -163,6 +164,7 @@ to VMDK3. To do this find, from your root folder ```/``` all your local
 ```bash
 sudo find / -print |  grep -i '.*[.]vmdk'
 ```
+
 and run the commands below for patching the necessary ```*.vmdk``` files.
 
 ```bash
@@ -177,6 +179,7 @@ box, i.e
 ```bash
 vagrant mutate nstat_vm_base libvirt
 ```
+
 Run this script again when you're done, to patch it back to VMDK3.
 
 ```bash
@@ -188,12 +191,14 @@ Once this step is over, take a
 ```bash
 vagrant box list
 ```
+
 which should return
 
 ```bash
 nstat_vm_base   (libvirt, 0)
 nstat_vm_base   (virtualbox, 0)
 ```
+
 This means that two boxes of ```nstat_vm_base``` are now available. One box with
 virtualbox and one with ```libvirt``` provider support respectively.
 
@@ -310,11 +315,13 @@ is configured to run on 3 nodes.
 
 Clone the NSTAT code within the physical machine where the VMs are going to be
 deployed.
+
 ```bash
 export NSTAT_SRC=$HOME/nstat
 git clone https://github.com/intracom-telecom-sdn/nstat.git $NSTAT_SRC
 cd $NSTAT_SRC/vagrant/node_nstat/
 ```
+
 Within the Vagrantfile located under ```$NSTAT_SRC/vagrant/packaged_multi/```
 the lines
 
@@ -329,6 +336,7 @@ nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
 nstat_node_vm_ram_arr = [2048, 16384, 2048]
 nstat_node_vm_cpu_arr = [1, 4, 1]
 ```
+
 these lists are responsible for defining the
 *  nodes' names
 *  reserved RAM memory
@@ -346,6 +354,7 @@ Running the command (we did this step in the previous section)
 ```bash
 vagrant up
 ```
+
 all three nodes will be deployed and interconnected, under the private network
 
 ```rb
@@ -384,9 +393,11 @@ For more details see the following section of this document and
 [configuration keys of NSTAT](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 
 At that point, giving the command:
+
 ```bash
 vagrant global-status
 ```
+
 we get an output similar to the following
 
 ```bash
@@ -448,11 +459,13 @@ guide we have created an example test configuration file with configuration
 options based on the default setup.
 
 *  SSH in the nstat_node
+
    ```bash
    ssh vagrant@192.168.100.xx
    ```
    using password `vagrant` to connect.
 *  Run the command to execute the sample stress test
+
    ```bash
    export PYTHONPATH=$NSTAT_SRC
    export NSTAT_SRC=$HOME/nstat
