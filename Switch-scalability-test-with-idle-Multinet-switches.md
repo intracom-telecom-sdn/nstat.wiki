@@ -32,6 +32,14 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 ### Deployment
 
 *  Edit json file as follows:
+
+| config key           | value: remote deployment | value: localhost deployment |
+|:---------------------|:-------------------------|:----------------------------|
+| nstat_node_ip        |                          |    127.0.0.1                |
+| controller_node_ip   |                          |    127.0.0.1                |
+| topology_node_ip     |                          |    127.0.0.1                |
+| nb_generator_node_ip |                          |    127.0.0.1                |
+
     *  if running with remote nodes
 ```json
     "nstat_node_ip":"127.0.0.1",
