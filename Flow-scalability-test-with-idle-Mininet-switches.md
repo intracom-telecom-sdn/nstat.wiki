@@ -48,27 +48,14 @@ have a look at the corresponding files under the
 ### Deployment
 
 *  Edit json file as follows:
-    *  if running with remote nodes
-```json
-    "nstat_node_ip":"127.0.0.1",
-    "controller_node_ip:"127.0.0.1",
-    "topology_node_ip:"127.0.0.1",
-    "nb_generator_node_ip:"127.0.0.1",
-```
 
-    *  if running with localhost:
+| config key           | value: remote deployment | value: localhost deployment |
+|:---------------------|:-------------------------|:----------------------------|
+| nstat_node_ip        |                          |    127.0.0.1                |
+| controller_node_ip   |                          |    127.0.0.1                |
+| topology_node_ip     |                          |    127.0.0.1                |
+| nb_generator_node_ip |                          |    127.0.0.1                |
 
-```json
-    "nstat_node_ip":"127.0.0.1",
-    "controller_node_ip:"127.0.0.1",
-    "topology_node_ip:"127.0.0.1",
-    "nb_generator_node_ip:"127.0.0.1",
-```
-
-*  Edit Vagrant file as follows:
-   *   localhost deployment
-   *   remote deployment
-*  Run the test
 
 ```bash
 export CONFIG_FILENAME="beryllium_nb_active_scalability_mininet"
