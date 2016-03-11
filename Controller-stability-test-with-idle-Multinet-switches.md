@@ -85,7 +85,7 @@ test we want to run. This action must be done in nstat_node.
 *  SSH into nstat_node
 
    ```bash
-   ssh vagrant@192.168.100.20
+   ssh vagrant@192.168.100.24
    ```
 
    the password to connect is vagrant.
