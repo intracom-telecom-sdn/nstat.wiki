@@ -68,9 +68,13 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --test TEST_TYPE      Test type:
                                   {sb_active_scalability_mtcbench,
                                   sb_active_stability_mtcbench,
+                                  sb_active_scalability_multinet,
                                   sb_idle_scalability_mtcbench,
                                   sb_idle_scalability_mininet,
-                                  nb_active_scalability_mininet}
+                                  sb_idle_scalability_multinet,
+                                  sb_idle_stability_multinet,
+                                  nb_active_scalability_mininet,
+                                  nb_active_scalability_multinet}
   --bypass-execution    Bypass test execution and proceed to report
                         generation, based on a previous output.
   --ctrl-base-dir CTRL_BASE_DIR
@@ -97,7 +101,11 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 
 The command-line options for NSTAT are:
 
-- `--test` can be set to any of the supported test scenarios described above (`sb_active_scalability_mtcbench`, `sb_active_stability_mtcbench`, `sb_idle_scalability_mtcbench`, `sb_idle_scalability_mininet`, `nb_active_scalability_mininet`)
+- `--test` can be set to any of the supported test scenarios described above (sb_active_scalability_mtcbench,
+                                  sb_active_stability_mtcbench, sb_active_scalability_multinet,
+                                  sb_idle_scalability_mtcbench, sb_idle_scalability_mininet,
+                                  sb_idle_scalability_multinet, sb_idle_stability_multinet,
+                                  nb_active_scalability_mininet, nb_active_scalability_multinet)
 - `--bypass-execution` (optional) if this option is specified, the test
   execution stage from NSTAT work-flow will be bypassed and a previously
   generated JSON output will be used to produce the `*.html` report.
