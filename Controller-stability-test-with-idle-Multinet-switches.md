@@ -27,13 +27,12 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
-### Deployment
+### Nodes deployment (optional)
 
-#### VMs Deployment
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
-*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
-   comments from the following section:
+*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and uncomment
+   the section below:
 
    ```bash
     # VMs setup for sample Multinet tests-------------------------------------------
@@ -45,17 +44,17 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    comment out all other sections:
 
    ```bash
-   # VMs setup for sample MT-Cbench tests------------------------------------------
+   # VMs setup for sample MT-Cbench tests
    #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-   # VMs setup for sample Mininet tests--------------------------------------------
+   # VMs setup for sample Mininet tests
    #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
@@ -75,8 +74,9 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    ```bash
    vagrant up
    ```
+to launch NSTAT nodes.
 
-#### Change the test configuration file
+### Edit test configuration file
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -85,12 +85,16 @@ test we want to run. This action must be done in nstat_node.
 *  SSH into nstat_node
 
    ```bash
-   ssh vagrant@192.168.100.20
+   ssh vagrant@192.168.100.24
    ```
 
-   the password to connect is vagrant.
-*  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_idle_stability_multinet.json
-   and change the following lines changing IP addresses and SSH credentials:
+   ```password: vagrant```
+
+*  Edit json file
+
+```/home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_idle_stability_multinet.json```
+
+and node relevant keys with values
 
    ```json
    "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
@@ -115,15 +119,12 @@ test we want to run. This action must be done in nstat_node.
    "topology_node_password":"vagrant",
    ```
 
-   Also in the same file you must change the IP address list and the port
-   list of REST interface of Multinet workers
+   Edit IP address/port lists for Multinet workers
 
    ```json
    "multinet_worker_ip_list":["192.168.100.20", "192.168.100.21", "192.168.100.22"],
    "multinet_worker_port_list":[3333, 3333, 3333],
    ```
-
-   in this setup the Multinet Master node is a Worker too.
 
 #### Run the test
 

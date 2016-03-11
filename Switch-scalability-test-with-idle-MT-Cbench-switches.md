@@ -47,9 +47,8 @@ for this kind of test scenario. You can specify them to the `--json-config` opti
 a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
 
-### Deployment
+### Nodes deployment (optional)
 
-#### VMs Deployment
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
@@ -96,7 +95,7 @@ files under the `stress_test/stress_test_confs/` directory.
    vagrant up
    ```
 
-#### Change the test configuration file
+### Edit json test configuration file
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -135,7 +134,7 @@ test we want to run. This action must be done in nstat_node.
    "cbench_node_password":"vagrant",
    ```
 
-#### Run the test
+### Run the test
 
 In order to run the test
 
@@ -162,7 +161,13 @@ In order to run the test
        --html-report=$WORKSPACE/report.html \
        --output-dir=$WORKSPACE/$RESULTS_DIR/
    ```
-*  Inspect results under the path /home/vagrant/nstat/results_lithium_RPC_sb_idle_scalability_mtcbench
+### Inspect results
+
+Once test execution is over, inspect the results under
+
+```bash
+/home/vagrant/nstat/results_lithium_RPC_sb_idle_scalability_mtcbench
+```
 
 ## Configuration keys
 

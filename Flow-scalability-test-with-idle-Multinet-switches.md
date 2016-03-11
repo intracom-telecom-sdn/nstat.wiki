@@ -44,22 +44,20 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
-### Deployment
+### Nodes deployment (optional)
 
-*  Edit json file as follows:
+### Edit json test configuration file
 
-| config key           | value: remote deployment | value: localhost deployment |
-|:---------------------|:-------------------------|:----------------------------|
-| nstat_node_ip        |                          |    127.0.0.1                |
-| controller_node_ip   |                          |    127.0.0.1                |
-| topology_node_ip     |                          |    127.0.0.1                |
-| nb_generator_node_ip |                          |    127.0.0.1                |
+| config key              | remote deployment | localhost deployment |
+|:------------------------|:------------------|:---------------------|
+| nstat_node_ip           |                   |    127.0.0.1         |
+| controller_node_ip      |                   |    127.0.0.1         |
+| topology_node_ip        |                   |    127.0.0.1         |
+| nb_generator_node_ip    |                   |    127.0.0.1         |
+| multinet_worker_ip_list |                   |    127.0.0.1         |
 
 
-*  Edit Vagrant file as follows:
-   *   localhost deployment
-   *   remote deployment
-*  Run the test
+### Run the test
 
 ```bash
 export CONFIG_FILENAME="beryllium_nb_active_scalability_multinet"
@@ -79,8 +77,12 @@ python3.4 ./stress_test/nstat_orchestrator.py \
     --output-dir=$WORKSPACE/$RESULTS_DIR/
 ```
 
-*  Inspect results
+### Inspect results
+Once test execution is over, inspect the results under
 
+```bash
+
+```
 
 ## Configuration keys
 

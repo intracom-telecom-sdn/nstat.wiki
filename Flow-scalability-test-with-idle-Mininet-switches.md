@@ -45,17 +45,18 @@ files for this kind of test scenario. You can specify them to the
 have a look at the corresponding files under the
 `stress_test/stress_test_confs/` directory.
 
-### Deployment
+### Nodes deployment (optional)
 
 *  Edit json file as follows:
 
-| config key           | value: remote deployment | value: localhost deployment |
+| config key           | remote deployment | localhost deployment |
 |:---------------------|:-------------------------|:----------------------------|
 | nstat_node_ip        |                          |    127.0.0.1                |
 | controller_node_ip   |                          |    127.0.0.1                |
 | topology_node_ip     |                          |    127.0.0.1                |
 | nb_generator_node_ip |                          |    127.0.0.1                |
 
+*  Run the test
 
 ```bash
 export CONFIG_FILENAME="beryllium_nb_active_scalability_mininet"

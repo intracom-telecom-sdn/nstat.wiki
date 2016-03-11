@@ -45,7 +45,10 @@ a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
 
 
-### Deployment
+### Nodes deployment (optional)
+
+
+### Edit json test configuration file
 
 *  Edit json file as follows:
     *  if running with remote nodes
@@ -70,7 +73,9 @@ files under the `stress_test/stress_test_confs/` directory.
 *  Edit Vagrant file as follows:
    *   localhost deployment
    *   remote deployment
-*  Run the test
+
+
+### Run the test
 
 ```bash
 export CONFIG_FILENAME="beryllium_sb_idle_scalability_mininet"
@@ -89,7 +94,13 @@ python3.4 ./stress_test/nstat_orchestrator.py \
     --output-dir=$WORKSPACE/$RESULTS_DIR/
 ```
 
-*  Inspect results
+### Inspect results
+
+Once test execution is over, inspect the results under
+
+```bash
+
+```
 
 
 ## Configuration keys

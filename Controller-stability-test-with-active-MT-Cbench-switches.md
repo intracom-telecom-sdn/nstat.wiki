@@ -39,9 +39,9 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
-### Deployment
 
-#### VMs Deployment
+### Nodes deployment (optional)
+
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
@@ -53,7 +53,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
-   comment out all other sections:
+   comment out sections:
    ```bash
    # VMs setup for sample Mininet tests--------------------------------------------
    #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
@@ -86,7 +86,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    vagrant up
    ```
 
-#### Change the test configuration file
+### Edit json test configuration file
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -125,7 +125,7 @@ test we want to run. This action must be done in nstat_node.
    "cbench_node_password":"vagrant",
    ```
 
-#### Run the test
+### Run the test
 
 In order to run the test
 
@@ -152,8 +152,13 @@ In order to run the test
        --html-report=$WORKSPACE/report.html \
        --output-dir=$WORKSPACE/$RESULTS_DIR/
    ```
-*  Inspect results under the path /home/vagrant/nstat/results_lithium_RPC_sb_active_stability_mtcbench
+### Inspect results
 
+Once test execution is over, inspect the results under
+
+```bash
+/home/vagrant/nstat/results_lithium_RPC_sb_active_stability_mtcbench
+```
 
 ## Configuration keys
 
