@@ -46,36 +46,132 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 
 ### Nodes deployment (optional)
 
-### Edit json test configuration file
+*  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+   up to step 3.
+*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
+   comments from the following section:
 
-| config key              | remote deployment | localhost deployment |
-|:------------------------|:------------------|:---------------------|
-| nstat_node_ip           |                   |    127.0.0.1         |
-| controller_node_ip      |                   |    127.0.0.1         |
-| topology_node_ip        |                   |    127.0.0.1         |
-| nb_generator_node_ip    |                   |    127.0.0.1         |
-| multinet_worker_ip_list |                   |    127.0.0.1         |
+   ```bash
+   # VMs setup for sample Multinet tests-------------------------------------------
+   nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
+   nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
+   nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
+   ```
 
+   comment out all other sections:
 
-### Run the test
+   ```bash
+   # VMs setup for sample MT-Cbench tests------------------------------------------
+   #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
+   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-```bash
-export CONFIG_FILENAME="beryllium_nb_active_scalability_multinet"
-export WORKSPACE='/home/vagrant/nstat'
-export PYTHONPATH=$WORKSPACE
-export OUTPUT_FILENAME=$CONFIG_FILENAME
-export RESULTS_DIR=results_"$CONFIG_FILENAME
+   # VMs setup for sample Mininet tests--------------------------------------------
+   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
+   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
+   #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-python3.4 ./stress_test/nstat_orchestrator.py \
-    --test="nb_active_scalability_multinet" \
-    --ctrl-base-dir=$WORKSPACE/controllers/odl_beryllium_rc2_pb/ \
-    --sb-generator-base-dir=$WORKSPACE/emulators/multinet/ \
-    --nb-generator-base-dir=$WORKSPACE/emulators/nb_generator/ \
-    --json-config=$WORKSPACE/stress_test/sample_test_confs/beryllium_rc2/$CONFIG_FILENAME".json" \
-    --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
-    --html-report=$WORKSPACE/report.html \
-    --output-dir=$WORKSPACE/$RESULTS_DIR/
+   # VMs setup for non multinet tests----------------------------------------------
+   #nstat_node_names = ['mn01']
+   #nstat_node_vm_ram_arr = [4096] # in MB
+   #nstat_node_vm_cpu_arr = [2] # number of CPUs
+   # VMs setup for multinet tests--------------------------------------------------
+   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
+   #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
+   #nstat_node_vm_cp
+   ```
+*  cd into path <NSTAT base dir>/vagrant/packaged_multi
+
+   ```bash
+   cd <NSTAT base dir>/vagrant/packaged_multi
+   ```
+
+   and run command:
+
+   ```bash
+   vagrant up
+   ```
+
+#### Change the test configuration file
+
+The IP addresses of all deployed VMs and the credentials to open SSH
+connections, must be configured in the json configuration file of the sample
+test we want to run. This action must be done in nstat_node.
+
+*  SSH into nstat_node
+
+   ```bash
+   ssh vagrant@192.168.100.24
+   ```
+
+   the password to connect is vagrant.
+*  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_nb_active_scalability_multinet.json
+   and change the following lines changing IP addresses and SSH credentials:
+
+   ```json
+   "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
+   "nstat_host_ip":"127.0.0.1",
+   "nstat_node_ip":"192.168.100.24",
+   "nstat_node_ssh_port":"22",
+   "nstat_node_username":"vagrant",
+   "nstat_node_password":"vagrant",
+
+   "controller_node_spec":"/nstat/vagrant/node_controller/Vagrantfile",
+   "controller_host_ip":"127.0.0.1",
+   "controller_node_ip":"192.168.100.23",
+   "controller_node_ssh_port":"22",
+   "controller_node_username":"vagrant",
+   "controller_node_password":"vagrant",
+
+   "topology_node_spec":"/nstat/vagrant/node_cbench/Vagrantfile",
+   "topology_host_ip":"127.0.0.1",
+   "topology_node_ip":"192.168.100.20",
+   "topology_node_ssh_port":"22",
+   "topology_node_username":"vagrant",
+   "topology_node_password":"vagrant",
+
+   "nb_generator_node_spec":"/nstat/vagrant/node_nb_generator/Vagrantfile",
+   "nb_generator_run_handler":"./run_handler.py",
+   "nb_generator_host_ip":"127.0.0.1",
+   "nb_generator_node_ip":"192.168.100.24",
+   "nb_generator_node_ssh_port":"22",
+   "nb_generator_node_username":"vagrant",
+   "nb_generator_node_password":"vagrant",
+   ```
+
+From the configuration of this test we see that we run the Northbound traffic
+generator on the same node with the main NSTAT, the nstat_node. This is just
+an example of how many different deployments we can do.
+
+#### Run the test
+
+In order to run the test
+
+*  cd into /home/vagrant/nstat
+
+   ```bash
+   cd /home/vagrant/nstat
+   ```
+*  Execute the following command
+
+   ```bash
+   export CONFIG_FILENAME="lithium_nb_active_scalability_multinet"
+   export WORKSPACE='/home/vagrant/nstat'
+   export PYTHONPATH=$WORKSPACE
+   export OUTPUT_FILENAME=$CONFIG_FILENAME
+   export RESULTS_DIR=results_"$CONFIG_FILENAME
+
+   python3.4 ./stress_test/nstat_orchestrator.py \
+       --test="nb_active_scalability_mininet" \
+       --ctrl-base-dir=$WORKSPACE/controllers/odl_lithium_sr3_pb/ \
+       --sb-generator-base-dir=$WORKSPACE/emulators/mininet/ \
+       --nb-generator-base-dir=$WORKSPACE/emulators/nb_generator/ \
+       --json-config=$WORKSPACE/stress_test/sample_test_confs/lithium_sr3/$CONFIG_FILENAME".json" \
+       --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
+       --html-report=$WORKSPACE/report.html \
+       --output-dir=$WORKSPACE/$RESULTS_DIR/
 ```
+*  Inspect results under the path /home/vagrant/nstat/results_lithium_nb_active_scalability_multinet
 
 ### Inspect results
 Once test execution is over, inspect the results under
