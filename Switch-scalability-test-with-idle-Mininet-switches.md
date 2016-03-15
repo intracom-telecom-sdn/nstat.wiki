@@ -57,7 +57,7 @@ files under the `stress_test/stress_test_confs/` directory.
    comments from the following section:
 
    ```bash
-   # VMs setup for sample Mininet tests--------------------------------------------
+   # VMs setup for sample Mininet tests
    nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -66,30 +66,21 @@ files under the `stress_test/stress_test_confs/` directory.
    comment out all other sections:
 
    ```bash
-   # VMs setup for sample MT-Cbench tests------------------------------------------
+   # VMs setup for sample MT-Cbench tests
    #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-<<<<<<< HEAD
-*  Edit Vagrant file as follows:
-   *   localhost deployment
-   *   remote deployment
-
-
-### Run the test
-=======
-   # VMs setup for sample Multinet tests-------------------------------------------
+   # VMs setup for sample Multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
->>>>>>> branch 'master' of https://github.com/intracom-telecom-sdn/nstat.wiki.git
 
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
-   # VMs setup for multinet tests--------------------------------------------------
+   # VMs setup for multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
    #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
    #nstat_node_vm_cp
@@ -100,15 +91,6 @@ files under the `stress_test/stress_test_confs/` directory.
    cd <NSTAT base dir>/vagrant/packaged_multi
    ```
 
-<<<<<<< HEAD
-### Inspect results
-
-Once test execution is over, inspect the results under
-
-```bash
-
-```
-=======
    and run command:
 
    ```bash
@@ -182,7 +164,7 @@ In order to run the test
        --output-dir=$WORKSPACE/$RESULTS_DIR/
    ```
 *  Inspect results under the path /home/vagrant/nstat/results_lithium_sb_idle_scalability_mininet
->>>>>>> branch 'master' of https://github.com/intracom-telecom-sdn/nstat.wiki.git
+
 
 
 ## Configuration keys

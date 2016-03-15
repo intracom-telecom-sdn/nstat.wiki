@@ -55,7 +55,7 @@ files under the `stress_test/stress_test_confs/` directory.
    comments from the following section:
 
    ```bash
-   # VMs setup for sample MT-Cbench tests------------------------------------------
+   # VMs setup for sample MT-Cbench tests
    nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    nstat_node_vm_ram_arr = [2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 4, 1]
@@ -64,21 +64,21 @@ files under the `stress_test/stress_test_confs/` directory.
    comment out all other sections:
 
    ```bash
-   # VMs setup for sample Mininet tests--------------------------------------------
+   # VMs setup for sample Mininet tests
    #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-   # VMs setup for sample Multinet tests-------------------------------------------
+   # VMs setup for sample Multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
 
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
-   # VMs setup for multinet tests--------------------------------------------------
+   # VMs setup for multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
    #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
    #nstat_node_vm_cp
