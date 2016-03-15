@@ -1,9 +1,11 @@
 NSTAT leverages the conciseness and flexibility of Python to quickly prototype
 and integrate new functionality. Its design approach aims at not centralizing
 the overall test complexity within a single entity, but distributing it across:
-- the **test code** itself
+
 - the **test configuration**
-- the controllers/generators **handling logic**
+- the **test code** itself
+- the network controllers/emulators **handling logic**
+- the network monitor **handling logic**
 
 The current NSTAT version has strived to keep most test cases as generic and
  independent from specific implementations as possible, yet there are some cases
@@ -48,7 +50,12 @@ The current NSTAT version has strived to keep most test cases as generic and
     - prereqs: should be executable
     - input arguments: statistic period (in milliseconds)
     - exit status: not checked
-
+1. **Configure controller for flow modifications handler**:
+    - expected behaviour: changes controller default ```proactive``` mode to
+    __false__ so that FlowMod messages are initiated from the controller
+    - prereqs: should be executable
+    - input arguments:
+    - exit status: not checked
 
 ## Code structure
 
@@ -76,7 +83,7 @@ The current NSTAT version has strived to keep most test cases as generic and
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR1|
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR2|
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR3|
-| `monitors/oftraf/`                                         | JJB jobs specifications for stress tests using OpenDaylight |
+| `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
 | `stress_test/sample_test_confs/beryllium`                  | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium|
@@ -128,7 +135,7 @@ following handlers for various releases of the OpenDaylight controller:
   the same directory the zip file of the pre-built distribution
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
-- `configure_for_flowmods`: sets the he minimum idle and hard flow timeouts in
+- `controller_flowmods_configure`: sets the he minimum idle and hard flow timeouts in
    the controller's configuration file `58-l2switchmain.xml` and unsets proactive
    flow mod  within `54-arphandler.xml` controller's configuration file. Handler
    used for `sb_active_scalability` tests.

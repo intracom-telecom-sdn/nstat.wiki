@@ -99,7 +99,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --output-dir OUTPUT_DIR
                         result files output directory
   --logging-level LOGGING_LEVEL
-                        log level set.possible values are:
+                        log level set. Possible values are:
                         INFO
                         DEBUG (default)
                         ERROR
@@ -134,17 +134,19 @@ configuration parameters.
 - `--output-dir` specifies the name of the directory where all produced files
   (JSON output, plots, HTML report, controller logs) are stored at the
   end.
+-  `--logging-level` specifies the NSTAT logging level during test execution.
+Three different logging levels are supported. INFO, DEBUG (default), ERROR.
 
 
 ## Configuration keys
 
 A test is described end-to-end --from controller/generator management to report
-generation-- with an input JSON file that contains the test
+generation with an input JSON file that contains the test
 **configuration keys**.
 
 The configuration keys are test parameters that describe every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
-parameters, etc.
+parameters, remote nodes deployment parameters etc.
 
 The configuration keys for each test scenario are described in detail at the
 corresponding wiki pages.
