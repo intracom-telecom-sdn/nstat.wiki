@@ -11,7 +11,7 @@ Configuration:
 
 - 32-core server, 256GB RAM
 - Controller: OpenDaylight Lithium SR1 ("DS drop-test" mode)
-- MT-Cbench generator ("Latency" mode)
+- MT-Cbench emulator ("Latency" mode)
 - 50 switches per thread, 10 threads
 - 360 **internal repeats**, 10 seconds each (1h total running time)
 - 8 seconds delay between thread creation
@@ -27,7 +27,7 @@ Configuration:
 
 - 32-core server, 256GB RAM
 - Controller: OpenDaylight Lithium SR1 ("RPC drop-test" mode)
-- MT-Cbench generator ("Latency" mode)
+- MT-Cbench emulator ("Latency" mode)
 - 16 switches per thread, 1 thread
 - 360 **external repeats**, 10 seconds each (1h total running time)
 
@@ -38,7 +38,7 @@ Configuration:
 
 - 32-core server, 256GB RAM
 - Controller: OpenDaylight Lithium SR1 ("RPC drop-test" mode)
-- MT-Cbench generator ("Latency" mode)
+- MT-Cbench emulator ("Latency" mode)
 - 16 switches per thread, 1 thread
 - 360 **internal repeats**, 10 seconds each (1h total running time)
 

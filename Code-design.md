@@ -67,7 +67,6 @@ The current NSTAT version has strived to keep most test cases as generic and
 | `controllers/odl_helium_sr3_pb/`                           | handlers for OpenDaylight Helium SR3 (prebuilt version)|
 | `controllers/odl_lithium_srX_pb/`                          | handlers for OpenDaylight Lithium SRX (prebuilt version)|
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
-| `emulators/mininet/`                                       | handlers and implementation for Mininet custom topologies|
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
 | `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
@@ -143,9 +142,9 @@ following handlers for various releases of the OpenDaylight controller:
   perform tests using Mininet/Multinet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode" for testing with MT-Cbench generator
+  in "DataStore mode" for testing with MT-Cbench emulator
 - `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with MT-Cbench generator
+  feature in "RPC mode" for testing with MT-Cbench emulator
 - `status.sh`: queries controller's status. Returns:
   1. `1` if the controller is up and running successfully
   2. `0` otherwise

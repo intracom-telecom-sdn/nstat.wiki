@@ -10,7 +10,7 @@ any kind of messages. The controller should be configured to start with the `dro
 feature installed to be able to reply to initial OF messages. The emulated switches
 are arranged in a disconnected topology, meaning they do not have any interconnection between them.
 This, along with the limited protocol support, constitute MT-Cbench a special-purpose OF
-generator and not a full-fledged, realistic OF switch emulator.
+emulator and not a full-fledged, realistic OF switch emulator.
 
 The test gradually boots bigger topologies and queries the controller
 operational DataStore for installed switches, via the NorthBound REST

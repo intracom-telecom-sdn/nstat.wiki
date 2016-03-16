@@ -4,7 +4,7 @@
 
 
 - Multi-node test execution: NSTAT allows the execution of its basic components
-(controller, SouthBound generator, NorthBound generator) on different nodes.
+(controller, SouthBound emulator, NorthBound generator) on different nodes.
 Every component can be built, started, executed and monitored on a node (e.g.
 physical or virtual machine) specified in the configuration file, which is
 assumed to be already up and running. NSTAT itself may run on a separate node
@@ -30,7 +30,7 @@ scenarios involving Mininet.
 for flow scalability. In this case, a configurable number of NorthBound
 clients (apps) install flows on the switches of a Mininet topology and at a
 configurable rate. Further details can be found at
-[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches).
+[Northbound active scalability tests](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches).
 
 - Vagrant setup environment**: a Vagrantfile along with provisioning scripts
  are provided as a means to offer an easy to configure, reproducible and
@@ -58,7 +58,7 @@ procedure, including:
 - **Exhaustive stress testing**: within a single run, NSTAT repeats the test
 over an extensive experimental space defined by the cartesian product of all
 iterable test configuration parameters (the *test dimensions*, e.g. the number
-of switches simulated by the SB generator, the number of simulated hosts, etc.).
+of switches simulated by the SB emulator, the number of simulated hosts, etc.).
 In this way the user is able to express and execute multiple test cases into a
 single run.
 
@@ -92,7 +92,7 @@ generation methodology (within the configuration parameters JSON file) which
 allows the user to easily specify plot types and parameters.
 
 - **Modular and extensible architecture**: for most cases, NSTAT is not tightly
-coupled to a specific controller or generator implementation or version. Rather,
-it is pluggable to any controller/generator provided it adheres to certain
+coupled to a specific controller or emulator implementation or version. Rather,
+it is pluggable to any controller/emulator provided it adheres to certain
 conventions. Furthermore, extending the existing test dimensions and result
 statistics is rather easy and doesn't affect existing logic.

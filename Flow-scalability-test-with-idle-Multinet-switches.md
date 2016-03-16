@@ -177,7 +177,7 @@ In order to run the test
 Once test execution is over, inspect the results under
 
 ```bash
-
+/home/vagrant/nstat/results_lithium_nb_active_scalability_mininet
 ```
 
 ## Configuration keys

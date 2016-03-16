@@ -6,7 +6,7 @@ outgoing responses to idle OpenFlow switches, switches that do not send
 OpenFlow PacketIn packets to trigger flow installations from the controller.
 We want to see how efficiently the controller performs under situations where
 switch topology scales to thousands of idle switches. For that reason, the
-topology generator we use for this test is
+topology emulator we use for this test is
 [multinet](https://github.com/intracom-telecom-sdn/multinet), which allows
 creation of largescale distributed topologies. In addition we need a tool that
 will measure the traffic generated from controller towards to the switches. To
@@ -16,7 +16,7 @@ perform this measurement we use
 
 ## Usage
 
-A switch scalability test with Multinet topology generator, can be started by
+A switch scalability test with Multinet topology emulator, can be started by
 specifying the following options in NSTAT command line:
 
 - `--test=sb_idle_stability_multinet`

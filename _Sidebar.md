@@ -20,7 +20,6 @@
 **Emulators**
 
 - [MT Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
-- [[Mininet custom topologies]]
 - [[NorthBound flow generator]]
 
 **Design**
@@ -39,4 +38,4 @@
 - [[ODL Helium SR3 switch scalability results]]
 - [[ODL Helium SR3 stability results]]
 - [[ODL Lithium SR1 stability results]]
-- [[Capping controller and generator CPU resources in collocated tests]]
+- [[Capping controller and emulator CPU resources in collocated tests]]

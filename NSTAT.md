@@ -6,7 +6,7 @@ The general work flow of NSTAT is depicted below.
 
 The user provides a JSON input file with the configuration parameters
 required by a test scenario. NSTAT parses these parameters, prepares and
-initiates the test components (controller, generators), and repeats
+initiates the test components (controller, emulators), and repeats
 the test for all different parameter combinations.
 Each repetition produces a set of performance results and statistics
 which are stored in an output JSON file.
@@ -55,7 +55,7 @@ Currently NSTAT provides handling logic for the following components:
 *  OpenDaylight Helium SR3 controller
 *  OpenDaylight Lithium SR1 controller
 *  OpenDaylight Lithium SR2 controller
-*  MT-Cbench traffic generator
+*  MT-Cbench emulator
 *  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
 
 ## Usage
@@ -140,7 +140,7 @@ Three different logging levels are supported. INFO, DEBUG (default), ERROR.
 
 ## Configuration keys
 
-A test is described end-to-end --from controller/generator management to report
+A test is described end-to-end --from controller/emulator management to report
 generation with an input JSON file that contains the test
 **configuration keys**.
 

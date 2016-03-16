@@ -1,19 +1,13 @@
 ## Test description
 
-
-This test is an expansion of
-[Switch scalability test with idle mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches).
-The only difference is that instead of using the mininet based topology
-generator, [Mininet custom topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
-in order to generate the topology of idle switches, we use
-[multinet](https://github.com/intracom-telecom-sdn/multinet). Multinet is
-also a mininet basis topology generator, which can generate much larger
+In order to generate the topology of active switches, we use [multinet](https://github.com/intracom-telecom-sdn/multinet)
+which is a mininet basis topology generator, able to generate much larger
 topologies, using clustering.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
-The integration of Multinet in NSTAT, makes possible a more efficient
-stressing of the controller.
+The integration of Multinet in NSTAT, makes possible a more efficient stressing
+of the controller.
 
 
 ## Usage
