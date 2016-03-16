@@ -1,19 +1,13 @@
 ## Test description
 
-
-This test is an expansion of
-[Switch scalability test with idle mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches).
-The only difference is that instead of using the mininet based topology
-generator, [Mininet custom topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
-in order to generate the topology of idle switches, we use
-[multinet](https://github.com/intracom-telecom-sdn/multinet). Multinet is
-also a mininet basis topology generator, which can generate much larger
+In order to generate the topology of active switches, we use [multinet](https://github.com/intracom-telecom-sdn/multinet)
+which is a mininet basis topology generator, able to generate much larger
 topologies, using clustering.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
-The integration of Multinet in NSTAT, makes possible a more efficient
-stressing of the controller.
+The integration of Multinet in NSTAT, makes possible a more efficient stressing
+of the controller.
 
 
 ## Usage
@@ -29,16 +23,15 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
-### Deployment
+### Nodes deployment (optional)
 
-#### VMs Deployment
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
 
    ```bash
-    # VMs setup for sample Multinet tests-------------------------------------------
+    # VMs setup for sample Multinet tests
    nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
@@ -47,21 +40,21 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    comment out all other sections:
 
    ```bash
-   # VMs setup for sample MT-Cbench tests------------------------------------------
+   # VMs setup for sample MT-Cbench tests
    #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-   # VMs setup for sample Mininet tests--------------------------------------------
+   # VMs setup for sample Mininet tests
    #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
-   # VMs setup for non multinet tests----------------------------------------------
+   # VMs setup for non multinet tests
    #nstat_node_names = ['mn01']
    #nstat_node_vm_ram_arr = [4096] # in MB
    #nstat_node_vm_cpu_arr = [2] # number of CPUs
-   # VMs setup for multinet tests--------------------------------------------------
+   # VMs setup for multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
    #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
    #nstat_node_vm_cp
@@ -78,7 +71,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    vagrant up
    ```
 
-#### Change the test configuration file
+### Edit json test configuration file
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -127,7 +120,7 @@ test we want to run. This action must be done in nstat_node.
 
    in this setup the Multinet Master node is a Worker too.
 
-#### Run the test
+### Run the test
 
 In order to run the test
 
@@ -154,8 +147,13 @@ In order to run the test
        --html-report=$WORKSPACE/report.html \
        --output-dir=$WORKSPACE/$RESULTS_DIR/
    ```
-*  Inspect results under the path /home/vagrant/nstat/results_lithium_sb_active_scalability_multinet
+### Inspect results
 
+Once test execution is over, inspect the results under
+
+```bash
+/home/vagrant/nstat/results_lithium_sb_active_scalability_multinet
+```
 
 ## Configuration keys
 

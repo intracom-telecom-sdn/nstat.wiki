@@ -6,7 +6,7 @@ The general work flow of NSTAT is depicted below.
 
 The user provides a JSON input file with the configuration parameters
 required by a test scenario. NSTAT parses these parameters, prepares and
-initiates the test components (controller, generators), and repeats
+initiates the test components (controller, emulators), and repeats
 the test for all different parameter combinations.
 Each repetition produces a set of performance results and statistics
 which are stored in an output JSON file.
@@ -17,23 +17,27 @@ plots based on user configuration, all in a single HTML file.
 
 NSTAT currently supports the following stress test scenarios:
 
-- `sb_idle_scalability_mininet`: __switch scalability__ test, with switches in
-  __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
-  switches in various topologies. The goal is to explore the maximum number of
-  switches the controller can sustain, and how a certain-sized topology should
-  be connected to the controller so that the latter can successfully discover
-  it at the minimum time.
-- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
-  __idle mode__. Uses __MT-Cbench__ to emulate switches.
 - `sb_active_scalability_mtcbench`: __switch scalability__ test, with switches in
   __active mode__ (consistently initiating Packet-In events). Uses __MT-Cbench__ to
   emulate switches. The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
+- `sb_active_stability_mtcbench`:
+- `sb_active_scalability_multinet`:
+- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __idle mode__. Uses __MT-Cbench__ to emulate switches.
+- `sb_idle_scalability_multinet`: __switch scalability__ test, with switches in
+  __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
+  switches in various topologies. The goal is to explore the maximum number of
+  switches the controller can sustain, and how a certain-sized topology should
+  be connected to the controller so that the latter can successfully discover
+  it at the minimum time. The test uses [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  in order to achieve large scale topologies.
 - `sb_active_stability_mtcbench`: __controller stability__ test, with switches in
   __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore how
   controller throughput behaves in a large time window, with a fixed topology
   connected and sending traffic to it.
+- `sb_idle_stability_multinet`:
 - `nb_active_scalability_mininet`: __flow scalability__ test, with NorthBound
   clients (apps) installing flows on the switches of a __Mininet__ topology. The
   goal is to discover the maximum number of flows the controller can handle from
@@ -46,12 +50,13 @@ those components. The [code design](https://github.com/intracom-telecom-sdn/nsta
 section describes the conventions that the handling logic of a component should
 adhere to, in order for NSTAT to be able to execute tests with that component.
 Currently NSTAT provides handling logic for the following components:
+*  OpenDaylight Beryllium controller
+*  OpenDaylight Beryllium RC2 controller
 *  OpenDaylight Helium SR3 controller
 *  OpenDaylight Lithium SR1 controller
 *  OpenDaylight Lithium SR2 controller
-*  MT-Cbench traffic generator
+*  MT-Cbench emulator
 *  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
-
 
 ## Usage
 
@@ -94,7 +99,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --output-dir OUTPUT_DIR
                         result files output directory
   --logging-level LOGGING_LEVEL
-                        log level set.possible values are:
+                        log level set. Possible values are:
                         INFO
                         DEBUG (default)
                         ERROR
@@ -129,16 +134,19 @@ configuration parameters.
 - `--output-dir` specifies the name of the directory where all produced files
   (JSON output, plots, HTML report, controller logs) are stored at the
   end.
+-  `--logging-level` specifies the NSTAT logging level during test execution.
+Three different logging levels are supported. INFO, DEBUG (default), ERROR.
 
 
 ## Configuration keys
 
-A test is described end-to-end --from controller/generator management to report
-generation-- with an input JSON file that contains the test **configuration keys**.
+A test is described end-to-end --from controller/emulator management to report
+generation with an input JSON file that contains the test
+**configuration keys**.
 
 The configuration keys are test parameters that describe every aspect of
 test execution, e.g. handling logic, execution environment parameters, test
-parameters, etc.
+parameters, remote nodes deployment parameters etc.
 
 The configuration keys for each test scenario are described in detail at the
 corresponding wiki pages.

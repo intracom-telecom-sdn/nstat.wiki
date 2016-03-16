@@ -1,9 +1,11 @@
 NSTAT leverages the conciseness and flexibility of Python to quickly prototype
 and integrate new functionality. Its design approach aims at not centralizing
 the overall test complexity within a single entity, but distributing it across:
-- the **test code** itself
+
 - the **test configuration**
-- the controllers/generators **handling logic**
+- the **test code** itself
+- the network controllers/emulators **handling logic**
+- the network monitor **handling logic**
 
 The current NSTAT version has strived to keep most test cases as generic and
  independent from specific implementations as possible, yet there are some cases
@@ -52,7 +54,12 @@ Next, we describe this common API logic for the controller handlers.
     - prereqs: should be executable
     - input arguments: statistic period (in milliseconds)
     - exit status: not checked
-
+1. **Configure controller for flow modifications handler**:
+    - expected behaviour: changes controller default ```proactive``` mode to
+    __false__ so that FlowMod messages are initiated from the controller
+    - prereqs: should be executable
+    - input arguments:
+    - exit status: not checked
 
 ## Code structure
 
@@ -64,7 +71,6 @@ Next, we describe this common API logic for the controller handlers.
 | `controllers/odl_helium_sr3_pb/`                           | handlers for OpenDaylight Helium SR3 (prebuilt version)|
 | `controllers/odl_lithium_srX_pb/`                          | handlers for OpenDaylight Lithium SRX (prebuilt version)|
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
-| `emulators/mininet/`                                       | handlers and implementation for Mininet custom topologies|
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
 | `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
@@ -80,7 +86,7 @@ Next, we describe this common API logic for the controller handlers.
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR1|
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR2|
 | `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR3|
-| `monitors/oftraf/`                                         | JJB jobs specifications for stress tests using OpenDaylight |
+| `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
 | `stress_test/sample_test_confs/beryllium`                  | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium|
@@ -132,7 +138,7 @@ following handlers for various releases of the OpenDaylight controller:
   the same directory the zip file of the pre-built distribution
 - `change_stats_period.py`: changes controller statistics interval
 - `clean.sh`: removes files extracted from `build.sh`
-- `configure_for_flowmods`: sets the he minimum idle and hard flow timeouts in
+- `controller_flowmods_configure`: sets the he minimum idle and hard flow timeouts in
    the controller's configuration file `58-l2switchmain.xml` and unsets proactive
    flow mod  within `54-arphandler.xml` controller's configuration file. Handler
    used for `sb_active_scalability` tests.
@@ -140,9 +146,9 @@ following handlers for various releases of the OpenDaylight controller:
   perform tests using Mininet/Multinet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode" for testing with MT-Cbench generator
+  in "DataStore mode" for testing with MT-Cbench emulator
 - `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with MT-Cbench generator
+  feature in "RPC mode" for testing with MT-Cbench emulator
 - `status.sh`: queries controller's status. Returns:
   1. `1` if the controller is up and running successfully
   2. `0` otherwise

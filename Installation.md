@@ -274,7 +274,7 @@ NSTAT supports the following node types
 
 *  node_nstat (the node where the orchestration of NSTAT will run)
 *  node_controller (node where controller is going to run)
-*  node_cbench (node where MT-Cbench generator will run)
+*  node_cbench (node where MT-Cbench emulator will run)
 *  node_mininet (node where
    [custom mininet topology tool](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
    is going to run)
@@ -282,7 +282,7 @@ NSTAT supports the following node types
    [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator))
    is going to run)
 *  multinet_master ([multinet](https://github.com/intracom-telecom-sdn/multinet)
-   is a topology generator, capable to create large distributed on multiple
+   is a topology emulator, capable to create large distributed on multiple
    worker nodes. The multinet_master is the node that orchestrates workers.)
 *  multinet_workers (is an element of [multinet](https://github.com/intracom-telecom-sdn/multinet).
    This type of node is controlled by `multinet_master` and is used to
@@ -410,7 +410,7 @@ nb_generator)
 For running a sample test refer to the usage section of each all NSTAT
 available stress tests
 
-*  [Flow scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Mininet-switches#deployment)
+
 *  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#deployment)
 *  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#deployment)
 *  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#deployment)

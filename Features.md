@@ -17,31 +17,12 @@ attached host on the same switch. Controller is able to learn the switches
 topology and forwards the packets along with their corresponding flows via the
 L2swicth feature.
 
-
-## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
-
-- __Multi-node test execution__: the current release of NSTAT allows the execution
-of its basic components (controller, SouthBound generator, NorthBound generator) on
-different nodes. Every component can be built, started, executed and monitored on a
-node (e.g. physical or virtual machine) specified in the configuration file, which is
-assumed to be already up and running. NSTAT itself may run on a separate node from which
-it orchestrates and monitors all other components. To make this possible, nodes are
-assumed to support SSH connectivity and have already checked out an identical instance
-of NSTAT source tree.
-
-- __NorthBound flow generation handlers__: in the current release, NorthBound
-traffic generation logic has been decoupled from the flow scalability test.
-Separate NorthBound handlers have been implemented and can be executed from a
-separate node ("NorthBound generator node"), as it happens with every other NSTAT
-component.
-
-
 ## Core features
 
 - **Fully automated, end-to-end testing**: NSTAT is responsible for automating
 and sequencing every single step of the testing procedure, including:
     - *component lifecycle management* and *orchestration*: build, start,
-      stop, etc., and synchronize the controller, generator, NB apps
+      stop, etc., and synchronize the controller, emulator, NB apps
     - *test dimensioning*: iterate the test over a large space of experimental
       parameters
     - *online monitoring and sampling*: additional threads are being launched
@@ -53,7 +34,7 @@ and sequencing every single step of the testing procedure, including:
 
 - **Exhaustive stress testing**: within a single run, NSTAT repeats the test
 over an extensive experimental space defined by the cartesian product of all
-*test dimensions*, e.g. the number of switches simulated by the SB generator,
+*test dimensions*, e.g. the number of switches simulated by the SB emulator,
 the number of simulated hosts, etc.. This allows the user to express and execute
 multiple test iterations into a single run, and to easily discover controller
 behavior at extreme cases.
@@ -79,8 +60,8 @@ generation methodology (within the configuration parameters JSON file) which
 allows the user to easily specify plot types and parameters.
 
 - **Modular and extensible architecture**: for most cases, NSTAT is not tightly
-coupled to a specific controller or generator implementation or version. Rather,
-it is pluggable to any controller/generator provided it adheres to certain
+coupled to a specific controller or emulator implementation or version. Rather,
+it is pluggable to any controller/emulator provided it adheres to certain
 conventions. Furthermore, extending the existing test dimensions and result
 statistics is rather easy and doesn't affect existing logic.
 
