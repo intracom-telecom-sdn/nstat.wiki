@@ -15,6 +15,10 @@ The current NSTAT version has strived to keep most test cases as generic and
 
 ## Controller handling logic
 
+Currently the supported controller is OpenDaylight. There is a common API in
+the controller handling logic, followed by all versions of this controller.
+Next, we describe this common API logic for the controller handlers.
+
 1. **Build handler**:
     - expected behaviour: builds the controller
     - prereqs: should be executable
