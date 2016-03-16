@@ -414,10 +414,10 @@ threads, 8 seconds between thread creation)
 
 #### 5.1.2 RPC mode, 12 hours running time
 
-- Controller: RPC mode
-- MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-threads, 8 seconds between thread creation)
-- 4320 internal generator repeats, 10 seconds each (12h total running time)
+-  Controller: RPC mode
+-  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
+   threads, 8 seconds between thread creation)
+-  4320 internal generator repeats, 10 seconds each (12h total running time)
 
 ![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
@@ -425,16 +425,43 @@ threads, 8 seconds between thread creation)
 
 ![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
-*__Figure 17.2__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode)*
+*__Figure 17.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches (RPC mode)*
 
 #### 5.1.3 RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
 
 -  Controller: RPC mode, “Lithium-design” OpenFlow plugin
 -  MT-Cbench generator: Latency mode, 50 switches per thread, 10 threads, 8
-seconds between thread creation
+   seconds between thread creation
 -  4320 internal generator repeats, 10 seconds each (12h total running time)
 
 *__Figure 18__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
+
+### 5.2 Idle stability tests
+
+This tests are new and introduced for first time in NSTAT release 1.3. The
+purpose of this test is to investigate the stability of controller to serve
+standard traffic requirements of a large scale topology of idle switches.
+There is always traffic to be served between the controller and the switches,
+even when we do not have data to be transfered between hosts connected on
+different switches of the topology. If the topology is large enough it causes
+a signifficant overhead to the controller. With this test we try to find
+limitations of the size of the topology that the controller can handle
+with a steady performance through time.
+
+#### 5.2.1 Idle stability 12 hours stress test
+
+-  Controller: Beryllium rc2
+-  Multinet topology generator: 3200 switches on 16 worker nodes 200 switches
+   per node, group size 1, 2000 milliseconds goup delay.
+-  of_traf traffic monitoring tool, taking samples every 10000 miliseconds,
+   4320 samples (12h total running time)
+![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
+
+*__Figure 17.19.1__: Beryllium RC2, controller stability stress test with idle Multinet switches*
+
+![](images/performance_report_1_3/outgoing_bytes_lithium_sb_idle_stability_multinet.png)
+
+*__Figure 17.19.2__: Lithium SR3, controller stability stress test with idle Multinet switches*
 
 ### 5.2 Conclusions
 
