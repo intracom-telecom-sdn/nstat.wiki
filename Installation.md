@@ -440,7 +440,7 @@ options based on the default setup.
    $HOME/nstat/results/
    ```
 
-For running another sample test refer to the usage section of each all NSTAT
+For running another sample test refer to the `Sample test deployment` section of each all NSTAT
 available stress tests
 
 *  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#sample-test-deployment-optional)
