@@ -55,10 +55,15 @@ Next, we describe this common API logic for the controller handlers.
     - input arguments: statistic period (in milliseconds)
     - exit status: not checked
 1. **Configure controller for flow modifications handler**:
-    - expected behaviour: changes controller default ```proactive``` mode to
-    __false__ so that FlowMod messages are initiated from the controller
+    - expected behaviour: changes controller configuration files in order to
+    achieve mac-to-mac flow installation for Packet_INs with ARP payload.
+      - `<controller base dir>/etc/opendaylight/karaf/54-arphandler.xml`:
+      changes the value of key `is-proactive-flood-mode` from `true` to `false`.
+      - `<controller base dir>/etc/opendaylight/karaf/58-l2switchmain.xml`:
+      changes the values of keys `reactive-flow-idle-timeout` and
+      `reactive-flow-hard-timeout` to 1.
     - prereqs: should be executable
-    - input arguments:
+    - input arguments: no input arguments required
     - exit status: not checked
 
 ## Code structure
@@ -66,10 +71,7 @@ Next, we describe this common API logic for the controller handlers.
 | Path                                                       | Description                                                                          |
 |:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
 | `controllers/`                                             | handlers for various controller implementations|
-| `controllers/odl_beryllium_pb/`                            | handlers for OpenDaylight Beryllium (prebuilt version)|
-| `controllers/odl_beryllium_rc2_pb/`                        | handlers for OpenDaylight Beryllium RC2 (prebuilt version)|
-| `controllers/odl_helium_sr3_pb/`                           | handlers for OpenDaylight Helium SR3 (prebuilt version)|
-| `controllers/odl_lithium_srX_pb/`                          | handlers for OpenDaylight Lithium SRX (prebuilt version)|
+| `controllers/<controller>/`                                 | handlers for the `<controller>` defined in folder name|
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
@@ -77,28 +79,15 @@ Next, we describe this common API logic for the controller handlers.
 | `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
 | `jenkins_jobs/common/`                                     | shell scripts for Jenkins jobs pre/post actions|
 | `jenkins_jobs/sample_test_jobs/`                           | JJB jobs specifications for functional tests|
-| `jenkins_jobs/sample_test_jobs/sample_tests_beryllium_rc2` | JJB jobs specifications for functional tests using OpenDaylight Beryllium RC2|
-| `jenkins_jobs/sample_test_jobs/sample_tests_lithium_sr3`   | JJB jobs specifications for functional tests using OpenDaylight Lithium SR3|
+| `jenkins_jobs/sample_test_jobs/sample_tests_<controller>/`  | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
 | `jenkins_jobs/stress_test_jobs/`                           | JJB jobs specifications for stress tests|
-| `jenkins_jobs/stress_test_jobs/stress_tests_beryllium`     | JJB jobs specifications for stress tests using OpenDaylight Beryllium|
-| `jenkins_jobs/stress_test_jobs/stress_tests_beryllium_rc2` | JJB jobs specifications for stress tests using OpenDaylight Beryllium RC2|
-| `jenkins_jobs/stress_test_jobs/stress_tests_helium_sr3`    | JJB jobs specifications for stress tests using OpenDaylight Helium SR3 |
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr1`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR1|
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr2`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR2|
-| `jenkins_jobs/stress_test_jobs/stress_tests_lithium_sr3`   | JJB jobs specifications for stress tests using OpenDaylight Lithium SR3|
+| `jenkins_jobs/stress_test_jobs/stress_tests_<controller>/`  | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
 | `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
-| `stress_test/sample_test_confs/beryllium`                  | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium|
-| `stress_test/sample_test_confs/beryllium_rc2`              | JSON configuration files for sample functional end to end tests using OpenDaylight Beryllium RC2|
-| `stress_test/sample_test_confs/lithium_sr3`                | JSON configuration files for sample functional end to end tests using OpenDaylight Lithium SR3|
+| `stress_test/sample_test_confs/<controller>/`               | JSON configuration files for sample functional end to end tests using <controller> defined in folder name|
 | `stress_test/stress_test_confs/`                           | JSON configuration files for large-scale stress tests |
-| `stress_test/stress_test_confs/beryllium`                  | JSON configuration files for large-scale stress tests using Beryllium    |
-| `stress_test/stress_test_confs/beryllium_rc2`              | JSON configuration files for large-scale stress tests using Beryllium RC2|
-| `stress_test/stress_test_confs/helium_sr3`                 | JSON configuration files for large-scale stress tests using Helium SR3   |
-| `stress_test/stress_test_confs/lithium_sr1`                | JSON configuration files for large-scale stress tests using Lithium SR1  |
-| `stress_test/stress_test_confs/lithium_sr2`                | JSON configuration files for large-scale stress tests using Lithium SR2  |
-| `stress_test/stress_test_confs/lithium_sr3`                | JSON configuration files for large-scale stress tests using Lithium SR3  |
+| `stress_test/stress_test_confs/<controller>/`               | JSON configuration files for large-scale stress tests using <controller> defined in folder name|
 | `stress_test/stress_test_results/`                         | JSON results from representative large-scale stress tests|
 | `util/`                                                    | generic Python utility functions|
 | `util/unitests/`                                           | unit tests for generic Python utility functions|

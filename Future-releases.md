@@ -20,8 +20,6 @@ users are encouraged to send comments/proposals or new ideas at
   and state-machine semantics, and its [out-of-the-box scale-up and
   scale-out](http://akka.io/) capabilities.
 
--  **Multinet integration in NSTAT**: For more details visit [Multinet wiki page](https://github.com/intracom-telecom-sdn/multinet).
-
 -  **Profiling support for controller**: We are planning to integrate the
 automated usage of profiling tools for Java, such as
 [Java Mission Control JMC](http://www.oracle.com/technetwork/java/javaseproducts/mission-control/java-mission-control-1998576.html)
