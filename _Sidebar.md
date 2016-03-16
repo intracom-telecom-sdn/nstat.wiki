@@ -6,10 +6,8 @@
 
 **Stress Tests**
 
-- [[Flow scalability test with idle Mininet switches]]
 - [[Flow scalability test with idle Multinet switches]]
 - [[Switch scalability test with active MT-Cbench switches]]
-- [[Switch scalability test with idle Mininet switches]]
 - [[Switch scalability test with idle MT-Cbench switches]]
 - [[Switch scalability test with active Multinet switches]]
 - [[Switch scalability test with idle Multinet switches]]

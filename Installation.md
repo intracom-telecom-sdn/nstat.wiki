@@ -420,6 +420,7 @@ available stress tests
 *  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#nodes-deployment-optional)
 *  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#nodes-deployment-optional)
 
+
 *  SSH in the nstat_node
 
    ```bash
