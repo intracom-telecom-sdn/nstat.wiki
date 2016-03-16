@@ -405,21 +405,11 @@ and they are common on all test configuration files.
 where * can be one of the following (nstat, controller, cbench, topology or
 nb_generator)
 
-### Running the test
+### Running the installation example test
 
-For running a sample test refer to the usage section of each all NSTAT
-available stress tests
-
-
-*  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#nodes-deployment-optional)
-*  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#nodes-deployment-optional)
-*  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#nodes-deployment-optional)
-*  [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#nodes-deployment-optional)
-*  [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#nodes-deployment-optional)
-*  [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#nodes-deployment-optional)
-*  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#nodes-deployment-optional)
-*  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#nodes-deployment-optional)
-
+Now we are ready to run the NSTAT test. For the needs of this installation
+guide we have created an example test configuration file with configuration
+options based on the default setup.
 
 *  SSH in the nstat_node
 
@@ -427,12 +417,42 @@ available stress tests
    ssh vagrant@192.168.100.xx
    ```
    using password `vagrant` to connect.
-*  Run the command to execute the sample stress test
+
+*  Run the following command to execute the sample stress test
 
    ```bash
-   export PYTHONPATH=$NSTAT_SRC
    export NSTAT_SRC=$HOME/nstat
+   export PYTHONPATH=$NSTAT_SRC
+
+   python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
+             --test="sb_active_scalability_mtcbench" \
+             --ctrl-base-dir=$NSTAT_SRC \
+             --sb-generator-base-dir=$NSTAT_SRC \
+             --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_sr3/lithium_DS_sb_active_scalability_mtcbench_installation_example.json \
+             --json-output=results.json \
+             --html-report=report.html \
+             --output-dir=results/
    ```
+
+*  Once test execution is over, inspect the results under
+
+   ```bash
+   $HOME/nstat/results/
+   ```
+
+For running another sample test refer to the usage section of each all NSTAT
+available stress tests
+
+*  [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#sample-test-deployment-optional)
+*  [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches#sample-test-deployment-optional)
+*  [Switch scalability test with idle Mininet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Mininet-switches#sample-test-deployment-optional)
+*  [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches#sample-test-deployment-optional)
+*  [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches#sample-test-deployment-optional)
+*  [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches#sample-test-deployment-optional)
+*  [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches#sample-test-deployment-optional)
+*  [Switch stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-stability-test-with-idle-Multinet-switches#sample-test-deployment-optional)
+
+
 
 ## Multi-node test execution - physical machines
 
