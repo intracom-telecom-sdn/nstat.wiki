@@ -23,7 +23,7 @@ for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
-### Sample test deployment (optional)
+### Nodes deployment (optional)
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
@@ -71,7 +71,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    vagrant up
    ```
 
-### Edit json test configuration file
+#### Edit json test configuration file
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -120,7 +120,7 @@ test we want to run. This action must be done in nstat_node.
 
    in this setup the Multinet Master node is a Worker too.
 
-### Run the test
+#### Run the test
 
 In order to run the test
 
@@ -147,7 +147,7 @@ In order to run the test
        --html-report=$WORKSPACE/report.html \
        --output-dir=$WORKSPACE/$RESULTS_DIR/
    ```
-### Inspect results
+#### Inspect results
 
 Once test execution is over, inspect the results under
 
