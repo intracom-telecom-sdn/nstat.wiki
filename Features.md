@@ -1,15 +1,11 @@
 ## Release 1.3 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
-- __Traffic monitoring__: integration of traffic monitoring tool, capable to
-monitor and select statistics of OpenFlow traffic. For more details see
-[of_traf](https://github.com/intracom-telecom-sdn/oftraf) page.
-
-- __Multinet based southBound idle stability tests__: the current release of
-NSTAT allows for monitoring the controller response throughput to the SouthBound
-devices connected to it. The rationale is to be able to track the throughput at
-a given time while a stress test still runs. This is achieved by sniffing the OF
-packets sent by the controller to the switches using external tools i.e `tcpdump`,
-`pcap` libraries.
+- __Multinet based southBound idle stability tests__: in the current NSTAT release
+this kind of tests are performed after utilizing the advantages offered by the
+[multinet](https://github.com/intracom-telecom-sdn/multinet) tool. Therefore,
+large scale topologies can be created in a fast and resource efficient way giving
+NSTAT the ability to stress an SDN controller, in a much wider range in terms of
+switch scalability.
 
 - __Multinet based southBound active stability tests__: the current NSTAT release
 supports initiating OpenFlow traffic transmission from Mininet switches to the
@@ -18,6 +14,14 @@ of its attached hosts to generate traffic ([Mausezahn](http://www.perihel.at/sec
 attached host on the same switch. Controller is able to learn the switches
 topology and forwards the packets along with their corresponding flows via the
 L2swicth feature.
+
+- __Traffic monitoring__: the current release of NSTAT allows for monitoring the
+controller response throughput to the SouthBound devices connected to it. The
+rationale is to be able to track the throughput at a given time while a stress
+test still runs. This is achieved by sniffing the OF packets sent by the
+controller to the switches using the
+[oftraf](https://github.com/intracom-telecom-sdn/oftraf) tool which utilizes
+external tools i.e `pcap` library etc.
 
 ## Core features
 
@@ -66,6 +70,16 @@ coupled to a specific controller or emulator implementation or version. Rather,
 it is pluggable to any controller/emulator provided it adheres to certain
 conventions. Furthermore, extending the existing test dimensions and result
 statistics is rather easy and doesn't affect existing logic.
+
+- **Multi-node test execution**: NSTAT allows the execution of its basic
+components (controller, SouthBound emulator, NorthBound generator) on different
+nodes. Every component can be built, started, executed and monitored on a node
+(e.g. physical or virtual machine) specified in the configuration file, which is
+assumed to be already up and running. NSTAT itself may run on a separate node
+from which it orchestrates and monitors all other components. To make this
+possible, nodes are assumed to support SSH connectivity and have already checked
+out an identical instance of NSTAT source tree.
+
 
 ## Future releases features
 
