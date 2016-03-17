@@ -22,7 +22,6 @@ NSTAT currently supports the following stress test scenarios:
   emulate switches. The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
-- `sb_active_stability_mtcbench`:
 - `sb_active_scalability_multinet`:
 - `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
   __idle mode__. Uses __MT-Cbench__ to emulate switches.
@@ -75,7 +74,6 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                                   sb_active_stability_mtcbench,
                                   sb_active_scalability_multinet,
                                   sb_idle_scalability_mtcbench,
-                                  sb_idle_scalability_mininet,
                                   sb_idle_scalability_multinet,
                                   sb_idle_stability_multinet,
                                   nb_active_scalability_mininet,
@@ -109,9 +107,9 @@ The command-line options for NSTAT are:
 
 - `--test` can be set to any of the supported test scenarios described above (sb_active_scalability_mtcbench,
                                   sb_active_stability_mtcbench, sb_active_scalability_multinet,
-                                  sb_idle_scalability_mtcbench, sb_idle_scalability_mininet,
-                                  sb_idle_scalability_multinet, sb_idle_stability_multinet,
-                                  nb_active_scalability_mininet, nb_active_scalability_multinet)
+                                  sb_idle_scalability_mtcbench, sb_idle_scalability_multinet,
+                                  sb_idle_stability_multinet, nb_active_scalability_mininet,
+                                  nb_active_scalability_multinet)
 - `--bypass-execution` (optional) if this option is specified, the test
   execution stage from NSTAT work-flow will be bypassed and a previously
   generated JSON output will be used to produce the `*.html` report.

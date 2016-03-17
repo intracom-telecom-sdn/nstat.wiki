@@ -13,7 +13,9 @@ controller's southbound interface. Each switch initiates traffic by having one
 of its attached hosts to generate traffic ([Mausezahn](http://www.perihel.at/sec/mz/mzguide.html), etc) towards another
 attached host on the same switch. Controller is able to learn the switches
 topology and forwards the packets along with their corresponding flows via the
-L2swicth feature.
+L2swicth feature. In comparison to MT-Cbench active switches, NSTAT now performs
+active stress tests with a more realistic OF switch implementation (OF 1.3) giving
+the ability for more accurate results.
 
 - __Traffic monitoring__: the current release of NSTAT allows for monitoring the
 controller response throughput to the SouthBound devices connected to it. The

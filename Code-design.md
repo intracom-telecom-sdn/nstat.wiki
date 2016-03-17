@@ -71,7 +71,7 @@ Next, we describe this common API logic for the controller handlers.
 | Path                                                       | Description                                                                          |
 |:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
 | `controllers/`                                             | handlers for various controller implementations|
-| `controllers/<controller>/`                                 | handlers for the `<controller>` defined in folder name|
+| `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name|
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
@@ -79,15 +79,15 @@ Next, we describe this common API logic for the controller handlers.
 | `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
 | `jenkins_jobs/common/`                                     | shell scripts for Jenkins jobs pre/post actions|
 | `jenkins_jobs/sample_test_jobs/`                           | JJB jobs specifications for functional tests|
-| `jenkins_jobs/sample_test_jobs/sample_tests_<controller>/`  | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
+| `jenkins_jobs/sample_test_jobs/sample_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
 | `jenkins_jobs/stress_test_jobs/`                           | JJB jobs specifications for stress tests|
-| `jenkins_jobs/stress_test_jobs/stress_tests_<controller>/`  | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
+| `jenkins_jobs/stress_test_jobs/stress_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
 | `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
-| `stress_test/sample_test_confs/<controller>/`               | JSON configuration files for sample functional end to end tests using <controller> defined in folder name|
+| `stress_test/sample_test_confs/<controller>/`              | JSON configuration files for sample functional end to end tests using <controller> defined in folder name|
 | `stress_test/stress_test_confs/`                           | JSON configuration files for large-scale stress tests |
-| `stress_test/stress_test_confs/<controller>/`               | JSON configuration files for large-scale stress tests using <controller> defined in folder name|
+| `stress_test/stress_test_confs/<controller>/`              | JSON configuration files for large-scale stress tests using <controller> defined in folder name|
 | `stress_test/stress_test_results/`                         | JSON results from representative large-scale stress tests|
 | `util/`                                                    | generic Python utility functions|
 | `util/unitests/`                                           | unit tests for generic Python utility functions|
@@ -113,7 +113,6 @@ The correspondence between NSTAT scenarios and implementation is shown below:
 | `stress_test/sb_active_scalability_multinet.py` |   `sb_active_scalability_multinet`|
 | `stress_test/sb_active_stability_cbench.py`     |   `sb_active_stability_cbench`    |
 | `stress_test/sb_idle_scalability_cbench.py`     |   `sb_idle_scalability_cbench`    |
-| `stress_test/sb_idle_scalability_mininet.py`    |   `sb_idle_scalability_mininet`   |
 | `stress_test/sb_idle_scalability_multinet.py`   |   `sb_idle_scalability_multinet`  |
 | `stress_test/sb_idle_stability_multinet.py`     |   `sb_idle_stability_multinet`    |
 
