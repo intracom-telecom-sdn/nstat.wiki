@@ -31,7 +31,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
-*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and uncomment
+*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile and uncomment
    the section below:
 
    ```bash
@@ -142,7 +142,7 @@ In order to run the test
    export WORKSPACE='/home/vagrant/nstat'
    export PYTHONPATH=$WORKSPACE
    export OUTPUT_FILENAME=$CONFIG_FILENAME
-   export RESULTS_DIR=results_"$CONFIG_FILENAME
+   export RESULTS_DIR=results_"$CONFIG_FILENAME"
 
    python3.4 ./stress_test/nstat_orchestrator.py \
        --test="sb_idle_stability_multinet" \

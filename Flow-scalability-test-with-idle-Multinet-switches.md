@@ -159,7 +159,7 @@ In order to run the test
    export WORKSPACE='/home/vagrant/nstat'
    export PYTHONPATH=$WORKSPACE
    export OUTPUT_FILENAME=$CONFIG_FILENAME
-   export RESULTS_DIR=results_"$CONFIG_FILENAME
+   export RESULTS_DIR=results_"$CONFIG_FILENAME"
 
    python3.4 ./stress_test/nstat_orchestrator.py \
        --test="nb_active_scalability_mininet" \
