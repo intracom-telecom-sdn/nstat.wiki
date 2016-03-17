@@ -22,21 +22,32 @@ NSTAT currently supports the following stress test scenarios:
   emulate switches. The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
-- `sb_active_scalability_multinet`:
-- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
-  __idle mode__. Uses __MT-Cbench__ to emulate switches.
+- `sb_active_scalability_multinet`: __switch scalability__ test, with switches in
+  __active mode__ (consistently initiating Packet-In events). Uses __Mininet__ to
+  emulate switches. The goal is to explore the maximum number of switches the
+  controller can sustain, and how the controller throughput scales with the
+  topology size while traffic is present between the controller and switches.
 - `sb_idle_scalability_multinet`: __switch scalability__ test, with switches in
   __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
-  switches in various topologies. The goal is to explore the maximum number of
-  switches the controller can sustain, and how a certain-sized topology should
-  be connected to the controller so that the latter can successfully discover
-  it at the minimum time. The test uses [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-  in order to achieve large scale topologies.
+  switches in various topologies (disconnected, linear, mesh, ring). The goal is
+  to explore the maximum number of switches the controller can sustain, and how
+  a certain-sized topology should be connected to the controller so that the
+  latter can successfully discover it at the minimum time. The test uses
+  [Multinet](https://github.com/intracom-telecom-sdn/multinet) in order to
+  achieve large scale topologies.
+- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
+  __idle mode__. Uses __MT-Cbench__ to emulate switches. The goal is the same
+  as for the `sb_idle_scalability_multinet` stress test, however MT-Cbench switches
+  are of OF1.0 and no other topology alternative is available apart from,
+  `disconnected`.
 - `sb_active_stability_mtcbench`: __controller stability__ test, with switches in
-  __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore how
-  controller throughput behaves in a large time window, with a fixed topology
+  __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore
+  how  controller throughput behaves in a large time window, with a fixed topology
   connected and sending traffic to it.
-- `sb_idle_stability_multinet`:
+- `sb_idle_stability_multinet`:  __controller stability__ test, with switches in
+  __idle mode__. Uses __Mininet__ to emulate switches. The goal is to explore
+  how  controller throughput behaves in a large time window, with a fixed topology
+  connected while no traffic is present.
 - `nb_active_scalability_mininet`: __flow scalability__ test, with NorthBound
   clients (apps) installing flows on the switches of a __Mininet__ topology. The
   goal is to discover the maximum number of flows the controller can handle from
