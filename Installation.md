@@ -426,12 +426,12 @@ options based on the default setup.
 
    python3.4 $NSTAT_SRC/stress_test/nstat_orchestrator.py \
              --test="sb_active_scalability_mtcbench" \
-             --ctrl-base-dir=$NSTAT_SRC \
-             --sb-generator-base-dir=$NSTAT_SRC \
+             --ctrl-base-dir=$NSTAT_SRC/controllers/odl_lithium_sr3_pb/ \
+             --sb-generator-base-dir=$NSTAT_SRC/emulators/mt_cbench/ \
              --json-config=$NSTAT_SRC/stress_test/sample_test_confs/lithium_sr3/lithium_DS_sb_active_scalability_mtcbench_installation_example.json \
-             --json-output=results.json \
-             --html-report=report.html \
-             --output-dir=results/
+             --json-output=$NSTAT_SRC/results.json \
+             --html-report=$NSTAT_SRC/report.html \
+             --output-dir=$NSTAT_SRC/results/
    ```
 
 *  Once test execution is over, inspect the results under
