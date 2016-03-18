@@ -25,8 +25,8 @@ controller directory).
 
 ### Nodes deployment
 
-*  Follow instructions at [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-   up to step 3.
+*  Follow steps 1-3 at [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+   if you are installing NSTAT for first time.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
 
@@ -42,11 +42,6 @@ controller directory).
    ```bash
    # VMs setup for sample MT-Cbench tests
    #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
-   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
-   #nstat_node_vm_cpu_arr = [1, 4, 1]
-
-   # VMs setup for sample Mininet tests
-   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
@@ -77,14 +72,15 @@ The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
 test we want to run. This action must be done in nstat_node.
 
-*  SSH into nstat_node
+*  SSH into __nstat_node__
 
    ```bash
    ssh vagrant@192.168.100.24
    ```
-
-   the password to connect is vagrant.
-*  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_active_scalability_multinet.json
+   ```bash
+   password:vagrant
+   ```
+*  Edit the json file under ```/home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_active_scalability_multinet.json```
    and change the following lines changing IP addresses and SSH credentials:
 
    ```json
@@ -110,15 +106,16 @@ test we want to run. This action must be done in nstat_node.
    "topology_node_password":"vagrant",
    ```
 
-   Also in the same file you must change the IP address list and the port
-   list of REST interface of Multinet workers
+   Change the IP address list and the port list of REST interface of Multinet workers
 
    ```json
    "multinet_worker_ip_list":["192.168.100.20", "192.168.100.21", "192.168.100.22"],
    "multinet_worker_port_list":[3333, 3333, 3333],
    ```
 
-   in this setup the Multinet Master node is a Worker too.
+   in this setup the Multinet Master node is a Worker too. The
+   ```multinet_worker_ip_list``` corresponds to the ```nstat_node_names``` Multinet
+   workers defined within the ```Vagrantfile```
 
 #### Run the test
 
@@ -217,7 +214,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 ** All IP addresses described for the configuration keys in the previous table,
- must be in the same subnet. Also all the ssh users must be able to execute
+ must be in the same subnet. Also all ssh users must be able to execute
  commands in privileged mode passwordless.**
 
 The array-valued configuration keys shown in bold are the test dimensions of the

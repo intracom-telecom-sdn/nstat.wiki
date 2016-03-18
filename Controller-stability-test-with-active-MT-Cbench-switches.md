@@ -55,11 +55,6 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    ```
    comment out sections:
    ```bash
-   # VMs setup for sample Mininet tests
-   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
-   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
-   #nstat_node_vm_cpu_arr = [1, 4, 1]
-
    # VMs setup for sample Multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
