@@ -1,20 +1,17 @@
 ## Test description
 
 
-In order to generate the topology of idle switches, we use [multinet](https://github.com/intracom-telecom-sdn/multinet)
-which is a mininet basis topology emulator, able to generate much larger
-topologies, using clustering.
+For generating the switches topology, the [multinet](https://github.com/intracom-telecom-sdn/multinet)
+tool is employed. Multinet is a mininet basis topology emulator, able to
+generate large topologies (order of magnitude ~10<sup>4</sup>), using clustering.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
-The integration of Multinet in NSTAT, makes possible a more efficient
-stressing of the controller.
-
-
 ## Usage
 
-A switch scalability test with Multinet topology generator, can be started by
-specifying the following options in NSTAT command line:
+A switch scalability test using Multinet topology emulator with
+__idle switches__, can be started by specifying the following options in NSTAT
+command line:
 
 - `--test=sb_idle_scalability_multinet`
 
@@ -79,9 +76,11 @@ test we want to run. This action must be done in nstat_node.
    ssh vagrant@192.168.100.24
    ```
 
-   the password to connect is vagrant.
-*  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_idle_scalability_multinet.json
-   and change the following lines changing IP addresses and SSH credentials:
+   ```bash
+   password:vagrant
+   ```
+*  Edit json file ```/home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_idle_scalability_multinet.json```
+   and change the following lines regarding IP addresses and SSH credentials:
 
    ```json
    "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
@@ -106,8 +105,7 @@ test we want to run. This action must be done in nstat_node.
    "topology_node_password":"vagrant",
    ```
 
-   Also in the same file you must change the IP address list and the port
-   list of REST interface of Multinet workers
+   Change the IP address list and the port list of REST interface of Multinet workers
 
    ```json
    "multinet_worker_ip_list":["192.168.100.20", "192.168.100.21", "192.168.100.22"],
@@ -169,7 +167,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller node |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller node |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller node |
-| `topology_node_spec`                    | string                   |  |
+| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet VM |
 | `topology_host_ip`                      | string                   | IP Address of the Multinet Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ip`                      | string                   | IP Address of the Multinet node. Based on the [multinet](https://github.com/intracom-telecom-sdn/multinet) documentation, this is the IP address of the Multinet master node. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |

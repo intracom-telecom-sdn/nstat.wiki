@@ -169,7 +169,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller node |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller node |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller node |
-| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet Host |
+| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet VM |
 | `topology_host_ip`                      | string                   | IP Address of the Multinet Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ip`                      | string                   | IP Address of the Multinet node. Based on the [multinet](https://github.com/intracom-telecom-sdn/multinet) documentation, this is the IP address of the Multinet master node. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |
