@@ -2,16 +2,16 @@
 
 This is a switch scalability test with switches emulated using MT-Cbench. Its
 target is to explore the maximum number of switches the controller can sustain
-while they consistently initiate traffic to it (_active_), and how the controller servicing
-throughput scales as more switches are being added. MT-Cbench switches send
-artificial OF1.0 Packet-In messages to the controller, which replies with also
-artificial OF1.0 Flow-Mod messages; these message types dominate the traffic exchanged
-between the switches and the controller. The controller should be configured to
-start with the `drop-test` feature installed to be able to reply to MT-Cbench
-messages. The emulated switches are arranged in a disconnected topology, meaning
-they do not have any interconnection between them. This, along with the limited
-protocol support, constitute MT-Cbench a special-purpose OF generator and not a
-full-fledged, realistic OF switch emulator.
+while they consistently initiate traffic to it (_active_), and how the controller
+servicing throughput scales as more switches are being added. MT-Cbench switches
+send artificial OF1.0 Packet-In messages to the controller, which replies with
+also artificial OF1.0 Flow-Mod messages; these message types dominate the traffic
+exchanged between the switches and the controller. The controller should be
+configured to start with the `drop-test` feature installed to be able to reply
+to MT-Cbench messages. The emulated switches are arranged in a disconnected
+topology, meaning they do not have any interconnection between them. This, along
+with the limited protocol support, constitute MT-Cbench a special-purpose OF
+generator and not a full-fledged, realistic OF switch emulator.
 
 ![](images/sample_results/switch_scalability_active_mtcbench_switches/sb_active_scalability_mtcbench.png)
 
