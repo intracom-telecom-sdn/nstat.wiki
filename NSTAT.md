@@ -6,7 +6,7 @@ The general work flow of NSTAT is depicted below.
 
 The user provides a JSON input file with the configuration parameters
 required by a test scenario. NSTAT parses these parameters, prepares and
-initiates the test components (controller, emulators), and repeats
+initiates the test components (controller, network emulators), and repeats
 the test for all different parameter combinations.
 Each repetition produces a set of performance results and statistics
 which are stored in an output JSON file.
@@ -17,32 +17,50 @@ plots based on user configuration, all in a single HTML file.
 
 NSTAT currently supports the following stress test scenarios:
 
-- `sb_active_scalability_mtcbench`: __switch scalability__ test, with switches in
-  __active mode__ (consistently initiating Packet-In events). Uses __MT-Cbench__ to
-  emulate switches. The goal is to explore the maximum number of switches the
+- [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches):
+__switch scalability__ test, with switches in
+  __active mode__ (consistently initiating Packet-In events).
+  - goal: Explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
-- `sb_active_stability_mtcbench`:
-- `sb_active_scalability_multinet`:
-- `sb_idle_scalability_mtcbench`: __switch scalability__ test, with switches in
-  __idle mode__. Uses __MT-Cbench__ to emulate switches.
-- `sb_idle_scalability_multinet`: __switch scalability__ test, with switches in
-  __idle mode__ (not actively initiating traffic). Uses __Mininet__ to emulate
-  switches in various topologies. The goal is to explore the maximum number of
-  switches the controller can sustain, and how a certain-sized topology should
-  be connected to the controller so that the latter can successfully discover
-  it at the minimum time. The test uses [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-  in order to achieve large scale topologies.
-- `sb_active_stability_mtcbench`: __controller stability__ test, with switches in
-  __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore how
-  controller throughput behaves in a large time window, with a fixed topology
-  connected and sending traffic to it.
-- `sb_idle_stability_multinet`:
-- `nb_active_scalability_mininet`: __flow scalability__ test, with NorthBound
-  clients (apps) installing flows on the switches of a __Mininet__ topology. The
-  goal is to discover the maximum number of flows the controller can handle from
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
+- [sb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches):
+__switch scalability__ test, with switches in __active mode__ (consistently
+initiating Packet-In events).
+  - goal: explore the maximum number of switches the controller can sustain, and how
+the controller throughput scales with the topology size while traffic is
+present between the controller and switches.
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+(in order to achieve large scale topologies).
+- [sb_idle_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches):
+__switch scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
+  - goal: explore the maximum number of switches the controller can sustain, and how
+  a certain-sized topology should be connected to the controller so that the
+  latter can successfully discover it at the minimum time.
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+- [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches):
+__switch scalability__ test, with switches in __idle mode__.
+  - goal: same as for the `sb_idle_scalability_multinet` stress test, however
+  switches are of OF1.0 and no other topology alternative is available apart from
+  disconnected.
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
+- [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches):
+ __controller stability__ test, with switches in  __active mode__.
+  - goal: explore how  controller throughput behaves in a large time window,
+  with a fixed topology connected and sending traffic to it.
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
+- [sb_idle_stability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches):
+__controller stability__ test, with switches in
+  __idle mode__.
+  - goal: explore how  controller throughput behaves in a large time window,
+  with a fixed topology connected while no traffic is present.
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+- [nb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
+__flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Mininet__ topology.
+  - goal: discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
 
 NSTAT provides fully automated controller and generator/emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
@@ -75,10 +93,8 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                                   sb_active_stability_mtcbench,
                                   sb_active_scalability_multinet,
                                   sb_idle_scalability_mtcbench,
-                                  sb_idle_scalability_mininet,
                                   sb_idle_scalability_multinet,
                                   sb_idle_stability_multinet,
-                                  nb_active_scalability_mininet,
                                   nb_active_scalability_multinet}
   --bypass-execution    bypass test execution and proceed to report
                         generation, based on a previous output.
@@ -109,19 +125,18 @@ The command-line options for NSTAT are:
 
 - `--test` can be set to any of the supported test scenarios described above (sb_active_scalability_mtcbench,
                                   sb_active_stability_mtcbench, sb_active_scalability_multinet,
-                                  sb_idle_scalability_mtcbench, sb_idle_scalability_mininet,
-                                  sb_idle_scalability_multinet, sb_idle_stability_multinet,
-                                  nb_active_scalability_mininet, nb_active_scalability_multinet)
+                                  sb_idle_scalability_mtcbench, sb_idle_scalability_multinet,
+                                  sb_idle_stability_multinet, nb_active_scalability_multinet)
 - `--bypass-execution` (optional) if this option is specified, the test
   execution stage from NSTAT work-flow will be bypassed and a previously
   generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing southbound generator handlers (MT-Cbench, Mininet
+i.e. the directory containing southbound emulator handlers (MT-Cbench, Multinet
 etc.)
 - `--nb-generator-base-dir` specifies the northbound generator base directory,
-i.e. the directory containing northbound generator handlers.
+i.e. the directory containing northbound emulator handlers.
 - `--json-config` specifies the name of the JSON file containing the test
 configuration parameters.
 - `--json-output` specifies the name of the JSON output file produced after

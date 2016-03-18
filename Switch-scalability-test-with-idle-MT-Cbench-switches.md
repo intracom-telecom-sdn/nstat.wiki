@@ -2,14 +2,19 @@
 
 This is a switch scalability test with switches emulated using MT-Cbench.
 The switches are in idle mode, meaning that they do not initiate any traffic
-to the controller. The goal is to explore the maximum number of idle switches
+to the controller.
+
+The goal is to explore the maximum number of idle switches
 the controller can sustain, and how a certain-sized topology should be connected
-to the controller so that the latter can successfully discover it at the minimum time.
-MT-Cbench switches typically sit idle during main test execution, without sending or receiving
-any kind of messages. The controller should be configured to start with the `drop-test`
-feature installed to be able to reply to initial OF messages. The emulated switches
-are arranged in a disconnected topology, meaning they do not have any interconnection between them.
-This, along with the limited protocol support, constitute MT-Cbench a special-purpose OF
+to the controller so that the latter can successfully discover it at the minimum
+time. MT-Cbench switches typically sit idle during main test execution, without
+sending or receiving any kind of messages.
+
+The controller should be configured
+to start with the `drop-test` feature installed to be able to reply to initial
+OF messages. The emulated switches are arranged in a disconnected topology,
+meaning they do not have any interconnection between them. This, along with the
+limited protocol support, constitute MT-Cbench a special-purpose OF
 emulator and not a full-fledged, realistic OF switch emulator.
 
 The test gradually boots bigger topologies and queries the controller
@@ -47,7 +52,7 @@ for this kind of test scenario. You can specify them to the `--json-config` opti
 a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
 
-### Nodes deployment (optional)
+### Nodes deployment
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.

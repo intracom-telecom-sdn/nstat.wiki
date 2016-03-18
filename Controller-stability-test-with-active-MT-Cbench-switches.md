@@ -40,7 +40,7 @@ option to run a sample test. For larger-scale stress tests, have a look at the
 corresponding files under the `stress_test/stress_test_confs/` directory.
 
 
-### Nodes deployment (optional)
+### Nodes deployment
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
@@ -54,6 +54,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
    nstat_node_vm_cpu_arr = [1, 4, 1]
    ```
    comment out sections:
+
    ```rb
    # VMs setup for sample Multinet tests
    #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']

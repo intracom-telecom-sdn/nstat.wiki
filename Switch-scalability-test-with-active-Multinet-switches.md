@@ -1,37 +1,38 @@
 ## Test description
 
-In order to generate the topology of active switches, we use [multinet](https://github.com/intracom-telecom-sdn/multinet)
-which is a mininet basis topology generator, able to generate much larger
-topologies, using clustering.
+For generating the switches topology, the [multinet](https://github.com/intracom-telecom-sdn/multinet)
+tool is employed. Multinet is a mininet basis topology emulator, able to
+generate large topologies (order of magnitude ~10<sup>4</sup>), using clustering.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
-The integration of Multinet in NSTAT, makes possible a more efficient stressing
-of the controller.
-
-
 ## Usage
 
-A switch scalability test with Multinet topology generator, can be started by
-specifying the following options in NSTAT command line:
+A switch scalability test using Multinet topology emulator with
+__active switches__, can be started by specifying the following options in NSTAT
+command line:
 
-- `--test=sb_idle_scalability_multinet`
+```bash
+--test=sb_active_scalability_multinet
+```
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_idle_scalability_multinet` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config`
-option to run a sample test. For larger-scale stress tests, have a look at the
-corresponding files under the `stress_test/stress_test_confs/` directory.
+Under the `stress_test/sample_test_confs/xxxxxx` directory (xxxxxx: stands for
+controller directory), the JSON files ending in `_sb_active_scalability_multinet`
+can be handled as template configuration files for this kind of test scenario.
+You can specify them to the `--json-config` option to run a sample test. For
+larger-scale stress tests, have a look at the corresponding files under the
+`stress_test/stress_test_confs/xxxxxx` directory (xxxxxx: stands for
+controller directory).
 
-### Nodes deployment (optional)
+### Nodes deployment
 
-*  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-   up to step 3.
+*  Follow steps 1-3 at [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+   if you are installing NSTAT for first time.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
 
    ```rb
-    # VMs setup for sample Multinet tests
+   # VMs setup for sample Multinet tests
    nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
@@ -72,15 +73,16 @@ The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
 test we want to run. This action must be done in nstat_node.
 
-*  SSH into nstat_node
+*  SSH into __nstat_node__
 
    ```bash
    ssh vagrant@192.168.100.24
    ```
-
-   the password to connect is vagrant.
-*  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_active_scalability_multinet.json
-   and change the following lines changing IP addresses and SSH credentials:
+   ```bash
+   password:vagrant
+   ```
+*  Edit the json file under ```/home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_sb_active_scalability_multinet.json```
+   and change the following lines regarding IP addresses and SSH credentials:
 
    ```json
    "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
@@ -105,15 +107,16 @@ test we want to run. This action must be done in nstat_node.
    "topology_node_password":"vagrant",
    ```
 
-   Also in the same file you must change the IP address list and the port
-   list of REST interface of Multinet workers
+   Change the IP address list and the port list of REST interface of Multinet workers
 
    ```json
    "multinet_worker_ip_list":["192.168.100.20", "192.168.100.21", "192.168.100.22"],
    "multinet_worker_port_list":[3333, 3333, 3333],
    ```
 
-   in this setup the Multinet Master node is a Worker too.
+   in this setup the Multinet Master node is a Worker too. The
+   ```multinet_worker_ip_list``` corresponds to the ```nstat_node_names``` Multinet
+   workers defined within the ```Vagrantfile```
 
 #### Run the test
 
@@ -168,7 +171,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`              | string                   | The ssh port of the Controller node |
 | `controller_node_username`              | string                   | Username for ssh login in the Controller node |
 | `controller_node_password`              | string                   | Password for ssh login in the Controller node |
-| `topology_node_spec`                    | string                   |  |
+| `topology_node_spec`                    | string                   | Vagrant provisioning script for Multinet VM |
 | `topology_host_ip`                      | string                   | IP Address of the Multinet Host machine. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ip`                      | string                   | IP Address of the Multinet node. Based on the [multinet](https://github.com/intracom-telecom-sdn/multinet) documentation, this is the IP address of the Multinet master node. This configuration key currently is not in use and is reserved for future releases of NSTAT. |
 | `topology_node_ssh_port`                | string                   | The ssh port of the Multinet node |
@@ -212,7 +215,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
 ** All IP addresses described for the configuration keys in the previous table,
- must be in the same subnet. Also all the ssh users must be able to execute
+ must be in the same subnet. Also all ssh users must be able to execute
  commands in privileged mode passwordless.**
 
 The array-valued configuration keys shown in bold are the test dimensions of the
