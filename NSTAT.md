@@ -27,10 +27,10 @@ __switch scalability__ test, with switches in
 - [sb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches):
 __switch scalability__ test, with switches in __active mode__ (consistently
 initiating Packet-In events).
-- goal: explore the maximum number of switches the controller can sustain, and how
+  - goal: explore the maximum number of switches the controller can sustain, and how
 the controller throughput scales with the topology size while traffic is
 present between the controller and switches.
-- network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
 (in order to achieve large scale topologies).
 - [sb_idle_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches):
 __switch scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
@@ -57,10 +57,10 @@ __controller stability__ test, with switches in
   - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
 - [nb_active_scalability_mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
 __flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Mininet__ topology.
-- goal: discover the maximum number of flows the controller can handle from
+  - goal: discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches
-- network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
 
 NSTAT provides fully automated controller and generator/emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
