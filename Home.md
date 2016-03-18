@@ -10,9 +10,8 @@ Key features in brief:
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
 - Unification of different stress tests:
   * Switch scalability test with idle [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) and
-    OpenVSwitches using [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-    tool to deploy topologies with them through
-    [mininet](http://mininet.org/) API.
+    OpenVSwitches topologies (the deployment of these topologies is made with the use of [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+    tool. Multinet is based on [mininet](http://mininet.org/) API).
   * Switch scalability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches) switches
   * Controller stability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) switches
   * [Flow scalability test](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches)
