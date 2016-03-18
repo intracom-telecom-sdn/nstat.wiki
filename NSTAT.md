@@ -95,7 +95,6 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                                   sb_idle_scalability_mtcbench,
                                   sb_idle_scalability_multinet,
                                   sb_idle_stability_multinet,
-                                  nb_active_scalability_mininet,
                                   nb_active_scalability_multinet}
   --bypass-execution    bypass test execution and proceed to report
                         generation, based on a previous output.
@@ -127,18 +126,17 @@ The command-line options for NSTAT are:
 - `--test` can be set to any of the supported test scenarios described above (sb_active_scalability_mtcbench,
                                   sb_active_stability_mtcbench, sb_active_scalability_multinet,
                                   sb_idle_scalability_mtcbench, sb_idle_scalability_multinet,
-                                  sb_idle_stability_multinet, nb_active_scalability_mininet,
-                                  nb_active_scalability_multinet)
+                                  sb_idle_stability_multinet, nb_active_scalability_multinet)
 - `--bypass-execution` (optional) if this option is specified, the test
   execution stage from NSTAT work-flow will be bypassed and a previously
   generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
 - `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing southbound generator handlers (MT-Cbench, Mininet
+i.e. the directory containing southbound emulator handlers (MT-Cbench, Multinet
 etc.)
 - `--nb-generator-base-dir` specifies the northbound generator base directory,
-i.e. the directory containing northbound generator handlers.
+i.e. the directory containing northbound emulator handlers.
 - `--json-config` specifies the name of the JSON file containing the test
 configuration parameters.
 - `--json-output` specifies the name of the JSON output file produced after
