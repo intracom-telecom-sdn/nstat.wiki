@@ -19,8 +19,9 @@ NSTAT currently supports the following stress test scenarios:
 
 - [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches):
 __switch scalability__ test, with switches in
-  __active mode__ (consistently initiating Packet-In events). Uses __MT-Cbench__ to
-  emulate switches. The goal is to explore the maximum number of switches the
+  __active mode__ (consistently initiating Packet-In events).
+  - network emulator: __MT-Cbench__
+  - goal: The goal is to explore the maximum number of switches the
   controller can sustain, and how the controller throughput scales with the
   topology size.
 - [sb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches):
@@ -42,8 +43,8 @@ __switch scalability__ test, with switches in
 - [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches):
 __switch scalability__ test, with switches in __idle mode__. Uses __MT-Cbench__
 to emulate switches. The goal is the same as for the `sb_idle_scalability_multinet` stress test, however MT-Cbench switches
-  are of OF1.0 and no other topology alternative is available apart from,
-  `disconnected`.
+  are of OF1.0 and no other topology alternative is available apart from
+  disconnected.
 - [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches):
  __controller stability__ test, with switches in
   __active mode__. Uses __MT-Cbench__ to emulate switches. The goal is to explore
