@@ -24,10 +24,12 @@ success or failure of flow operations via the controller's operational DataStore
 
 The supported types of flow operations are flow additions and flow
 deletions. Flow additions are always performed, while deletions are performed
-optionally (`flow_delete_flag` set to `true`).
+optionally (`flow_delete_flag` configuration key is set to `true`, see section
+[Configuration keys](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches#configuration-keys)
+ for more details.).
 
-Currently, for creating the network on which the flow operations will be
-performed the test makes use of [custom Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies).
+For the of the network topology on which the flow operations will be
+performed, [multinet](https://github.com/intracom-telecom-sdn/multinet) is used.
 
 ## Usage
 
@@ -51,7 +53,7 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
 
-   ```bash
+   ```rb
    # VMs setup for sample Multinet tests
    nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
@@ -60,14 +62,9 @@ corresponding files under the `stress_test/stress_test_confs/` directory.
 
    comment out all other sections:
 
-   ```bash
+   ```rb
    # VMs setup for sample MT-Cbench tests
    #nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
-   #nstat_node_vm_ram_arr = [2048, 16384, 2048]
-   #nstat_node_vm_cpu_arr = [1, 4, 1]
-
-   # VMs setup for sample Mininet tests
-   #nstat_node_names = ['ndmn', 'ndcntrlr', 'ndnstat']
    #nstat_node_vm_ram_arr = [2048, 16384, 2048]
    #nstat_node_vm_cpu_arr = [1, 4, 1]
 
