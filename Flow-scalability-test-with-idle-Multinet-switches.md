@@ -157,9 +157,9 @@ In order to run the test
    export RESULTS_DIR=results_"$CONFIG_FILENAME"
 
    python3.4 ./stress_test/nstat_orchestrator.py \
-       --test="nb_active_scalability_mininet" \
+       --test="nb_active_scalability_multinet" \
        --ctrl-base-dir=$WORKSPACE/controllers/odl_lithium_sr3_pb/ \
-       --sb-generator-base-dir=$WORKSPACE/emulators/mininet/ \
+       --sb-generator-base-dir=$WORKSPACE/emulators/multinet/ \
        --nb-generator-base-dir=$WORKSPACE/emulators/nb_generator/ \
        --json-config=$WORKSPACE/stress_test/sample_test_confs/lithium_sr3/$CONFIG_FILENAME".json" \
        --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \

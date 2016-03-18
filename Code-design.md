@@ -107,7 +107,6 @@ The correspondence between NSTAT scenarios and implementation is shown below:
 
 | Test implementation                             | Test scenario                     |
 |:------------------------------------------------|:--------------------------------- |
-| `stress_test/nb_active_scalability_mininet.py`  |   `nb_active_scalability_mininet` |
 | `stress_test/nb_active_scalability_multinet.py` |   `nb_active_scalability_multinet`|
 | `stress_test/sb_active_scalability_cbench.py`   |   `sb_active_scalability_cbench`  |
 | `stress_test/sb_active_scalability_multinet.py` |   `sb_active_scalability_multinet`|

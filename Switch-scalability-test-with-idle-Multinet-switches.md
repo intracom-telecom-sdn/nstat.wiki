@@ -4,11 +4,15 @@ This is a switch scalability test with idle switches emulated using
 [multinet](https://github.com/intracom-telecom-sdn/multinet). Multinet is a
 mininet basis topology emulator, able to generate large topologies (order of magnitude ~10<sup>4</sup>), using clustering.
 The switches are in idle mode, meaning that they do not initiate any traffic
-to the controller. The goal is to explore the maximum number of switches the
+to the controller.
+
+The goal is to explore the maximum number of switches the
 controller can sustain, and how a certain-sized topology should be connected to
 the controller so that the latter can successfully discover it at the minimum
-time. In contrast to the
-[Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
+time.
+
+In contrast to the
+[switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
  the emulated switches can be arranged in a disconnected, linear, mesh, ring
  topology type allowing in this sense for more complex topology types. This
  feature, along with the extended protocol support (OF1.3), constitute a more
