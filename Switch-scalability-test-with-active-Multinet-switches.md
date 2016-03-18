@@ -1,37 +1,37 @@
 ## Test description
 
 In order to generate the topology of active switches, we use [multinet](https://github.com/intracom-telecom-sdn/multinet)
-which is a mininet basis topology generator, able to generate much larger
-topologies, using clustering.
+which is a mininet basis topology emulator, able to create large scale
+topologies.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
-The integration of Multinet in NSTAT, makes possible a more efficient stressing
-of the controller.
-
-
 ## Usage
 
-A switch scalability test with Multinet topology generator, can be started by
+A switch scalability test using the Multinet topology emulator, can be started by
 specifying the following options in NSTAT command line:
 
-- `--test=sb_idle_scalability_multinet`
+```bash
+--test=sb_active_scalability_multinet
+```
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_idle_scalability_multinet` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config`
-option to run a sample test. For larger-scale stress tests, have a look at the
-corresponding files under the `stress_test/stress_test_confs/` directory.
+Under the `stress_test/sample_test_confs/xxxxxx` directory (xxxxxx: stands for
+controller directory), the JSON files ending in `_sb_active_scalability_multinet`
+can be handled as template configuration files for this kind of test scenario.
+You can specify them to the `--json-config` option to run a sample test. For
+larger-scale stress tests, have a look at the corresponding files under the
+`stress_test/stress_test_confs/xxxxxx` directory (xxxxxx: stands for
+controller directory).
 
-### Nodes deployment (optional)
+### Nodes deployment
 
-*  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+*  Follow instructions at [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
 *  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
    comments from the following section:
 
-   ```bash
-    # VMs setup for sample Multinet tests
+   ```rb
+   # VMs setup for sample Multinet tests
    nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
    nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
    nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]

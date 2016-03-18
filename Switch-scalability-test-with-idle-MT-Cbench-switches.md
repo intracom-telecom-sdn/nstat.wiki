@@ -47,7 +47,7 @@ for this kind of test scenario. You can specify them to the `--json-config` opti
 a sample test. For larger-scale stress tests, have a look at the corresponding
 files under the `stress_test/stress_test_confs/` directory.
 
-### Nodes deployment (optional)
+### Nodes deployment
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
