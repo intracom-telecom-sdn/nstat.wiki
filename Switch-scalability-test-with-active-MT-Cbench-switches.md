@@ -283,6 +283,3 @@ with the OpenDaylight controller operating in two modes:
   `start_droptestRPC.sh` handler)
   ![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
 
-- _DataStore mode_: the controller additionally performs updates in its
-  DataStore (use of `start_droptestDS.sh` handlers)
-  ![](images/sample_results/switch_scalability_active_mtcbench_switches/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
