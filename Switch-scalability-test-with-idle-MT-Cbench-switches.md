@@ -221,7 +221,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `cbench_warmup`                     | number                   | number of initial internal iterations that should be treated as "warmup" and  are not considered when computing aggregate performance results |
 | `cbench_ms_per_test`                | number                   | duration (in ms) of generator internal iteration |
 | `cbench_internal_repeats`           | number                   | number of internal iterations during traffic transmission where performance and other statistics are sampled |
-| `cbench_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `cbench_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the MT-Cbench process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) |
 | `java_opts`                         | array of strings         | Java options to initialize `JAVA_OPTS` env variable |
 | `test_repeats`                      | number                   | number of external iterations for a test, i.e. the number of times a test should be repeated to derive aggregate results (average, min, max, etc.) |
 | `plots`                             | array of plot objects    | configurations for plots to be produced after the test |
