@@ -208,7 +208,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `nb_generator_node_ssh_port`            | string                   | the ssh port of the Northbound traffic generator VM |
 | `nb_generator_node_username`            | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_generator_node_password`            | string                   | password for ssh login in the Northbound traffic generator VM |
-| `nb_generator_cpu_shares`               | number                   | the percentage of CPU resources of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `nb_generator_cpu_shares`               | number                   | the percentage of CPU resources of the physical machine to be assigned to the Northbound generator process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_stop_handler`               | string                   | executable for stopping controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -225,7 +225,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares) |
+| `controller_cpu_shares`                 | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) |
 | `topology_rest_server_boot`             | string                   | executable that boots up a Multinet server at a remote Multinet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology |
 | `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches from the Multinet server (relative to `--sb-generator-base-dir` command line parameter) |
