@@ -205,7 +205,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_name`                   | string                   | descriptive name for controller |
 | `controller_port`                   | number                   | controller port number where OF switches should connect |
 | `controller_statistics_period_ms`   | array of numbers         | __controller different statistics period values (in (ms))__ |
-| `controller_cpu_shares`             | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) |
+| `controller_cpu_shares`             | number                   | the percentage of CPU resources of the physical machine to be assigned to the controller process [CPU Shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) |
 | `cbench_build_handler`              | string                   | executable for building MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_run_handler`                | string                   | executable for running MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
 | `cbench_clean_handler`              | string                   | executable for cleaning up MT-Cbench (relative to `--sb-generator-base-dir` command line parameter) |
