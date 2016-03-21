@@ -24,7 +24,9 @@ as it happens with every other NSTAT component.
 - Custom Mininet topologies**: NSTAT provides
 logic for [configurable boot-up and management of well-known Mininet topologies](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies)
 (disconnected, linear, mesh). This handling logic can be used in all stress test
-scenarios involving Mininet.
+scenarios involving Mininet. (removed from after Release 1.3. Switch scalability
+tests using Mininet have been replaced by the deployment of the
+[Multinet](https://github.com/intracom-telecom-sdn/multinet) emulator)
 
 - Flow scalability stress test**: a new test scenario has been implemented
 for flow scalability. In this case, a configurable number of NorthBound
