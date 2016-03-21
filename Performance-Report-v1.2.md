@@ -199,27 +199,28 @@ of Multinet.
 -  Number of worker nodes: 16
 -  Group size: [1, 5]
 -  Group delay: [5000] msec
+
 In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
 
 ##### 4.2.1.1 Linear topology bootup time
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
-*__Figure 8.1__: Beryllium RC2,Switch scalability with idle Mininet switches (disconnected topology)*
+*__Figure 8.1__: Beryllium RC2,Switch scalability with idle Multinet switches (disconnected topology)*
 
 ![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
-*__Figure 8.2__: Switch scalability with idle Mininet switches (linear topology)*
+*__Figure 8.2__: Switch scalability with idle Multinet switches (linear topology)*
 
 
 ##### 4.2.1.2 Disconnected topology bootup time
 
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
-*__Figure 9.1__: Switch scalability with idle Mininet switches (disconnected topology)*
+*__Figure 9.1__: Switch scalability with idle Multinet switches (disconnected topology)*
 
 ![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
-*__Figure 9.2__: Switch scalability with idle Mininet switches (disconnected topology)*
+*__Figure 9.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
 
 ### 4.3 Idle MT-Cbench Switches
