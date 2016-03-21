@@ -15,10 +15,11 @@ For our evaluation we have used [NSTAT](https://github.com/intracom-telecom-sdn/
 an open source environment written in Python for easily writing SDN controller
 stress tests and executing them in a fully automated and end-to-end manner.
 
-For SouthBound (SB) traffic generation NSTAT uses both [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)  and Mininet.
+For SouthBound (SB) traffic generation NSTAT uses both [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
+and [Multinet](https://github.com/intracom-telecom-sdn/multinet).
 
-*    MT-Cbench is a direct extension of the Cbench emulator which uses threading to
-generate OpenFlow traffic from multiple streams in parallel. The motivation
+*    MT-Cbench is a direct extension of the Cbench emulator which uses threading
+to generate OpenFlow traffic from multiple streams in parallel. The motivation
 behind this extension was to be able to boot-up and operate network topologies
 with OpenDaylight much larger than those with the original Cbench, by gradually
 adding switches in groups. We note here that, as in the original Cbench, the
@@ -26,15 +27,15 @@ MT-Cbench switches implement only a minimal subset of the OpenFlow 1.0 protocol,
 and therefore the results presented here are expected to vary in real-world
 deployments.
 
-*    This gap is largely filled using [Mininet](http://mininet.org/) in NSTAT as
-an additional SB traffic generator, as it uses OVS virtual switches that
-accurately emulate the OpenFlow 1.3 protocol. NSTAT provides custom handling
-logic for Mininet for better control over the lifecycle management of the
-topology. Specifically, as with MT-Cbench, the main goal was to be able to
+*    This gap is largely filled using [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+in NSTAT as an additional SB traffic generator, as it uses OVS virtual switches
+that accurately emulate the OpenFlow 1.3 protocol. NSTAT provides custom handling
+logic for Multinet for better control over the lifecycle management of the
+topology. Specifically, as with MT-Cbench, the main goal is to be able to
 control the boot-up phase of switches by gradually adding them in groups.
 
 For NorthBound (NB) traffic generation NSTAT uses custom scripts, originally
-developed by the OpenDaylight community , for creating and writing flows to the
+developed by the OpenDaylight community, for creating and writing flows to the
 controller configuration data store.
 
 ## 2 NSTAT Toolkit
@@ -60,19 +61,23 @@ system.
 
 Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example the number
-of OpenFlow switches, the way they connect to the controller, the number of NB
-application instances, the rate of NB/SB traffic, and others, and in a sense
-they define the “dimensions” of a stress test scenario. One of NSTAT’s key
-features is that it allows the user to specify multiple values for one or more
-such dimensions at the same time, and the tool itself takes care to repeat the
-test over all their combinations in a single session. This kind of exhaustive
-exploration of the multi-dimensional experimental space offers a comprehensive
-overview of the controller’s behavior on a wide range of conditions, making it
-possible to easily discover scaling trends, performance bounds and pathological
-cases.
+trigger varying controller behavior. Such parameters are for example
+
+*   the number of OpenFlow switches,
+*   the way they connect to the controller,
+*   the number of NB application instances,
+*   the rate of NB/SB traffic
+and others, and in a sense they define the “dimensions” of a stress test scenario.
+One of NSTAT’s key features is that it allows the user to specify multiple
+values for one or more such dimensions at the same time, and the tool itself
+takes care to repeat the test over all their combinations in a single session.
+This kind of exhaustive exploration of the multi-dimensional experimental space
+offers a comprehensive overview of the controller’s behavior on a wide range of
+conditions, making it possible to easily discover scaling trends, performance
+bounds and pathological cases.
 
 ## 3 Experimental Setup & Configurations
+
 The setup used in all experiments included in this report is summarized in the
 following table:
 
@@ -94,10 +99,11 @@ controller can sustain, when switches are being gradually added either in __idle
 or __active__ mode. Apart from the maximum number of switches the controller can
 successfully see, a few more additional metrics are reported.
 
-*   In __idle__ mode tests, NSTAT also reports the topology boot-up time for different
-policies of connecting switches to the controller. From these results we can
-deduce how to optimally boot-up a certain-sized topology and connect it to the
-controller, so that the latter can successfully discover it at the minimum time.
+*   In __idle__ mode tests, NSTAT also reports the topology boot-up time for
+different policies of connecting switches to the controller. From these results
+we can deduce how to optimally boot-up a certain-sized topology and connect it
+to the controller, so that the latter can successfully discover it at the
+minimum time.
 
 *   In __active__ mode tests, NSTAT also reports the controller throughput, i.e.
 the rate at which the controller replies back to the switch-initiated messages.
@@ -110,7 +116,7 @@ scales as the topology scales.
 
 ### 4.1 Active MT-Cbench Switches
 
-This is a switch scalability test with switches in active mode emulated using
+This is a switch scalability test with __switches in active mode__ emulated using
 MT-Cbench. Its target is to explore the maximum number of switches the
 controller can sustain while they consistently initiate traffic to it (active),
 and how the controller servicing throughput scales as more switches are being
@@ -135,17 +141,7 @@ controller.
 *__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
 
 
-#### 4.1.2 RPC mode, “Lithium-design” OpenFlow plugin
-
-- Controller: RPC mode, “Lithium-design” OpenFlow plugin
-- MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
-60,80,100] threads, 15sec inter-thread creation delay
-- Test duration for each case: 20sec
-
-
-*__Figure 4__: Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
-
-#### 4.1.3  DataStore mode
+#### 4.1.2  DataStore mode
 
 -  Controller: DataStore mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -154,20 +150,11 @@ controller.
 
 ![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
+*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (Datatstore mode)*
 
 ![](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
-
-#### 4.1.4 DataStore mode, “Lithium-design” OpenFlow plugin
-
--  Controller: DataStore mode, “Lithium-design” OpenFlow plugin
--  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
-60,80,100] threads, 15sec inter-thread creation delay
--  Test duration for each case: 20sec
-
-*__Figure 6__: Switch scalability with active MT-Cbench switches (DataStore mode, 'Lithium-design' OF plugin)*
+*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (Datatstore mode)*
 
 
 ### 4.2 Idle Multinet Switches
@@ -214,10 +201,6 @@ was executed on bare metal. Mininet was executed within a virtual machine.
 ![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
 
 *__Figure 8.2__: Switch scalability with idle Mininet switches (linear topology)*
-
-| Multinet Size      | Discovered switches  | Max Discovered switches | Time to discover switches (sec) | Successful bootup time (sec)|
-|:-------------------|:---------------------|:------------------------|---------------------------------|-----------------------------|
-| ``                 |                |                  |                                 |                             |
 
 
 ##### 4.2.1.2 Disconnected topology bootup time
