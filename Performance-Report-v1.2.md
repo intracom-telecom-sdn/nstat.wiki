@@ -159,6 +159,13 @@ controller.
 
 ### 4.2 Active Multinet Switches
 
+This is test is equivalent to __Active MT-Cbench Switches__ test, described in
+section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
+from the topology switches, which leads to Flow-Mod messages from the
+Controller to the topology switches. The topology is created with the use of
+Multinet tool and the type of switches used are OpenVSwitches. With this test
+we emulate a more realistic testing scenario, compared to the one we have with
+MT-Cbench.
 
 ![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo.png)
 
@@ -242,7 +249,6 @@ sit idle during main operation, without sending or receiving any kind of
 messages. Due to this fact, the ability of the controller to accept and maintain
 MT-Cbench switches is expected to be much larger than the case of using
 realistic OpenFlow switches.
-
 
 ![](images/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
 
