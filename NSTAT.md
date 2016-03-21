@@ -68,13 +68,14 @@ those components. The [code design](https://github.com/intracom-telecom-sdn/nsta
 section describes the conventions that the handling logic of a component should
 adhere to, in order for NSTAT to be able to execute tests with that component.
 Currently NSTAT provides handling logic for the following components:
-*  OpenDaylight Beryllium controller
-*  OpenDaylight Beryllium RC2 controller
-*  OpenDaylight Helium SR3 controller
-*  OpenDaylight Lithium SR1 controller
-*  OpenDaylight Lithium SR2 controller
-*  MT-Cbench emulator
-*  [Custom topologies with Mininet](https://github.com/intracom-telecom-sdn/nstat/wiki/Mininet-custom-topologies) emulator
+*  [OpenDaylight Beryllium](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium/distribution-karaf-0.4.0-Beryllium.zip) controller
+*  [OpenDaylight Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/distribution-karaf-0.4.0-Beryllium-RC2.zip) controller
+*  [OpenDaylight Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip) controller
+*  [OpenDaylight Lithium SR2](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.2-Lithium-SR2/distribution-karaf-0.3.2-Lithium-SR2.zip) controller
+*  [OpenDaylight Lithium SR1](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.1-Lithium-SR1/distribution-karaf-0.3.1-Lithium-SR1.zip) controller
+*  [OpenDaylight Helium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.2.3-Helium-SR3/distribution-karaf-0.2.3-Helium-SR3.zip) controller
+*  [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator
+*  [Multinet](https://github.com/intracom-telecom-sdn/multinet) emulator
 
 ## Usage
 
