@@ -234,9 +234,9 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 ### 4.4 Idle MT-Cbench Switches
 
 This is a switch scalability test with idle switches emulated using MT-Cbench.
-As in the Mininet case, the goal is to explore the maximum number of idle
+As in the Multinet case, the goal is to explore the maximum number of idle
 switches the controller can sustain, and how a certain-sized topology should be
-optimally connected to it. In contrast to idle Mininet switches that exchange
+optimally connected to it. In contrast to idle Multinet switches that exchange
 ECHO and MULTIPART messages with the controller, MT-Cbench switches typically
 sit idle during main operation, without sending or receiving any kind of
 messages. Due to this fact, the ability of the controller to accept and maintain
