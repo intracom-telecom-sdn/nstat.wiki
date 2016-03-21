@@ -302,12 +302,11 @@ The following figures show sample results from switch scalability stress tests
 with the OpenDaylight controller operating in two modes:
 
 - _RPC mode_: the controller is configured to directly reply to the switches
-with a predefined Flow-Mod message at the OpenFlow plugin level (use of
-`start_droptestRPC.sh` handler)
+  with a predefined Flow-Mod message at the OpenFlow plugin level (use of
+  `start_droptestRPC.sh` handler)
+  ![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
+
 - _DataStore mode_: the controller additionally performs updates in its
-DataStore (use of `start_droptestDS.sh` handlers)
+  DataStore (use of `start_droptestDS.sh` handlers)
+  ![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
 
-![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_DS_sb_idle_scalability_mtcbench.png)
-
-
-![](images/sample_results/switch_scalability_idle_mtcbench_switches/throughput_lithium_RPC_sb_idle_scalability_mtcbench.png)
