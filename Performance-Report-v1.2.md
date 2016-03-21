@@ -150,20 +150,24 @@ controller.
 
 ![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (Datatstore mode)*
+*__Figure 4.1__: Beryllium RC2, Switch scalability with active MT-Cbench switches (Datatstore mode)*
 
 ![](images/performance_report_1_2/throughput_lithium_DS_sb_active_scalability_mtcbench.png)
 
-*__Figure 5.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (Datatstore mode)*
+*__Figure 4.2__: Lithium SR3, Switch scalability with active MT-Cbench switches (Datatstore mode)*
 
 
 ### 4.2 Idle Multinet Switches
 
-This is a switch scalability test with idle switches emulated using Mininet. The
-objectives of this test are: first, to find the largest number of idle switches
-the controller can accept and maintain. Second, to find the combination of
-boot-up-related configuration keys that leads to the fastest successful network
-boot-up. Specifically, these keys are the group size at which switches are being
+This is a switch scalability test with idle switches emulated using Multinet. The
+objective of this test is twofold:
+
+*   first, to find the largest number of idle switches the controller can accept
+and maintain.
+*   Second, to find the combination of boot-up-related configuration keys that
+leads to the fastest successful network boot-up.
+
+Specifically, these keys are the group size at which switches are being
 connected, and the delay between each group. We consider a boot-up as successful
 when all network switches have become visible in the operational data store of
 the controller. NSTAT reports the number of switches finally discovered by the
@@ -171,27 +175,31 @@ controller, and the discovery time.
 
 ![](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
 
-*__Figure 7__: Switch scalability stress test with idle Mininet switches*
+*__Figure 5__: Switch scalability stress test with idle Mininet switches*
 
-During main test execution Mininet switches respond to ECHO and MULTIPART
+During main test execution Multinet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
 dominate the total traffic volume during execution.
 
-Mininet switches are being manipulated via custom handling logic. The topology
-types currently supported are:
+The topology types currently supported are:
 
 -  Disconnected
 -  Linear
+-  Mesh
+-  Ring
 
 In order to push the controller performance to its limits, the controller node
-was executed on bare metal. Mininet was executed within a virtual machine.
+is executed on bare metal. Multinet is executed within a set of virtual machine,
+see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
+of Multinet.
 
 #### 4.2.1 Disconnected and Linear topologies
 
 -  Topology size (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
--  Number of worker nodes: 10
+-  Number of worker nodes: 16
 -  Group size: [1, 5]
 -  Group delay: [5000] msec
+In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
 
 ##### 4.2.1.1 Linear topology bootup time
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
