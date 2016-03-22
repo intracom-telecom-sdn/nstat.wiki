@@ -306,11 +306,11 @@ adds to the critical path of the processing pipeline of a packet.
 In idle Multinet switch scalability tests we can see that Berylium RC2
 controller has a significantly improved performance as it manages to handle
 larger switch topologies than Lithium SR3. Berilium can successfully boot
-Linear topologies of 8000 switches in groups of 1 - group delay 5000 msec and
-6400 switches in groups of 5 - group delay 500 msec. For Disconnected
+Linear topologies of 6400 switches in groups of 1 - group delay 5000 msec and
+4800 switches in groups of 5 - group delay 500 msec. For Disconnected
 topologies Berylium RC2 manages to boot topologies of 8000 switches for both
 combinations of group size and delay. For the common successful cases of both
-controllers Berylium RC2 does not have better bootup times. It just manages to
+controllers, Berylium RC2 does not have better bootup times. It just manages to
 handle larger topologies with equivalent bootup times.
 
 In idle MT-Cbench switch scalability tests we can observe more clearly the
