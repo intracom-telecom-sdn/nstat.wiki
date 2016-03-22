@@ -169,10 +169,13 @@ MT-Cbench.
 
 -  Controller: with l2switch plugin installed, configured to respond with
    Flow-Mods to Packet-In messages with ARP payload
--  Multinet topology: per worker topology sizes [12, 25, 50, 100, 200, 300] 16 workers,
+-  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
+-  Number of worker nodes: 16 workers,
    linear, 2 hosts per switch, 1 switch group size, 3000 msec group delay
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
+
+In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400, 8000]__
 
 ![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo.png)
 
@@ -180,7 +183,7 @@ MT-Cbench.
 
 ![](images/performance_report_1_2/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
 
-*__Figure 5.1__: Switch scalability stress test with active Multinet switches*
+*__Figure 5.2__: Switch scalability stress test with active Multinet switches*
 
 ### 4.3 Idle Multinet Switches
 
@@ -213,6 +216,9 @@ The topology types currently supported are:
 -  Mesh
 -  Ring
 
+For the Multinet based tests in this section we make use of Linear and
+Disconnected topologies
+
 In order to push the controller performance to its limits, the controller node
 is executed on bare metal. Multinet is executed within a set of virtual machine,
 see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
@@ -220,7 +226,7 @@ of Multinet.
 
 #### 4.3.1 Disconnected and Linear topologies
 
--  Topology size (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
+-  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 16
 -  Group size: [1, 5]
 -  Group delay: [5000] msec
@@ -243,7 +249,7 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 *__Figure 7.1__: Switch scalability with idle Multinet switches (disconnected topology)*
 
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
 *__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
@@ -276,7 +282,6 @@ each other, the CPU shares feature of NSTAT was used.
 40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
 8000,16000] msec
 
-
 ![](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
 
 *__Figure 9.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
@@ -286,48 +291,33 @@ each other, the CPU shares feature of NSTAT was used.
 *__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
 
 
-
 ### 4.5 Conclusions
 
-In active MT-Cbench switch scalability tests the throughput in “RPC mode” is
-saturated at about 85K-90K responses/sec for switch counts larger than 500. The
-same trend is ob-served with the “Lithium-design” OF plugin as well, but now the
-throughput sees a notable improvement, ranging between 100K-120K responses/sec.
-In “DataStore mode” tests the controller can achieve the same switch counts
-without problem, but at a significantly lower throughput which scales linearly
-with the number of switches. This is expected since the controller data store is
-being involved in this test case, which adds to the critical path of the
-processing pipeline of a packet. In contrast with the enhanced behavior observed
-in “RPC mode”, the “Lithium-design” OF plugin in “DataStore mode” does not
-exhibit better or scalable throughput, restricting it below 20 responses/sec for
-every case.
+In active MT-Cbench switch scalability tests the throughput in “RPC mode” both
+Lithium SR3 and Berylium RC2, have equivalent throughput performance. Also,
+identical throughput performance, for the two controllers, we have for the
+equivalent “DataStore mode” tests. In these tests the controllers can achieve
+the same switch counts without problem, but at a significantly lower
+throughput which scales linearly with the number of switches. This is expected
+since the controller data store is being involved in this test case, which
+adds to the critical path of the processing pipeline of a packet.
 
-In idle Mininet switch scalability tests the main differentiation is among the
-Disconnected-Linear and Mesh topologies. In the first two topology types NSTAT
-can successfully boot switches up to 200 without problems. The discovery times
-vary significantly with the switch group size, yet the controller succeeds in
-discovering all switches for every boot-up parameter. This implies that it could
-perform even better, that is, with switches being added at a faster pace.
-Booting larger topologies using Mininet was impractical. For this purpose, NSTAT
-is currently in the process of integrating Multinet  as an effective alternative
-for booting large scale Mininet topologies in a fast and resource efficient
-manner. This will give us the opportunity to perform tests with switch counts in
-the order of thousands. These results will be presented in a future release of
-this report. In mesh topologies NSTAT was able to run scalability tests for much
-lower switch counts. Indicatively, we present results for up to 25 switches. For
-larger counts, booting the Mininet topology was impractical due to the
-exponential link growth.
+In idle Multinet switch scalability tests we can see that Berylium RC2
+controller has a significantly improved performance as it manages to handle
+larger switch topologies than Lithium SR3. Berilium can successfully boot
+Linear topologies of 8000 switches in groups of 1 - group delay 5000 msec and
+6400 switches in groups of 5 - group delay 500 msec. For Disconnected
+topologies Berylium RC2 manages to boot topologies of 8000 switches for both
+combinations of group size and delay. For the common successful cases of both
+controllers Berylium RC2 does not have better bootup times. It just manages to
+handle larger topologies with equivalent bootup times.
 
 In idle MT-Cbench switch scalability tests we can observe more clearly the
-impact of boot-up related parameters to switch scalability. Specifically, as the
-delay between switch addition grows (“cbench_thread_creation_delay_ms”), the
-controller is able to discover more switches, presumably because it is given
-more time to perform the necessary registration actions in its data store. This
-is a behavior we expect to see in idle Mininet tests in the future, using large
-scale network emulation as we mentioned above. In any case, we stress once more
-the value of these results: not only we can tell the absolute switch limit for a
-certain case, but we can also derive the group size/group delay parameters that
-will give the optimal boot-up time.
+improved Berylium RC2 performance. The only failed cases are observed for group
+delay (“cbench_thread_creation_delay_ms”) of 500 msec. All other cases are
+successful while Lithium fails for bigger group delays than 500 msec. Again
+the performance improvement is focused on the sizes of the topologies berilium
+can handle and not the bootup times.
 
 
 ## 5 Stability Stress Tests
