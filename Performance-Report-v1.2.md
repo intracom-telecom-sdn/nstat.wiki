@@ -28,7 +28,7 @@ and therefore the results presented here are expected to vary in real-world
 deployments.
 
 *    This gap is largely filled using [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-in NSTAT as an additional SB traffic generator, as it uses OVS virtual switches
+in NSTAT as an additional SB traffic generator, as it uses [OVS](http://openvswitch.org/) virtual switches
 that accurately emulate the OpenFlow 1.3 protocol. NSTAT provides custom handling
 logic for Multinet for better control over the lifecycle management of the
 topology. Specifically, as with MT-Cbench, the main goal is to be able to
@@ -163,14 +163,24 @@ This is test is equivalent to __Active MT-Cbench Switches__ test, described in
 section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
 from the topology switches, which leads to Flow-Mod messages from the
 Controller to the topology switches. The topology is created with the use of
-Multinet tool and the type of switches used are OpenVSwitches. With this test
+Multinet tool and the type of switches used are OVS. With this test
 we emulate a more realistic testing scenario, compared to the one we have with
 MT-Cbench.
 
+-  Controller: with l2switch plugin installed, configured to respond with
+   Flow-Mods to Packet-In messages with ARP payload
+-  Multinet topology: per worker topology sizes [12, 25, 50, 100, 200, 300] 16 workers,
+   linear, 2 hosts per switch, 1 switch group size, 3000 msec group delay
+-  Traffic generation interval: 60000 msec
+-  Packet-In transmission delay: 500 msec
+
 ![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo.png)
 
-*__Figure 5__: Switch scalability stress test with active Multinet switches*
+*__Figure 5.1__: Switch scalability stress test with active Multinet switches*
 
+![](images/performance_report_1_2/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
+
+*__Figure 5.1__: Switch scalability stress test with active Multinet switches*
 
 ### 4.3 Idle Multinet Switches
 
