@@ -131,7 +131,6 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-
 ![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
 
 *__Figure 3.1__: Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)*
@@ -170,8 +169,11 @@ MT-Cbench.
 -  Controller: with l2switch plugin installed, configured to respond with
    Flow-Mods to Packet-In messages with ARP payload
 -  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
--  Number of worker nodes: 16 workers,
-   linear, 2 hosts per switch, 1 switch group size, 3000 msec group delay
+-  Number of worker nodes: 16 workers
+linear,
+2 hosts per switch,
+1 switch group size,
+3000 msec group delay
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
 
@@ -179,11 +181,11 @@ In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400
 
 ![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo.png)
 
-*__Figure 5.1__: Switch scalability stress test with active Multinet switches*
+*__Figure 5.1__: Switch scalability stress test with active Multinet switches (Berylium RC2)*
 
 ![](images/performance_report_1_2/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
 
-*__Figure 5.2__: Switch scalability stress test with active Multinet switches*
+*__Figure 5.2__: Switch scalability stress test with active Multinet switches (Lithium SR3)*
 
 ### 4.3 Idle Multinet Switches
 
@@ -311,7 +313,7 @@ Linear topologies of 6400 switches in groups of 1 - group delay 5000 msec and
 topologies Berylium RC2 manages to boot topologies of 8000 switches for both
 combinations of group size and delay. For the common successful cases of both
 controllers, Berylium RC2 does not have better bootup times. It just manages to
-handle larger topologies with equivalent bootup times.
+handle larger topologies with equivalent to Lithium SR3, bootup times.
 
 In idle MT-Cbench switch scalability tests we can observe more clearly the
 improved Berylium RC2 performance. The only failed cases are observed for group
