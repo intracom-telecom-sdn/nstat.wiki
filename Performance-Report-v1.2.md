@@ -473,7 +473,7 @@ executed within a virtual machine.
 
 *__Figure 16.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (10 switches)*
 
-![NSTAT flow](images/performance_report_1_2/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
+![NSTAT flow](images/performance_report_1_2/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
 
 *__Figure 16.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (10 switches)*
 
@@ -483,12 +483,11 @@ executed within a virtual machine.
 
 ![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_100sw.png)
 
-*__Figure 17.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (100 switches, 'Lithium-design', OF plugin)*
+*__Figure 17.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (100 switches)*
 
 ![NSTAT flow](images/performance_report_1_2/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_100sw.png)
 
-
-*__Figure 17.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches, 'Lithium-design', OF plugin)*
+*__Figure 17.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches)*
 
 
 ### 6.2 Conclusions
