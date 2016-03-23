@@ -169,11 +169,11 @@ MT-Cbench.
 -  Controller: with l2switch plugin installed, configured to respond with
    Flow-Mods to Packet-In messages with ARP payload
 -  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
--  Number of worker nodes: 16 workers
-linear,
-2 hosts per switch,
-1 switch group size,
-3000 msec group delay
+-  Number of worker nodes: 16
+-  Group size: [1]
+-  Group delay: [3000] msec
+-  Topology type: [linear]
+-  Hosts per switch: [2]
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
 
