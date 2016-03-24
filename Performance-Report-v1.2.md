@@ -352,8 +352,8 @@ each other, the CPU shares feature of NSTAT was used.
 
 - Controller: DataStore mode
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-threads, 8 seconds between thread creation)
--4320 internal generator repeats, 10 seconds each (12h total running time)
+threads, 8 secs between thread creation)
+-4320 internal generator repeats, 10 secs each (12h total running time)
 
 ![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
@@ -367,8 +367,8 @@ threads, 8 seconds between thread creation)
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-   threads, 8 seconds between thread creation)
--  4320 internal generator repeats, 10 seconds each (12h total running time)
+   threads, 8 secs between thread creation)
+-  4320 internal generator repeats, 10 secs each (12h total running time)
 
 ![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
@@ -378,14 +378,6 @@ threads, 8 seconds between thread creation)
 
 *__Figure 12.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches (RPC mode)*
 
-#### 5.1.3 RPC mode, “Lithium-design” OpenFlow plugin, 12 hours running time
-
--  Controller: RPC mode, “Lithium-design” OpenFlow plugin
--  MT-Cbench generator: Latency mode, 50 switches per thread, 10 threads, 8
-   seconds between thread creation
--  4320 internal generator repeats, 10 seconds each (12h total running time)
-
-*__Figure 13__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode, 'Lithium-design' OF plugin)*
 
 ### 5.2 Idle Multinet switches
 
@@ -403,8 +395,8 @@ with a steady performance through time.
 
 -  Controller: Beryllium rc2
 -  Multinet topology generator: 3200 switches on 16 worker nodes 200 switches
-   per node, group size 1, 2000 milliseconds goup delay.
--  of_traf traffic monitoring tool, taking samples every 10000 miliseconds,
+   per node, group size 1, 2000 msecs goup delay.
+-  of_traf traffic monitoring tool, taking samples every 10000 msecs,
    4320 samples (12h total running time)
 ![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
 
@@ -456,9 +448,9 @@ operational data store.
 
 ### 6.1 Idle Multinet Switches
 
-This is a flow scalability test with flows being installed on an idle Mininet
+This is a flow scalability test with flows being installed on an idle Multinet
 topology. A varying number of NB clients send configuration traffic as described
-in the previous section. The Mininet switches do not initiate any traffic, but
+in the previous section. OVS switches of Multinet topology do not initiate any traffic, but
 respond to ECHO and MULTIPART messages sent by the controller at regular
 intervals. These types of messages dominate the total SB traffic volume during
 execution. In order to push the controller performance to its limits, the
@@ -467,7 +459,12 @@ executed within a virtual machine.
 
 #### 6.1.1 10 switches
 
-- Mininet topology: 10 switches, linear, 1 host per switch
+- Topology size: (number of topology switches per worker node) [10]
+- Number of worker nodes: 1
+- Group size: [3]
+- Group delay: [2000] msec
+- Topology type: [linear]
+- Hosts per switch: [1]
 - Total flows to be added: [1000,10000,100000]
 - Flow creation delay: [0,5,10] msec
 - Flow worker threads:  [1,10,20]
@@ -481,8 +478,17 @@ executed within a virtual machine.
 *__Figure 16.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (10 switches)*
 
 
-
 #### 6.1.2 100 switches
+
+- Topology size: (number of topology switches per worker node) [100]
+- Number of worker nodes: 1
+- Group size: [3]
+- Group delay: [2000] msec
+- Topology type: [linear]
+- Hosts per switch: [1]
+- Total flows to be added: [1000,10000,100000]
+- Flow creation delay: [0,5,10] msec
+- Flow worker threads:  [1,10,20]
 
 ![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_100sw.png)
 
