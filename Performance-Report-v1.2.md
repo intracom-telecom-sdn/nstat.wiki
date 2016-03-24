@@ -510,7 +510,7 @@ As we can see from the figures, both controllers have signifficantly better
 performance for the topology of 100 OVS switches, than the smaller topology
 of 10 OVS switches. This happens because installation of flow modifications
 are done in parallel. For each switch, controller creates a dedicated thread
-(ConnectionConductor thread), to handle the communication between the switch
+(`ConnectionConductor thread`), to handle the communication between the switch
 and controller. when we have 100000 total Flow-Mods to be installed on 100
 switches, each ConnectionConductor thread was to serve 1000 Flow-Mods, while
 when we have 10 switches, each ConnectionConductor will have to serve 10000
