@@ -56,7 +56,7 @@ __controller stability__ test, with switches in
   with a fixed topology connected while no traffic is present.
   - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
 - [nb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
-__flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Mininet__ topology.
+__flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Multinet__ topology.
   - goal: discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches

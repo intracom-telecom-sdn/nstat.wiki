@@ -174,7 +174,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`          | string                   | the ssh port of the Controller VM |
 | `controller_node_username`          | string                   | username for ssh login in the Controller VM |
 | `controller_node_password`          | string                   | password for ssh login in the Controller VM |
-| `cbench_node_spec`                  | string                   | vagrant provisioning script for Mininet VM |
+| `cbench_node_spec`                  | string                   | vagrant provisioning script for MT-Cbench VM |
 | `cbench_host_ip`                    | string                   | IP address of the Host machine where the MT-Cbench VM will be created |
 | `cbench_node_ip`                    | string                   | IP address of the MT-Cbench VM |
 | `cbench_node_ssh_port`              | string                   | The ssh port of the MT-Cbench VM |

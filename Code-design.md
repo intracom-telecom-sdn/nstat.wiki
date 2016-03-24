@@ -130,7 +130,7 @@ following handlers for various releases of the OpenDaylight controller:
    flow mod  within `54-arphandler.xml` controller's configuration file. Handler
    used for `sb_active_scalability` tests.
 - `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using Mininet/Multinet
+  perform tests using MT-Cbench/Multinet
 - `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
 - `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
   in "DataStore mode" for testing with MT-Cbench emulator
