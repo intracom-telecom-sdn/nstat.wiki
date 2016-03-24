@@ -506,13 +506,14 @@ executed within a virtual machine.
 
 ### 6.2 Conclusions
 
-As we can see from the figures, both controllers have signifficantly better
+As we can see from the figures, both controllers have better
 performance for the topology of 100 OVS switches, than the smaller topology
-of 10 OVS switches. This happens due to the threading model controller
+of 10 OVS switches. This happens due to the threading model, controller
 implements in order to serve different message types and priority queues
 it uses in order to give priorities to those messages
 (see [OpenDaylight OpenFlow Plugin:Backlog:Threading Model and Packet Handling Priority](https://wiki.opendaylight.org/view/OpenDaylight_OpenFlow_Plugin:Backlog:Threading_Model_and_Packet_Handling_Priority#Thread_Pools)
-for more information).
+for more information). We are going to conduct more tests in order to analyse
+in depth the impact of topology size and Flow-Mods installation.
 
 Beryllium RC2 has improved preformance in all cases compared to Lithium SR3.
 In 10 switch topology Beryllium RC2 has only one failure for all test
