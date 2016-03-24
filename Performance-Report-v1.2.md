@@ -506,22 +506,25 @@ executed within a virtual machine.
 
 ### 6.2 Conclusions
 
-A first conclusion is that the number of underlying switches clearly affects the
-flows installation time. In general, the 10 switches topology requires much less
-time for installation of the same number of flows as compared to the 100
-switches topology, which can be even a half of the latter. This is explained by
-the additional complexity introduced to the controller when it has to manage a
-larger number of switches. In the future we will perform more detailed tests to
-investigate how exactly flow installation time scales with the topology size. A
-second observation is that with the “Lithium-design” OF plugin there were more
-successful installations of 100K flows, which witnesses enhanced ability of the
-new plugin implementation to forward flows to the switches more efficiently.
+As we can see from the figures, both controllers have signifficantly better
+performance for the topology of 100 OVS switches, than the smaller topology
+of 10 OVS switches. This happens because installation of flow modifications
+are done in parallel. For each switch, controller creates a dedicated thread
+(ConnectionConductor thread), to handle the communication between the switch
+and controller. when we have 100000 total Flow-Mods to be installed on 100
+switches, each ConnectionConductor thread was to serve 1000 Flow-Mods, while
+when we have 10 switches, each ConnectionConductor will have to serve 10000
+Flow-Mods. So in case of 10 switches, ConnectionConductors are more stressed
+and it takes more time for the Flow-Mods to be installed. In the future we will
+perform more detailed tests to investigate how exactly flow installation
+time scales with the topology size.
 
-In both 10 and 100 switches cases the flow installation times generally scale
-linearly with the number of flows. It does not seem to be a clear trend on how a
-certain flow count can be optimally installed, yet a rule of thumb derived from
-most cases is that few workers with small flow creation delay yield the best
-installation times.
+Beryllium RC2 has improved preformance in all cases compared to Lithium SR3.
+In 10 switch topology Beryllium RC2 has only one failure for all test
+dimensions of 100000 Flow-Mods case, while for the same topology size and same
+amount of Flow-Mods case Lithium SR3 has only one success. Also in case of 100
+switch topology size, Beryllium RC2 acheves better Flow-Mods add times for all
+cases.
 
 
 ## 7 Contributors
