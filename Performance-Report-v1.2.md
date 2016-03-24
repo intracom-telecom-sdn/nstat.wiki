@@ -352,8 +352,8 @@ each other, the CPU shares feature of NSTAT was used.
 
 - Controller: DataStore mode
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-threads, 8 seconds between thread creation)
--4320 internal generator repeats, 10 seconds each (12h total running time)
+threads, 8 secs between thread creation)
+-4320 internal generator repeats, 10 secs each (12h total running time)
 
 ![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
@@ -367,8 +367,8 @@ threads, 8 seconds between thread creation)
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-   threads, 8 seconds between thread creation)
--  4320 internal generator repeats, 10 seconds each (12h total running time)
+   threads, 8 secs between thread creation)
+-  4320 internal generator repeats, 10 secs each (12h total running time)
 
 ![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
@@ -395,8 +395,8 @@ with a steady performance through time.
 
 -  Controller: Beryllium rc2
 -  Multinet topology generator: 3200 switches on 16 worker nodes 200 switches
-   per node, group size 1, 2000 milliseconds goup delay.
--  of_traf traffic monitoring tool, taking samples every 10000 miliseconds,
+   per node, group size 1, 2000 msecs goup delay.
+-  of_traf traffic monitoring tool, taking samples every 10000 msecs,
    4320 samples (12h total running time)
 ![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
 
