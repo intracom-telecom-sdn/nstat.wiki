@@ -164,10 +164,13 @@ from the topology switches, which leads to Flow-Mod messages from the
 Controller to the topology switches. The topology is created with the use of
 Multinet tool and the type of switches used are OVS. With this test
 we emulate a more realistic testing scenario, compared to the one we have with
-MT-Cbench.
+MT-Cbench. The traffic statistics of the communication between the controller
+and OVS switches are monitored with the use of
+[oftraf](https://github.com/intracom-telecom-sdn/oftraf), OpenFlow traffic
+monitor tool.
 
 -  Controller: with l2switch plugin installed, configured to respond with
-   Flow-Mods to Packet-In messages with ARP payload
+   mac-to-mac Flow-Mods to Packet-In messages with ARP payload
 -  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
 -  Number of worker nodes: 16
 -  Group size: [1]
@@ -186,8 +189,6 @@ In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400
 ![](images/performance_report_1_2/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
 
 *__Figure 5.2__: Switch scalability stress test with active Multinet switches (Lithium SR3)*
-
-
 
 
 ### 4.4 Idle MT-Cbench Switches
@@ -306,6 +307,16 @@ throughput which scales linearly with the number of switches. This is expected
 since the controller data store is being involved in this test case, which
 adds to the critical path of the processing pipeline of a packet.
 
+In case of active Multinet switch scalability test the traffic trend is the
+same with the equivalent MT-Cbench tests, for both Beryllium RC2 and
+Lithium SR3 controllers. Yet, comparing the output bytes diagrams of the two
+controllers, we see that Lithium SR3 has a much greater volume of bytes
+transfere than Beryllium RC2. This must be a different implementation of the
+installed features between the two controllers, which affects the verbosity
+and size of the messages exchanged between the controller and OVS switches.
+This leads to lower congestion and better utilisation of the communication
+channel between the controller and switches.
+
 In idle Multinet switch scalability tests we can see that Berylium RC2
 controller has a significantly improved performance as it manages to handle
 larger switch topologies than Lithium SR3. Berilium can successfully boot
@@ -410,14 +421,8 @@ with a steady performance through time.
 
 ### 5.4 Conclusions
 
-The OpenDaylight Lithium SR3 release exhibits in general stable sustained
-throughput within a large 12-hour time window. This is a clear improvement over
-previous releases (e.g. Helium), where controller response throughput was
-steadily degrading, to finally reach zero values. The different performance
-levels observed in each of the “DataStore mode” and “RPC mode/Lithium-design”
-cases should be attributed probably to periodic external system loads. The
-“Lithium-design” OF plugin implementation performs stably and with improved
-throughput, as we have already seen in the switch scalability tests.
+Both Beryllium RC2 and Lithium SR3 have equivalent stability performance in
+RPC and Datastore mode. (Pending results for idle stability Multinet tests)
 
 ## 6 Flow Scalability Stress Tests
 
