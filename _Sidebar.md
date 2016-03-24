@@ -6,14 +6,13 @@
 
 **Stress Tests**
 
-- [[Flow scalability test with idle Multinet switches]]
 - [[Switch scalability test with active MT-Cbench switches]]
-- [[Switch scalability test with idle MT-Cbench switches]]
 - [[Switch scalability test with active Multinet switches]]
+- [[Switch scalability test with idle MT-Cbench switches]]
 - [[Switch scalability test with idle Multinet switches]]
 - [[Controller stability test with active MT-Cbench switches]]
 - [[Controller stability test with idle Multinet switches]]
-
+- [[Flow scalability test with idle Multinet switches]]
 
 **Emulators**
 
