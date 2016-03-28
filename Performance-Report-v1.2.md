@@ -404,11 +404,16 @@ with a steady performance through time.
 
 #### 5.2.1 12 hours stress test
 
--  Controller: Beryllium rc2
--  Multinet topology generator: 3200 switches on 16 worker nodes 200 switches
-   per node, group size 1, 2000 msecs goup delay.
--  of_traf traffic monitoring tool, taking samples every 10000 msecs,
-   4320 samples (12h total running time)
+-   Topology size: (number of topology switches per worker node) 200
+-   Number of worker nodes: 16
+-   Group size: 1
+-   Group delay: 2000 msec
+-   Topology type: linear
+-   Hosts per switch: 1
+-   oftraf monitoring interval: 10000 msec
+-   Monitor repeats: 4320
+
+In this case switch topology size is equal to __3200__
 
 ##### Outgoing packets per second
 
@@ -486,6 +491,8 @@ executed within a virtual machine.
 - Total flows to be added: [1000,10000,100000]
 - Flow creation delay: [0,5,10] msec
 - Flow worker threads:  [1,10,20]
+
+In this case switch topology size is equal to __10__
 
 ![](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
 
