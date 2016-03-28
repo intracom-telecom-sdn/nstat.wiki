@@ -409,9 +409,22 @@ with a steady performance through time.
    per node, group size 1, 2000 msecs goup delay.
 -  of_traf traffic monitoring tool, taking samples every 10000 msecs,
    4320 samples (12h total running time)
-![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
+
+##### Outgoing packets per second
+
+![](images/performance_report_1_3/outgoing_packets_beryllium_sb_idle_stability_multinet.png)
 
 *__Figure 14.1__: Beryllium RC2, controller stability stress test with idle Multinet switches*
+
+![](images/performance_report_1_3/outgoing_packets_lithium_sb_idle_stability_multinet.png)
+
+*__Figure 14.2__: Lithium SR3, controller stability stress test with idle Multinet switches*
+
+##### outgoing bytes per second
+
+![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
+
+*__Figure 14.2__: Beryllium RC2, controller stability stress test with idle Multinet switches*
 
 ![](images/performance_report_1_3/outgoing_bytes_lithium_sb_idle_stability_multinet.png)
 
