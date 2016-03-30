@@ -69,32 +69,37 @@ remove the uncomment the lines below
 ```bash
 # Remove comments from the following lines to make proxy settings persistent
 # ------------------------------------------------------------------------------
-export http_proxy='172.28.40.9:3128'
-export https_proxy='172.28.40.9:3128'
-export ftp_proxy='172.28.40.9:3128'
+http_proxy='172.28.40.9:3128'
+https_proxy='172.28.40.9:3128'
+ftp_proxy='172.28.40.9:3128'
+export http_proxy
+export https_proxy
+export ftp_proxy
 printf -v no_proxy '%s,' 192.168.100.{1..255};export no_proxy="${no_proxy%,}"",127.0.0.1,localhost";
 
 echo "http_proxy="$http_proxy | sudo tee -a /etc/environment
 echo "https_proxy="$https_proxy | sudo tee -a /etc/environment
 echo "ftp_proxy="$ftp_proxy | sudo tee -a /etc/environment
+echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
 echo "HTTP_PROXY="$http_proxy | sudo tee -a /etc/environment
 echo "HTTPS_PROXY="$https_proxy | sudo tee -a /etc/environment
 echo "FTP_PROXY="$ftp_proxy | sudo tee -a /etc/environment
-echo "no_proxy="$no_proxy | sudo tee -a /etc/environment
+echo "NO_PROXY="$no_proxy | sudo tee -a /etc/environment
 if [ ! -f /etc/apt/apt.conf ]; then
     sudo touch /etc/apt/apt.conf
 fi
 echo 'Acquire::http::Proxy "http://'$http_proxy'/";' | sudo tee -a /etc/apt/apt.conf
 echo 'Acquire::ftp::Proxy "ftp://'$ftp_proxy'/";' | sudo tee -a /etc/apt/apt.conf
 echo 'Acquire::https::Proxy "https://'$https_proxy'/";' | sudo tee -a /etc/apt/apt.conf
+
 ```
 
 and change the values of the lines
 
 ```bash
-export http_proxy='x.x.x.x:xxxx'
-export https_proxy='x.x.x.x:xxxx'
-export ftp_proxy='x.x.x.x:xxxx'
+http_proxy='x.x.x.x:xxxx'
+https_proxy='x.x.x.x:xxxx'
+ftp_proxy='x.x.x.x:xxxx'
 ```
 
 to match your proxy configuration settings. To build the base image, run
