@@ -90,7 +90,8 @@ following table:
 | CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
 | Main memory              | 256 GB, 1.6 GHz RDIMM                           |
 | Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
-| OpenDaylight distribution| Beryllium RC2 [0.3.3-SNAPSHOT](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)|
+| OpenDaylight distribution| [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)
+ [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip)|
 
 
 ## 4 Switch scalability stress tests
@@ -186,7 +187,7 @@ In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400
 
 *__Figure 5.1__: Switch scalability stress test with active Multinet switches (Berylium RC2)*
 
-![](images/performance_report_1_2/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
 
 *__Figure 5.2__: Switch scalability stress test with active Multinet switches (Lithium SR3)*
 
@@ -439,8 +440,23 @@ In this case switch topology size is equal to __3200__
 
 ### 5.4 Conclusions
 
-Both Beryllium RC2 and Lithium SR3 have equivalent stability performance in
-RPC and Datastore mode. (Pending results for idle stability Multinet tests)
+As we can see from the figures, Beryllium RC2 has signifficantly lower idle
+traffic overhead, compared to Lithium SR3. Analysing the OpenFlow message
+types, using oftraf monitoring tool we took the following distribution of
+messages in an interval of 60 secs. Both controllers were configured to
+request for statistics with a minimum interval of 5000 msec
+(seting min-request-net-monitor-interval=5000 in file
+<controller_base_dir>/etc/opendaylight/karaf/30-statistics-manager.xml).
+
+|                    __Lithium SR3__                  |                    __Berilium RC2__               |
+|-----------------------------------------------------|---------------------------------------------------|
+|  * PacketOut:    [messages: 5037, bytes: 643848]    |  * PacketOut:    [messages: 5307, bytes: 678138]  |
+|  * EchoRes:      [messages: 9135, bytes: 63945]     |  * EchoRes:      [messages: 8901, bytes: 62307]   |
+|  * MultipartReq: [messages: 80040, bytes: 4265880]  |  * MultipartReq: [messages: 4797, bytes: 132531]  |
+
+The increased idle traffic of Lithium SR3 is due to the increased [MultipartReq](http://flowgrammable.org/sdn/openflow/message-layer/statsrequest/#ofp_1_3)
+messages. This causes an overhead to the communication channel between the
+controller and switches.
 
 ## 6 Flow Scalability Stress Tests
 
