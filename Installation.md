@@ -157,7 +157,7 @@ the 'virtualbox' base image 'ubuntu/trusty64' exists locally on your disk, you
 can mutate 'ubuntu/trusty64' for using the 'libvirt' provider. To do this, run
 
 ```bash
-vagrant mutate trusty64 libvirt
+vagrant mutate ubuntu/trusty64 libvirt
 ```
 
 If you face [QEMU Version Compatibility](https://github.com/sciurus/vagrant-mutate/wiki/QEMU-Version-Compatibility)
