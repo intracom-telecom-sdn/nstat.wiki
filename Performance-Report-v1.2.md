@@ -510,7 +510,7 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 *__Figure 16.1__: Lithium SR3, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
 
-![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
+![NSTAT flow](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
 *__Figure 16.1__: Berylium RC2, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
 
@@ -520,7 +520,7 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 *__Figure 16.1__: Lithium SR3, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
 
-![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
+![NSTAT flow](images/performance_report_1_3/flows_controller_installation_rate_berylium_nb_active_scalability_multinet.png)
 
 *__Figure 16.1__: Berylium RC2, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
 
