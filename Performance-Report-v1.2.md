@@ -485,62 +485,48 @@ operational data store.
 
 *__Figure 15__: Flow scalability stress test*
 
-### 6.1 Idle Multinet Switches
+### 6.1 Test configuration setup
 
-This is a flow scalability test with flows being installed on an idle Multinet
-topology. A varying number of NB clients send configuration traffic as described
-in the previous section. OVS switches of Multinet topology do not initiate any traffic, but
-respond to ECHO and MULTIPART messages sent by the controller at regular
-intervals. These types of messages dominate the total SB traffic volume during
-execution. In order to push the controller performance to its limits, the
-controller and NB generator nodes were executed on bare metal. Mininet was
-executed within a virtual machine.
+For both Lithium SR3 and Berylium RC2 we used the following setup
 
-#### 6.1.1 10 switches
-
-- Topology size: (number of topology switches per worker node) [10]
-- Number of worker nodes: 1
-- Group size: [3]
-- Group delay: [2000] msec
+- Topology size: (number of topology switches per worker node) [1, 2, 4, 35, 70, 330]
+- Number of worker nodes: 15
+- Group size: [1]
+- Group delay: [3000] msec
 - Topology type: [linear]
 - Hosts per switch: [1]
-- Total flows to be added: [1000,10000,100000]
-- Flow creation delay: [0,5,10] msec
-- Flow worker threads:  [1,10,20]
+- Total flows to be added: [1000, 10000, 100000, 1000000]
+- Flow creation delay: [0] msec
+- Flow worker threads:  [5]
+- Delete flows after addition: false
 
-In this case switch topology size is equal to __10__
+In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
-![](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_10sw.png)
+### 6.2 Results
 
-*__Figure 16.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (10 switches)*
+#### 6.2.1  RestCalls transmission rate for Flow additions (Flows/sec)
 
-![NSTAT flow](images/performance_report_1_2/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
+![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
-*__Figure 16.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (10 switches)*
+*__Figure 16.1__: Lithium SR3, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
 
+![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
 
-#### 6.1.2 100 switches
+*__Figure 16.1__: Berylium RC2, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
 
-- Topology size: (number of topology switches per worker node) [100]
-- Number of worker nodes: 1
-- Group size: [3]
-- Group delay: [2000] msec
-- Topology type: [linear]
-- Hosts per switch: [1]
-- Total flows to be added: [1000,10000,100000]
-- Flow creation delay: [0,5,10] msec
-- Flow worker threads:  [1,10,20]
+#### 6.2.2  End to end Flows installation rate (Flows/sec)
 
-![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_beryllium_nb_active_scalability_mininet_100sw.png)
+![](images/performance_report_1_3/flows_controller_installation_rate_lithium_nb_active_scalability_multinet.png)
 
-*__Figure 17.1__: Beryllium RC2, Flow scalability stress test with idle Mininet switches (100 switches)*
+*__Figure 16.1__: Lithium SR3, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
 
-![NSTAT flow](images/performance_report_1_2/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_100sw.png)
+![NSTAT flow](images/performance_report_1_3/addition_time_vs_flow_operation_delay_lithium_nb_active_scalability_mininet_10sw.png)
 
-*__Figure 17.2__: Lithium SR3, Flow scalability stress test with idle Mininet switches (100 switches)*
+*__Figure 16.1__: Berylium RC2, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
 
 
-### 6.2 Conclusions
+
+### 6.3 Conclusions
 
 As we can see from the figures, both controllers have better
 performance for the topology of 100 OVS switches, than the smaller topology
