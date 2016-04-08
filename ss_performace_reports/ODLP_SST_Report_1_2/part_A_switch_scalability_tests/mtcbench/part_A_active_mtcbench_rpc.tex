@@ -16,16 +16,26 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsubsection{Active MT Cbench RPC}
-\label{sec:part_A_active_mtcbench_rpc}
-{\footnotesize
-\href{https://github.com/intracom-telecom-sdn/nstat/blob/master/stress_test/stress_test_confs/lithium_sr3/lithium_RPC_sb_active_scalability_mtcbench.json}{lithium\_RPC\_sb\_active\_scalability\_mtcbench.json}
-}
+\subsubsection{RPC Mode}
+\label{sec:rpc_mode}
+\begin{my_itemize}
+  \item Controller: RPC mode
+	\item MT-Cbench generator: Latency mode, 50 switches per thread, $[1,2,4,8,16,20,40,
+60,80,100]$ threads, $15s$ inter--thread creation delay
+	\item Test duration for each case: $20s$
+\end{my_itemize}
 %-------------------------------------------------------------------------------
 \begin{figure}[!htb]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench}
-    \label{fig:throughput_lithiumSR3_RPC_sb_active_scalability_mtcbench}
-    \caption{OpenDaylight SR3:}
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/throughput_beryllium_RPC_sb_active_scalability_mtcbench}
+    \label{fig:throughput_beryllium_RPC_sb_active_scalability_mtcbench}
+    \caption{Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[!htb]
+\centering
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/throughput_lithium_RPC_sb_active_scalability_mtcbench}
+    \label{fig:throughput_lithium_RPC_sb_active_scalability_mtcbench}
+    \caption{Lithium SR3, switch scalability with active MT--Cbench switches (RPC mode)}
 \end{figure}
 %-------------------------------------------------------------------------------

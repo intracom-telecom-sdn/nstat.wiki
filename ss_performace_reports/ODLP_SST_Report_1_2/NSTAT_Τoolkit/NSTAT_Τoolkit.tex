@@ -1,0 +1,65 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Results_Summary.tex|
+%
+%        USAGE:  ODLP_Notation.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\section{NSTAT Toolkit}
+\label{sec:NSTAT_Τoolkit}
+%-------------------------------------------------------------------------------
+The key components in NSTAT tests are
+\begin{my_itemize}
+   \item the SDN controller node,
+	 \item the SB traffic generator node that emulates OpenFlow switches, and
+	 \item optionally a NB node generating RESTCONF traffic towards the controller.
+\end{my_itemize}
+The NSTAT node lies at the heart of the environment and controls all others.
+The general architecture is depicted in \figurename\ref{fig:nstat_architecture}. Every node is mapped on one or
+more physical or virtual interconnected machines.
+\begin{figure}[!htb]
+\centering
+    \includegraphics[width=0.45\textwidth]{Figures/nstat_architecture}
+    \label{fig:nstat_architecture}
+    \caption{NSTAT architecture}
+\end{figure}
+%-------------------------------------------------------------------------------
+\par NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including building and deploying components on their corresponding
+nodes, initiating and scaling SB and NB traffic, monitoring controller operation
+in terms of correctness and performance, and producing performance reports along
+with system and application health state and profiling statistics. Each of these
+steps is highly configurable using a rich and simple JSON-based configuration
+system.
+%-------------------------------------------------------------------------------
+\par Each stress test scenario features a rich set of parameters that determine the
+interaction of the SB and NB components with the controller, and subsequently
+trigger varying controller behavior. Such parameters are for example
+\begin{my_itemize}
+  \item the number of OpenFlow switches,
+	\item the way they connect to the controller,
+	\item the number of NB application instances,
+	\item the rate of NB/SB traffic
+\end{my_itemize}
+and others, and in a sense they define the 'dimensions' of a stress test scenario.
+%-------------------------------------------------------------------------------
+\par One of NSTAT's key features is that it allows the user to specify multiple
+values for one or more such dimensions at the same time, and the tool itself
+takes care to repeat the test over all their combinations in a single session.
+This kind of exhaustive exploration of the multi--dimensional experimental space
+offers a comprehensive overview of the controller's behavior on a wide range of
+conditions, making it possible to easily discover scaling trends, performance
+bounds and pathological cases.
+%-------------------------------------------------------------------------------
+% EOF ODLP_Results_Summary.tex

@@ -1,0 +1,87 @@
+%===============================================================================
+%
+%         FILE:  |ODLP_Performance_SST_Report.tex|
+%
+%        USAGE:  ODLP_TER_template.tex <usage description how the scipt runs/
+%                called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
+\input{ODLP_config/ODLP_config}
+%-------------------------------------------------------------------------------
+\makeindex
+
+\newcommand*{\plogo}{\fbox{$\mathcal{PL}$}} % Generic publisher logo
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\pagecolor{color3}
+\newcommand*{\titleGM}{\begingroup % Create the command for including the title page in the document
+\hbox{ % Horizontal box
+\hspace*{0.2\textwidth} % Whitespace to the left of the title page
+\rule{6pt}{\textheight} % Vertical line
+\hspace*{0.05\textwidth} % Whitespace between the vertical line and title page text
+\parbox[b]{0.75\textwidth}{ % Paragraph box which restricts text to less than the width of the page
+
+{\noindent\Huge\bfseries \textcolor{white}{OpenDaylight} \\[0.5\baselineskip] 
+                         \textcolor{white}{Performance Stress Test Report}
+}\\[2\baselineskip] % Title
+{\LARGE{\textbf{Intracom--Telecom SDN/NFV Lab}}}\\[4\baselineskip] % Tagline or further description
+{\large  } % Author name
+
+\vspace{0.5\textheight} % Whitespace between the title block and the publisher
+{\noindent \footnotesize{www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{ODLP_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
+}}
+\endgroup}
+%----------------------------------------------------------------------------------------
+\begin{document}
+\pagestyle{empty} % Removes page numbers
+
+\titleGM % This command includes the title page
+	\newpage
+	\cleardoublepage
+	
+\afterpage{\nopagecolor}
+  \flushbottom          % Makes all text pages the same height
+  \maketitle            % Print the title and abstract box
+  \tableofcontents      % Print the contents section
+  \thispagestyle{fancy} % Removes page numbering from the first page
+%-------------------------------------------------------------------------------
+%  ARTICLE CONTENTS
+%-------------------------------------------------------------------------------
+\input{ODLP_Introduction/ODLP_Introduction}
+\input{ODLP_Results_Summary/ODLP_Results_Summary}
+\input{ODLP_Experimental_Setup/ODLP_Experimental_Setup}
+%-------------------------------------------------------------------------------
+\input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
+%-------------------------------------------------------------------------------
+\input{part_B_controller_stability_tests/part_B_controller_statbility_tests}
+%-------------------------------------------------------------------------------
+\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
+% \input{part_C_flow_scalability_tests/ODLP_Future_Releases}
+\input{ODLP_Contributors/ODLP_Contributors}
+%-------------------------------------------------------------------------------
+%  REFERENCE LIST
+%-------------------------------------------------------------------------------
+\phantomsection
+\bibliographystyle{IEEEtran}
+\linespread{1}
+\footnotesize{
+\bibliography{IEEEabrv,ODLP_SST_Report}
+}
+\printindex
+%-------------------------------------------------------------------------------
+\end{document}
+%-------------------------------------------------------------------------------
+% EOF ODLP_Performance_SST_Report.tex

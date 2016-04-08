@@ -41,9 +41,10 @@
 %  COMMANDS for: defining color codes used in hyperlinks etc.
 %-------------------------------------------------------------------------------
 \definecolor{color1}{RGB}{255,0,0}   % Color of the article title and sections
-\definecolor{color2}{RGB}{0,20,20}   % Color of the boxes behind the abstract and
+\definecolor{color2}{RGB}{255,255,255}   % Color of the boxes behind the abstract and
                                      % headings
 \definecolor{color3}{RGB}{204,0,0}   % Intracom red color
+\definecolor{linkscolor}{RGB}{0,0,102}   % Intracom red color
 %-------------------------------------------------------------------------------
 %  PACKAGES for: creating INDEX
 %-------------------------------------------------------------------------------
@@ -69,9 +70,9 @@
 \hypersetup{hidelinks,
             colorlinks,
             breaklinks=true,
-            urlcolor=blue,
-            citecolor=blue,
-            linkcolor=blue,
+            urlcolor=linkscolor,
+            citecolor=linkscolor,
+            linkcolor=linkscolor,
             bookmarksopen=false,
             pdftitle={\paperTitle},
             pdfauthor={nstat@intracom-telecom.com},
@@ -88,6 +89,9 @@
 %  PACKAGES for: indentation (first paragraph)
 %-------------------------------------------------------------------------------
 \usepackage{indentfirst}    % package for indenting the first paragraph
+\usepackage{xcolor}
+\usepackage{afterpage}
+%\usepackage[dvipsnames]{color}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: customizing captions within Figures
 %-------------------------------------------------------------------------------

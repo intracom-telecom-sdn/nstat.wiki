@@ -16,16 +16,26 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsubsection{Idle MT Cbench RPC}
-\label{sec:part_A_idle_mtcbench_rpc}
-{\footnotesize
-\href{https://github.com/intracom-telecom-sdn/nstat/blob/master/stress_test/stress_test_confs/lithium_sr3/lithium_RPC_sb_idle_scalability_mtcbench.json}{lithium\_RPC\_sb\_idle\_scalability\_mtcbench.json}
-}
+\subsubsection{RPC mode}
+\label{sec:part_rpc_mode}
+\begin{my_itemize}
+   \item Controller: RPC mode
+	 \item MT--Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
+40,50,60,70,80,90,100] threads, inter--thread creation delay [500,1000,2000,4000,
+8000,16000] $ms$
+\end{my_itemize}
 %-------------------------------------------------------------------------------
 \begin{figure}[!htb]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench}
-    \label{fig:bootup_time_lithiumSR3_RPC_sb_idle_scalability_mtcbench}
-    \caption{OpenDaylight SR3:}
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench}
+    \label{fig:bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench}
+    \caption{Beryllium RC2, switch scalability with idle MT--Cbench switches}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[!htb]
+\centering
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench}
+    \label{fig:bootup_time_lithium_RPC_sb_idle_scalability_mtcbench}
+    \caption{Lithium SR3, switch scalability with idle MT--Cbench switches}
 \end{figure}
 %-------------------------------------------------------------------------------

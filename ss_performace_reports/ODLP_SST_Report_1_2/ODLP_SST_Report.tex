@@ -19,30 +19,49 @@
 %===============================================================================
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
 \input{ODLP_config/ODLP_config}
+
+\makeatletter
+\let\old@rule\@rule
+\def\@rule[#1]#2#3{\textcolor{white}{\old@rule[#1]{#2}{#3}}}
+\makeatother
+
 %-------------------------------------------------------------------------------
 \makeindex
-\begin{document}
-\begin{titlepage}
-	\centering
-	%\includegraphics[width=0.15\textwidth]{example-image-1x1}\par\vspace{1cm}
-	{\scshape\LARGE   \par}
-	\vspace{1cm}
-	{\scshape\Large \par}
-	\vspace{1.5cm}
-	{\huge\bfseries OpenDaylight\par
-	\huge\bfseries Performance Stress Test Report\par}
-	\vspace{2cm}
-	{\Large\itshape v1.2: Beryllium RC2\par}
-	\vfill
-	{\LARGE Intracom Telecom SDN/NFV Lab \par} 
-  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com 
-	\vfill
 
-% Bottom of the page
-	{\large \today\par}
-	\newpage
-	\cleardoublepage
-\end{titlepage}
+\newcommand*{\plogo}{\fbox{$\mathcal{PL}$}} % Generic publisher logo
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\pagecolor{color3}
+\newcommand*{\titleGM}{\begingroup % Create the command for including the title page in the document
+\hbox{ % Horizontal box
+\hspace*{0.2\textwidth} % Whitespace to the left of the title page
+
+
+\rule{6pt}{\textheight}     % Vertical line
+\hspace*{0.05\textwidth}    % Whitespace between the vertical line and title page text
+\parbox[b]{0.75\textwidth}{ % Paragraph box which restricts text to less than the width of the page
+
+{\noindent\bfseries \textcolor{white}{\sffamily \Huge{OpenDaylight}} \\[0.5\baselineskip] 
+                    \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
+}\\[2\baselineskip] % Title
+{\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom--Telecom SDN/NFV Lab}}}}\\[4\baselineskip] % Tagline or further description
+{\large  } % Author name
+
+\vspace{0.5\textheight}                 % Whitespace between the title block and the publisher
+{\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{ODLP_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
+}}
+\endgroup}
+%----------------------------------------------------------------------------------------
+\begin{document}
+\pagestyle{empty} % Removes page numbers
+
+\titleGM % This command includes the title page
+	
+\afterpage{\nopagecolor}
+\newpage
+\thispagestyle{empty}
+\mbox{}
 
   \flushbottom          % Makes all text pages the same height
   \maketitle            % Print the title and abstract box
@@ -52,25 +71,25 @@
 %  ARTICLE CONTENTS
 %-------------------------------------------------------------------------------
 \input{ODLP_Introduction/ODLP_Introduction}
-\input{ODLP_Results_Summary/ODLP_Results_Summary}
+\input{NSTAT_Τoolkit/NSTAT_Τoolkit}
 \input{ODLP_Experimental_Setup/ODLP_Experimental_Setup}
 %-------------------------------------------------------------------------------
 \input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
 %-------------------------------------------------------------------------------
-\input{part_B_controller_stability_tests/part_B_controller_statbility_tests}
+%\input{part_B_controller_stability_tests/part_B_controller_statbility_tests}
 %-------------------------------------------------------------------------------
-\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
+%\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
 % \input{part_C_flow_scalability_tests/ODLP_Future_Releases}
-\input{ODLP_Contributors/ODLP_Contributors}
+%\input{ODLP_Contributors/ODLP_Contributors}
 %-------------------------------------------------------------------------------
 %  REFERENCE LIST
 %-------------------------------------------------------------------------------
 \phantomsection
 \bibliographystyle{IEEEtran}
-\linespread{1}
-\footnotesize{
+%\linespread{1}
+%\footnotesize{
 \bibliography{IEEEabrv,ODLP_SST_Report}
-}
+%}
 \printindex
 %-------------------------------------------------------------------------------
 \end{document}
