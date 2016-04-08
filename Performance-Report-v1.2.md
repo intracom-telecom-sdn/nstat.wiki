@@ -528,21 +528,17 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 ### 6.3 Conclusions
 
-As we can see from the figures, both controllers have better
-performance for the topology of 100 OVS switches, than the smaller topology
-of 10 OVS switches. This happens due to the threading model, controller
-implements in order to serve different message types and priority queues
-it uses in order to give priorities to those messages
+As we can see from the figures, Berylium RC2 has slightly lower performance in
+the cases of small number of switches (cases from 15 to 60 switches), but
+signifficantly better performance in large number of switches (it manages to
+install 1000000 flows in cases of 525 and 1050 switches). Both controllers
+achieve better performances as the number of switches raises up to the number
+of 1050 and after that we see that their performance degrades. This happens
+due to the threading model, controller implements in order to serve different
+message types and priority queues it uses in order to give priorities to those
+messages
 (see [OpenDaylight OpenFlow Plugin:Backlog:Threading Model and Packet Handling Priority](https://wiki.opendaylight.org/view/OpenDaylight_OpenFlow_Plugin:Backlog:Threading_Model_and_Packet_Handling_Priority#Thread_Pools)
-for more information). We are going to conduct more tests in order to analyse
-in depth the impact of topology size and Flow-Mods installation.
-
-Beryllium RC2 has improved preformance in all cases compared to Lithium SR3.
-In 10 switch topology Beryllium RC2 has only one failure for all test
-dimensions of 100000 Flow-Mods case, while for the same topology size and same
-amount of Flow-Mods case Lithium SR3 has only one success. Also in case of 100
-switch topology size, Beryllium RC2 acheves better Flow-Mods add times for all
-cases.
+for more information).
 
 
 ## 7 Contributors
