@@ -284,7 +284,7 @@ subsequently to generate custom plots, are the following:
 The result key in bold (`bootup_time_secs`) is the main performance
 metric produced by this test scenario. Another important parameter is
 `discovered_switches`. In success test cases the value of this result key
-must be the same with `mininet_size`.
+must be the same with `multinet_size`.
 
 ## Sample experimental results
 

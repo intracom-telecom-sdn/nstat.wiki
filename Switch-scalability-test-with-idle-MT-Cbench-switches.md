@@ -265,6 +265,7 @@ subsequently to generate custom plots, are the following:
 | `date`                                 | string            | date this sample was taken                     |
 | `generator_internal_repeats`           | number            | number of internal iterations during traffic transmission where performance and other statistics were sampled |
 | `bootup_time_secs`                     | number            | __time (s) where the expected number of switches for this test were all discovered__ |
+| `discovered_switches`                  | number            | __The number of discovered switches from controller__   |
 | `cbench_switches`                      | number            | __number of switches discovered for this test sample__ |
 | `cbench_simulated_hosts`               | number            | number of hosts (MACs) simulated by the generator |
 | `cbench_switches`                      | number            | total number of generator simulated switches (equals to #threads*#switches_per_thread  |
@@ -294,7 +295,7 @@ subsequently to generate custom plots, are the following:
 The result key in bold (`bootup_time_secs`) is the main performance
 metric produced by this test scenario. Another important parameter is
 `discovered_switches`. In success test cases the value of this result key
-must be the same with `mininet_size`.
+must be the same with `cbench_switches`.
 
 ## Sample experimental results
 
