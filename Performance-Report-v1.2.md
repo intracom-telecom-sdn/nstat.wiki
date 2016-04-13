@@ -192,7 +192,7 @@ In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400
 *__Figure 5.2__: Switch scalability stress test with active Multinet switches (Lithium SR3)*
 
 
-### 4.4 Idle MT-Cbench Switches
+### 4.3 Idle MT-Cbench Switches
 
 This is a switch scalability test with idle switches emulated using MT-Cbench.
 As in the Multinet case, the goal is to explore the maximum number of idle
@@ -213,7 +213,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
-#### 4.4.1 RPC mode
+#### 4.3.1 RPC mode
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
@@ -228,7 +228,7 @@ each other, the CPU shares feature of NSTAT was used.
 
 *__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
 
-### 4.3 Idle Multinet switches
+### 4.4 Idle Multinet switches
 
 This is a switch scalability test with idle switches emulated using Multinet. The
 objective of this test is twofold:
@@ -267,7 +267,7 @@ is executed on bare metal. Multinet is executed within a set of virtual machine,
 see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
 of Multinet.
 
-#### 4.3.1 Disconnected and Linear topologies
+#### 4.4.1 Disconnected and Linear topologies
 
 -  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 16
@@ -276,7 +276,7 @@ of Multinet.
 
 In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
 
-##### 4.3.1.1 Linear topology bootup time
+##### 4.4.1.1 Linear topology bootup time
 
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
@@ -287,7 +287,7 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 *__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
 
 
-##### 4.3.1.2 Disconnected topology bootup time
+##### 4.4.1.2 Disconnected topology bootup time
 
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
@@ -438,7 +438,7 @@ In this case switch topology size is equal to __3200__
 
 
 
-### 5.4 Conclusions
+### 5.3 Conclusions
 
 As we can see from the figures, Beryllium RC2 has signifficantly lower idle
 traffic overhead, compared to Lithium SR3. Analysing the OpenFlow message
