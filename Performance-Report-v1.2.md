@@ -180,14 +180,11 @@ monitor tool.
 
 In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400, 8000]__
 
-![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_Fig_01.png)
 
-*__Figure 5.1__: Switch scalability stress test with active Multinet switches (Berylium RC2)*
-
-![](images/performance_report_1_3/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo.png)
-
-*__Figure 5.2__: Switch scalability stress test with active Multinet switches (Lithium SR3)*
-
+*__Figure 4.2__: to be filled
 
 ### 4.3 Idle MT-Cbench Switches
 
