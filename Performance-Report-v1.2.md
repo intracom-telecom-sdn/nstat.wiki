@@ -132,13 +132,16 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_01.png)
 
-*__Figure 3.1__: Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)*
+*__Figure 3.1__: to be filled (RPC mode)*
 
-![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
-
-*__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
+[//]![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_scalability_mtcbench.png)
+[//]*__Figure 3.1__: Beryllium RC2, switch scalability with active MT-Cbench switches (RPC mode)*
+[//]![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_scalability_mtcbench.png)
+[//]*__Figure 3.2__: Lithium SR3, switch scalability with active MT-Cbench switches (RPC mode)*
 
 
 #### 4.1.2  DataStore mode
