@@ -361,13 +361,10 @@ each other, the CPU shares feature of NSTAT was used.
 threads, 8 secs between thread creation)
 -4320 internal generator repeats, 10 secs each (12h total running time)
 
-![](images/performance_report_1_3/throughput_beryllium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+![](images/performance_report_1_3/comparison_figures/sec_05_01_01_Fig_01.png)
 
-*__Figure 11.1__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (Datastore mode)*
+*__Figure 5.1__: to be filled *
 
-![](images/performance_report_1_2/throughput_lithium_DS_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
-
-*__Figure 11.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches ((Datastore mode))*
 
 #### 5.1.2 RPC mode, 12 hours running time
 
