@@ -409,24 +409,13 @@ In this case switch topology size is equal to __3200__
 
 ##### Outgoing packets per second
 
-![](images/performance_report_1_3/outgoing_packets_beryllium_sb_idle_stability_multinet.png)
+![](images/performance_report_1_3/comparison_figures/sec_05_02_01_Fig_01.png)
 
-*__Figure 14.1__: Beryllium RC2, controller stability stress test with idle Multinet switches*
-
-![](images/performance_report_1_3/outgoing_packets_lithium_sb_idle_stability_multinet.png)
-
-*__Figure 14.2__: Lithium SR3, controller stability stress test with idle Multinet switches*
+*__Figure 5.1__: to be filled *
 
 ##### outgoing bytes per second
 
-![](images/performance_report_1_3/outgoing_bytes_beryllium_sb_idle_stability_multinet.png)
-
-*__Figure 14.2__: Beryllium RC2, controller stability stress test with idle Multinet switches*
-
-![](images/performance_report_1_3/outgoing_bytes_lithium_sb_idle_stability_multinet.png)
-
-*__Figure 14.2__: Lithium SR3, controller stability stress test with idle Multinet switches*
-
+![](images/performance_report_1_3/comparison_figures/sec_05_02_01_Fig_02.png)
 
 
 ### 5.3 Conclusions
