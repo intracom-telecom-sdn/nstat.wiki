@@ -373,13 +373,13 @@ threads, 8 secs between thread creation)
    threads, 8 secs between thread creation)
 -  4320 internal generator repeats, 10 secs each (12h total running time)
 
-![](images/performance_report_1_3/throughput_beryllium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
 
-*__Figure 12.1__: Beryllium RC2, controller stability stress test with active MT-Cbench switches (RPC mode)*
+![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_01.png)
+![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_02.png)
 
-![](images/performance_report_1_2/throughput_lithium_RPC_sb_active_stability_mtcbench_no_restart_500Switches_12Hours.png)
+*__Figure 5.1__: to be filled *
 
-*__Figure 12.2__: Lithium SR3, controller stability stress test with active MT-Cbench switches (RPC mode)*
+
 
 
 ### 5.2 Idle Multinet switches
