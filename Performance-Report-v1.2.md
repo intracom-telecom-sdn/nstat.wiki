@@ -61,13 +61,10 @@ system.
 
 Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example
-
-*   the number of OpenFlow switches,
-*   the way they connect to the controller,
-*   the number of NB application instances,
-*   the rate of NB/SB traffic
-and others, and in a sense they define the “dimensions” of a stress test scenario.
+trigger varying controller behavior. Such parameters are for example the number
+of OpenFlow switches, the way they connect to the controller, the number of NB
+application instances, the rate of NB/SB traffic and others, and in a sense they
+define the “dimensions” of a stress test scenario.
 One of NSTAT’s key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
@@ -82,18 +79,21 @@ The setup used in all experiments included in this report is summarized in the
 following table:
 
 
-| Host operating system    | Centos 7, kernel 3.10.0                         |
-|:-------------------------|:------------------------------------------------|
-| Server platform          | Dell R720                                       |
-| Processor model          | Intel Xeon CPU E5-2640 v2 @ 2.00GHz             |
-| Total system CPUs        | 32                                              |
-| CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
-| Main memory              | 256 GB, 1.6 GHz RDIMM                           |
-| Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
-| OpenDaylight distribution| [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/), [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip)|
+| Host operating system        | Centos 7, kernel 3.10.0                         |
+|:-----------------------------|:------------------------------------------------|
+| Server platform              | Dell R720                                       |
+| Processor model              | Intel Xeon CPU E5-2640 v2 @ 2.00GHz             |
+| Total system CPUs            | 32                                              |
+| CPUs configuration           | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
+| Main memory                  | 256 GB, 1.6 GHz RDIMM                           |
+| Controller JVM Options       | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
+| OpenDaylight distribution    | [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/), [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip) |
+| OpenDaylight configuration   | persistence = False, openflow plugin = "Helium design"|
+| Multinet OVS version         |                   2.0.2                         |
 
 
 ## 4 Switch scalability stress tests
+
 Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in __idle__
 or __active__ mode. Apart from the maximum number of switches the controller can
@@ -293,7 +293,118 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 *__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
-### 4.5 Conclusions
+
+### 4.5 Active Multinet switches
+
+This is test is equivalent to __Active MT-Cbench Switches__ test, described in
+section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
+from the topology switches, which leads to Flow-Mod messages from the
+Controller to the topology switches. The topology is created with the use of
+Multinet tool and the type of switches used are OVS. With this test
+we emulate a more realistic testing scenario, compared to the one we have with
+MT-Cbench. The traffic statistics of the communication between the controller
+and OVS switches are monitored with the use of
+[oftraf](https://github.com/intracom-telecom-sdn/oftraf), OpenFlow traffic
+monitor tool. With the use of oftraf we get the total throughput of
+controller's outgoing traffic.
+
+-  Controller: with l2switch plugin installed, configured to respond with
+   mac-to-mac Flow-Mods to Packet-In messages with ARP payload
+-  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300]
+-  Number of worker nodes: 16
+-  Group size: [1]
+-  Group delay: [3000] msec
+-  Topology type: [linear]
+-  Hosts per switch: [2]
+-  Traffic generation interval: 60000 msec
+-  Packet-In transmission delay: 500 msec
+
+In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
+
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_01.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_03.png)
+
+*__Figure 4.2__: to be filled
+
+
+### 4.6 Idle MT-Cbench Switches
+
+This is a switch scalability test with idle switches emulated using MT-Cbench.
+As in the Multinet case, the goal is to explore the maximum number of idle
+switches the controller can sustain, and how a certain-sized topology should be
+optimally connected to it. In contrast to idle Multinet switches that exchange
+ECHO, PacketINs with LLDP payload and MULTIPART messages with the controller,
+MT-Cbench switches typically sit idle during main operation, without sending
+or receiving any kind of messages. Due to this fact, the ability of the
+controller to accept and maintain MT-Cbench switches is expected to be much
+larger than the case of using realistic OpenFlow switches.
+
+![](images/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
+
+*__Figure 8.__: Switch scalability stress test with idle MT-Cbench switches*
+
+
+In order to push the controller performance to its limits, all test nodes
+(controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
+each other, the CPU shares feature of NSTAT was used.
+
+#### 4.6.1 RPC mode
+
+-  Controller: RPC mode
+-  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
+40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
+8000,16000] msec
+
+![](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 9.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
+
+![](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
+
+*__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+
+
+
+### 4.7 Active MT-Cbench switches
+
+This is a switch scalability test with __switches in active mode__ emulated using
+MT-Cbench. Its target is to explore the maximum number of switches the
+controller can sustain while they consistently initiate traffic to it (active),
+and how the controller servicing throughput scales as more switches are being
+added. MT-Cbench switches send artificial OpenFlow 1.0 Packet-In messages to the
+controller, which replies with also artificial OF1.0 Flow-Mod messages; these
+message types dominate the traffic exchanged between the switches and the
+controller.
+
+#### 4.7.1  RPC mode
+-  Controller: RPC mode
+-  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
+60,80,100] threads, 15sec inter-thread creation delay
+-  Test duration for each case: 20sec
+
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_01.png)
+
+*__Figure 3.1__: to be filled *
+
+
+#### 4.7.2  DataStore mode
+
+-  Controller: DataStore mode
+-  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
+60,80,100] threads, 15sec inter-thread creation delay
+-  Test duration for each case: 20sec
+
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_01.png)
+
+*__Figure 4.1__: to be filled
+
+
+### 4.8 Conclusions
 
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” both
 Lithium SR3 and Berylium RC2, have equivalent throughput performance. Also,
@@ -340,49 +451,7 @@ fluctuations over time.  The controller accepts a standard rate of incoming
 traffic and its response throughput is being sampled periodically. NSTAT reports
 these samples in a time series.
 
-### 5.1 Active MT-Cbench switches
-
-In this series of experiments NSTAT uses a fixed topology of active MT-Cbench
-switches to generate traffic. The switches send artificial OpenFlow 1.0 Packet-In
-messages at a fixed rate to the controller, which replies with also artificial
-OF1.0 Flow-Mod messages; these message types dominate the traffic exchanged
-between the switches and the controller. We evaluate the controller both in
-“RPC” and “DataStore” modes.
-
-In order to push the controller performance to its limits, all test nodes
-(controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
-each other, the CPU shares feature of NSTAT was used.
-
-![](images/controller_stability_test_with_active_mtcbench_switches.png)
-*__Figure 10__: Controller stability stress test with active MT-Cbench switches*
-
-#### 5.1.1 DataStore mode, 12 hours running time
-
-- Controller: DataStore mode
-- MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-threads, 8 secs between thread creation)
--4320 internal generator repeats, 10 secs each (12h total running time)
-
-![](images/performance_report_1_3/comparison_figures/sec_05_01_01_Fig_01.png)
-
-*__Figure 5.1__: to be filled *
-
-
-#### 5.1.2 RPC mode, 12 hours running time
-
--  Controller: RPC mode
--  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
-   threads, 8 secs between thread creation)
--  4320 internal generator repeats, 10 secs each (12h total running time)
-
-
-![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_01.png)
-![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_02.png)
-
-*__Figure 5.1__: to be filled *
-
-
-### 5.2 Idle Multinet switches
+### 5.1 Idle Multinet switches
 
 This tests are new and introduced for first time in NSTAT release 1.3. The
 purpose of this test is to investigate the stability of controller to serve
@@ -394,7 +463,7 @@ a signifficant overhead to the controller. With this test we try to find
 limitations of the size of the topology that the controller can handle
 with a steady performance through time.
 
-#### 5.2.1 12 hours stress test
+#### 5.1.1 12 hours stress test
 
 -   Topology size: (number of topology switches per worker node) 200
 -   Number of worker nodes: 16
@@ -418,6 +487,46 @@ In this case switch topology size is equal to __3200__
 
 ![](images/performance_report_1_3/comparison_figures/sec_05_02_01_Fig_02.png)
 
+### 5.2 Active MT-Cbench switches
+
+In this series of experiments NSTAT uses a fixed topology of active MT-Cbench
+switches to generate traffic. The switches send artificial OpenFlow 1.0 Packet-In
+messages at a fixed rate to the controller, which replies with also artificial
+OF1.0 Flow-Mod messages; these message types dominate the traffic exchanged
+between the switches and the controller. We evaluate the controller both in
+“RPC” and “DataStore” modes.
+
+In order to push the controller performance to its limits, all test nodes
+(controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
+each other, the CPU shares feature of NSTAT was used.
+
+![](images/controller_stability_test_with_active_mtcbench_switches.png)
+*__Figure 10__: Controller stability stress test with active MT-Cbench switches*
+
+#### 5.2.1 DataStore mode, 12 hours running time
+
+- Controller: DataStore mode
+- MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
+threads, 8 secs between thread creation)
+-4320 internal generator repeats, 10 secs each (12h total running time)
+
+![](images/performance_report_1_3/comparison_figures/sec_05_01_01_Fig_01.png)
+
+*__Figure 5.1__: to be filled *
+
+
+#### 5.2.2 RPC mode, 12 hours running time
+
+-  Controller: RPC mode
+-  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
+   threads, 8 secs between thread creation)
+-  4320 internal generator repeats, 10 secs each (12h total running time)
+
+
+![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_01.png)
+![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_02.png)
+
+*__Figure 5.1__: to be filled *
 
 ### 5.3 Conclusions
 
