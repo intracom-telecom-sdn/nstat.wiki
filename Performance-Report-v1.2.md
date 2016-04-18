@@ -61,13 +61,10 @@ system.
 
 Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example
-
-*   the number of OpenFlow switches,
-*   the way they connect to the controller,
-*   the number of NB application instances,
-*   the rate of NB/SB traffic
-and others, and in a sense they define the “dimensions” of a stress test scenario.
+trigger varying controller behavior. Such parameters are for example the number
+of OpenFlow switches, the way they connect to the controller, the number of NB
+application instances, the rate of NB/SB traffic and others, and in a sense they
+define the “dimensions” of a stress test scenario.
 One of NSTAT’s key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
@@ -82,19 +79,21 @@ The setup used in all experiments included in this report is summarized in the
 following table:
 
 
-| Host operating system    | Centos 7, kernel 3.10.0                         |
-|:-------------------------|:------------------------------------------------|
-| Server platform          | Dell R720                                       |
-| Processor model          | Intel Xeon CPU E5-2640 v2 @ 2.00GHz             |
-| Total system CPUs        | 32                                              |
-| CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
-| Main memory              | 256 GB, 1.6 GHz RDIMM                           |
-| Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
-| OpenDaylight distribution| [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)
- [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip)|
+| Host operating system        | Centos 7, kernel 3.10.0                         |
+|:-----------------------------|:------------------------------------------------|
+| Server platform              | Dell R720                                       |
+| Processor model              | Intel Xeon CPU E5-2640 v2 @ 2.00GHz             |
+| Total system CPUs            | 32                                              |
+| CPUs configuration           | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
+| Main memory                  | 256 GB, 1.6 GHz RDIMM                           |
+| Controller JVM Options       | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
+| OpenDaylight distribution    | [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/),
+[Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip) |
+| OpenDaylight configuration   | persistence = False, openflow plugin = "Helium design"|
 
 
 ## 4 Switch scalability stress tests
+
 Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in __idle__
 or __active__ mode. Apart from the maximum number of switches the controller can
@@ -115,44 +114,74 @@ scales as the topology scales.
 
 *__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
-### 4.1 Active MT-Cbench switches
+### 4.1 Idle Multinet switches
 
-This is a switch scalability test with __switches in active mode__ emulated using
-MT-Cbench. Its target is to explore the maximum number of switches the
-controller can sustain while they consistently initiate traffic to it (active),
-and how the controller servicing throughput scales as more switches are being
-added. MT-Cbench switches send artificial OpenFlow 1.0 Packet-In messages to the
-controller, which replies with also artificial OF1.0 Flow-Mod messages; these
-message types dominate the traffic exchanged between the switches and the
-controller.
+This is a switch scalability test with idle switches emulated using Multinet. The
+objective of this test is twofold:
 
-#### 4.1.1  RPC mode
--  Controller: RPC mode
--  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
-60,80,100] threads, 15sec inter-thread creation delay
--  Test duration for each case: 20sec
+*   first, to find the largest number of idle switches the controller can accept
+and maintain.
+*   Second, to find the combination of boot-up-related configuration keys that
+leads to the fastest successful network boot-up.
 
-![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_02.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_03.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_01.png)
+Specifically, these keys are the group size at which switches are being
+connected, and the delay between each group. We consider a boot-up as successful
+when all network switches have become visible in the operational data store of
+the controller. NSTAT reports the number of switches finally discovered by the
+controller, and the discovery time.
 
-*__Figure 3.1__: to be filled *
+![](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
+
+*__Figure 6__: Switch scalability stress test with idle Mininet switches*
+
+During main test execution Multinet switches respond to ECHO and MULTIPART
+messages sent by the controller at regular intervals. These types of messages
+dominate the total traffic volume during execution.
+
+The topology types currently supported are:
+
+-  Disconnected
+-  Linear
+-  Mesh
+-  Ring
+
+For the Multinet based tests in this section we make use of Linear and
+Disconnected topologies
+
+In order to push the controller performance to its limits, the controller node
+is executed on bare metal. Multinet is executed within a set of virtual machine,
+see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
+of Multinet.
+
+#### 4.1.1 Disconnected and Linear topologies
+
+-  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
+-  Number of worker nodes: 16
+-  Group size: [1, 5]
+-  Group delay: [5000] msec
+
+In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
+
+##### 4.1.1.1 Linear topology bootup time
+
+![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
+
+*__Figure 6.1__: Beryllium RC2,Switch scalability with idle Multinet switches (linear topology)*
+
+![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
+
+*__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
 
 
-#### 4.1.2  DataStore mode
+##### 4.1.1.2 Disconnected topology bootup time
 
--  Controller: DataStore mode
--  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
-60,80,100] threads, 15sec inter-thread creation delay
--  Test duration for each case: 20sec
+![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
-![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_02.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_03.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_01.png)
+*__Figure 7.1__: Switch scalability with idle Multinet switches (disconnected topology)*
 
-*__Figure 4.1__: to be filled
+![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
-
+*__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
 ### 4.2 Active Multinet switches
 
@@ -222,74 +251,50 @@ each other, the CPU shares feature of NSTAT was used.
 
 *__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
 
-### 4.4 Idle Multinet switches
-
-This is a switch scalability test with idle switches emulated using Multinet. The
-objective of this test is twofold:
-
-*   first, to find the largest number of idle switches the controller can accept
-and maintain.
-*   Second, to find the combination of boot-up-related configuration keys that
-leads to the fastest successful network boot-up.
-
-Specifically, these keys are the group size at which switches are being
-connected, and the delay between each group. We consider a boot-up as successful
-when all network switches have become visible in the operational data store of
-the controller. NSTAT reports the number of switches finally discovered by the
-controller, and the discovery time.
-
-![](images/performance_report_1_3/switch_scalability_stress_test_with_idle_Mininet_switches.png)
-
-*__Figure 6__: Switch scalability stress test with idle Mininet switches*
-
-During main test execution Multinet switches respond to ECHO and MULTIPART
-messages sent by the controller at regular intervals. These types of messages
-dominate the total traffic volume during execution.
-
-The topology types currently supported are:
-
--  Disconnected
--  Linear
--  Mesh
--  Ring
-
-For the Multinet based tests in this section we make use of Linear and
-Disconnected topologies
-
-In order to push the controller performance to its limits, the controller node
-is executed on bare metal. Multinet is executed within a set of virtual machine,
-see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
-of Multinet.
-
-#### 4.4.1 Disconnected and Linear topologies
-
--  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
--  Number of worker nodes: 16
--  Group size: [1, 5]
--  Group delay: [5000] msec
-
-In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
-
-##### 4.4.1.1 Linear topology bootup time
-
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
-
-*__Figure 6.1__: Beryllium RC2,Switch scalability with idle Multinet switches (linear topology)*
-
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
-
-*__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
 
 
-##### 4.4.1.2 Disconnected topology bootup time
+### 4.4 Active MT-Cbench switches
 
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
+This is a switch scalability test with __switches in active mode__ emulated using
+MT-Cbench. Its target is to explore the maximum number of switches the
+controller can sustain while they consistently initiate traffic to it (active),
+and how the controller servicing throughput scales as more switches are being
+added. MT-Cbench switches send artificial OpenFlow 1.0 Packet-In messages to the
+controller, which replies with also artificial OF1.0 Flow-Mod messages; these
+message types dominate the traffic exchanged between the switches and the
+controller.
 
-*__Figure 7.1__: Switch scalability with idle Multinet switches (disconnected topology)*
+#### 4.4.1  RPC mode
+-  Controller: RPC mode
+-  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
+60,80,100] threads, 15sec inter-thread creation delay
+-  Test duration for each case: 20sec
 
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_DisconnectedTopo.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_01_Fig_01.png)
 
-*__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
+*__Figure 3.1__: to be filled *
+
+
+#### 4.4.2  DataStore mode
+
+-  Controller: DataStore mode
+-  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
+60,80,100] threads, 15sec inter-thread creation delay
+-  Test duration for each case: 20sec
+
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_02.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_03.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_01.png)
+
+*__Figure 4.1__: to be filled
+
+
+
+
+
+
 
 ### 4.5 Conclusions
 
