@@ -90,8 +90,7 @@ following table:
 | CPUs configuration       | 2 sockets × 8 cores/socket × 2 HW-threads/core  |
 | Main memory              | 256 GB, 1.6 GHz RDIMM                           |
 | Controller JVM Options   | -Xmx8G, -Xms8G, -XX:+UseG1GC, -XX:MaxPermSize=8G|
-| OpenDaylight distribution| [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/)
- [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip)|
+| OpenDaylight distribution| [Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/), [Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip)|
 
 
 ## 4 Switch scalability stress tests
@@ -178,6 +177,7 @@ controller's outgoing traffic.
 -  Hosts per switch: [2]
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
+-  OpenVSwitch version: 2.0.2
 
 In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
 
@@ -268,6 +268,7 @@ of Multinet.
 -  Number of worker nodes: 16
 -  Group size: [1, 5]
 -  Group delay: [5000] msec
+-  OpenVSwitch version: 2.0.2
 
 In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
 
@@ -306,7 +307,7 @@ adds to the critical path of the processing pipeline of a packet.
 In case of active Multinet switch scalability test the traffic trend is the
 same with the equivalent MT-Cbench tests, for both Beryllium RC2 and
 Lithium SR3 controllers. Yet, comparing the output bytes diagrams of the two
-controllers, we see that Lithium SR3 has a much greater volume of bytes
+controllers, we see that Lithium SR3 has RestCallsa much greater volume of bytes
 transfere than Beryllium RC2. This must be a different implementation of the
 installed features between the two controllers, which affects the verbosity
 and size of the messages exchanged between the controller and OVS switches.
@@ -403,6 +404,7 @@ with a steady performance through time.
 -   Hosts per switch: 1
 -   oftraf monitoring interval: 10000 msec
 -   Monitor repeats: 4320
+-   OpenVSwitch version: 2.0.2
 
 In this case switch topology size is equal to __3200__
 
@@ -447,24 +449,34 @@ operations that are finally applied, through the SB interface of the controller,
 on a topology of switches. Specifically, the target metrics that
 can be explored are:
 
-- maximum number of flows the controller can handle from the NB interface
-- time required to install a certain number of flows (or alternatively, the flow
-  installation throughput)
+- maximum rate of flows the controller can handle from the NB interface. For
+  each request we send to the NB interface of the controller we wait to receive
+  a successfull status code. We do this for all transmitted requests and we
+  count the total time, untill all requests are transmitted and successfull
+  status codes are received for all of them. Dividing this time with the total
+  transmited flows, we get the transmission rate of requests, that
+  the controller can handle.
+- installation rate of flows end to end. With end-to-end we mean that the time is
+  counted from the moment the first request is transmitted to the NB interface
+  of the controller, untill we see all transmitted requests in the operational
+  datastore of the controller. We divide this time with the number of total
+  flow operations and we get the installation rate.
 
 This test tries to emulate as closely as possible a situation where multiple NB
-applications, that controll a subset of OpenFlow switches in a topology
-connected to the SB interface of the controller, sends requests for
-flows installation and deletions. To emulate the above situation we have
-created a NB flow generator that creates flows in a scalable and configurable
-manner (number of flows, delay between flow creation, number of worker threads).
-Multiple worker threads (the number of these threads is configurable) are
-created and managed from the NB generator, emulate the different NB
-applications that may send simultaneous requests. In order to controll the rate
-of these requests we use a configurable delay between each request transmission
-from the worker threads. Each worker controlls a subset of switches. Switches
-are distributed evenly among workers and a worker may controll more than one
-switches. The total number of requests is defined and destributed evenly among
-the worker threads and the switches of the connected topology.
+applications, that eachone controlls a subset of OpenFlow switches in a topology
+connected to the SB interface of the controller, sends requests for flows
+installations and deletions. Only one flow operation is sended per request.
+To emulate the above situation we have created a NB flow generator that
+creates flows in a scalable and configurable manner (number of flows,
+delay between flow creation, number of worker threads). Multiple worker
+threads (the number of these threads is configurable) are created and managed
+from the NB generator. These threads emulate the different NB applications that
+may send simultaneous requests. In order to controll the rate of these requests
+we use a configurable delay between each request transmission from the worker
+threads. Each worker controlls a subset of switches. Switches are distributed
+evenly among workers and a worker may controll more than one switches. The
+total number of requests is defined and destributed evenly among the worker
+threads and the switches of the connected topology.
 
 The flows are being written to the controller configuration data store via its
 NB interface, and then forwarded to the underlying OpenFlow switch topology as
@@ -490,12 +502,13 @@ For both Lithium SR3 and Berylium RC2 we used the following setup
 - Flow creation delay: [0] msec
 - Flow worker threads:  [5]
 - Delete flows after addition: false
+- OpenVSwitch version: 2.0.2
 
 In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 ### 6.2 Results
 
-#### 6.2.1  RestCalls transmission rate for Flow additions (Flows/sec)
+#### 6.2.1  Requests transmission rate for Flow additions (Flows/sec)
 
 ![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
