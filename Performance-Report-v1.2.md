@@ -165,11 +165,12 @@ we emulate a more realistic testing scenario, compared to the one we have with
 MT-Cbench. The traffic statistics of the communication between the controller
 and OVS switches are monitored with the use of
 [oftraf](https://github.com/intracom-telecom-sdn/oftraf), OpenFlow traffic
-monitor tool.
+monitor tool. With the use of oftraf we get the total throughput of
+controller's outgoing traffic.
 
 -  Controller: with l2switch plugin installed, configured to respond with
    mac-to-mac Flow-Mods to Packet-In messages with ARP payload
--  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
+-  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300]
 -  Number of worker nodes: 16
 -  Group size: [1]
 -  Group delay: [3000] msec
@@ -178,7 +179,7 @@ monitor tool.
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
 
-In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400, 8000]__
+In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
 
 ![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_01.png)
 ![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
