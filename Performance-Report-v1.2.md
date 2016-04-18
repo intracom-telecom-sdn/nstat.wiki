@@ -194,11 +194,12 @@ we emulate a more realistic testing scenario, compared to the one we have with
 MT-Cbench. The traffic statistics of the communication between the controller
 and OVS switches are monitored with the use of
 [oftraf](https://github.com/intracom-telecom-sdn/oftraf), OpenFlow traffic
-monitor tool.
+monitor tool. With the use of oftraf we get the total throughput of
+controller's outgoing traffic.
 
 -  Controller: with l2switch plugin installed, configured to respond with
    mac-to-mac Flow-Mods to Packet-In messages with ARP payload
--  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
+-  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300]
 -  Number of worker nodes: 16
 -  Group size: [1]
 -  Group delay: [3000] msec
@@ -207,7 +208,7 @@ monitor tool.
 -  Traffic generation interval: 60000 msec
 -  Packet-In transmission delay: 500 msec
 
-In this case switch topology size is equal to __[192, 400, 800, 1600, 4800, 6400, 8000]__
+In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
 
 ![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_01.png)
 ![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
@@ -221,11 +222,11 @@ This is a switch scalability test with idle switches emulated using MT-Cbench.
 As in the Multinet case, the goal is to explore the maximum number of idle
 switches the controller can sustain, and how a certain-sized topology should be
 optimally connected to it. In contrast to idle Multinet switches that exchange
-ECHO and MULTIPART messages with the controller, MT-Cbench switches typically
-sit idle during main operation, without sending or receiving any kind of
-messages. Due to this fact, the ability of the controller to accept and maintain
-MT-Cbench switches is expected to be much larger than the case of using
-realistic OpenFlow switches.
+ECHO, PacketINs with LLDP payload and MULTIPART messages with the controller,
+MT-Cbench switches typically sit idle during main operation, without sending
+or receiving any kind of messages. Due to this fact, the ability of the
+controller to accept and maintain MT-Cbench switches is expected to be much
+larger than the case of using realistic OpenFlow switches.
 
 ![](images/switch_scalability_stress_test_with_idle_mtcbench_switches.png)
 
@@ -385,8 +386,6 @@ threads, 8 secs between thread creation)
 *__Figure 5.1__: to be filled *
 
 
-
-
 ### 5.2 Idle Multinet switches
 
 This tests are new and introduced for first time in NSTAT release 1.3. The
@@ -445,23 +444,35 @@ controller and switches.
 
 ## 6 Flow Scalability Stress Tests
 
-In flow scalability stress tests an increasing number of NB clients install
-flows on the switches of an underlying OpenFlow switch topology. With this test
-one can investigate both capacity and timing aspects of flows installation via
-the controller NB (RESTCONF) interface. Specifically, the targets metrics that
+With flow scalability stress tests we try to investigate both capacity and
+timing aspects of flows installation via the controller NB (RESTCONF)
+interface. In this test category we manage to activately engage both NB and SB
+interfaces of the controller. To the NB interface we send requests for flow
+operations that are finally applied, through the SB interface of the controller,
+on a topology of switches. Specifically, the target metrics that
 can be explored are:
 
 - maximum number of flows the controller can handle from the NB interface
-- time required to install a certain number of flows (or alternatively, the flow installation throughput)
+- time required to install a certain number of flows (or alternatively, the flow
+  installation throughput)
 
-This test uses the NorthBound flow generator  to create flows in a scalable and
-configurable manner (number of flows, delay between flow creation). To emulate
-conditions of an ever increasing stressing towards the controller NB interface,
-the generator issues flows concurrently from multiple worker threads, which
-mimic real-world NB clients. The number of these workers is also configurable.
+This test tries to emulate as closely as possible a situation where multiple NB
+applications, that controll a subset of OpenFlow switches in a topology
+connected to the SB interface of the controller, sends requests for
+flows installation and deletions. To emulate the above situation we have
+created a NB flow generator that creates flows in a scalable and configurable
+manner (number of flows, delay between flow creation, number of worker threads).
+Multiple worker threads (the number of these threads is configurable) are
+created and managed from the NB generator, emulate the different NB
+applications that may send simultaneous requests. In order to controll the rate
+of these requests we use a configurable delay between each request transmission
+from the worker threads. Each worker controlls a subset of switches. Switches
+are distributed evenly among workers and a worker may controll more than one
+switches. The total number of requests is defined and destributed evenly among
+the worker threads and the switches of the connected topology.
 
 The flows are being written to the controller configuration data store via its
-NB interface, and then forwarded to an underlying OpenFlow switch topology as
+NB interface, and then forwarded to the underlying OpenFlow switch topology as
 flow modifications. The test verifies that the specified number of flows have
 been successfully installed on the switches by checking the controller's
 operational data store.
@@ -493,21 +504,32 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 ![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Lithium SR3, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
+*__Figure 16.1__: Lithium SR3, For each RestCall we wait to receive its status
+code. In this rate we count only successful RestCalls (with status code 200).
+This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
+of `OpenDaylight Performance: A Practical, Empirical Guide`.*
+
 
 ![NSTAT flow](images/performance_report_1_3/add_controller_rate_beryllium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Berylium RC2, For each RestCall we wait to receive its status code. In this rate we count only successful RestCalls (with status code 200)*
+*__Figure 16.1__: Berylium RC2, For each RestCall we wait to receive its status
+code. In this rate we count only successful RestCalls (with status code 200).
+This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
+of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
 #### 6.2.2  End to end Flows installation rate (Flows/sec)
 
 ![](images/performance_report_1_3/flows_controller_installation_rate_lithium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Lithium SR3, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
+*__Figure 16.1__: Lithium SR3, Flow installation time is measured from its
+transmission on the NorthBound interface, until is stored in operational
+DataStore*
 
 ![NSTAT flow](images/performance_report_1_3/flows_controller_installation_rate_beryllium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Berylium RC2, Flow installation time is measured from its transmission on the NorthBound interface, until is stored in operational DataStore*
+*__Figure 16.1__: Berylium RC2, Flow installation time is measured from its
+transmission on the NorthBound interface, until is stored in operational
+DataStore*
 
 
 
