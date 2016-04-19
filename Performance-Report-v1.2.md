@@ -143,8 +143,6 @@ controller.
 60,80,100] threads, 15sec inter-thread creation delay
 -  Test duration for each case: 20sec
 
-![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_02.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_03.png)
 ![](images/performance_report_1_3/comparison_figures/sec_04_01_02_Fig_01.png)
 
 *__Figure 4.1__: to be filled
