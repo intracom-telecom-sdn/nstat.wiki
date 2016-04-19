@@ -496,12 +496,12 @@ threads, 8 secs between thread creation)
 
 #### 5.3.1  Idle stability tests
 
-As we can see from the figures, Beryllium RC2 has signifficantly lower idle
-traffic overhead, compared to Lithium SR3. Analysing the OpenFlow message
+As we can see from the figures, Beryllium RC2 has significantly lower idle
+traffic overhead, compared to Lithium SR3. Analyzing the OpenFlow message
 types, using oftraf monitoring tool we took the following distribution of
 messages in an interval of 60 secs. Both controllers were configured to
 request for statistics with a minimum interval of 5000 msec
-(seting min-request-net-monitor-interval=5000 in file
+(setting min-request-net-monitor-interval=5000 in file
 <controller_base_dir>/etc/opendaylight/karaf/30-statistics-manager.xml).
 
 |                    __Lithium SR3__                  |                    __Berilium RC2__               |
@@ -518,13 +518,14 @@ controller and switches.
 
 As we can see from the figures of these tests, both controllers have the same
 level of throughput performance in time for DataStore mode. Berylium RC2 has
-slightly worser performance in RPC mode. We have observed that there is a
+slightly worse performance in RPC mode. We have observed that there is a
 performance degradation interval on DataStore mode stability tests, for both
 controllers. After this interval the throughput level reaches again its initial
 value. If we compare this degradation with the memory consumption in time, we
-see that there is a signifficant increase of memory consumption during the same
-interval, in which we observe the performance degradation. This could be an
-indication of a memory leak issue of the controller. This issue also appears
+see that there is a significant increase of memory consumption during the same
+interval, in which we observe the performance degradation. After this interval
+the memory consumption reaches again its initial level. This could be an
+indication of a memory leak issue of the controller. This behavior also appears
 in RPC stability tests for both controllers.
 
 ## 6 Flow Scalability Stress Tests
@@ -539,19 +540,19 @@ can be explored are:
 
 - maximum rate of flows the controller can handle from the NB interface. For
   each request we send to the NB interface of the controller we wait to receive
-  a successfull status code. We do this for all transmitted requests and we
-  count the total time, untill all requests are transmitted and successfull
+  a successful status code. We do this for all transmitted requests and we
+  count the total time, until all requests are transmitted and successful
   status codes are received for all of them. Dividing this time with the total
-  transmited flows, we get the transmission rate of requests, that
+  transmitted flows, we get the transmission rate of requests, that
   the controller can handle.
 - installation rate of flows end to end. With end-to-end we mean that the time is
   counted from the moment the first request is transmitted to the NB interface
-  of the controller, untill we see all transmitted requests in the operational
+  of the controller, until we see all transmitted requests in the operational
   datastore of the controller. We divide this time with the number of total
   flow operations and we get the installation rate.
 
 This test tries to emulate as closely as possible a situation where multiple NB
-applications, that eachone controlls a subset of OpenFlow switches in a topology
+applications, that each one controls a subset of OpenFlow switches in a topology
 connected to the SB interface of the controller, sends requests for flows
 installations and deletions. Only one flow operation is sended per request.
 To emulate the above situation we have created a NB flow generator that
@@ -559,16 +560,16 @@ creates flows in a scalable and configurable manner (number of flows,
 delay between flow creation, number of worker threads). Multiple worker
 threads (the number of these threads is configurable) are created and managed
 from the NB generator. These threads emulate the different NB applications that
-may send simultaneous requests. In order to controll the rate of these requests
+may send simultaneous requests. In order to control the rate of these requests
 we use a configurable delay between each request transmission from the worker
-threads. Each worker controlls a subset of switches. Switches are distributed
-evenly among workers and a worker may controll more than one switches. The
+threads. Each worker controls a subset of switches. Switches are distributed
+evenly among workers and a worker may control more than one switches. The
 total number of requests is defined and destributed evenly among the worker
 threads and the switches of the connected topology.
 
-The flows are being written to the controller configuration data store via its
+The flows are being written to the controler configuration data store via its
 NB interface, and then forwarded to the underlying OpenFlow switch topology as
-flow modifications. The test verifies that the specified number of flows have
+flow modifications. The test verifies that the specified number of flows has
 been successfully installed on the switches by checking the controller's
 operational data store.
 
@@ -631,12 +632,12 @@ DataStore*
 
 ### 6.3 Conclusions
 
-As we can see from the figures, Berylium RC2 has a signifficantly improved rate
+As we can see from the figures, Berylium RC2 has a significantly improved rate
 for `End to end Flows installation rate` for all cases of topology sizes and total
 flows, while Lithium SR3 has better performance for all cases of
 `Requests transmission rate for Flow additions`. Additionally Berylium RC2
 manages to install successfully 1000000 flows in cases of 525 and 1050 topology
-sizes, where lithium SR3 fails. The overal performance of Berylium RC2 is
+sizes, where lithium SR3 fails. The overall performance of Berylium RC2 is
 improved.
 
 
