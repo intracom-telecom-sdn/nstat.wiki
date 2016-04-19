@@ -586,7 +586,7 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 ![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
 *__Figure 16.1__: Lithium SR3, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful RestCalls (with status code 200).
+code. In this rate we count only successful Rest calls (with status code 200).
 This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
 of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
@@ -594,7 +594,7 @@ of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 ![NSTAT flow](images/performance_report_1_3/add_controller_rate_beryllium_nb_active_scalability_multinet.png)
 
 *__Figure 16.1__: Berylium RC2, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful RestCalls (with status code 200).
+code. In this rate we count only successful Rest calls (with status code 200).
 This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
 of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
