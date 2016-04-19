@@ -492,6 +492,8 @@ threads, 8 secs between thread creation)
 
 ### 5.3 Conclusions
 
+#### 5.3.1  Idle stability tests
+
 As we can see from the figures, Beryllium RC2 has signifficantly lower idle
 traffic overhead, compared to Lithium SR3. Analysing the OpenFlow message
 types, using oftraf monitoring tool we took the following distribution of
@@ -509,6 +511,19 @@ request for statistics with a minimum interval of 5000 msec
 The increased idle traffic of Lithium SR3 is due to the increased [MultipartReq](http://flowgrammable.org/sdn/openflow/message-layer/statsrequest/#ofp_1_3)
 messages. This causes an overhead to the communication channel between the
 controller and switches.
+
+#### 5.3.2  Active stability tests
+
+As we can see from the figures of these tests, both controllers have the same
+level of throughput performance in time for DataStore mode. Berylium RC2 has
+slightly worser performance in RPC mode. We have observed that there is a
+performance degradation interval on DataStore mode stability tests, for both
+controllers. After this interval the throughput level reaches again its initial
+value. If we compare this degradation with the memory consumption in time, we
+see that there is a signifficant increase of memory consumption during the same
+interval, in which we observe the performance degradation. This could be an
+indication of a memory leak issue of the controller. This issue also appears
+in RPC stability tests for both controllers.
 
 ## 6 Flow Scalability Stress Tests
 
