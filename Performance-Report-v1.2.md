@@ -178,8 +178,6 @@ controller's outgoing traffic.
 In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
 
 ![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_01.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_03.png)
 
 *__Figure 4.2__: to be filled
 
