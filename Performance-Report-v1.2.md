@@ -585,16 +585,16 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 ![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Lithium SR3, For each RestCall we wait to receive its status
-code. In this rate we count only successful RestCalls (with status code 200).
+*__Figure 16.1__: Lithium SR3, For each NB Rest call, we wait to receive its status
+code. In this rate we count only successful Rest calls (with status code 200).
 This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
 of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
 
 ![NSTAT flow](images/performance_report_1_3/add_controller_rate_beryllium_nb_active_scalability_multinet.png)
 
-*__Figure 16.1__: Berylium RC2, For each RestCall we wait to receive its status
-code. In this rate we count only successful RestCalls (with status code 200).
+*__Figure 16.1__: Berylium RC2, For each NB Rest call, we wait to receive its status
+code. In this rate we count only successful Rest calls (with status code 200).
 This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
 of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
@@ -616,17 +616,13 @@ DataStore*
 
 ### 6.3 Conclusions
 
-As we can see from the figures, Berylium RC2 has slightly lower performance in
-the cases of small number of switches (cases from 15 to 60 switches), but
-signifficantly better performance in large number of switches (it manages to
-install 1000000 flows in cases of 525 and 1050 switches). Both controllers
-achieve better performances as the number of switches raises up to the number
-of 1050 and after that we see that their performance degrades. This happens
-due to the threading model, controller implements in order to serve different
-message types and priority queues it uses in order to give priorities to those
-messages
-(see [OpenDaylight OpenFlow Plugin:Backlog:Threading Model and Packet Handling Priority](https://wiki.opendaylight.org/view/OpenDaylight_OpenFlow_Plugin:Backlog:Threading_Model_and_Packet_Handling_Priority#Thread_Pools)
-for more information).
+As we can see from the figures, Berylium RC2 has a signifficantly improved rate
+for `End to end Flows installation rate` for all cases of topology sizes and total
+flows, while Lithium SR3 has better performance for all cases of
+`Requests transmission rate for Flow additions`. Additionally Berylium RC2
+manages to install successfully 1000000 flows in cases of 525 and 1050 topology
+sizes, where lithium SR3 fails. The overal performance of Berylium RC2 is
+improved.
 
 
 ## 7 Contributors
