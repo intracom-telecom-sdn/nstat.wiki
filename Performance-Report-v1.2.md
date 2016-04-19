@@ -294,41 +294,7 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 *__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
 
-### 4.5 Active Multinet switches
-
-This is test is equivalent to __Active MT-Cbench Switches__ test, described in
-section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
-from the topology switches, which leads to Flow-Mod messages from the
-Controller to the topology switches. The topology is created with the use of
-Multinet tool and the type of switches used are OVS. With this test
-we emulate a more realistic testing scenario, compared to the one we have with
-MT-Cbench. The traffic statistics of the communication between the controller
-and OVS switches are monitored with the use of
-[oftraf](https://github.com/intracom-telecom-sdn/oftraf), OpenFlow traffic
-monitor tool. With the use of oftraf we get the total throughput of
-controller's outgoing traffic.
-
--  Controller: with l2switch plugin installed, configured to respond with
-   mac-to-mac Flow-Mods to Packet-In messages with ARP payload
--  Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300]
--  Number of worker nodes: 16
--  Group size: [1]
--  Group delay: [3000] msec
--  Topology type: [linear]
--  Hosts per switch: [2]
--  Traffic generation interval: 60000 msec
--  Packet-In transmission delay: 500 msec
-
-In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
-
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_01.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_02.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_03.png)
-
-*__Figure 4.2__: to be filled
-
-
-### 4.6 Idle MT-Cbench Switches
+### 4.5 Idle MT-Cbench Switches
 
 This is a switch scalability test with idle switches emulated using MT-Cbench.
 As in the Multinet case, the goal is to explore the maximum number of idle
@@ -349,7 +315,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
-#### 4.6.1 RPC mode
+#### 4.5.1 RPC mode
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
@@ -366,7 +332,7 @@ each other, the CPU shares feature of NSTAT was used.
 
 
 
-### 4.7 Active MT-Cbench switches
+### 4.6 Active MT-Cbench switches
 
 This is a switch scalability test with __switches in active mode__ emulated using
 MT-Cbench. Its target is to explore the maximum number of switches the
@@ -377,7 +343,7 @@ controller, which replies with also artificial OF1.0 Flow-Mod messages; these
 message types dominate the traffic exchanged between the switches and the
 controller.
 
-#### 4.7.1  RPC mode
+#### 4.6.1  RPC mode
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
@@ -390,7 +356,7 @@ controller.
 *__Figure 3.1__: to be filled *
 
 
-#### 4.7.2  DataStore mode
+#### 4.6.2  DataStore mode
 
 -  Controller: DataStore mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -404,7 +370,7 @@ controller.
 *__Figure 4.1__: to be filled
 
 
-### 4.8 Conclusions
+### 4.7 Conclusions
 
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” both
 Lithium SR3 and Berylium RC2, have equivalent throughput performance. Also,
