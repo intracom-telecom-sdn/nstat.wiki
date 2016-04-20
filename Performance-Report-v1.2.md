@@ -484,7 +484,7 @@ threads, 8 secs between thread creation)
 
 
 ![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_01.png)
-![](images/performance_report_1_3/comparison_figures/sec_05_01_02_Fig_02.png)
+
 
 *__Figure 5.1__: to be filled *
 
