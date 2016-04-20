@@ -1,6 +1,6 @@
-# OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
+## OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
-## 1 Introduction
+### 1 Introduction
 
 In this report we investigate several performance and scalability aspects of the
 OpenDaylight Beryllium RC2 controller. The investigation targets the following
@@ -38,7 +38,7 @@ For NorthBound (NB) traffic generation NSTAT uses custom scripts, originally
 developed by the OpenDaylight community, for creating and writing flows to the
 controller configuration data store.
 
-## 2 NSTAT toolkit
+### 2 NSTAT toolkit
 The key components in NSTAT tests are
 *    the SDN controller node,
 *    the SB traffic generator node that emulates OpenFlow switches, and
@@ -73,7 +73,7 @@ offers a comprehensive overview of the controller’s behavior on a wide range o
 conditions, making it possible to easily discover scaling trends, performance
 bounds and pathological cases.
 
-## 3 Experimental setup & configurations
+### 3 Experimental setup & configurations
 
 The setup used in all experiments included in this report is summarized in the
 following table:
@@ -92,7 +92,7 @@ following table:
 | Multinet OVS version         |                   2.0.2                         |
 
 
-## 4 Switch scalability stress tests
+### 4 Switch scalability stress tests
 
 Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in __idle__
@@ -114,7 +114,7 @@ scales as the topology scales.
 
 *__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
-### 4.1 Active MT-Cbench switches
+#### 4.1 Active MT-Cbench switches
 
 This is a switch scalability test with __switches in active mode__ emulated using
 MT-Cbench. Its target is to explore the maximum number of switches the
@@ -125,7 +125,7 @@ controller, which replies with also artificial OF1.0 Flow-Mod messages; these
 message types dominate the traffic exchanged between the switches and the
 controller.
 
-#### 4.1.1  RPC mode
+##### 4.1.1  RPC mode
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
 60,80,100] threads, 15sec inter-thread creation delay
@@ -136,7 +136,7 @@ controller.
 *__Figure 4.1__: to be filled *
 
 
-#### 4.1.2  DataStore mode
+##### 4.1.2  DataStore mode
 
 -  Controller: DataStore mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,40,
@@ -149,12 +149,20 @@ controller.
 
 
 
-### 4.2 Active Multinet switches
+#### 4.2 Active Multinet switches
 
 This is test is equivalent to __Active MT-Cbench Switches__ test, described in
 section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
 from the topology switches, which leads to Flow-Mod messages from the
-Controller to the topology switches. The topology is created with the use of
+Controller to the topology switches.
+
+
+![NSTAT flow](images/sb_active_scalability_multinet.png)
+
+*__Figure 1__:Active multinet switches*
+
+
+The topology is created with the use of
 Multinet tool and the type of switches used are OVS. With this test
 we emulate a more realistic testing scenario, compared to the one we have with
 MT-Cbench. The traffic statistics of the communication between the controller
@@ -181,7 +189,7 @@ In this case switch topology size is equal to __[192, 400, 800, 1600, 4800]__
 
 *__Figure 4.2__: to be filled
 
-### 4.3 Idle MT-Cbench Switches
+#### 4.3 Idle MT-Cbench Switches
 
 This is a switch scalability test with idle switches emulated using MT-Cbench.
 As in the Multinet case, the goal is to explore the maximum number of idle
@@ -202,7 +210,7 @@ In order to push the controller performance to its limits, all test nodes
 (controller, MT-Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 
-#### 4.3.1 RPC mode
+##### 4.3.1 RPC mode
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 50 switches per thread, [1,2,4,8,16,20,30,
@@ -217,7 +225,7 @@ each other, the CPU shares feature of NSTAT was used.
 
 *__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
 
-### 4.4 Idle Multinet switches
+#### 4.4 Idle Multinet switches
 
 This is a switch scalability test with idle switches emulated using Multinet. The
 objective of this test is twofold:
@@ -256,7 +264,7 @@ is executed on bare metal. Multinet is executed within a set of virtual machine,
 see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
 of Multinet.
 
-#### 4.4.1 Disconnected and Linear topologies
+##### 4.4.1 Disconnected and Linear topologies
 
 -  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 16
@@ -266,7 +274,7 @@ of Multinet.
 
 In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9600]__
 
-##### 4.4.1.1 Linear topology bootup time
+###### 4.4.1.1 Linear topology bootup time
 
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
@@ -277,7 +285,7 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 *__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
 
 
-##### 4.4.1.2 Disconnected topology bootup time
+###### 4.4.1.2 Disconnected topology bootup time
 
 ![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
@@ -288,7 +296,7 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 *__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
 
 
-### 4.5 Conclusions
+#### 4.5 Conclusions
 
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” both
 Lithium SR3 and Berylium RC2, have equivalent throughput performance. Also,
@@ -327,7 +335,7 @@ the performance improvement is focused on the sizes of the topologies berilium
 can handle and not the bootup times.
 
 
-## 5 Stability stress tests
+### 5 Stability stress tests
 
 Stability tests explore how controller throughput behaves in a large time window
 with a fixed topology connected to it. The goal is to detect performance
@@ -335,7 +343,7 @@ fluctuations over time.  The controller accepts a standard rate of incoming
 traffic and its response throughput is being sampled periodically. NSTAT reports
 these samples in a time series.
 
-### 5.1 Idle Multinet switches
+#### 5.1 Idle Multinet switches
 
 This tests are new and introduced for first time in NSTAT release 1.3. The
 purpose of this test is to investigate the stability of controller to serve
@@ -347,7 +355,7 @@ a signifficant overhead to the controller. With this test we try to find
 limitations of the size of the topology that the controller can handle
 with a steady performance through time.
 
-#### 5.1.1 12 hours stress test
+##### 5.1.1 12 hours stress test
 
 -   Topology size: (number of topology switches per worker node) 200
 -   Number of worker nodes: 16
@@ -361,17 +369,17 @@ with a steady performance through time.
 
 In this case switch topology size is equal to __3200__
 
-##### Outgoing packets per second
+###### Outgoing packets per second
 
 ![](images/performance_report_1_3/comparison_figures/sec_05_02_01_Fig_01.png)
 
 *__Figure 5.1__: to be filled *
 
-##### outgoing bytes per second
+###### outgoing bytes per second
 
 ![](images/performance_report_1_3/comparison_figures/sec_05_02_01_Fig_02.png)
 
-### 5.2 Active MT-Cbench switches
+#### 5.2 Active MT-Cbench switches
 
 In this series of experiments NSTAT uses a fixed topology of active MT-Cbench
 switches to generate traffic. The switches send artificial OpenFlow 1.0 Packet-In
@@ -387,7 +395,7 @@ each other, the CPU shares feature of NSTAT was used.
 ![](images/controller_stability_test_with_active_mtcbench_switches.png)
 *__Figure 10__: Controller stability stress test with active MT-Cbench switches*
 
-#### 5.2.1 DataStore mode, 12 hours running time
+##### 5.2.1 DataStore mode, 12 hours running time
 
 - Controller: DataStore mode
 - MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
@@ -399,7 +407,7 @@ threads, 8 secs between thread creation)
 *__Figure 5.1__: to be filled *
 
 
-#### 5.2.2 RPC mode, 12 hours running time
+##### 5.2.2 RPC mode, 12 hours running time
 
 -  Controller: RPC mode
 -  MT-Cbench generator: Latency mode, 500 switches (50 switches per thread, 10
@@ -412,9 +420,9 @@ threads, 8 secs between thread creation)
 
 *__Figure 5.1__: to be filled *
 
-### 5.3 Conclusions
+#### 5.3 Conclusions
 
-#### 5.3.1  Idle stability tests
+##### 5.3.1  Idle stability tests
 
 As we can see from the figures, Beryllium RC2 has significantly lower idle
 traffic overhead, compared to Lithium SR3. Analyzing the OpenFlow message
@@ -434,7 +442,7 @@ The increased idle traffic of Lithium SR3 is due to the increased [MultipartReq]
 messages. This causes an overhead to the communication channel between the
 controller and switches.
 
-#### 5.3.2  Active stability tests
+##### 5.3.2  Active stability tests
 
 As we can see from the figures of these tests, both controllers have the same
 level of throughput performance in time for DataStore mode. Berylium RC2 has
@@ -448,7 +456,7 @@ the memory consumption reaches again its initial level. This could be an
 indication of a memory leak issue of the controller. This behavior also appears
 in RPC stability tests for both controllers.
 
-## 6 Flow Scalability Stress Tests
+### 6 Flow Scalability Stress Tests
 
 With flow scalability stress tests we try to investigate both capacity and
 timing aspects of flows installation via the controller NB (RESTCONF)
@@ -497,7 +505,7 @@ operational data store.
 
 *__Figure 15__: Flow scalability stress test*
 
-### 6.1 Test configuration setup
+#### 6.1 Test configuration setup
 
 For both Lithium SR3 and Berylium RC2 we used the following setup
 
@@ -515,9 +523,9 @@ For both Lithium SR3 and Berylium RC2 we used the following setup
 
 In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
-### 6.2 Results
+#### 6.2 Results
 
-#### 6.2.1  Requests transmission rate for Flow additions (Flows/sec)
+##### 6.2.1  Requests transmission rate for Flow additions (Flows/sec)
 
 ![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
 
@@ -534,7 +542,7 @@ code. In this rate we count only successful Rest calls (with status code 200).
 This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
 of `OpenDaylight Performance: A Practical, Empirical Guide`.*
 
-#### 6.2.2  End to end Flows installation rate (Flows/sec)
+##### 6.2.2  End to end Flows installation rate (Flows/sec)
 
 ![](images/performance_report_1_3/flows_controller_installation_rate_lithium_nb_active_scalability_multinet.png)
 
@@ -550,7 +558,7 @@ DataStore*
 
 
 
-### 6.3 Conclusions
+#### 6.3 Conclusions
 
 As we can see from the figures, Berylium RC2 has a significantly improved rate
 for `End to end Flows installation rate` for all cases of topology sizes and total
@@ -561,7 +569,7 @@ sizes, where lithium SR3 fails. The overall performance of Berylium RC2 is
 improved.
 
 
-## 7 Contributors
+### 7 Contributors
 - [Nikos Anastopoulos](nanastop@intracom-telecom.com)
 - [Panagiotis Georgiopoulos](panageo@intracom-telecom.com)
 - [Konstantinos Papadopoulos](konpap@intracom-telecom.com)
