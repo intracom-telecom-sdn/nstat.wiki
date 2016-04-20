@@ -148,7 +148,6 @@ controller.
 *__Figure 4.1__: to be filled
 
 
-
 #### 4.2 Active Multinet switches
 
 This is test is equivalent to __Active MT-Cbench Switches__ test, described in
@@ -342,6 +341,9 @@ with a fixed topology connected to it. The goal is to detect performance
 fluctuations over time.  The controller accepts a standard rate of incoming
 traffic and its response throughput is being sampled periodically. NSTAT reports
 these samples in a time series.
+
+![NSTAT flow](images/sb_idle_stability_multinet.png)
+
 
 #### 5.1 Idle Multinet switches
 
