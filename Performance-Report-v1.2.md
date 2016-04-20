@@ -273,25 +273,14 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 ###### 4.4.1.1 Linear topology bootup time
 
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
-*__Figure 6.1__: Beryllium RC2,Switch scalability with idle Multinet switches (linear topology)*
-
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
-
-*__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
-
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_01_linear.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_05_linear.png)
 
 ###### 4.4.1.2 Disconnected topology bootup time
 
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
 
-*__Figure 7.1__: Switch scalability with idle Multinet switches (disconnected topology)*
-
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_DisconnectedTopo.png)
-
-*__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
-
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_05sec.png)
 
 #### 4.5 Conclusions
 
