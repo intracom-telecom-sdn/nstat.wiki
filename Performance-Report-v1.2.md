@@ -261,7 +261,7 @@ is executed on bare metal. Multinet is executed within a set of virtual machine,
 see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
 of Multinet.
 
-##### 4.4.1 Disconnected and Linear topologies
+##### 4.4.1 Linear and Disconnected topologies
 
 -  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 16
