@@ -216,13 +216,11 @@ each other, the CPU shares feature of NSTAT was used.
 40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
 8000,16000] msec
 
-![](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 9.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
-
-![](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_05sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_1sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_4sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_8sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_16sec.png)
 
 #### 4.4 Idle Multinet switches
 
