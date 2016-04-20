@@ -279,9 +279,8 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 ###### 4.4.1.2 Disconnected topology bootup time
 
-
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_01_disconnected.png.png)
-![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_05_disconnected.png.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_01_disconnected.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_05_disconnected.png)
 
 #### 4.5 Conclusions
 
