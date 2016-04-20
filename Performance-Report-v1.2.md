@@ -297,14 +297,19 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 #### 4.5 Conclusions
 
+##### 4.5.1  Active scalability tests
+
 In active MT-Cbench switch scalability tests the throughput in “RPC mode” both
-Lithium SR3 and Berylium RC2, have equivalent throughput performance. Also,
-identical throughput performance, for the two controllers, we have for the
-equivalent “DataStore mode” tests. In these tests the controllers can achieve
-the same switch counts without problem, but at a significantly lower
-throughput which scales linearly with the number of switches. This is expected
-since the controller data store is being involved in this test case, which
-adds to the critical path of the processing pipeline of a packet.
+Lithium SR3 and Berylium RC2, have equivalent throughput performance. We also have
+identical throughput performance for the equivalent “DataStore mode” tests,
+for both controllers. In “DataStore mode” tests, both controllers achieve
+the same switch scalability and throughput performance yet throughput values are
+significantly lower, compared to the equivalent values in RPC mode. another
+characteristic of throughput values for these tests, is that
+they scale linearly with the number of switches. The above mentioned behaviors
+in “DataStore mode” are expected, since the controller data store is being
+involved in this test case, which adds to the critical path of the processing
+pipeline of a packet.
 
 In case of active Multinet switch scalability test the traffic trend is the
 same with the equivalent MT-Cbench tests, for both Beryllium RC2 and
@@ -316,6 +321,15 @@ and size of the messages exchanged between the controller and OVS switches.
 This leads to lower congestion and better utilisation of the communication
 channel between the controller and switches.
 
+##### 4.5.2  Idle scalability tests
+
+In idle MT-Cbench switch scalability tests we can observe more clearly the
+improved Berylium RC2 performance. The only failed cases are observed for group
+delay (“cbench_thread_creation_delay_ms”) of 500 msec. All other cases are
+successful while Lithium fails for bigger group delays than 500 msec. Again
+the performance improvement is focused on the sizes of the topologies berilium
+can handle and not the bootup times.
+
 In idle Multinet switch scalability tests we can see that Berylium RC2
 controller has a significantly improved performance as it manages to handle
 larger switch topologies than Lithium SR3. Berilium can successfully boot
@@ -325,13 +339,6 @@ topologies Berylium RC2 manages to boot topologies of 8000 switches for both
 combinations of group size and delay. For the common successful cases of both
 controllers, Berylium RC2 does not have better bootup times. It just manages to
 handle larger topologies with equivalent to Lithium SR3, bootup times.
-
-In idle MT-Cbench switch scalability tests we can observe more clearly the
-improved Berylium RC2 performance. The only failed cases are observed for group
-delay (“cbench_thread_creation_delay_ms”) of 500 msec. All other cases are
-successful while Lithium fails for bigger group delays than 500 msec. Again
-the performance improvement is focused on the sizes of the topologies berilium
-can handle and not the bootup times.
 
 
 ### 5 Stability stress tests
