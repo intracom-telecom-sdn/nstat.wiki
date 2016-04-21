@@ -523,9 +523,14 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 ##### 6.2.1  Add controller time/rate
 
-Add controller time: time for all add REST requests to be sent and their response
+- Add controller time: time for all add REST requests to be sent and their response
 to be received
-Add controller rate: Number of flows/ Add controller time
+- Add controller rate: Number of flows/ Add controller time
+
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_1000000.png)
 
 ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000.png)
 ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_10000.png)
