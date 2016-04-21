@@ -16,10 +16,10 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\section{Part A --Switch scalability stress test (Lithium SR3)}
-\label{sec:part_A_switch_scalability_tests}
+\section{Switch scalability stress test}
+\label{sec:switch_scalability_stress_test}
 %-------------------------------------------------------------------------------
-Switch scalability tests aim at exploring the maximum number of switches the
+ Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in \textbf{idle}
 or \textbf{active} mode. Apart from the maximum number of switches the controller can
 successfully see, a few more additional metrics are reported.
@@ -29,137 +29,137 @@ different policies of connecting switches to the controller. From these results
 we can deduce how to optimally boot-up a certain--sized topology and connect it
 to the controller, so that the latter can successfully discover it at the
 minimum time.
-   \item In \textbf{active} mode tests, NSTAT also reports the controller 
-	throughput, i.e. the rate at which the controller replies back to the 
-	switch--initiated messages. Therefore, in this case, we also get an overview of 
+   \item In \textbf{active} mode tests, NSTAT also reports the controller
+	throughput, i.e. the rate at which the controller replies back to the
+	switch--initiated messages. Therefore, in this case, we also get an overview of
 	how controller throughput scales as the topology scales.
 \end{my_itemize}
-%-------------------------------------------------------------------------------
-\subsection{Active MT--Cbench switches}
-%-------------------------------------------------------------------------------
-This is a switch scalability test with \textbf{switches in active mode} emulated 
-using MT--Cbench. Its target is to explore the maximum number of switches the
-controller can sustain while they consistently initiate traffic to it (active),
-and how the controller servicing throughput scales as more switches are being
-added. MT--Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the
-controller, which replies with also artificial OF1.0 Flow--Mod messages; these
-message types dominate the traffic exchanged between the switches and the
-controller.
-%-------------------------------------------------------------------------------
-\begin{figure}[!htb]
-\centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \caption{Switch scalability stress test with active MT--Cbench switches}
-\end{figure}
-%-------------------------------------------------------------------------------
-\input{part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc}
-\input{part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_ds}
-%-------------------------------------------------------------------------------
-\subsection{Active Multinet switches}
-%-------------------------------------------------------------------------------
-This is test is equivalent to \textbf{Active MT-Cbench Switches} test, described in
-section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
-from the topology switches, which leads to Flow-Mod messages from the
-Controller to the topology switches. The topology is created with the use of
-Multinet tool and the type of switches used are OVS. With this test
-we emulate a more realistic testing scenario, compared to the one we have with
-MT-Cbench. The traffic statistics of the communication between the controller
-and OVS switches are monitored with the use of OFTraf \cite{OFTRAF}, OpenFlow traffic
-monitor tool.
-\begin{my_itemize}
-  \item Controller: with l2switch plugin installed, configured to respond with
-   mac--to--mac Flow--Mods to Packet--In messages with ARP payload
-	\item   Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
-	\item   Number of worker nodes: $16$
-	\item   Group size: $1$
-	\item   Group delay: $3000ms$
-	\item   Topology type: linear
-	\item   Hosts per switch: $2$
-	\item   Traffic generation interval: $60000ms$
-	\item   Packet-In transmission delay: $500ms$
-\end{my_itemize}
-In this case switch topology size is equal to $[192, 400, 800, 1600, 4800, 6400, 8000]$
-%-------------------------------------------------------------------------------
-\begin{figure}[!htb]
-\centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/multinet/Figures/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo}
-    \label{fig:throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo}
-    \caption{Switch scalability stress test with active Multinet switches (Berylium RC2)}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{figure}[!htb]
-\centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/multinet/Figures/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo}
-    \label{fig:throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo}
-    \caption{Switch scalability stress test with active Multinet switches (Lithium SR3)}
-\end{figure}
-%-------------------------------------------------------------------------------
-\subsection{Idle MT--Cbench Switches}
-%-------------------------------------------------------------------------------
-This is a switch scalability test with idle switches emulated using MT--Cbench.
-As in the Multinet case, the goal is to explore the maximum number of idle
-switches the controller can sustain, and how a certain--sized topology should be
-optimally connected to it. In contrast to idle Multinet switches that exchange
-\texttt{ECHO} and \texttt{MULTIPART} messages with the controller, MT--Cbench 
-switches typically sit idle during main operation, without sending or receiving any kind of
-messages. Due to this fact, the ability of the controller to accept and maintain
-MT--Cbench switches is expected to be much larger than the case of using
-realistic OpenFlow switches.
-%-------------------------------------------------------------------------------
-\begin{figure}[!htb]
-\centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_idle_mtcbench_switches}
-    \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
-    \caption{Switch scalability stress test with idle MT--Cbench switches}
-\end{figure}
-%-------------------------------------------------------------------------------
-\par In order to push the controller performance to its limits, all test nodes
-(controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
-each other, the CPU shares feature of NSTAT was used.
-%-------------------------------------------------------------------------------
-\input{part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc}
-%-------------------------------------------------------------------------------
-\subsection{Idle Multinet Switches}
-This is a switch scalability test with idle switches emulated using Multinet. The
-objective of this test is twofold:
-\begin{my_itemize}
-		\item first, to find the largest number of idle switches the controller can accept
-and maintain.
-    \item Second, to find the combination of boot--up--related configuration 
-		keys that leads to the fastest successful network boot-up.
-\end{my_itemize}
-Specifically, these keys are the group size at which switches are being
-connected, and the delay between each group. We consider a boot--up as successful
-when all network switches have become visible in the operational data store of
-the controller. NSTAT reports the number of switches finally discovered by the
-controller, and the discovery time.
-%-------------------------------------------------------------------------------
-%\begin{figure}[!htb]
-%\centering
-    %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_idle_Mininet_switches}
-    %\label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
-    %\caption{Switch scalability stress test with idle Mininet switches}
-%\end{figure}
-%-------------------------------------------------------------------------------
-\par During main test execution Multinet switches respond to ECHO and MULTIPART
-messages sent by the controller at regular intervals. These types of messages
-dominate the total traffic volume during execution.
-%-------------------------------------------------------------------------------
-\par The topology types currently supported are:
-%-------------------------------------------------------------------------------
-\begin{my_itemize}
-  \item Disconnected
-	\item Linear
-	\item Mesh
-	\item Ring
-\end{my_itemize}
-For the Multinet based tests in this section we make use of Linear and
-Disconnected topologies
-\par In order to push the controller performance to its limits, the controller 
-node is executed on bare metal. Multinet is executed within a set of virtual 
-machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{master/worker functionality}
-of Multinet.
+% %-------------------------------------------------------------------------------
+% \subsection{Active MT--Cbench switches}
+% %-------------------------------------------------------------------------------
+% This is a switch scalability test with \textbf{switches in active mode} emulated
+% using MT--Cbench. Its target is to explore the maximum number of switches the
+% controller can sustain while they consistently initiate traffic to it (active),
+% and how the controller servicing throughput scales as more switches are being
+% added. MT--Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the
+% controller, which replies with also artificial OF1.0 Flow--Mod messages; these
+% message types dominate the traffic exchanged between the switches and the
+% controller.
+% %-------------------------------------------------------------------------------
+% \begin{figure}[!htb]
+% \centering
+%     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_active_MT_Cbench_switches}
+%     \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
+%     \caption{Switch scalability stress test with active MT--Cbench switches}
+% \end{figure}
+% %-------------------------------------------------------------------------------
+% \input{part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_rpc}
+% \input{part_A_switch_scalability_tests/mtcbench/part_A_active_mtcbench_ds}
+% %-------------------------------------------------------------------------------
+% \subsection{Active Multinet switches}
+% %-------------------------------------------------------------------------------
+% This is test is equivalent to \textbf{Active MT-Cbench Switches} test, described in
+% section 4.1. The difference is that we trigger OpenFlow 1.3 Packet-In traffic,
+% from the topology switches, which leads to Flow-Mod messages from the
+% Controller to the topology switches. The topology is created with the use of
+% Multinet tool and the type of switches used are OVS. With this test
+% we emulate a more realistic testing scenario, compared to the one we have with
+% MT-Cbench. The traffic statistics of the communication between the controller
+% and OVS switches are monitored with the use of OFTraf \cite{OFTRAF}, OpenFlow traffic
+% monitor tool.
+% \begin{my_itemize}
+%   \item Controller: with l2switch plugin installed, configured to respond with
+%    mac--to--mac Flow--Mods to Packet--In messages with ARP payload
+% 	\item   Multinet topology: (number of topology switches per worker node) [12, 25, 50, 100, 200, 300, 400, 500]
+% 	\item   Number of worker nodes: $16$
+% 	\item   Group size: $1$
+% 	\item   Group delay: $3000ms$
+% 	\item   Topology type: linear
+% 	\item   Hosts per switch: $2$
+% 	\item   Traffic generation interval: $60000ms$
+% 	\item   Packet-In transmission delay: $500ms$
+% \end{my_itemize}
+% In this case switch topology size is equal to $[192, 400, 800, 1600, 4800, 6400, 8000]$
+% %-------------------------------------------------------------------------------
+% \begin{figure}[!htb]
+% \centering
+%     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/multinet/Figures/throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo}
+%     \label{fig:throughput_of_out_bytes_per_sec_beryllium_sb_active_scalability_multinet_LinearTopo}
+%     \caption{Switch scalability stress test with active Multinet switches (Berylium RC2)}
+% \end{figure}
+% %-------------------------------------------------------------------------------
+% \begin{figure}[!htb]
+% \centering
+%     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/multinet/Figures/throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo}
+%     \label{fig:throughput_of_out_bytes_per_sec_lithium_sb_active_scalability_multinet_LinearTopo}
+%     \caption{Switch scalability stress test with active Multinet switches (Lithium SR3)}
+% \end{figure}
+% %-------------------------------------------------------------------------------
+% \subsection{Idle MT--Cbench Switches}
+% %-------------------------------------------------------------------------------
+% This is a switch scalability test with idle switches emulated using MT--Cbench.
+% As in the Multinet case, the goal is to explore the maximum number of idle
+% switches the controller can sustain, and how a certain--sized topology should be
+% optimally connected to it. In contrast to idle Multinet switches that exchange
+% \texttt{ECHO} and \texttt{MULTIPART} messages with the controller, MT--Cbench
+% switches typically sit idle during main operation, without sending or receiving any kind of
+% messages. Due to this fact, the ability of the controller to accept and maintain
+% MT--Cbench switches is expected to be much larger than the case of using
+% realistic OpenFlow switches.
+% %-------------------------------------------------------------------------------
+% \begin{figure}[!htb]
+% \centering
+%     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_idle_mtcbench_switches}
+%     \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
+%     \caption{Switch scalability stress test with idle MT--Cbench switches}
+% \end{figure}
+% %-------------------------------------------------------------------------------
+% \par In order to push the controller performance to its limits, all test nodes
+% (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
+% each other, the CPU shares feature of NSTAT was used.
+% %-------------------------------------------------------------------------------
+% \input{part_A_switch_scalability_tests/mtcbench/part_A_idle_mtcbench_rpc}
+% %-------------------------------------------------------------------------------
+% \subsection{Idle Multinet Switches}
+% This is a switch scalability test with idle switches emulated using Multinet. The
+% objective of this test is twofold:
+% \begin{my_itemize}
+% 		\item first, to find the largest number of idle switches the controller can accept
+% and maintain.
+%     \item Second, to find the combination of boot--up--related configuration
+% 		keys that leads to the fastest successful network boot-up.
+% \end{my_itemize}
+% Specifically, these keys are the group size at which switches are being
+% connected, and the delay between each group. We consider a boot--up as successful
+% when all network switches have become visible in the operational data store of
+% the controller. NSTAT reports the number of switches finally discovered by the
+% controller, and the discovery time.
+% %-------------------------------------------------------------------------------
+% %\begin{figure}[!htb]
+% %\centering
+%     %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/mtcbench/Figures/switch_scalability_stress_test_with_idle_Mininet_switches}
+%     %\label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
+%     %\caption{Switch scalability stress test with idle Mininet switches}
+% %\end{figure}
+% %-------------------------------------------------------------------------------
+% \par During main test execution Multinet switches respond to ECHO and MULTIPART
+% messages sent by the controller at regular intervals. These types of messages
+% dominate the total traffic volume during execution.
+% %-------------------------------------------------------------------------------
+% \par The topology types currently supported are:
+% %-------------------------------------------------------------------------------
+% \begin{my_itemize}
+%   \item Disconnected
+% 	\item Linear
+% 	\item Mesh
+% 	\item Ring
+% \end{my_itemize}
+% For the Multinet based tests in this section we make use of Linear and
+% Disconnected topologies
+% \par In order to push the controller performance to its limits, the controller
+% node is executed on bare metal. Multinet is executed within a set of virtual
+% machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{master/worker functionality}
+% of Multinet.
 %-------------------------------------------------------------------------------
 %\input{part_A_switch_scalability_tests/multinet/part_A_idle_multinet_ds}
 %-------------------------------------------------------------------------------

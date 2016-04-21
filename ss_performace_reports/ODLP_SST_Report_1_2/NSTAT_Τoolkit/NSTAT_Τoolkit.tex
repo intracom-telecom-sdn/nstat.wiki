@@ -1,18 +1,18 @@
 %===============================================================================
 %
-%         FILE:  |ODLP_Results_Summary.tex|
+%         FILE:  |NSTAT_Τoolkit.tex|
 %
-%        USAGE:  ODLP_Notation.tex <usage description how the scipt runs/called
+%        USAGE:  NSTAT_Τoolkit.tex.
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%       AUTHOR:  |AUTHORREF|, |nstat@intracom-telecom|
 %      COMPANY:  |INTRACOM-TELECOM SA|
-%      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      VERSION:  1.2
+%      CREATED:  |21.04.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -26,13 +26,14 @@ The key components in NSTAT tests are
 	 \item optionally a NB node generating RESTCONF traffic towards the controller.
 \end{my_itemize}
 The NSTAT node lies at the heart of the environment and controls all others.
-The general architecture is depicted in \figurename\ref{fig:nstat_architecture}. Every node is mapped on one or
-more physical or virtual interconnected machines.
-\begin{figure}[!htb]
+The general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
+Every node is mapped on one or more physical or virtual interconnected machines.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
 \centering
     \includegraphics[width=0.45\textwidth]{Figures/nstat_architecture}
-    \label{fig:nstat_architecture}
     \caption{NSTAT architecture}
+    \label{fig:nstat_architecture}
 \end{figure}
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
@@ -62,4 +63,4 @@ offers a comprehensive overview of the controller's behavior on a wide range of
 conditions, making it possible to easily discover scaling trends, performance
 bounds and pathological cases.
 %-------------------------------------------------------------------------------
-% EOF ODLP_Results_Summary.tex
+% EOF NSTAT_Τoolkit.tex

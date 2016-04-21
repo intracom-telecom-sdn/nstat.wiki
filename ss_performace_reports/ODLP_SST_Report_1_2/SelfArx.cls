@@ -79,7 +79,7 @@
 \fancyfoot[C]{%
           \begin{tabular}{|m{3.0cm}|m{10.0cm}|m{3.5cm}|}
           \hline
-          \includegraphics[scale=0.4]{ODLP_config/Figures/intracomLogo} &
+          \includegraphics[scale=0.4]{NSTAT_config/Figures/intracomLogo} &
           \centering{\tiny{\textbf{\paperTitle}}} & \tiny{ Date$:$~\textbf{\today}}\tabularnewline  \hline
           \tiny{Revision$:$ \releaseNumber} & \centering\tiny{\thepage/\pageref{LastPage}} &
           \tiny{ {\raggedright filename$:$ \fileNAME}} \tabularnewline \hline

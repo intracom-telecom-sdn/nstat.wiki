@@ -18,7 +18,7 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
-\input{ODLP_config/ODLP_config}
+\input{NSTAT_config/NSTAT_config}
 
 \makeatletter
 \let\old@rule\@rule
@@ -42,14 +42,14 @@
 \hspace*{0.05\textwidth}    % Whitespace between the vertical line and title page text
 \parbox[b]{0.75\textwidth}{ % Paragraph box which restricts text to less than the width of the page
 
-{\noindent\bfseries \textcolor{white}{\sffamily \Huge{OpenDaylight}} \\[0.5\baselineskip] 
+{\noindent\bfseries \textcolor{white}{\sffamily \Huge{OpenDaylight}} \\[0.5\baselineskip]
                     \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
 }\\[2\baselineskip] % Title
 {\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom--Telecom SDN/NFV Lab}}}}\\[4\baselineskip] % Tagline or further description
 {\large  } % Author name
 
 \vspace{0.5\textheight}                 % Whitespace between the title block and the publisher
-{\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{ODLP_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
+{\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{NSTAT_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
 }}
 \endgroup}
 %----------------------------------------------------------------------------------------
@@ -57,7 +57,7 @@
 \pagestyle{empty} % Removes page numbers
 
 \titleGM % This command includes the title page
-	
+
 \afterpage{\nopagecolor}
 \newpage
 \thispagestyle{empty}
@@ -70,17 +70,19 @@
 %-------------------------------------------------------------------------------
 %  ARTICLE CONTENTS
 %-------------------------------------------------------------------------------
-\input{ODLP_Introduction/ODLP_Introduction}
+\input{NSTAT_Introduction/NSTAT_Introduction}
 \input{NSTAT_Τoolkit/NSTAT_Τoolkit}
 \input{ODLP_Experimental_Setup/ODLP_Experimental_Setup}
 %-------------------------------------------------------------------------------
 \input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_rpc}
 %-------------------------------------------------------------------------------
-%\input{part_B_controller_stability_tests/part_B_controller_statbility_tests}
+\input{part_B_controller_stability_tests/part_B_controller_stability_tests}
 %-------------------------------------------------------------------------------
-%\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
-% \input{part_C_flow_scalability_tests/ODLP_Future_Releases}
-%\input{ODLP_Contributors/ODLP_Contributors}
+\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
+%-------------------------------------------------------------------------------
+\input{ODLP_Contributors/ODLP_Contributors}
 %-------------------------------------------------------------------------------
 %  REFERENCE LIST
 %-------------------------------------------------------------------------------
