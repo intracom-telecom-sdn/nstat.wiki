@@ -521,22 +521,16 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 #### 6.2 Results
 
-##### 6.2.1  Requests transmission rate for Flow additions (Flows/sec)
+##### 6.2.1  Add controller time/rate
 
-![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
+Add controller time: time for all add REST requests to be sent and their response
+to be received
+Add controller rate: Number of flows/ Add controller time
 
-*__Figure 16.1__: Lithium SR3, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful Rest calls (with status code 200).
-This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
-of `OpenDaylight Performance: A Practical, Empirical Guide`.*
-
-
-![NSTAT flow](images/performance_report_1_3/add_controller_rate_beryllium_nb_active_scalability_multinet.png)
-
-*__Figure 16.1__: Berylium RC2, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful Rest calls (with status code 200).
-This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
-of `OpenDaylight Performance: A Practical, Empirical Guide`.*
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000000.png)
 
 ##### 6.2.2  End to end Flows installation rate (Flows/sec)
 
