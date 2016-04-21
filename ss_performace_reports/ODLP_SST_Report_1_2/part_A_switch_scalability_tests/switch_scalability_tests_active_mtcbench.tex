@@ -1,0 +1,38 @@
+%===============================================================================
+%
+%         FILE:  |part_A_switch_scalability_tests.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Active MT-Cbench switches}
+\label{sec:active_mt_cbench_switches}
+%-------------------------------------------------------------------------------
+This is a switch scalability test with switches in active mode emulated using
+MT-Cbench, \figurename\ref{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}.
+Its target is to explore the maximum number of switches the
+controller can sustain while they consistently initiate traffic to it (active),
+and how the controller servicing throughput scales as more switches are being
+added. MT-Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the
+controller, which replies with also artificial OF1.0 Flow--Mod messages; these
+message types dominate the traffic exchanged between the switches and the
+controller.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_active_MT_Cbench_switches}
+    \caption{Switch scalability stress test with active MT--Cbench switches}
+    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
+\end{figure}
+%-------------------------------------------------------------------------------
