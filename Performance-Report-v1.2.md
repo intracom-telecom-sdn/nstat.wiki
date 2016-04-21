@@ -527,7 +527,11 @@ Add controller time: time for all add REST requests to be sent and their respons
 to be received
 Add controller rate: Number of flows/ Add controller time
 
-![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000.png) ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_10000.png)
+Solarized dark             |  Solarized Ocean
+:-------------------------:|:-------------------------:
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000.png)  |  ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_10000.png)
+
+
 
 ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_100000.png)
 ![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000000.png)
