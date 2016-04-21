@@ -539,18 +539,15 @@ to be received
 
 ##### 6.2.2  End to end Flows installation rate (Flows/sec)
 
-![](images/performance_report_1_3/flows_controller_installation_rate_lithium_nb_active_scalability_multinet.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_1000000.png)
 
-*__Figure 16.1__: Lithium SR3, Flow installation time is measured from its
-transmission on the NorthBound interface, until is stored in operational
-DataStore*
-
-![NSTAT flow](images/performance_report_1_3/flows_controller_installation_rate_beryllium_nb_active_scalability_multinet.png)
-
-*__Figure 16.1__: Berylium RC2, Flow installation time is measured from its
-transmission on the NorthBound interface, until is stored in operational
-DataStore*
-
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_1000000.png)
 
 
 #### 6.3 Conclusions
