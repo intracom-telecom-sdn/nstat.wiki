@@ -15,6 +15,26 @@ For our evaluation we have used [NSTAT](https://github.com/intracom-telecom-sdn/
 an open source environment written in Python for easily writing SDN controller
 stress tests and executing them in a fully automated and end-to-end manner.
 
+The key components in NSTAT tests are the
+-  SDN controller,
+-  SouthBound OpenFlow traffic generator,
+-  NorthBound RESTcall traffic generator.
+
+
+NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including controller and generator lifecycle management and
+orchestration, test dimensioning (i.e. iterating over a large space of
+experimental parameters), online performance, statistics monitoring and finally
+reporting. NSTAT does exhaustive stress testing, which means it repeats the test
+over a multi-dimensional experimental space within the same run. In this way the
+user is able to execute multiple test cases within a single run.
+
+We have performed all active scalability test scenarios, all active
+stability test scenarios and idle scalability test scenarios, using
+MT--Cbench [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) and 
+Multinet [Multinet](https://github.com/intracom-telecom-sdn/multinet) as the
+SouthBound traffic generator.
+
 For SouthBound (SB) traffic generation NSTAT uses both [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
 and [Multinet](https://github.com/intracom-telecom-sdn/multinet).
 
@@ -65,6 +85,7 @@ trigger varying controller behavior. Such parameters are for example the number
 of OpenFlow switches, the way they connect to the controller, the number of NB
 application instances, the rate of NB/SB traffic and others, and in a sense they
 define the “dimensions” of a stress test scenario.
+
 One of NSTAT’s key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
@@ -110,9 +131,6 @@ the rate at which the controller replies back to the switch-initiated messages.
 Therefore, in this case, we also get an overview of how controller throughput
 scales as the topology scales.
 
-![](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
-
-*__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
 #### 4.1 Active MT-Cbench switches
 
@@ -124,6 +142,11 @@ added. MT-Cbench switches send artificial OpenFlow 1.0 Packet-In messages to the
 controller, which replies with also artificial OF1.0 Flow-Mod messages; these
 message types dominate the traffic exchanged between the switches and the
 controller.
+
+![](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
+
+*__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
+
 
 ##### 4.1.1  RPC mode
 -  Controller: RPC mode
