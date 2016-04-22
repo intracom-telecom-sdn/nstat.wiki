@@ -1,0 +1,61 @@
+%===============================================================================
+%
+%         FILE:  |switch_scalability_tests_active_multinet.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Active Multinet switches}
+\label{sec:switch_scalability_tests_active_multinet}
+%-------------------------------------------------------------------------------
+This is test is equivalent to the Active MT--Cbench Switches test, described in
+section \ref{sec:active_mt_cbench_switches}. The difference is that we trigger 
+OpenFlow 1.3 Packet--In traffic, from the topology switches, which leads to Flow-Mod messages from the controller to the topology switches.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sb_active_scalability_multinet}
+    \caption{Switch scalability stress test with active Multinet switches}
+    \label{fig:Switch_scalability_stress_test_with_active_multinet_switches}
+\end{figure}
+%-------------------------------------------------------------------------------
+\par The topology is created with the use of Multinet tool and the type of 
+switches used are OVS. With this test we emulate a more realistic testing 
+scenario, compared to the one we have with MT--Cbench. The traffic statistics of 
+the communication between the controller and OVS switches are monitored with the 
+use of \cite{OFTRAF}, OpenFlow traffic monitor tool. With the use of oftraf we 
+get the total throughput of controller's outgoing traffic.
+\begin{my_itemize}
+%-------------------------------------------------------------------------------
+\item Controller: with l2switch plugin installed, configured to respond with
+   mac-to-mac Flow-Mods to Packet-In messages with ARP payload
+\item Multinet topology: (number of topology switches per worker node) $[12, 25, 50, 100, 200, 300]$
+\item Number of worker nodes: $16$
+\item Group size: $[1]$
+\item Group delay: $[3000] ms$
+\item Topology type: [linear]
+\item Hosts per switch: $[2]$
+\item Traffic generation interval: $60000ms$
+\item Packet--In transmission delay: $500ms$
+\item OpenVSwitch version: 2.0.2
+\end{my_itemize}
+In this case switch topology size is equal to $[192, 400, 800, 1600, 4800]$
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01}
+    \caption{}
+    \label{fig:sec_04_02_Fig_01}
+\end{figure}
+%-------------------------------------------------------------------------------

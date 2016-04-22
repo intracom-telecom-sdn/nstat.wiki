@@ -1,0 +1,45 @@
+%===============================================================================
+%
+%         FILE:  |switch_stability_tests_idle_conclusions.tex.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{Idle stability tests}
+\label{sec:switch_stability_tests_idle_conclusions_idle}
+%-------------------------------------------------------------------------------
+As we can see from the figures, Beryllium RC2 has significantly lower idle 
+traffic overhead, compared to Lithium SR3. Analyzing the OpenFlow message types, 
+using oftraf monitoring tool we took the following distribution of messages in 
+an interval of 60 secs. Both controllers were configured to request for 
+statistics with a minimum interval of $5000ms$ (setting min--request--net--monitor--interval$=5000$ in file \texttt{30-statistics-manager.xml}\footnote{file path:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}).
+%-------------------------------------------------------------------------------
+\begin{table*}[!htb]
+	\caption{}
+	\label{table:idle_stability_tests_conclusions}
+	\centering
+    \begin{tabular}{|c||c|}
+    \hline
+		Lithium SR3 & Berilium RC2\\
+		\hline
+     PacketOut: [messages: 5037, bytes: 643848] & PacketOut: [messages: 5307, bytes: 678138]\\
+		\hline
+		EchoRes: [messages: 9135, bytes: 63945] & EchoRes: [messages: 8901, bytes: 62307]\\
+		\hline
+		MultipartReq: [messages: 80040, bytes: 4265880] & MultipartReq: [messages: 4797, bytes: 132531]\\
+    \hline
+    \end{tabular}
+\end{table*}
+%-------------------------------------------------------------------------------
+The increased idle traffic of Lithium SR3 is due to the increased MultipartReq messages. This causes an overhead to the communication channel between the controller and switches.

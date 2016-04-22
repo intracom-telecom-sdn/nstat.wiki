@@ -19,23 +19,21 @@
 %===============================================================================
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
 \input{NSTAT_config/NSTAT_config}
-
+%-------------------------------------------------------------------------------
 \makeatletter
 \let\old@rule\@rule
 \def\@rule[#1]#2#3{\textcolor{white}{\old@rule[#1]{#2}{#3}}}
 \makeatother
-
 %-------------------------------------------------------------------------------
 \makeindex
-
 \newcommand*{\plogo}{\fbox{$\mathcal{PL}$}} % Generic publisher logo
 %----------------------------------------------------------------------------------------
 %	TITLE PAGE
 %----------------------------------------------------------------------------------------
 \pagecolor{color3}
 \newcommand*{\titleGM}{\begingroup % Create the command for including the title page in the document
-\hbox{ % Horizontal box
-\hspace*{0.2\textwidth} % Whitespace to the left of the title page
+\hbox{                      % Horizontal box
+\hspace*{0.2\textwidth}     % Whitespace to the left of the title page
 
 
 \rule{6pt}{\textheight}     % Vertical line
@@ -44,7 +42,7 @@
 
 {\noindent\bfseries \textcolor{white}{\sffamily \Huge{OpenDaylight}} \\[0.5\baselineskip]
                     \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
-}\\[2\baselineskip] % Title
+}\\[2\baselineskip]         % Title
 {\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom--Telecom SDN/NFV Lab}}}}\\[4\baselineskip] % Tagline or further description
 {\large  } % Author name
 
@@ -72,7 +70,7 @@
 %-------------------------------------------------------------------------------
 \input{NSTAT_Introduction/NSTAT_Introduction}
 \input{NSTAT_Τoolkit/NSTAT_Τoolkit}
-\input{ODLP_Experimental_Setup/ODLP_Experimental_Setup}
+\input{NSTAT_Experimental_Setup/NSTAT_Experimental_Setup}
 %-------------------------------------------------------------------------------
 \input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench}
@@ -93,10 +91,21 @@
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet_12hours}
 \input{part_B_controller_stability_tests/switch_stability_tests_active_mtcbench}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_ds}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_rpc}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_idle}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_active}
 %-------------------------------------------------------------------------------
 \input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
+\input{part_C_flow_scalability_tests/flow_scalability_test_configuration}
+\input{part_C_flow_scalability_tests/flow_scalability_test_results}
+\input{part_C_flow_scalability_tests/flow_scalability_test_results_add_controller_rt}
+\input{part_C_flow_scalability_tests/flow_scalability_test_results_end2end_controller_rt}
+\input{part_C_flow_scalability_tests/flow_scalability_conclusions}
 %-------------------------------------------------------------------------------
-\input{ODLP_Contributors/ODLP_Contributors}
+\input{NSTAT_Conclusions/NSTAT_Conclusions}
+\input{NSTAT_Contributors/NSTAT_Contributors}
 %-------------------------------------------------------------------------------
 %  REFERENCE LIST
 %-------------------------------------------------------------------------------
@@ -104,7 +113,7 @@
 \bibliographystyle{IEEEtran}
 %\linespread{1}
 %\footnotesize{
-\bibliography{IEEEabrv,ODLP_SST_Report}
+\bibliography{IEEEabrv,NSTAT_SST_Report}
 %}
 \printindex
 %-------------------------------------------------------------------------------

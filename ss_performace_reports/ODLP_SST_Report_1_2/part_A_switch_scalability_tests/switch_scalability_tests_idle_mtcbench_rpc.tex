@@ -1,0 +1,71 @@
+%===============================================================================
+%
+%         FILE:  |switch_scalability_tests_idle_mtcbench_rpc.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{RPC mode}
+\label{sec:switch_scalability_tests_idle_mtcbench_rpc}
+%-------------------------------------------------------------------------------
+ \begin{my_itemize}
+     \item Controller: RPC mode
+     \item MT--Cbench generator: latency mode, $50$ switches per thread,
+     $[1,2,4,8,16,20,30,40,50,60,70,80,90,100]$ threads, 
+		 \item inter-thread creation delay $[500,1000,2000,4000, 8000,16000]$
+     \item Test duration for each case: $20s$
+ \end{my_itemize}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+       \subfigure[.]
+       {
+       \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec}
+       \label{fig:}
+       }
+\subfigure[]
+       {
+       \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec}
+       \label{fig:}
+       }
+          }
+\caption{}
+\label{fig:}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+       \subfigure[.]
+       {
+       \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_4sec}
+       \label{fig:}
+       }
+\subfigure[]
+       {
+       \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_8sec}
+       \label{fig:}
+       }
+          }
+\caption{}
+\label{fig:}
+\end{figure*}
+%-------------------------------------------------------------------------------
+ \begin{figure}[t]
+ \centering
+     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_16sec}
+     \caption{}
+     \label{fig:}
+ \end{figure}
+%-------------------------------------------------------------------------------

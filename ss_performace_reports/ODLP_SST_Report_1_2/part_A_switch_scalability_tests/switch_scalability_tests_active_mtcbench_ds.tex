@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |part_A_switch_scalability_tests.tex|
+%         FILE:  |switch_scalability_tests_active_mtcbench_ds.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -17,19 +17,21 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsubsection{Datastore mode}
-\label{sec:ds_mode}
+\label{sec:switch_scalability_tests_active_mtcbench_ds}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
     \item Controller: Datastore mode
-    \item MT-Cbench generator: Latency mode, 50 switches per thread,
-    $[1,2,4,8,16,20,40, 60,80,100]$ threads, $15s$ inter-thread creation delay
+    \item MT--Cbench generator: Latency mode, 50 switches per thread,
+    $[1,2,4,8,16,20,40,60,80,100]$ threads, $15s$ inter--thread creation delay
     \item Test duration for each case: $20s$
 \end{my_itemize}
+Results of this test are presented in \figurename\ref{fig:Figure_ds}.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_ds}
-    \caption{}
-    \label{fig:Figure_01}
+    \caption{Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on DataStore mode. Beryllium (RC2): (red), 
+		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+    \label{fig:Figure_ds}
 \end{figure}
 %-------------------------------------------------------------------------------

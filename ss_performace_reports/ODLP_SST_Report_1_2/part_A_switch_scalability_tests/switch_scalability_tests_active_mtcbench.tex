@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |part_A_switch_scalability_tests.tex|
+%         FILE:  |switch_scalability_tests_active_mtcbench.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -16,23 +16,25 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsection{Active MT-Cbench switches}
-\label{sec:active_mt_cbench_switches}
+\subsection{Active MT--Cbench switches}
+\label{sec:switch_scalability_tests_active_mtcbench}
 %-------------------------------------------------------------------------------
 This is a switch scalability test with switches in active mode emulated using
-MT-Cbench, \figurename\ref{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}.
-Its target is to explore the maximum number of switches the
-controller can sustain while they consistently initiate traffic to it (active),
-and how the controller servicing throughput scales as more switches are being
-added. MT-Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the
-controller, which replies with also artificial OF1.0 Flow--Mod messages; these
-message types dominate the traffic exchanged between the switches and the
-controller.
+MT--Cbench, \figurename\ref{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \caption{Switch scalability stress test with active MT--Cbench switches}
-    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_rpc}
+    \caption{Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on RPC mode. Beryllium (RC2): (red), 
+		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+    \label{fig:Figure_rpc}
 \end{figure}
+%-------------------------------------------------------------------------------
+\par Its target is to explore the maximum number of switches the
+controller can sustain while they consistently initiate traffic to it (active),
+and how the controller servicing throughput scales as more switches are being
+added. MT--Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the
+controller, which replies with also artificial OF1.0 Flow--Mod messages; these
+message types dominate the traffic exchanged between the switches and the
+controller.
 %-------------------------------------------------------------------------------

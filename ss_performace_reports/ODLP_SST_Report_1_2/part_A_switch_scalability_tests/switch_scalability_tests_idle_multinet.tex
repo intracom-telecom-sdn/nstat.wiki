@@ -1,0 +1,62 @@
+%===============================================================================
+%
+%         FILE:  |switch_scalability_tests_idle_multinet.tex|
+%
+%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+%      COMPANY:  |INTRACOM-TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |28.11.2014|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Idle Multinet switches}
+\label{sec:switch_scalability_tests_idle_multinet}
+%-------------------------------------------------------------------------------
+This is a switch scalability test with idle switches emulated using Multinet. 
+The objective of this test is twofold:
+%-------------------------------------------------------------------------------
+\begin{my_itemize}
+	\item first, to find the largest number of idle switches the controller can 
+	accept and maintain.
+	\item second, to find the combination of boot--up--related configuration keys 
+	that leads to the fastest successful network boot--up.
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+Specifically, these keys are the group size at which switches are being 
+connected, and the delay between each group. We consider a boot--up as 
+successful when all network switches have become visible in the operational data 
+store of the controller. NSTAT reports the number of switches finally discovered 
+by the controller, and the discovery time.
+%-------------------------------------------------------------------------------
+ \begin{figure}[t]
+ \centering
+     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_idle_Mininet_switches}
+     \caption{Graphical representation of a switch scalability test with idle multinet
+		switches.}
+     \label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
+ \end{figure}
+%-------------------------------------------------------------------------------
+During main test execution Multinet switches respond to ECHO and MULTIPART 
+messages sent by the controller at regular intervals. These types of messages 
+dominate the total traffic volume during execution.
+%-------------------------------------------------------------------------------
+\par The topology types currently supported are:
+\begin{my_enumerate}
+	\item Disconnected
+	\item Linear
+	\item Mesh
+	\item Ring
+\end{my_enumerate}
+For the Multinet based tests in this section we make use of \texttt{Linear} and 
+\texttt{Disconnected} topologies.
+%-------------------------------------------------------------------------------
+\par In order to push the controller performance to its limits, the controller 
+node is executed on bare metal. Multinet is executed within a set of virtual 
+machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{master/worker} functionality of Multinet.

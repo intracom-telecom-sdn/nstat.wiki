@@ -254,11 +254,11 @@
 %  REFERENCES
 %-------------------------------------------------------------------------------
 % Remove brackets from numbering in List of References
-\renewcommand{\@biblabel}[1]{\bfseries\color{color3}\textsuperscript{[#1]}}
-%\setlength{\bibitemsep}{0cm}
-\let\oldbibliography\thebibliography
-\renewcommand{\thebibliography}[1]{%
-\addcontentsline{toc}{section}{\refname}%
-\oldbibliography{#1}%
-\setlength\itemsep{0pt}}%
+%\renewcommand{\@biblabel}[1]{\bfseries\color{color3}\textsuperscript{[#1]}}
+%%\setlength{\bibitemsep}{0cm}
+%\let\oldbibliography\thebibliography
+%\renewcommand{\thebibliography}[1]{%
+%\addcontentsline{toc}{section}{\refname}%
+%\oldbibliography{#1}%
+%\setlength\itemsep{0pt}}%
 %-------------------------------------------------------------------------------
