@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |part_A_switch_scalability_tests.tex|
+%         FILE:  |switch_scalability_tests_idle_mtcbench.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -17,5 +17,27 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsection{Idle MT--Cbench switches}
-\label{sec:idle_mt_cbench_switches}
+\label{sec:switch_scalability_tests_idle_mtcbench}
 %-------------------------------------------------------------------------------
+This is a switch scalability test with idle switches emulated using MT--Cbench.
+As in the Multinet case, the goal is to explore the maximum number of idle
+switches the controller can sustain, and how a certain-sized topology should be
+optimally connected to it.
+%-------------------------------------------------------------------------------
+\par In contrast to idle Multinet switches that exchange
+ECHO, PacketINs with LLDP payload and MULTIPART messages with the controller,
+MT--Cbench switches typically sit idle during main operation, without sending
+or receiving any kind of messages. Due to this fact, the ability of the
+controller to accept and maintain MT--Cbench switches is expected to be much
+larger than the case of using realistic OpenFlow switches.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_idle_mtcbench_switches}
+    \caption{Switch scalability stress test with idle MT--Cbench switches}
+    \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
+\end{figure}
+%-------------------------------------------------------------------------------
+\par In order to push the controller performance to its limits, all test nodes
+(controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
+each other, the CPU shares feature of NSTAT was used.

@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |ODLP_Technical_Analysis.tex|
+%         FILE:  |part_B_controller_stability_tests.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -17,8 +17,14 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \section{Stability tests}
-\label{sec:part_B_scalability_stress_tests}
+\label{sec:part_B_controller_stability_tests}
 %-------------------------------------------------------------------------------
-
+Stability tests explore how controller throughput behaves in a large time window 
+with a fixed topology connected to it. The goal is to detect performance 
+fluctuations over time.
+%-------------------------------------------------------------------------------
+\par The controller accepts a standard rate of incoming 
+traffic and its response throughput is being sampled periodically. NSTAT reports 
+these samples in a time series.
 %-------------------------------------------------------------------------------
 % EOF  ODLP_Technical_Analysis.tex

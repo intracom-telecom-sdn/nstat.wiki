@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |part_A_switch_scalability_tests.tex|
+%         FILE:  |switch_stability_tests_idle_multinet_12hours.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -17,5 +17,18 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsubsection{12 hours stress test}
-\label{sec:12_hours_stress_test}
+\label{sec:switch_stability_tests_idle_multinet_12hours}
+%-------------------------------------------------------------------------------
+\begin{itemize}
+	\item Topology size: (number of topology switches per worker node) 200
+	\item Number of worker nodes: $16$
+	\item Group size: $1$
+	\item Group delay: $2000ms$
+	\item Topology type: linear
+	\item Hosts per switch: $1$
+	\item oftraf monitoring interval: $10000ms$
+	\item Monitor repeats: $4320$
+	\item OpenVSwitch version: $2.0.2$
+\end{itemize}
+In this case switch topology size is equal to $3200$
 %-------------------------------------------------------------------------------

@@ -3,7 +3,7 @@ Type=TeXnicCenterProjectInformation
 Version=4
 
 [ProjectInfo]
-MainFile=ODLP_SST_Report.tex
+MainFile=NSTAT_SST_Report.tex
 UseBibTeX=0
 UseMakeIndex=0
 ActiveProfile=LaTeX ⇨ PDF

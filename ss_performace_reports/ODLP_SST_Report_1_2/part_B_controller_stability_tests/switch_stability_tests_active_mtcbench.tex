@@ -1,6 +1,6 @@
 %===============================================================================
 %
-%         FILE:  |part_A_switch_scalability_tests.tex|
+%         FILE:  |switch_stability_tests_active_mtcbench.tex|
 %
 %        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
 %
@@ -16,6 +16,16 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsection{Active MT-Cbench switches}
-\label{sec:active_mtcbench_switches}
+\subsection{Active MT--Cbench switches}
+\label{sec:switch_stability_tests_active_mtcbench}
 %-------------------------------------------------------------------------------
+In this series of experiments NSTAT uses a fixed topology of active MT--Cbench 
+switches to generate traffic. The switches send artificial OpenFlow 1.0 
+Packet-In messages at a fixed rate to the controller, which replies with also 
+artificial OF1.0 Flow--Mod messages; these message types dominate the traffic 
+exchanged between the switches and the controller. We evaluate the controller 
+both in “RPC” and “DataStore” modes.
+%-------------------------------------------------------------------------------
+\par In order to push the controller performance to its limits, all test nodes 
+(controller, MT--Cbench) were executed on bare metal. To isolate the nodes from 
+each other, the CPU shares feature of NSTAT was used.
