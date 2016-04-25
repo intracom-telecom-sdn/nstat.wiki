@@ -35,15 +35,7 @@ successful when all network switches have become visible in the operational data
 store of the controller. NSTAT reports the number of switches finally discovered
 by the controller, and the discovery time.
 %-------------------------------------------------------------------------------
- \begin{figure}[t]
- \centering
-     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_idle_Mininet_switches}
-     \caption{Graphical representation of a switch scalability test with idle multinet
-    switches.}
-     \label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
- \end{figure}
-%-------------------------------------------------------------------------------
-During main test execution Multinet switches respond to ECHO and MULTIPART
+\par During main test execution Multinet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
 dominate the total traffic volume during execution.
 %-------------------------------------------------------------------------------
@@ -60,3 +52,37 @@ For the Multinet based tests in this section we make use of \texttt{Linear} and
 \par In order to push the controller performance to its limits, the controller
 node is executed on bare metal. Multinet is executed within a set of virtual
 machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{master/worker} functionality of Multinet.
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_01}
+    \caption{Switch scalability stress test result for idle Multinet switches. Network
+		topology scales from 1600$\rightarrow$9600 switches. In case where $N\ge3200$, OpenDaylight Lithium (SR3) fails to discover successfully the network topology. Group size: 1, topology type: \textbf{Linear}.}
+    \label{fig:04_04_02_01_mngrp_01}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_05}
+    \caption{Switch scalability stress test result for idle Multinet switches. Network
+		topology scales from 1600~$\rightarrow$~9600 switches. In case of $N\ge6400$, OpenDaylight Lithium (SR3) fails to discover successfully the network topology. Group size: 5, topology type: \textbf{Linear}.}
+    \label{fig:04_04_02_01_mngrp_05}
+\end{figure}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_01}
+    \caption{Switch scalability stress test result for idle Multinet switches. Network
+		topology scales from 1600~$\rightarrow$~9600 switches. In case where $N\ge3200$, OpenDaylight Lithium (SR3) fails to discover successfully the network topology. Group size: 1, topology type: \textbf{Disconnected}.}
+    \label{fig:04_04_02_02_mngrp_01}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_05}
+    \caption{Switch scalability stress test result for idle Multinet switches. Network
+		topology scales from 1600$\rightarrow$9600 switches. Group size: 5, topology type: \textbf{Disconnected}.}
+    \label{fig:04_04_02_02_mngrp_05}
+\end{figure}
+%-------------------------------------------------------------------------------

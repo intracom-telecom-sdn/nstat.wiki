@@ -19,10 +19,27 @@
 \section{Switch scalability stress test}
 \label{sec:part_A_switch_scalability_tests}
 %-------------------------------------------------------------------------------
- Switch scalability tests aim at exploring the maximum number of switches the
+Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in \textbf{idle}
 or \textbf{active} mode. Apart from the maximum number of switches the controller can
 successfully see, a few more additional metrics are reported.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_rpc}
+    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on \textbf{RPC} mode. Beryllium (RC2): (red), 
+		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+    \label{fig:Figure_rpc}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/Figure_ds}
+    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on \textbf{DataStore} mode. Beryllium (RC2): (red), 
+		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+    \label{fig:Figure_ds}
+\end{figure}
+%-------------------------------------------------------------------------------
 \begin{my_itemize}
 	\item In \textbf{idle} mode tests, NSTAT also reports the topology boot--up time for
 different policies of connecting switches to the controller. From these results

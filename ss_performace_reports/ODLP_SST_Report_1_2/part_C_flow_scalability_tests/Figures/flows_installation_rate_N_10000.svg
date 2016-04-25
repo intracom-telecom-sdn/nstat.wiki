@@ -1,0 +1,1798 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="629.31226"
+   height="489.32523"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.5 r10040"
+   sodipodi:docname="flows_installation_rate_N_10000.pdf">
+  <defs
+     id="defs4">
+    <clipPath
+       id="clipPath3583"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3585"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3559"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3561"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3535"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3537"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3511"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3513"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3487"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3489"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3463"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3465"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3439"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3441"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3415"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3417"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3391"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3393"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3367"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3369"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3141"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3143"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3113"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3115"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3085"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3087"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3005"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3007"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3604"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3606"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3580"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3582"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3556"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3558"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3532"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3534"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3508"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3510"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3484"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3486"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3460"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3462"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3436"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3438"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3412"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3414"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3388"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3390"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3162"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3164"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3134"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3136"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3106"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3108"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3030"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path3032"
+         d="m 720,432 4464,0 0,3456 -4464,0 0,-3456 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.5470284"
+     inkscape:cx="314.65612"
+     inkscape:cy="244.66261"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1280"
+     inkscape:window-height="977"
+     inkscape:window-x="1276"
+     inkscape:window-y="-4"
+     inkscape:window-maximized="1"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-44.356658,-301.01321)">
+    <g
+       id="g3974">
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 558,0 0,-432 -558,0 0,432 z"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3024" />
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3026">
+        <g
+           id="g3028"
+           clip-path="url(#clipPath3030)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 982.023,3215.72 -30,-60 59.997,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3034" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 982.023,3215.72 -30,-60 59.997,0 -29.997,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3036" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1429.96,3603.13 -30,-60 60,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3038" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1429.96,3603.13 -30,-60 60,0 -30,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3040" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1877.89,3195.28 -30,-60 60,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3042" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1877.89,3195.28 -30,-60 60,0 -30,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3044" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3279.6,1586.59 -30,-60 60,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3046" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3279.6,1586.59 -30,-60 60,0 -30,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3048" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3727.53,1143.83 -30,-60 60,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3050" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3727.53,1143.83 -30,-60 60,0 -30,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3052" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 4729.57,855.617 -30,-60 60,0"
+             style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3054" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 4729.57,855.617 -30,-60 60,0 -30,60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3056" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 982.023,2642.18 29.997,60 -59.997,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3058" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 982.023,2642.18 29.997,60 -59.997,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3060" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1429.96,3133.94 30,60 -60,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3062" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1429.96,3133.94 30,60 -60,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3064" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1877.89,2544.32 30,60 -60,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3066" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 1877.89,2544.32 30,60 -60,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3068" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3279.6,1249.38 30,60 -60,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3070" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3279.6,1249.38 30,60 -60,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3072" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3727.53,998.16 30,60 -60,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3074" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3727.53,998.16 30,60 -60,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3076" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 4729.57,782.16 30,60 -60,0"
+             style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+             id="path3078" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 4729.57,782.16 30,60 -60,0 30,-60 z"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+             id="path3080" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,432 0,3456"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3082" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 0,-5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3084" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 0,-5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3086" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,316.36218 0,5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3088" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,316.36218 0,5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3090" />
+      <g
+         id="g3092"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,61,26.1375)"
+           id="text3094">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3096">10</tspan>
+        </text>
+        <text
+           transform="matrix(1,0,0,-1,76.2695,33.075)"
+           id="text3098">
+          <tspan
+             style="font-size:8.39999962px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0"
+             y="0"
+             id="tspan3100">1</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3102">
+        <g
+           id="g3104"
+           clip-path="url(#clipPath3106)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 2208,432 0,3456"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3110" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 291,748.36218 0,-5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3112" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 291,748.36218 0,-5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3114" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 291,316.36218 0,5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3116" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 291,316.36218 0,5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3118" />
+      <g
+         id="g3120"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,209.8,26.0281)"
+           id="text3122">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347589"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3124">10</tspan>
+        </text>
+        <text
+           transform="matrix(1,0,0,-1,225.0695,32.9656)"
+           id="text3126">
+          <tspan
+             style="font-size:8.39999962px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0"
+             y="0"
+             id="tspan3128">2</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3130">
+        <g
+           id="g3132"
+           clip-path="url(#clipPath3134)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 3696,432 0,3456"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3138" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 477,748.36218 0,-5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3140" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 477,748.36218 0,-5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3142" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 477,316.36218 0,5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3144" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 477,316.36218 0,5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3146" />
+      <g
+         id="g3148"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,358.6,26.0281)"
+           id="text3150">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347589"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3152">10</tspan>
+        </text>
+        <text
+           transform="matrix(1,0,0,-1,373.8695,32.9656)"
+           id="text3154">
+          <tspan
+             style="font-size:8.39999962px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0"
+             y="0"
+             id="tspan3156">3</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3158">
+        <g
+           id="g3160"
+           clip-path="url(#clipPath3162)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 5184,432 0,3456"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3166" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,748.36218 0,-5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3168" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,748.36218 0,-5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3170" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,316.36218 0,5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3172" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,316.36218 0,5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3174" />
+      <g
+         id="g3176"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,507.4,26.1375)"
+           id="text3178">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347833"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3180">10</tspan>
+        </text>
+        <text
+           transform="matrix(1,0,0,-1,522.6695,33.075)"
+           id="text3182">
+          <tspan
+             style="font-size:8.39999962px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0"
+             y="0"
+             id="tspan3184">4</tspan>
+        </text>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 160.99125,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3186" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 160.99125,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3188" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 160.99125,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3190" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 160.99125,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3192" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 193.745,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3194" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 193.745,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3196" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 193.745,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3198" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 193.745,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3200" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 216.98375,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3202" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 216.98375,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3204" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 216.98375,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3206" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 216.98375,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3208" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 235.00875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3210" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 235.00875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3212" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 235.00875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3214" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 235.00875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3216" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 249.73625,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3218" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 249.73625,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3220" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 249.73625,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3222" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 249.73625,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3224" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 262.18875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3226" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 262.18875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3228" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 262.18875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3230" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 262.18875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3232" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 272.975,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3234" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 272.975,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3236" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 272.975,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3238" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 272.975,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3240" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 282.48875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3242" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 282.48875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3244" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 282.48875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3246" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 282.48875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3248" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 346.99125,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3250" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 346.99125,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3252" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 346.99125,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3254" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 346.99125,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3256" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 379.745,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3258" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 379.745,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3260" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 379.745,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3262" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 379.745,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3264" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 402.98375,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3266" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 402.98375,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3268" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 402.98375,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3270" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 402.98375,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3272" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 421.00875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3274" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 421.00875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3276" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 421.00875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3278" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 421.00875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3280" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 435.73625,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3282" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 435.73625,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3284" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 435.73625,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3286" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 435.73625,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3288" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 448.18875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3290" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 448.18875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3292" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 448.18875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3294" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 448.18875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3296" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 458.975,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3298" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 458.975,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3300" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 458.975,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3302" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 458.975,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3304" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 468.48875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3306" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 468.48875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3308" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 468.48875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3310" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 468.48875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3312" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 532.99125,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3314" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 532.99125,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3316" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 532.99125,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3318" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 532.99125,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3320" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 565.745,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3322" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 565.745,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3324" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 565.745,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3326" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 565.745,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3328" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 588.98375,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3330" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 588.98375,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3332" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 588.98375,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3334" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 588.98375,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3336" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 607.00875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3338" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 607.00875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3340" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 607.00875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3342" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 607.00875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3344" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 621.73625,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3346" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 621.73625,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3348" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 621.73625,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3350" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 621.73625,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3352" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 634.18875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3354" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 634.18875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3356" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 634.18875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3358" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 634.18875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3360" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 644.975,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3362" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 644.975,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3364" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 644.975,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3366" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 644.975,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3368" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 654.48875,748.36218 0,-2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3370" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 654.48875,748.36218 0,-2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3372" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 654.48875,316.36218 0,2.5"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3374" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 654.48875,316.36218 0,2.5"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3376" />
+      <g
+         id="g3378"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,215.278,11.6063)"
+           id="text3380">
+          <tspan
+             style="font-size:10px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 6.3379002 12.6758 22.417217 28.764874 34.917217 39.028534 42.207047 48.325409 51.845409 55.024311 61.362213 67.514557 71.435265 79.614166 85.73214 89.84346 95.634483 98.813385 104.02338 112.20229 114.98041 118.9015 124.39955 130.73746 136.8898 142.09979 145.2787 149.17987 156.65987"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3382">number of network switches [N]</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3384">
+        <g
+           id="g3386"
+           clip-path="url(#clipPath3388)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,432 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3392" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3394" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3396" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,748.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3398" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,748.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3400" />
+      <g
+         id="g3402"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,37.0781,38.8328)"
+           id="text3404">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 10.054688 17.689453 25.324217"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3406">−100</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3408">
+        <g
+           id="g3410"
+           clip-path="url(#clipPath3412)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,816 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3416" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,700.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3418" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,700.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3420" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,700.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3422" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,700.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3424" />
+      <g
+         id="g3426"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,61.9531,77.2328)"
+           id="text3428">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0"
+             y="0"
+             id="tspan3430">0</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3432">
+        <g
+           id="g3434"
+           clip-path="url(#clipPath3436)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,1200 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3440" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,652.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3442" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,652.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3444" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,652.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3446" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,652.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3448" />
+      <g
+         id="g3450"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,47.1875,115.633)"
+           id="text3452">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3454">100</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3456">
+        <g
+           id="g3458"
+           clip-path="url(#clipPath3460)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,1584 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3464" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,604.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3466" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,604.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3468" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,604.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3470" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,604.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3472" />
+      <g
+         id="g3474"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.75,154.033)"
+           id="text3476">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3478">200</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3480">
+        <g
+           id="g3482"
+           clip-path="url(#clipPath3484)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,1968 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3488" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,556.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3490" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,556.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3492" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,556.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3494" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,556.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3496" />
+      <g
+         id="g3498"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.7969,192.433)"
+           id="text3500">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3502">300</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3504">
+        <g
+           id="g3506"
+           clip-path="url(#clipPath3508)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,2352 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3512" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,508.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3514" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,508.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3516" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,508.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3518" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,508.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3520" />
+      <g
+         id="g3522"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.4688,230.833)"
+           id="text3524">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3526">400</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3528">
+        <g
+           id="g3530"
+           clip-path="url(#clipPath3532)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,2736 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3536" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,460.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3538" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,460.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3540" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,460.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3542" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,460.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3544" />
+      <g
+         id="g3546"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.7969,269.233)"
+           id="text3548">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3550">500</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3552">
+        <g
+           id="g3554"
+           clip-path="url(#clipPath3556)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,3120 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3560" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,412.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3562" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,412.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3564" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,412.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3566" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,412.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3568" />
+      <g
+         id="g3570"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.7188,307.633)"
+           id="text3572">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3574">600</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3576">
+        <g
+           id="g3578"
+           clip-path="url(#clipPath3580)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,3504 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3584" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,364.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3586" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,364.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3588" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,364.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3590" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,364.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3592" />
+      <g
+         id="g3594"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.8594,346.033)"
+           id="text3596">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3598">700</tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.125,0,0,-0.125,15,802.36218)"
+         id="g3600">
+        <g
+           id="g3602"
+           clip-path="url(#clipPath3604)">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 720,3888 4464,0"
+             style="fill:none;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:10, 30;stroke-dashoffset:0"
+             id="path3608" />
+        </g>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,316.36218 5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3610" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,316.36218 5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3612" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,316.36218 -5,0"
+         style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3614" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,316.36218 -5,0"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3616" />
+      <g
+         id="g3618"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,46.6875,384.433)"
+           id="text3620">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 7.6347647 15.269529"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3622">800</tspan>
+        </text>
+        <text
+           transform="matrix(0,1,1,0,30.7656,138.719)"
+           id="text3624">
+          <tspan
+             style="font-size:10px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 3.5207081 6.2988281 12.417192 20.595703 25.805702 28.984215 31.762724 38.100613 43.310612 47.231712 53.35944 56.137951 58.916073 65.044189 68.964897 71.743408 77.861382 84.199287 87.378189 91.489502 97.617233 101.53833 107.69067 110.86919 114.77075 120.52271 123.30082 129.41919 137.5977 142.80769 146.17685 151.38684"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3626">flows installation rate [Flows/s]</tspan>
+        </text>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,316.36218 558,0"
+         style="fill:none;stroke:#000000;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3628" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 663,748.36218 0,-432"
+         style="fill:none;stroke:#000000;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3630" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 558,0"
+         style="fill:none;stroke:#000000;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3632" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 105,748.36218 0,-432"
+         style="fill:none;stroke:#000000;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3634" />
+      <g
+         id="g3636"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,78.5852,320.463)"
+           id="text3638">
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 5.0898433 10.179687 12.874997 17.96484 23.054684 28.144527 30.687502 35.777344"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3640">15|617.12</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="44.527699 49.617542 54.707386 57.402702 62.492546 67.58239 72.672234 75.21521 80.305054"
+             y="-38.740601"
+             sodipodi:role="line"
+             id="tspan3642">30|718.00</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="89.313202 94.403046 99.492889 102.1882 107.27805 112.36789 117.45773 120.00071 125.09055"
+             y="2.0441999"
+             sodipodi:role="line"
+             id="tspan3644">60|611.79</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="226.93719 232.02705 237.11691 242.20677 244.90208 249.99194 255.08179 260.17166 262.71463 267.80447"
+             y="162.91319"
+             sodipodi:role="line"
+             id="tspan3646">525|192.86</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="271.85559 276.94547 282.03531 287.12515 292.21503 294.91034 300.00018 305.09006 307.63303 312.72287"
+             y="207.1898"
+             sodipodi:role="line"
+             id="tspan3648">1050|77.56</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="374.38062 379.47046 384.5603 389.65018 394.74002 397.43533 402.52521 405.06818 410.15802"
+             y="236.01089"
+             sodipodi:role="line"
+             id="tspan3650">4950|2.50</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="-0.1244 4.9654431 10.055286 12.750597 17.840441 22.930283 28.020126 30.563101 35.652943"
+             y="51.3549"
+             sodipodi:role="line"
+             id="tspan3652">15|483.38</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="44.4893 49.579144 54.668987 57.364304 62.454147 67.543991 72.633835 75.176804 80.266647"
+             y="2.1787"
+             sodipodi:role="line"
+             id="tspan3654">30|611.44</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="89.298302 94.388145 99.477989 102.1733 107.26315 112.35299 117.44283 119.98581 125.07565"
+             y="61.1408"
+             sodipodi:role="line"
+             id="tspan3656">60|457.90</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="227.0313 232.12115 237.21101 242.30087 244.99619 250.08604 255.17589 260.26575 262.80872 267.89859"
+             y="190.6348"
+             sodipodi:role="line"
+             id="tspan3658">525|120.67</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="271.95749 277.04736 282.13721 287.22708 292.31693 295.01224 300.10208 305.19196 307.73492 312.82477"
+             y="215.75751"
+             sodipodi:role="line"
+             id="tspan3660">1050|55.25</tspan>
+          <tspan
+             style="font-size:8px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="372.93549 378.02536 383.1152 388.20508 393.29492 395.99023 398.87698 403.96683 406.5098 411.59964"
+             y="237.3571"
+             sodipodi:role="line"
+             id="tspan3662">4950|-1.00</tspan>
+        </text>
+        <text
+           transform="matrix(1,0,0,-1,227.9747,393.7989)"
+           id="text3664">
+          <tspan
+             style="font-size:10px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 6.3379002 12.6758 22.417217 28.764874 34.917217 39.028534 42.207047 48.325409 51.845409 55.024311 58.544312 61.322823 67.440796 75.619698 80.829697 84.198845 87.377747 94.857742 103.23665 109.59875 115.96124 122.32333 128.68582"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3666">number of flows: N=10000</tspan>
+        </text>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 485.445,371.27218 170.055,0 0,-47.41013 -170.055,0 0,47.41013 z"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3668" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 485.445,371.27218 170.055,0 0,-47.41013 -170.055,0 0,47.41013 z"
+         style="fill:none;stroke:#000000;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3670" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 495.945,332.26843 -3.75,7.5 7.5,0"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3672" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 495.945,332.26843 -3.75,7.5 7.5,0 -3.75,-7.5 z"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3674" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 516.945,332.26843 -3.75,7.5 7.5,0"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3676" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 516.945,332.26843 -3.75,7.5 7.5,0 -3.75,-7.5 z"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3678" />
+      <g
+         id="g3680"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,414.756,368.875)"
+           id="text3682">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 8.2320004 15.614832 20.548443 27.650002 30.983999 34.317997 37.651997 45.257458 56.946922 60.76136 65.443016 73.155922 81.534851 89.169632"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3684">Beryllium (RC2)</tspan>
+        </text>
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         d="m 495.945,361.79968 3.75,-7.5 -7.5,0"
+         style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3686" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 495.945,361.79968 3.75,-7.5 -7.5,0 3.75,7.5 z"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3688" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 516.945,361.79968 3.75,-7.5 -7.5,0"
+         style="fill:#0000ff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path3690" />
+      <path
+         inkscape:connector-curvature="0"
+         d="m 516.945,361.79968 3.75,-7.5 -7.5,0 3.75,7.5 z"
+         style="fill:none;stroke:#000000;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+         id="path3692" />
+      <g
+         id="g3694"
+         transform="matrix(1.25,0,0,-1.25,15,802.36218)">
+        <text
+           transform="matrix(1,0,0,-1,414.756,351.25)"
+           id="text3696">
+          <tspan
+             style="font-size:12px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:Arial;-inkscape-font-specification:Arial"
+             x="0 6.6855626 10.019561 14.724635 22.330095 25.664093 33.269554 44.959019 48.773457 53.455116 61.072285 69.410187 77.044968"
+             y="0"
+             sodipodi:role="line"
+             id="tspan3698">Lithium (SR3)</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>

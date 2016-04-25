@@ -31,13 +31,28 @@ or receiving any kind of messages. Due to this fact, the ability of the
 controller to accept and maintain MT--Cbench switches is expected to be much
 larger than the case of using realistic OpenFlow switches.
 %-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_idle_mtcbench_switches}
-    \caption{Switch scalability stress test with idle MT--Cbench switches}
-    \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
-\end{figure}
+ \begin{figure}[t]
+ \centering
+     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_idle_Mininet_switches}
+     \caption{Graphical representation of a switch scalability test with idle multinet
+    switches.}
+     \label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
+ \end{figure}
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, all test nodes
 (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec}
+    \caption{Switch scalability stress test result with idle MT--Cbench switches. Network scalability scales from $50 \rightarrow 5000$ switches. Boot--up time comparison analysis both for Beryllium (RC2) and Lithium (SR3). Inter--thread creation delay: $0.5s$.}
+    \label{fig:sec_04_03_01_Fig_05sec}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec}
+    \caption{Switch scalability stress test result with idle MT--Cbench switches. Network scalability scales from $50 \rightarrow 5000$ switches. Boot--up time comparison analysis both for Beryllium (RC2) and Lithium (SR3). Inter--thread creation delay: $1s$.}
+    \label{fig:sec_04_03_01_Fig_1sec}
+\end{figure}

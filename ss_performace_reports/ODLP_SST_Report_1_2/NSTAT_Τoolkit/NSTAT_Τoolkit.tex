@@ -20,6 +20,14 @@
 \label{sec:NSTAT_Τoolkit}
 %-------------------------------------------------------------------------------
 The key components in NSTAT tests are
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_active_MT_Cbench_switches}
+    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. MT--Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the controller, which replies with also artificial OF1.0 Flow--Mod messages.}
+    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
+\end{figure}
+%-------------------------------------------------------------------------------
 \begin{my_itemize}
    \item the SDN controller node,
 	 \item the SB traffic generator node that emulates OpenFlow switches, and
@@ -34,7 +42,7 @@ procedure, including building and deploying components on their corresponding
 nodes, initiating and scaling SB and NB traffic, monitoring controller operation
 in terms of correctness and performance, and producing performance reports along
 with system and application health state and profiling statistics. Each of these
-steps is highly configurable using a rich and simple JSON-based configuration
+steps is highly configurable using a rich and simple JSON--based configuration
 system.
 %-------------------------------------------------------------------------------
 \par Each stress test scenario features a rich set of parameters that determine the
@@ -55,12 +63,5 @@ This kind of exhaustive exploration of the multi--dimensional experimental space
 offers a comprehensive overview of the controller's behavior on a wide range of
 conditions, making it possible to easily discover scaling trends, performance
 bounds and pathological cases.
-%-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \caption{Switch scalability stress test with active MT--Cbench switches}
-    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
-\end{figure}
 %-------------------------------------------------------------------------------
 % EOF NSTAT_Τoolkit.tex

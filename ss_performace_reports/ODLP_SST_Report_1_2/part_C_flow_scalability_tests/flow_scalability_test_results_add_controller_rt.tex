@@ -16,16 +16,50 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsection{Add controller time/rate}
+\subsubsection{Add controller time/rate}
 \label{sec:flow_scalability_test_results_add_controller_rt}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
-	\item Add controller time $t_{add}$: time for all add REST requests to be sent and their response
-to be received
+	\item Add controller time $t_{add}$: time for all add REST requests to be sent and their response to be received, see \cite{OPENDAYLIGHT}.
  \item Add controller rate $f_{rate}$: Number of flows $[N]$ /Add controller time
 		\begin{equation}
 			\label{eq:sec.sm.09}
 				 {f_{rate}} = \frac{N}{{{t_{add}}}}
 		\end{equation}
 \end{my_itemize}
+Results of this experiment are presented in \figurenames\ref{fig:add_controller_time_N_10000},~\ref{fig:add_controller_time_N_100000}.
 %-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow scalability stress test results. Comparison performance for flow controller time vs number of switches for $N=10000$ flow modifications. Flow controller time is forced to $-1$ when test fails.]
+        {
+            \includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000}
+            \label{fig:add_controller_rate_N_10000}
+        }
+        \subfigure[Flow scalability stress test results. Comparison performance for flow controller rate vs number of switches for $N=100000$ flow modifications.]
+        {
+            \includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000}
+            \label{fig:add_controller_rate_N_100000}
+        }
+        }
+%\caption{}
+\label{fig:}
+\end{figure*}
+%-------------------------------------------------------------------------------
+
+%-------------------------------------------------------------------------------
+%\begin{figure}[h]
+%\centering
+    %\includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000}
+    %\caption{Flow scalability stress test results. Comparison performance for flow controller time vs number of switches for $N=10000$ flow modifications. Flow controller time is forced to $-1$ when test fails.}
+    %\label{fig:add_controller_rate_N_10000}
+%\end{figure}
+%%-------------------------------------------------------------------------------
+%\begin{figure}[h]
+%\centering
+    %\includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000}
+    %\caption{Flow scalability stress test results. Comparison performance for flow controller rate vs number of switches for $N=100000$ flow modifications.}
+    %\label{fig:add_controller_rate_N_100000}
+%\end{figure}
+%-------------------------------------------------------------------------------
+\mbox{}\vfill
