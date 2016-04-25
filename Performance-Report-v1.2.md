@@ -314,11 +314,11 @@ pipeline of a packet.
 In case of active Multinet switch scalability test the traffic trend is the
 same with the equivalent MT-Cbench tests, for both Beryllium RC2 and
 Lithium SR3 controllers. Yet, comparing the output bytes diagrams of the two
-controllers, we see that Lithium SR3 has RestCallsa much greater volume of bytes
+controllers, we see that Lithium SR3 has a much greater volume of bytes
 transfere than Beryllium RC2. This must be a different implementation of the
 installed features between the two controllers, which affects the verbosity
 and size of the messages exchanged between the controller and OVS switches.
-This leads to lower congestion and better utilisation of the communication
+This leads to lower congestion and better utilization of the communication
 channel between the controller and switches.
 
 ##### 4.5.2  Idle scalability tests
