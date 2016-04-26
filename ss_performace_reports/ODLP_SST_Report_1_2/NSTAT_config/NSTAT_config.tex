@@ -30,7 +30,7 @@
 %                       Konstantinos Papadopoulos~
 %             }
 \newcommand{\authors}{}
-\newcommand{\myCompany}{INTRACOM--TELECOM Greece}
+\newcommand{\myCompany}{INTRACOM TELECOM Greece}
 \newcommand{\thefilename}{}
 %-------------------------------------------------------------------------------
 %  COMMANDS for: customizing the double columns distance
@@ -40,11 +40,17 @@
 %-------------------------------------------------------------------------------
 %  COMMANDS for: defining color codes used in hyperlinks etc.
 %-------------------------------------------------------------------------------
-\definecolor{color1}{RGB}{255,0,0}   % Color of the article title and sections
+\definecolor{color1}{RGB}{255,0,0}       % Color of the article title and sections
 \definecolor{color2}{RGB}{255,255,255}   % Color of the boxes behind the abstract and
-                                     % headings
-\definecolor{color3}{RGB}{204,0,0}   % Intracom red color
+                                         % headings
+\definecolor{color3}{RGB}{204,0,0}       % Intracom red color
 \definecolor{linkscolor}{RGB}{0,0,102}   % Intracom red color
+\definecolor{color4}{RGB}{0,0,0}       % Intracom red color
+\usepackage{sansmath}
+\usepackage{mathspec}
+\setmainfont[Mapping=tex-text]{Myriad Pro Light}
+
+\usepackage{fontspec}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: creating INDEX
 %-------------------------------------------------------------------------------
@@ -126,6 +132,7 @@
 % \usepackage[titletoc]{appendix}
 %\usepackage[subrefformat=parens,labelformat=parens]{subfig}
 \usepackage[tight,footnotesize]{subfigure}
+\usepackage{pagecolor}
 %-------------------------------------------------------------------------------
 %  Line NUMBERING package
 %-------------------------------------------------------------------------------
@@ -135,29 +142,24 @@
 %-------------------------------------------------------------------------------
 %  ARTICLE INFORMATION
 %-------------------------------------------------------------------------------
-\JournalInfo{Intracom--Telecom, Software Development Center, Greece, \the\year} % Journal information
+\JournalInfo{Intracom Telecom, Software Development Center, Greece, \the\year} % Journal information
 \Archive{} % Additional notes (e.g. copyright, DOI, review/research article)
 
 \PaperTitle{\paperTitle}   % Article title
 
 \Authors{\small{\authors}} % Authors
-\affiliation{\textsuperscript{1}\textit{Intracom---Telecom,
-             SDC, Greece}} % Author affiliation
+\affiliation{\textsuperscript{1}{Intracom Telecom, SDC, Greece}} % Author affiliation
 \affiliation{*\textbf{Corresponding author}:
               \href{mailto:nstat@intracom--telecom.com}{nstat@intracom--telecom.com}} % Corresponding author
 
-\Keywords{stress tests, northbound, southbound, controller performance
-}                 % Keywords - if you don't want any simply
+\Keywords{}                         % Keywords - if you don't want any simply
                                     % remove all the text between the curly brackets
 \newcommand{\keywordname}{Keywords} % Defines the keywords heading name
 \newcommand{\fileNAME}{NSTAT\_Performance\_Report.pdf}
 %-------------------------------------------------------------------------------
 %  ABSTRACT
 %-------------------------------------------------------------------------------
-\Abstract{Several performance aspects of the OpenDaylight controller are
-investigated in this report. An experimental comparison analysis is presented in
- terms of the two different Helium and Lithium releases. The analysis focuses on
- several objectives such as controller throughput, switch scalability and stability. }
+\Abstract{to be filled}
 %-------------------------------------------------------------------------------
 %  NEW ENVIRONMENTS definition
 %-------------------------------------------------------------------------------
@@ -168,9 +170,8 @@ investigated in this report. An experimental comparison analysis is presented in
   \setlength{\parsep}{0pt}}{
 \end{itemize}
 }
-%\renewcommand{\labelitemi}{\ding{113}}
-\renewcommand{\labelitemi}{\ding{122}}
-\renewcommand{\labelitemii}{\ding{122}}
+%\renewcommand{\labelitemi}{\ding{122}}
+%\renewcommand{\labelitemii}{\ding{122}}
 %-------------------------------------------------------------------------------
 \newenvironment{my_enumerate}{
 \begin{enumerate}
@@ -204,5 +205,37 @@ investigated in this report. An experimental comparison analysis is presented in
   \setlength{\parsep}{0pt}}{
 \end{description}
 }
+\makeatletter
+\let\old@rule\@rule
+\def\@rule[#1]#2#3{\textcolor{white}{\old@rule[#1]{#2}{#3}}}
+\makeatother
+%-------------------------------------------------------------------------------
+\makeindex
+\newcommand*{\plogo}{\fbox{$\mathcal{PL}$}} % Generic publisher logo
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\newpagecolor{color3}\afterpage{\restorepagecolor}
+\newcommand*{\titleGM}{\begingroup % Create the command for including the title page in the document
+\hbox{                      % Horizontal box
+\hspace*{0.2\textwidth}     % Whitespace to the left of the title page
+
+
+\rule{6pt}{\textheight}     % Vertical line
+\hspace*{0.05\textwidth}    % Whitespace between the vertical line and title page text
+\parbox[b]{0.75\textwidth}
+	{                         % Paragraph box which restricts text to less than the width of the page
+
+{\noindent\bfseries \textcolor{white}{\sffamily \LARGE{OpenDaylight}} \\[0.5\baselineskip]
+                    \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
+}\\[2\baselineskip]         % Title
+{\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom Telecom SDN/NFV Lab}}}}\\[4\baselineskip] % Tagline or further description
+{\large  } % Author name
+
+\vspace{0.5\textheight}     % Whitespace between the title block and the publisher
+{\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{NSTAT_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
+	}
+}
+\endgroup}
 %-------------------------------------------------------------------------------
 %EOF ODLP_config.tex

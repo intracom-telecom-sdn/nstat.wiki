@@ -20,7 +20,7 @@
 \label{sec:switch_stability_tests_idle_conclusions_idle}
 %-------------------------------------------------------------------------------
 As we can see from the figures, Beryllium RC2 has significantly lower idle 
-traffic overhead, compared to Lithium SR3. Analyzing the OpenFlow message types, 
+traf\mbox{}fic overhead, compared to Lithium SR3. Analyzing the OpenFlow message types, 
 using oftraf monitoring tool we took the following distribution of messages in 
 an interval of 60 secs. Both controllers were configured to request for 
 statistics with a minimum interval of $5000ms$ (setting min--request--net--monitor--interval$=5000$ in file \texttt{30-statistics-manager.xml}\footnote{file path:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}).
@@ -42,4 +42,4 @@ statistics with a minimum interval of $5000ms$ (setting min--request--net--monit
     \end{tabular}
 \end{table*}
 %-------------------------------------------------------------------------------
-The increased idle traffic of Lithium SR3 is due to the increased MultipartReq messages. This causes an overhead to the communication channel between the controller and switches.
+The increased idle traf\mbox{}fic of Lithium SR3 is due to the increased MultipartReq messages. This causes an overhead to the communication channel between the controller and switches.

@@ -20,7 +20,7 @@ cls
 ECHO *******************************************************
 ECHO Building NSTAT_SST_Report:
 ECHO *******************************************************
-pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
+xelatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
 cls
 echo -----------------------------------------  
 echo  Building BIBLIOGRAPHY for NSTAT_SST_Report to get cross references and TOC (Table of contents) right...
@@ -30,8 +30,8 @@ bibtex "NSTAT_SST_Report"
 ECHO *******************************************************
 ECHO Rebuilding NSTAT_SST_Report to get cross references right...
 ECHO *******************************************************
-pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
-pdflatex -time-statistics -halt-on-error -max-print-line=120 -interaction=batchmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
+xelatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
+xelatex -time-statistics -halt-on-error -max-print-line=120 -interaction=batchmode --jobname=NSTAT_SST_Report "\input{NSTAT_SST_Report.tex}"
 echo --------------------------------------------------------------------------
 echo NSTAT_SST_Report.pdf created...
 echo -----------------------------------------

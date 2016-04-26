@@ -28,18 +28,18 @@ The key components in NSTAT tests are
     \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
 \end{figure}
 %-------------------------------------------------------------------------------
-\begin{my_itemize}
+\begin{itemize}
    \item the SDN controller node,
-	 \item the SB traffic generator node that emulates OpenFlow switches, and
-	 \item optionally a NB node generating RESTCONF traffic towards the controller.
-\end{my_itemize}
+	 \item the SB traf\mbox{}fic generator node that emulates OpenFlow switches, and
+	 \item optionally a NB node generating RESTCONF traf\mbox{}fic towards the controller.
+\end{itemize}
 The NSTAT node lies at the heart of the environment and controls all others.
 The general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
 Every node is mapped on one or more physical or virtual interconnected machines.
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
-nodes, initiating and scaling SB and NB traffic, monitoring controller operation
+nodes, initiating and scaling SB and NB traf\mbox{}fic, monitoring controller operation
 in terms of correctness and performance, and producing performance reports along
 with system and application health state and profiling statistics. Each of these
 steps is highly configurable using a rich and simple JSON--based configuration
@@ -48,12 +48,12 @@ system.
 \par Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
 trigger varying controller behavior. Such parameters are for example
-\begin{my_itemize}
+\begin{itemize}
   \item the number of OpenFlow switches,
 	\item the way they connect to the controller,
 	\item the number of NB application instances,
-	\item the rate of NB/SB traffic
-\end{my_itemize}
+	\item the rate of NB/SB traf\mbox{}fic
+\end{itemize}
 and others, and in a sense they define the 'dimensions' of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple

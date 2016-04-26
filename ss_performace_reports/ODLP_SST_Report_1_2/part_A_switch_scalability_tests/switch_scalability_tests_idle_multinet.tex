@@ -22,12 +22,12 @@
 This is a switch scalability test with idle switches emulated using Multinet.
 The objective of this test is twofold:
 %-------------------------------------------------------------------------------
-\begin{my_itemize}
+\begin{itemize}
   \item first, to find the largest number of idle switches the controller can
   accept and maintain.
   \item second, to find the combination of boot--up--related configuration keys
   that leads to the fastest successful network boot--up.
-\end{my_itemize}
+\end{itemize}
 %-------------------------------------------------------------------------------
 Specifically, these keys are the group size at which switches are being
 connected, and the delay between each group. We consider a boot--up as
@@ -37,7 +37,7 @@ by the controller, and the discovery time.
 %-------------------------------------------------------------------------------
 \par During main test execution Multinet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
-dominate the total traffic volume during execution.
+dominate the total traf\mbox{}fic volume during execution.
 %-------------------------------------------------------------------------------
 \par The topology types currently supported are:
 \begin{my_enumerate}
@@ -57,7 +57,7 @@ machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{ma
 \centering
     \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_01}
     \caption{Switch scalability stress test result for idle Multinet switches. Network
-		topology scales from 1600$\rightarrow$9600 switches. In case where $N\ge3200$, OpenDaylight Lithium (SR3) fails to discover successfully the network topology. Group size: 1, topology type: \textbf{Linear}.}
+		topology scales from 1600$\rightarrow$9600 switches. In case where $N\ge$3200, OpenDaylight Lithium (SR3) fails to discover successfully the network topology. Group size: 1, topology type: \textbf{Linear}.}
     \label{fig:04_04_02_01_mngrp_01}
 \end{figure}
 %-------------------------------------------------------------------------------

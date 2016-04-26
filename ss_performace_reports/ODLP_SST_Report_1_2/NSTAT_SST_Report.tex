@@ -20,45 +20,14 @@
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
 \input{NSTAT_config/NSTAT_config}
 %-------------------------------------------------------------------------------
-\makeatletter
-\let\old@rule\@rule
-\def\@rule[#1]#2#3{\textcolor{white}{\old@rule[#1]{#2}{#3}}}
-\makeatother
-%-------------------------------------------------------------------------------
-\makeindex
-\newcommand*{\plogo}{\fbox{$\mathcal{PL}$}} % Generic publisher logo
-%----------------------------------------------------------------------------------------
-%	TITLE PAGE
-%----------------------------------------------------------------------------------------
-\pagecolor{color3}
-\newcommand*{\titleGM}{\begingroup % Create the command for including the title page in the document
-\hbox{                      % Horizontal box
-\hspace*{0.2\textwidth}     % Whitespace to the left of the title page
-
-
-\rule{6pt}{\textheight}     % Vertical line
-\hspace*{0.05\textwidth}    % Whitespace between the vertical line and title page text
-\parbox[b]{0.75\textwidth}{ % Paragraph box which restricts text to less than the width of the page
-
-{\noindent\bfseries \textcolor{white}{\sffamily \Huge{OpenDaylight}} \\[0.5\baselineskip]
-                    \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
-}\\[2\baselineskip]         % Title
-{\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom--Telecom SDN/NFV Lab}}}}\\[4\baselineskip] % Tagline or further description
-{\large  } % Author name
-
-\vspace{0.5\textheight}                 % Whitespace between the title block and the publisher
-{\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{NSTAT_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
-}}
-\endgroup}
-%----------------------------------------------------------------------------------------
 \begin{document}
+%-------------------------------------------------------------------------------
 \pagestyle{empty} % Removes page numbers
-
-\titleGM % This command includes the title page
-
-\afterpage{\nopagecolor}
-\newpage
-\thispagestyle{empty}
+\titleGM          % This command includes the title page
+%\afterpage{\nopagecolor}
+%\newpage
+%\thispagestyle{empty}
+%\afterpage{\nopagecolor}
 \mbox{}
 
   \flushbottom          % Makes all text pages the same height
@@ -69,9 +38,10 @@
 %  ARTICLE CONTENTS
 %-------------------------------------------------------------------------------
 \input{NSTAT_Introduction/NSTAT_Introduction}
+\pagestyle{fancy}
 \input{NSTAT_Τoolkit/NSTAT_Τoolkit}
 \input{NSTAT_Experimental_Setup/NSTAT_Experimental_Setup}
-%-------------------------------------------------------------------------------
+%%-------------------------------------------------------------------------------
 \input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_rpc}
@@ -79,33 +49,33 @@
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_multinet}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench_rpc}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_linear_disconnected}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_linear}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_disconnected}
-\input{part_A_switch_scalability_tests/part_A_conclusions}
-\input{part_A_switch_scalability_tests/part_A_conclusions_active_scalability}
-\input{part_A_switch_scalability_tests/part_A_conclusions_idle_scalability}
-%-------------------------------------------------------------------------------
-\input{part_B_controller_stability_tests/part_B_controller_stability_tests}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet_12hours}
-\input{part_B_controller_stability_tests/switch_stability_tests_active_mtcbench}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_ds}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_rpc}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_idle}
-\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_active}
-%-------------------------------------------------------------------------------
-\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
-\input{part_C_flow_scalability_tests/flow_scalability_test_configuration}
-\input{part_C_flow_scalability_tests/flow_scalability_test_results}
-\input{part_C_flow_scalability_tests/flow_scalability_test_results_add_controller_rt}
-\input{part_C_flow_scalability_tests/flow_scalability_test_results_end2end_controller_rt}
-\input{part_C_flow_scalability_tests/flow_scalability_conclusions}
-%-------------------------------------------------------------------------------
-\input{NSTAT_Conclusions/NSTAT_Conclusions}
-\input{NSTAT_Contributors/NSTAT_Contributors}
+%\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet}
+%\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_linear_disconnected}
+%\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_linear}
+%\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_disconnected}
+%\input{part_A_switch_scalability_tests/part_A_conclusions}
+%\input{part_A_switch_scalability_tests/part_A_conclusions_active_scalability}
+%\input{part_A_switch_scalability_tests/part_A_conclusions_idle_scalability}
+%%-------------------------------------------------------------------------------
+%\input{part_B_controller_stability_tests/part_B_controller_stability_tests}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet_12hours}
+%\input{part_B_controller_stability_tests/switch_stability_tests_active_mtcbench}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_ds}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_rpc}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_idle}
+%\input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_active}
+%%-------------------------------------------------------------------------------
+%\input{part_C_flow_scalability_tests/part_C_flow_scalability_tests}
+%\input{part_C_flow_scalability_tests/flow_scalability_test_configuration}
+%\input{part_C_flow_scalability_tests/flow_scalability_test_results}
+%\input{part_C_flow_scalability_tests/flow_scalability_test_results_add_controller_rt}
+%\input{part_C_flow_scalability_tests/flow_scalability_test_results_end2end_controller_rt}
+%\input{part_C_flow_scalability_tests/flow_scalability_conclusions}
+%%-------------------------------------------------------------------------------
+%\input{NSTAT_Conclusions/NSTAT_Conclusions}
+%\input{NSTAT_Contributors/NSTAT_Contributors}
 %-------------------------------------------------------------------------------
 %  REFERENCE LIST
 %-------------------------------------------------------------------------------

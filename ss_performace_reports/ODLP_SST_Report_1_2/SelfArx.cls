@@ -30,17 +30,12 @@
 %  FONTS
 %-------------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
-% \usepackage[osf]{libertine}           % include pdf pages
-% \renewcommand*\familydefault{\sfdefault}
 \usepackage{array}
 \usepackage{ragged2e}
 %-------------------------------------------------------------------------------
 %  VARIOUS USEFUL PACKAGES
 %-------------------------------------------------------------------------------
-%\RequirePackage[utf8]{inputenc}
-%\RequirePackage{amsmath,amsfonts,amssymb}
 \RequirePackage{graphicx,xcolor}
-%\RequirePackage[english]{babel}
 \RequirePackage{booktabs}
 %-------------------------------------------------------------------------------
 %  MARGINS
@@ -54,9 +49,6 @@
 %-------------------------------------------------------------------------------
 %  FIGURES AND TABLES CAPTIONS
 %-------------------------------------------------------------------------------
-%\RequirePackage[labelfont={bf,sf,small},%
-                %labelsep=period,%
-                %justification=raggedright]{caption}
 \setlength{\abovecaptionskip}{0pt}
 \setlength{\belowcaptionskip}{0pt}
 %-------------------------------------------------------------------------------
@@ -77,12 +69,10 @@
 % \rfoot{}%
 \fancyhead[CO,LO,RO]{} %% clear out all headers
 \fancyfoot[C]{%
-          \begin{tabular}{|m{3.0cm}|m{10.0cm}|m{3.5cm}|}
+          \begin{tabular}{ m{10.0cm}m{3.0cm}m{3.5cm} }
           \hline
-          \includegraphics[scale=0.4]{NSTAT_config/Figures/intracomLogo} &
-          \centering{\tiny{\textbf{\paperTitle}}} & \tiny{ Date$:$~\textbf{\today}}\tabularnewline  \hline
-          \tiny{Revision$:$ \releaseNumber} & \centering\tiny{\thepage/\pageref{LastPage}} &
-          \tiny{ {\raggedright filename$:$ \fileNAME}} \tabularnewline \hline
+          \footnotesize{{\paperTitle}} \hfill\mbox{} &
+           &  \mbox{}\hfill \footnotesize{ Date$:$~{\today}}~\ding{71}~p.\centering\footnotesize{\thepage/\pageref{LastPage}} \tabularnewline 
           \end{tabular}%
 }
 \renewcommand{\headrulewidth}{1pt}% % No header rule
@@ -92,33 +82,33 @@
 %-------------------------------------------------------------------------------
 \RequirePackage[explicit]{titlesec}
 \titleformat{\section}
-  {\color{color3}\large\sffamily\bfseries}
+  {\color{color3}\large\sffamily}
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\arabic{section}. #1}}}
   {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\arabic{section}. #1}}}
   []
-\titleformat{name=\section,numberless}
-  {\color{color3}\large\sffamily\bfseries}
+  \titleformat{name=\section,numberless}
+  {\color{color3}\large\sffamily}
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering#1}}}
   {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}}
   []
 \titleformat{\subsection}
-  {\color{color3}\sffamily\bfseries}
+  {\color{color3}\sffamily}
   {\thesubsection}
   {0.5em}
   {#1}
   []
   \titleformat{\subsubsection}
-  {\sffamily\small\bfseries}
+  {\sffamily\small}
   {\thesubsubsection}
   {0.5em}
   {#1}
   []
 \titleformat{\paragraph}[runin]
-  {\sffamily\small\bfseries}
+  {\sffamily\small}
   {}
   {0em}
   {#1}
@@ -136,7 +126,7 @@
 \usepackage{titletoc}
 \contentsmargin{0cm}
 \titlecontents{section}[\tocsep]
-  {\addvspace{4pt}\small\bfseries\sffamily}
+  {\addvspace{4pt}\small\sffamily}
   {\contentslabel[\thecontentslabel]{\tocsep}}
   {}
   {\hfill\thecontentspage}
@@ -222,7 +212,7 @@
         }
 %-------------------------------------------------------------------------------
 \vskip18pt%
-\fcolorbox{color3}{white}{%
+\fcolorbox{color4}{white}{%
           \parbox{\textwidth-2\fboxsep-2\fboxrule}
           {
           \centering%
@@ -231,9 +221,9 @@
           \parbox{\textwidth-4\fboxsep-2\fboxrule}
             {%
               \ifx\@Keywords\@empty%
-              \sffamily\textbf{\abstractname}\\\@Abstract%
+              \sffamily\textbf{Executive Summary}\\\@Abstract%
               \else%
-              \sffamily\textbf{\abstractname}\\\@Abstract\\[4pt]%
+              \sffamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
               \textbf{\keywordname}\\\@Keywords%
               \fi%
             }%
