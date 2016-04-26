@@ -453,10 +453,10 @@ request for statistics with a minimum interval of 5000 msec
 
 |                       |                    __Lithium SR3__                  |                __Berilium RC2__         |
 |-----------------------|-----------------------------------------------------|-----------------------------------------|
-| __Outgoing Traffic__  |                                                     |                                         |
-| PacketOut:            |        [messages: 5037, bytes: 643848]              |      [messages: 5307, bytes: 678138]    |
-|  EchoRes:             |        [messages: 9135, bytes: 63945]               |        [messages: 8901, bytes: 62307]   |
-| MultipartReq:         |        [messages: 80040, bytes: 4265880]            |   [messages: 4797, bytes: 132531]       |
+| __Outgoing Traffic__  |       messages    |      bytes                      |                                         |
+| PacketOut:            |         5037      |             643848              |      [messages: 5307, bytes: 678138]    |
+|  EchoRes:             |    9135           |             63945               |        [messages: 8901, bytes: 62307]   |
+| MultipartReq:         |         80040     |            4265880              |   [messages: 4797, bytes: 132531]       |
 | __Incomming Traffic__ |                                                     |                                         |
 | PacketIn:             |        [messages: 4176, bytes: 541980]              |      [messages: 3987, bytes: 517556]    |
 |  EchoReq:             |        [messages: 6351, bytes: 44457]               |        [messages: 6394, bytes: 44758]   |
