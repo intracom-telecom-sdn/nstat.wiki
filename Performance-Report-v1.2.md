@@ -451,7 +451,7 @@ request for statistics with a minimum interval of 5000 msec
 (setting min-request-net-monitor-interval=5000 in file
 <controller_base_dir>/etc/opendaylight/karaf/30-statistics-manager.xml).
 
-|                       |                    __Lithium SR3__                  |                __Berilium RC2__         |
+|                       |                    __Lithium SR3__                  |                __Berylium RC2__         |
 |-----------------------|-----------------------------------------------------|-----------------------------------------|
 | __Outgoing Traffic__  |                                                     |                                         |
 | PacketOut:            |        [messages: 5037, bytes: 643848]              |      [messages: 5307, bytes: 678138]    |
