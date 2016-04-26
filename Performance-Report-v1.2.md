@@ -451,12 +451,16 @@ request for statistics with a minimum interval of 5000 msec
 (setting min-request-net-monitor-interval=5000 in file
 <controller_base_dir>/etc/opendaylight/karaf/30-statistics-manager.xml).
 
-|                    __Lithium SR3__                  |                    __Berilium RC2__               |
-|-----------------------------------------------------|---------------------------------------------------|
-|  * PacketOut:    [messages: 5037, bytes: 643848]    |  * PacketOut:    [messages: 5307, bytes: 678138]  |
-|  * EchoRes:      [messages: 9135, bytes: 63945]     |  * EchoRes:      [messages: 8901, bytes: 62307]   |
-|  * MultipartReq: [messages: 80040, bytes: 4265880]  |  * MultipartReq: [messages: 4797, bytes: 132531]  |
-
+|                       |                    __Lithium SR3__                  |                __Berilium RC2__         |
+|-----------------------|-----------------------------------------------------|-----------------------------------------|
+| __Outgoing Traffic__  |                                                     |                                         |
+| PacketOut:            |        [messages: 5037, bytes: 643848]              |      [messages: 5307, bytes: 678138]    |
+|  EchoRes:             |        [messages: 9135, bytes: 63945]               |        [messages: 8901, bytes: 62307]   |
+| MultipartReq:         |        [messages: 80040, bytes: 4265880]            |   [messages: 4797, bytes: 132531]       |
+| __Incomming Traffic__ |                                                     |                                         |
+| PacketIn:             |        [messages: 4176, bytes: 541980]              |      [messages: 3987, bytes: 517556]    |
+|  EchoReq:             |        [messages: 6351, bytes: 44457]               |        [messages: 6394, bytes: 44758]   |
+| MultipartRes:         |        [messages: 136403, bytes: 8027465]           |   [messages: 4836, bytes: 3704608]      |
 The increased idle traffic of Lithium SR3 is due to the increased [MultipartReq](http://flowgrammable.org/sdn/openflow/message-layer/statsrequest/#ofp_1_3)
 messages. This causes an overhead to the communication channel between the
 controller and switches.
