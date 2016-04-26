@@ -2,9 +2,9 @@
 
 ### 1 Introduction
 
-In this report we investigate several performance and scalability aspects of the
-OpenDaylight Beryllium RC2 controller. The investigation targets the following
-objectives:
+In this report several performance and scalability aspects of the
+OpenDaylight Beryllium RC2 controller are investigated. The investigation targets
+the following objectives:
 
 - controller throughput
 - switch scalability
@@ -14,6 +14,26 @@ objectives:
 For our evaluation we have used [NSTAT](https://github.com/intracom-telecom-sdn/nstat) ,
 an open source environment written in Python for easily writing SDN controller
 stress tests and executing them in a fully automated and end-to-end manner.
+
+The key components in NSTAT tests are the
+-  SDN controller,
+-  SouthBound OpenFlow traffic generator,
+-  NorthBound RESTcall traffic generator.
+
+
+NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including controller and generator lifecycle management and
+orchestration, test dimensioning (i.e. iterating over a large space of
+experimental parameters), online performance, statistics monitoring and finally
+reporting. NSTAT does exhaustive stress testing, which means it repeats the test
+over a multi-dimensional experimental space within the same run. In this way the
+user is able to execute multiple test cases within a single run.
+
+We have performed all active scalability test scenarios, all active
+stability test scenarios and idle scalability test scenarios, using
+MT--Cbench [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) and
+Multinet [Multinet](https://github.com/intracom-telecom-sdn/multinet) as the
+SouthBound traffic generator.
 
 For SouthBound (SB) traffic generation NSTAT uses both [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
 and [Multinet](https://github.com/intracom-telecom-sdn/multinet).
@@ -65,6 +85,7 @@ trigger varying controller behavior. Such parameters are for example the number
 of OpenFlow switches, the way they connect to the controller, the number of NB
 application instances, the rate of NB/SB traffic and others, and in a sense they
 define the “dimensions” of a stress test scenario.
+
 One of NSTAT’s key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
@@ -110,9 +131,6 @@ the rate at which the controller replies back to the switch-initiated messages.
 Therefore, in this case, we also get an overview of how controller throughput
 scales as the topology scales.
 
-![](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
-
-*__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
 
 #### 4.1 Active MT-Cbench switches
 
@@ -124,6 +142,11 @@ added. MT-Cbench switches send artificial OpenFlow 1.0 Packet-In messages to the
 controller, which replies with also artificial OF1.0 Flow-Mod messages; these
 message types dominate the traffic exchanged between the switches and the
 controller.
+
+![](images/performance_report_1_3/switch_scalability_stress_test_with_active_MT_Cbench_switches.png)
+
+*__Figure 2__: Switch scalability stress test with active MT-Cbench switches*
+
 
 ##### 4.1.1  RPC mode
 -  Controller: RPC mode
@@ -216,13 +239,11 @@ each other, the CPU shares feature of NSTAT was used.
 40,50,60,70,80,90,100] threads, inter-thread creation delay [500,1000,2000,4000,
 8000,16000] msec
 
-![](images/performance_report_1_3/bootup_time_beryllium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 9.1__: Beryllium RC2, switch scalability with idle MT-Cbench switches*
-
-![](images/performance_report_1_2/bootup_time_lithium_RPC_sb_idle_scalability_mtcbench.png)
-
-*__Figure 9.2__: Lithium SR3, switch scalability with idle MT-Cbench switches*
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_05sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_1sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_4sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_8sec.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_03_01_Fig_16sec.png)
 
 #### 4.4 Idle Multinet switches
 
@@ -263,7 +284,7 @@ is executed on bare metal. Multinet is executed within a set of virtual machine,
 see [master/worker functionality](https://github.com/intracom-telecom-sdn/multinet#features)
 of Multinet.
 
-##### 4.4.1 Disconnected and Linear topologies
+##### 4.4.1 Linear and Disconnected topologies
 
 -  Topology size: (number of topology switches per worker node) [100, 200, 300, 400, 500, 600]
 -  Number of worker nodes: 16
@@ -275,25 +296,14 @@ In this case switch topology size is equal to __[1600, 3200, 4800, 6400, 8000, 9
 
 ###### 4.4.1.1 Linear topology bootup time
 
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_LinearTopo.png)
 
-*__Figure 6.1__: Beryllium RC2,Switch scalability with idle Multinet switches (linear topology)*
-
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_LinearTopo.png)
-
-*__Figure 6.2__: Switch scalability with idle Multinet switches (linear topology)*
-
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_01_linear.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_05_linear.png)
 
 ###### 4.4.1.2 Disconnected topology bootup time
 
-![](images/performance_report_1_3/bootup_time_beryllium_sb_idle_scalability_multinet_DisconnectedTopo.png)
-
-*__Figure 7.1__: Switch scalability with idle Multinet switches (disconnected topology)*
-
-![](images/performance_report_1_2/bootup_time_lithium_sb_idle_scalability_multinet_DisconnectedTopo.png)
-
-*__Figure 7.2__: Switch scalability with idle Multinet switches (disconnected topology)*
-
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_01_disconnected.png)
+![](images/performance_report_1_3/comparison_figures/sec_04_02_Fig_mngrp_05_disconnected.png)
 
 #### 4.5 Conclusions
 
@@ -534,37 +544,33 @@ In this case switch topology size is equal to __[15, 30, 60, 525, 1050, 4950]__
 
 #### 6.2 Results
 
-##### 6.2.1  Requests transmission rate for Flow additions (Flows/sec)
+##### 6.2.1  Add controller time/rate
 
-![](images/performance_report_1_3/add_controller_rate_lithium_nb_active_scalability_multinet.png)
+- Add controller time: time for all add REST requests to be sent and their response
+to be received
+- Add controller rate: Number of flows/ Add controller time
 
-*__Figure 16.1__: Lithium SR3, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful Rest calls (with status code 200).
-This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
-of `OpenDaylight Performance: A Practical, Empirical Guide`.*
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_time_N_1000000.png)
 
-
-![NSTAT flow](images/performance_report_1_3/add_controller_rate_beryllium_nb_active_scalability_multinet.png)
-
-*__Figure 16.1__: Berylium RC2, For each NB Rest call, we wait to receive its status
-code. In this rate we count only successful Rest calls (with status code 200).
-This metric is equivalent to [Add Controller Time](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf#page=7)
-of `OpenDaylight Performance: A Practical, Empirical Guide`.*
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/add_controller_rate_N_1000000.png)
 
 ##### 6.2.2  End to end Flows installation rate (Flows/sec)
 
-![](images/performance_report_1_3/flows_controller_installation_rate_lithium_nb_active_scalability_multinet.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_time_N_1000000.png)
 
-*__Figure 16.1__: Lithium SR3, Flow installation time is measured from its
-transmission on the NorthBound interface, until is stored in operational
-DataStore*
-
-![NSTAT flow](images/performance_report_1_3/flows_controller_installation_rate_beryllium_nb_active_scalability_multinet.png)
-
-*__Figure 16.1__: Berylium RC2, Flow installation time is measured from its
-transmission on the NorthBound interface, until is stored in operational
-DataStore*
-
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_1000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_10000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_100000.png)
+![](images/performance_report_1_3/comparison_figures/flows_installation_rate_N_1000000.png)
 
 
 #### 6.3 Conclusions
