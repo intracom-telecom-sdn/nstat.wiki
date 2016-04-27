@@ -24,7 +24,7 @@ The key components in NSTAT tests are
 \begin{figure}[t]
 \centering
     \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. MT--Cbench switches send artificial OpenFlow 1.0 Packet--In messages to the controller, which replies with also artificial OF1.0 Flow--Mod messages.}
+    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. The switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} messages to the controller, which replies with also artificial OF1.0 \texttt{FLOW\_MOD} messages.}
     \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -47,14 +47,10 @@ system.
 %-------------------------------------------------------------------------------
 \par Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example
-\begin{itemize}
-  \item the number of OpenFlow switches,
-	\item the way they connect to the controller,
-	\item the number of NB application instances,
-	\item the rate of NB/SB traf\mbox{}fic
-\end{itemize}
-and others, and in a sense they define the 'dimensions' of a stress test scenario.
+trigger varying controller behavior. Such parameters are for example the number 
+of OpenFlow switches, the way they connect to the controller, the number of NB 
+application instances, the rate of NB/SB {tra-f\mbox{}fic} and others, and in a 
+sense they define the "dimensions" of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself

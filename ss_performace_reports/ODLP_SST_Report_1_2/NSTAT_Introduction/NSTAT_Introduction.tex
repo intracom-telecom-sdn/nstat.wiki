@@ -44,9 +44,9 @@ release. The investigation focuses both on the SouthBound (SB) and NorthBound
 		\hline
     Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
-    SDN Controllers under test &  \href{https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/}{OpenDaylight Beryllium RC2},  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium SR3} releases   \\
+    SDN Controllers under test &  \href{https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/}{OpenDaylight Beryllium RC2},  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium SR3} \\
     \hline
-    OpenDaylight configuration  & persistence: disabled, openflow plugin: `Helium design'\\
+    OpenDaylight configuration  & persistence: disabled, openflow plugin implementation: `Helium design'\\
     \hline
      Multinet OVS version  & 2.0.2\\
     \hline
@@ -86,14 +86,23 @@ of the OpenFlow 1.0 protocol, and therefore the results presented here are
 expected to vary in real--world deployments.
 %-------------------------------------------------------------------------------
 \par This gap is largely filled using Multinet \cite{MININET}, in NSTAT as an 
-additional SB traffic generator, as it uses OVS virtual {swi-tches} that accurately 
-emulate the OpenFlow 1.3 protocol. 
+additional SB traffic generator, as it uses OVS virtual {swi-tches} that 
+accurately emulate the OpenFlow 1.3 protocol. 
 %-------------------------------------------------------------------------------
 \par Multinet builds on the Mininet project see \cite{MININET}, to emulate SDN 
 networks via multiple isolated topologies, each launched on a separate machine, 
-and all connected to the same controller. The goal of Multinet is to provide a 
-fast, controlled and resource--ef\mbox{}ficient way to boot large--scale SDN 
-topologies.
+and all connected to the same controller. The goal of Multinet is a fast, 
+controlled and resource--efficient way to boot large--scale SDN topologies. This 
+is {achie-ved} by booting in parallel multiple isolated Mininet topologies, each 
+launched on a separate machine, and all connected to the same 
+controller\footnote{As an example, Multinet can create more than 3000 Openvswitch 
+OF1.3 switches over moderate virtual resources (10 vCPUs, $<$40GB memory) in 
+less than 10 minutes.}. 
+%-------------------------------------------------------------------------------
+\par Finally, by providing control on the way that switches are being connected 
+to the SDN controller, one can easily test various switch group size/delay 
+combinations and discover configurations that yield optimal boot--up times for a 
+large--scale topology.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
@@ -107,13 +116,13 @@ originally developed by the OpenDaylight \href{https://github.com/opendaylight/i
 creating and writing flows to the controller configuration data store.
 %-------------------------------------------------------------------------------
 \par In our stress tests we have experimented with emulated switches operating in 
-two modes, \textbf{idle} and \textbf{active} mode: switches in \textbf{idle mode} 
+two modes, \textbf{idle} and \textbf{active} mode: swit-ches in \textbf{idle mode} 
 do not initiate any traf\mbox{}fic to the controller, but rather respond to 
 messages sent by it.
 %-------------------------------------------------------------------------------
 \par Switches in \textbf{active mode} consistently initiate traf\mbox{}fic to 
 the controller, in the form of Packet--In messages. MT--Cbench switches were 
-tested in both modes, while Mininet was operating only in idle mode 
+tested in both modes, while Multinet was operating only in idle mode.
 %-------------------------------------------------------------------------------
 \par We have performed all active scalability test scenarios, all active
 stability test scenarios and idle scalability test scenarios, using

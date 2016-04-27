@@ -26,17 +26,19 @@ successfully see, a few more additional metrics are reported.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_rpc}
-    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on \textbf{RPC} mode. Beryllium (RC2): (red), 
-		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+		\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/Figure_rpc.pdf_tex}
+    %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_rpc}
+    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of controller throughput variation [responses/s] vs number of network switches $N$ with OpenDaylight running on \textbf{RPC} mode.}
     \label{fig:Figure_rpc}
 \end{figure}
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/Figure_ds}
-    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of throughput variation [responses/s] vs number of network switches $N$ when OpenDaylight running on \textbf{DataStore} mode. Beryllium (RC2): (red), 
-		Beryllium (RC2): (red), Lithium (SR3): (blue).}
+	\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/Figure_ds.pdf_tex}
+    %\includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/Figure_ds}
+    \caption{Switch scalability stress test result with active MT--Cbench switches. Comparison analysis of controller throughput variation [responses/s] vs number of network switches $N$ with OpenDaylight running on \textbf{DataStore} mode.}
     \label{fig:Figure_ds}
 \end{figure}
 %-------------------------------------------------------------------------------

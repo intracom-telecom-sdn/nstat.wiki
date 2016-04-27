@@ -20,13 +20,18 @@
 \label{sec:switch_scalability_tests_active_multinet}
 %-------------------------------------------------------------------------------
 This is test is equivalent to the Active MT--Cbench Switches test, described in
-section \ref{sec:switch_scalability_tests_active_mtcbench}. The difference is that we trigger 
-OpenFlow 1.3 Packet--In traf\mbox{}fic, from the topology switches, which leads to Flow--Mod messages from the controller to the topology switches.
+section \ref{sec:switch_scalability_tests_active_mtcbench}. The difference is 
+that we trigger OpenFlow 1.3 \href{https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload}{\texttt{PACKET\_IN} traf\mbox{}fic} from the topology 
+switches which leads to \texttt{FLOW\_MOD} messages being sent by the controller to the 
+topology switches.
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/sb_active_scalability_multinet}
-    \caption{Representation of switch scalability stress test with active Multinet switches. OpenFlow 1.3 Packet--In traf\mbox{}fic is triggered, from the topology switches, which leads to Flow--Mod messages from the controller to the topology switches.}
+    \caption{Representation of switch scalability stress test with active Multinet 
+		switches. OpenFlow 1.3 \texttt{PACKET\_IN} traf\mbox{}fic is triggered, from the 
+		topology switches, which leads to \texttt{FLOW\_MOD} messages being sent by the 
+		controller to the topology switches.}
     \label{fig:Switch_scalability_stress_test_with_active_multinet_switches}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -34,7 +39,7 @@ OpenFlow 1.3 Packet--In traf\mbox{}fic, from the topology switches, which leads 
 \begin{figure}[h]
 \centering
     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01}
-    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of throughput variation $Mbytes/s$ vs number of network switches $N$. Topology size scales from $192 \rightarrow 4800$ switches.}
+    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of controller throughput variation $Mbytes/s$ vs number of network switches $N$. Topology size scales from 192 $\rightarrow$ 4800 switches.}
     \label{fig:sec_04_02_Fig_01}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -42,27 +47,26 @@ OpenFlow 1.3 Packet--In traf\mbox{}fic, from the topology switches, which leads 
 switches used are OVS. With this test we emulate a more realistic testing 
 scenario, compared to the one we have with MT--Cbench. The traf\mbox{}fic statistics of 
 the communication between the controller and OVS switches are monitored with the 
-use of \cite{OFTRAF}, OpenFlow traf\mbox{}fic monitor tool. With the use of oftraf we 
-get the total throughput of controller's outgoing traf\mbox{}fic.
+use of oftraf \cite{OFTRAF} OpenFlow traf\mbox{}fic monitor tool which returns the
+ throughput value of the controller's outgoing traf\mbox{}fic.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
     \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_idle_mtcbench_switches}
-    \caption{Graphical representation of switch scalability stress test with idle MT--Cbench switches.~MT--Cbench switches sit \textbf{idle} during main operation, without sending or receiving any kind of messages.}
+    \caption{Representation of switch scalability stress test with idle MT--Cbench switches.~MT--Cbench switches sit \textbf{idle} during main operation, without sending or receiving any kind of messages.}
     \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
 \end{figure}
 %-------------------------------------------------------------------------------
 \begin{itemize}
 \item Controller: with \texttt{l2switch} plugin installed, configured to respond with
-   mac--to--mac Flow-Mods to Packet--In messages with ARP payload
+   mac--to--mac \texttt{FLOW\_MOD}s to \texttt{PACKET\_IN} messages with \texttt{ARP} payload
 \item Multinet topology: (number of topology switches per worker node) 12, 25, 50, 100, 200, 300
 \item Number of worker nodes: 16
 \item Group size: 1
 \item Group delay: 3000$ms$
-\item Topology type: \texttt{linear}
+\item Topology type: "Linear"
 \item Hosts per switch: 2
 \item Traf\mbox{}fic generation interval: 60000$ms$
 \item Packet--In transmission delay: 500$ms$
-\item OpenVSwitch version: 2.0.2
 \end{itemize}
-In this case switch topology size:~192, 400, 800, 1600, 4800
+In this case switch topology size scales as follows:~192, 400, 800, 1600, 4800.
