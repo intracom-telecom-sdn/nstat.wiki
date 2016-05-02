@@ -71,7 +71,7 @@ echo "Cleaning the project folder finished and wait for 10 seconds..."
 echo "-------------------------------------------------------------------------"
 sleep 5
 echo "-------------------------------------------------------------------------"
-pdflatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
+xelatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
 clear all
 echo "-------------------------------------------------------------------------"
 echo  "Building BIBLIOGRAPHY for $filename to get cross references and TOC Table of contents) right..."
@@ -87,9 +87,9 @@ clear all
 echo "-------------------------------------------------------------------------"
 echo "Rebuilding $$filename to get cross references and TOC (Table of contents) right..."
 echo "-------------------------------------------------------------------------"
-pdflatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
+xelatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
 clear all
-pdflatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
+xelatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
 evince $filename.pdf &
 # ------------------------------------------------------------------------------
 echo "-------------------------------------------------------------------------"

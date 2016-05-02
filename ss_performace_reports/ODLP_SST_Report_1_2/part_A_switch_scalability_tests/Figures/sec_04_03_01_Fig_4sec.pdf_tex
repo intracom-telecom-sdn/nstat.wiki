@@ -1,0 +1,93 @@
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'sec_04_03_01_Fig_4sec.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{496.7628418bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.78777845)%
+    \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_4sec.pdf}}%
+	{\footnotesize
+    \put(0.36446012,0.03303209){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.39585626,0.04699752){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2}}}%
+    \put(0.67041277,0.03303209){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.70180886,0.04699752){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3}}}%
+    \put(0.37572363,0.0040005){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    \put(0.05979257,0.17938119){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4}}}%
+    \put(0.06056362,0.18403552){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{8}}}%
+    \put(0.04575309,0.1933116){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{16}}}%
+    \put(0.04584952,0.21186366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{32}}}%
+    \put(0.04536756,0.25012738){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{65}}}%
+    \put(0.04543171,0.26867954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{81}}}%
+    \put(0.0307497,0.31488672){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{121}}}%
+    \put(0.0307497,0.36144013){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{161}}}%
+    \put(0.02985013,0.40782033){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{201}}}%
+    \put(0.02985013,0.45402752){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{241}}}%
+    \put(0.02985013,0.50058093){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{281}}}%
+    \put(0.02994656,0.54696123){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{321}}}%
+    \put(0.02994656,0.59334153){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{361}}}%
+    \put(0.02927195,0.63972178){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{401}}}%
+    \put(0.01471822,0.33859418){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
+    \put(0.37331597,0.77336877){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{inter thread creation delay: 4sec}}}%
+    \put(0.17241727,0.72319424){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.17241727,0.6877145){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+    \put(0.47923191,0.20257166){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
+    \put(0.66398471,0.25696592){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800}}}%
+    \put(0.784965,0.36950557){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
+    \put(0.86186714,0.5092426){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3500}}}%
+    \put(0.29769996,0.18756631){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{50}}}%
+    \put(0.38826226,0.19319336){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
+    \put(0.7455761,0.32261399){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.84029702,0.46328883){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3000}}}%
+    \put(0.57395289,0.21945263){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400}}}%
+    \put(0.69493313,0.27759813){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.81685128,0.41639715){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2500}}}%
+    \put(0.87968592,0.55613413){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4000}}}%
+    \put(0.89562909,0.60302567){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4500}}}%
+    \put(0.90782091,0.64897954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{5000}}}%
+	}
+  \end{picture}%
+\endgroup%

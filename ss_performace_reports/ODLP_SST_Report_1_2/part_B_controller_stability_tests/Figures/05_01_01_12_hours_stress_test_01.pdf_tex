@@ -1,0 +1,72 @@
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file '05_01_01_12_hours_stress_test_01.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{508.30224609bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.75859018)%
+    \put(0,0){\includegraphics[width=\unitlength]{05_01_01_12_hours_stress_test_01.pdf}}%
+    \put(0.0869392,0.02919679){\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0.24054348,0.02919679){\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.41575616,0.02919679){\makebox(0,0)[lb]{\smash{2000}}}%
+    \put(0.59144494,0.02919679){\makebox(0,0)[lb]{\smash{3000}}}%
+    \put(0.76676583,0.02919679){\makebox(0,0)[lb]{\smash{4000}}}%
+    \put(0.942732,0.02919679){\makebox(0,0)[lb]{\smash{5000}}}%
+    \put(0.44108361,0.0040826){\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
+    \put(0.07312164,0.04599585){\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0.04330434,0.15931426){\makebox(0,0)[lb]{\smash{500}}}%
+    \put(0.02904117,0.27263306){\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.02904117,0.38595146){\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.02818046,0.49926987){\makebox(0,0)[lb]{\smash{2000}}}%
+    \put(0.02818046,0.61258827){\makebox(0,0)[lb]{\smash{2500}}}%
+    \put(0.02827273,0.72590668){\makebox(0,0)[lb]{\smash{3000}}}%
+    \put(0.01425548,0.27516501){\rotatebox{90}{\makebox(0,0)[lb]{\smash{outgoing packets per [s]}}}}%
+    \put(0.32006113,0.74433469){\makebox(0,0)[lb]{\smash{outgoing packets per [s] Vs repeat number}}}%
+    \put(0.80108399,0.70185209){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.80108399,0.67298738){\makebox(0,0)[lb]{\smash{Lithium SR3}}}%
+  \end{picture}%
+\endgroup%

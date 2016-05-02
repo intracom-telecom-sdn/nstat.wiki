@@ -23,8 +23,12 @@ The key components in NSTAT tests are
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_active_MT_Cbench_switches}
-    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. The switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} messages to the controller, which replies with also artificial OF1.0 \texttt{FLOW\_MOD} messages.}
+	\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/sb_active_scal_mtcb_crop_final.pdf_tex}
+    %\includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/sb_active_scal_mtcb_crop_final}
+    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. 
+		The switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} messages to the controller, 
+		which replies with also artificial OF1.0 \texttt{FLOW\_MOD} messages.}
     \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
 \end{figure}
 %-------------------------------------------------------------------------------

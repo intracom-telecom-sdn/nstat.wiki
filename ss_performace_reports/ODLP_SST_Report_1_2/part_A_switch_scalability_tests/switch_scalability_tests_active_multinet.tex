@@ -27,7 +27,9 @@ topology switches.
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/sb_active_scalability_multinet}
+    %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/sb_active_scalability_multinet}
+	  \def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/sb_active_scal_min_crop_final.pdf_tex}
     \caption{Representation of switch scalability stress test with active Multinet 
 		switches. OpenFlow 1.3 \texttt{PACKET\_IN} traf\mbox{}fic is triggered, from the 
 		topology switches, which leads to \texttt{FLOW\_MOD} messages being sent by the 
@@ -38,8 +40,11 @@ topology switches.
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01}
-    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of controller throughput variation $Mbytes/s$ vs number of network switches $N$. Topology size scales from 192 $\rightarrow$ 4800 switches.}
+    %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01}
+		\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf_tex}
+    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of 
+		controller throughput variation $Mbytes/s$ vs number of network switches $N$. Topology size scales from 192 $\rightarrow$ 4800 switches.}
     \label{fig:sec_04_02_Fig_01}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -52,8 +57,12 @@ use of oftraf \cite{OFTRAF} OpenFlow traf\mbox{}fic monitor tool which returns t
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_idle_mtcbench_switches}
-    \caption{Representation of switch scalability stress test with idle MT--Cbench switches.~MT--Cbench switches sit \textbf{idle} during main operation, without sending or receiving any kind of messages.}
+		%\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_idle_mtcbench_switches}
+		\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+    \caption{Representation of switch scalability stress test with idle MT--Cbench switches.~
+		MT--Cbench switches sit \textbf{idle} during main operation, without sending 
+		or receiving any kind of messages.}
     \label{fig:switch_scalability_stress_test_with_idle_mtcbench_switches}
 \end{figure}
 %-------------------------------------------------------------------------------

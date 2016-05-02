@@ -1,0 +1,71 @@
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'sb_idle_stab_min_crop_final.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{400.55498047bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.66916269)%
+    \put(0,0){\includegraphics[width=\unitlength]{sb_idle_stab_min_crop_final.pdf}}%
+    \put(0.44067776,0.61165398){\makebox(0,0)[lb]{\smash{SDN
+controller}}}%
+    \put(0.01796442,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
+switch 1}}}%
+    \put(0.89544661,0.2126078){\makebox(0,0)[lb]{\smash{...}}}%
+    \put(0.32683576,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
+switch 2}}}%
+    \put(0.64978755,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
+switch 3}}}%
+    \put(0.20011163,0.35790615){\rotatebox{41.50021453}{\makebox(0,0)[lb]{\smash{OF1.0tra
+f
+f
+i
+c
+*}}}}%
+    \put(0.01197274,0.00649385){\makebox(0,0)[lb]{\smash{*, ** a few messages during initialization, idle during main execution}}}%
+    \put(0.24355134,0.32555105){\rotatebox{41.4004586}{\makebox(0,0)[lb]{\smash{OF1.0traffic**}}}}%
+  \end{picture}%
+\endgroup%

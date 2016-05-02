@@ -48,8 +48,10 @@
 \definecolor{color4}{RGB}{0,0,0}       % Intracom red color
 \usepackage{sansmath}
 \usepackage{mathspec}
-\setmainfont[Mapping=tex-text]{Myriad Pro Light}
+% \setmainfont[Mapping=tex-text]{Myriad Pro Light}
 
+\usepackage{pstricks}
+\usepackage{graphicx}
 \usepackage{fontspec}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: creating INDEX
@@ -85,7 +87,7 @@
             pdfstartpage=1,
             latex2html
             }
-\usepackage{bookmark}\bookmarksetup{numbered,open,}						
+\usepackage{bookmark}\bookmarksetup{numbered,open,}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: FONTS
 %-------------------------------------------------------------------------------
@@ -224,7 +226,7 @@
 \rule{6pt}{\textheight}     % Vertical line
 \hspace*{0.05\textwidth}    % Whitespace between the vertical line and title page text
 \parbox[b]{0.75\textwidth}
-	{                         % Paragraph box which restricts text to less than the width of the page
+  {                         % Paragraph box which restricts text to less than the width of the page
 
 {\noindent\bfseries \textcolor{white}{\sffamily \LARGE{OpenDaylight}} \\[0.5\baselineskip]
                     \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
@@ -234,7 +236,7 @@
 
 \vspace{0.5\textheight}     % Whitespace between the title block and the publisher
 {\noindent \footnotesize{ \textcolor{white}{\hfill\mbox{} \sffamily  www.intracom-telecom.com $|$ intracom-telecom-sdn.github.com $|$ sdn-nfv@intracom-telecom.com}} \\[0.5\baselineskip] \vfill\hfill \includegraphics[scale=1]{NSTAT_config/Figures/Picture2}}\\[\baselineskip] % Publisher and logo
-	}
+  }
 }
 \endgroup}
 %-------------------------------------------------------------------------------
