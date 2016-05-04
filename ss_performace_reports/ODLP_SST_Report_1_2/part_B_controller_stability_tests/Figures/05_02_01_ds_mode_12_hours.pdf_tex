@@ -49,8 +49,9 @@
   \global\let\svgscale\undefined%
   \makeatother%
   \begin{picture}(1,0.77552604)%
-    \put(0,0){\includegraphics[width=\unitlength]{05_02_01_ds_mode_12_hours.pdf}}%
-    \put(0.0563593,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0,0){\includegraphics[width=\unitlength]{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf}}%
+    {\footnotesize
+	\put(0.0563593,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.12238754,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.20535342,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
     \put(0.28869246,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3000}}}%
@@ -67,7 +68,6 @@
     \put(0.03394081,0.70355408){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30}}}%
     \put(0.0343263,0.74990956){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{35}}}%
     \put(0.02295446,0.4888398){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/sec]}}}}%
-    \put(0.11878247,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium (RC2)]}}}%
     \put(0.55617671,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.62220433,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.70517021,0.41226066){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
@@ -84,7 +84,6 @@
     \put(0.53375837,0.70355408){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30}}}%
     \put(0.53414386,0.74990956){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{35}}}%
     \put(0.52277201,0.4888398){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/sec]}}}}%
-    \put(0.62941754,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Lithium (SR3)}}}%
     \put(0.0563593,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.12238754,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.20535342,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
@@ -99,7 +98,7 @@
     \put(0.02208711,0.2720362){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
     \put(0.02208711,0.33103409){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{250}}}%
     \put(0.01117307,0.1724281){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes]}}}}%
-    \put(0.11504788,0.37497489){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Mbytes, [Beryllium (RC2)]}}}%
+    
     \put(0.55617671,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.62220433,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.70517021,0.02288366){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
@@ -114,6 +113,11 @@
     \put(0.5219039,0.2720362){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
     \put(0.5219039,0.33103409){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{250}}}%
     \put(0.51099001,0.1724281){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes]}}}}%
+
+	\put(0.11878247,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium (RC2)]}}}%
+	\put(0.62941754,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Lithium (SR3)}}}%
+	\put(0.11504788,0.37497489){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Mbytes, [Beryllium (RC2)]}}}%
     \put(0.62256206,0.37497489){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Mbytes, [Lithium (RC2)]}}}%
+	}
   \end{picture}%
 \endgroup%

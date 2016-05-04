@@ -72,8 +72,6 @@
     \put(0.02927195,0.63972178){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{401}}}%
     \put(0.01471822,0.33859418){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
     \put(0.37331597,0.77336877){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{inter thread creation delay: 4sec}}}%
-    \put(0.17241727,0.72319424){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.17241727,0.6877145){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
     \put(0.47923191,0.20257166){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
     \put(0.66398471,0.25696592){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800}}}%
     \put(0.784965,0.36950557){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
@@ -88,6 +86,10 @@
     \put(0.87968592,0.55613413){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4000}}}%
     \put(0.89562909,0.60302567){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4500}}}%
     \put(0.90782091,0.64897954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{5000}}}%
+	}
+	{\tiny
+    \put(0.17241727,0.72319424){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.17241727,0.6877145){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
 	}
   \end{picture}%
 \endgroup%

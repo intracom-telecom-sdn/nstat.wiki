@@ -50,7 +50,8 @@
   \makeatother%
   \begin{picture}(1,0.78894443)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf}}%
-    \put(0.04131579,0.03398765){\makebox(0,0)[lb]{\smash{10}}}%
+    {\footnotesize
+	  \put(0.04131579,0.03398765){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.07273353,0.04826189){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.34747903,0.03376255){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.37889677,0.04803679){\makebox(0,0)[lb]{\smash{2}}}%
@@ -64,9 +65,10 @@
     \put(0.02861681,0.41565367){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.02913119,0.59358636){\makebox(0,0)[lb]{\smash{15}}}%
     \put(0.02771663,0.77119808){\makebox(0,0)[lb]{\smash{20}}}%
-    \put(0.01472835,0.31058906){\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
-    \put(0.15530399,0.73918673){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.15530399,0.70292244){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+    \put(0.01472835,0.32){\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
+		\put(0.39690342,0.79){\makebox(0,0)[lb]{\smash{number of flows: N=10000}}}%
+}
+{\tiny
     \put(0.08771929,0.40100258){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|8.92}}}%
     \put(0.18421051,0.42481208){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|9.54}}}%
     \put(0.08897243,0.32080209){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|7.87}}}%
@@ -79,5 +81,10 @@
     \put(0.8345864,0.63032588){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|15.35}}}%
     \put(0.6290727,0.37343374){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|8.45}}}%
     \put(0.83834585,0.54887222){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|14.45}}}%
+	}
+	{\tiny
+	\put(0.15530399,0.73918673){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.15530399,0.70292244){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
   \end{picture}%
 \endgroup%

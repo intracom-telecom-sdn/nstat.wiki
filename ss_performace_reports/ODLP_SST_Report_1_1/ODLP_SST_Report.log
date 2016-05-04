@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2016.2.22)  8 APR 2016 12:43
+This is pdfTeX, Version 3.14159265-2.6-1.40.16 (MiKTeX 2.9 64-bit) (preloaded format=pdflatex 2016.2.22)  4 MAY 2016 10:06
 entering extended mode
 **\input{ODLP_SST_Report.tex}
 (ODLP_SST_Report.tex (SelfArx.cls
@@ -159,7 +159,7 @@ dr.sty"
 ) ("C:\Program Files\MiKTeX 2.9\tex\latex\lastpage\lastpage.sty"
 Package: lastpage 2015/03/29 v1.2m Refers to last page's name (HMM; JPG)
 ) ("C:\Program Files\MiKTeX 2.9\tex\latex\titlesec\titlesec.sty"
-Package: titlesec 2016/03/15 v2.10.1 Sectioning titles
+Package: titlesec 2016/03/21 v2.10.2 Sectioning titles
 \ttl@box=\box26
 \beforetitleunit=\skip71
 \aftertitleunit=\skip72
@@ -206,7 +206,7 @@ File: microtype.cfg 2013/05/23 v2.5a microtype main configuration file (RS)
 )) (ODLP_config/ODLP_config.tex ("C:\Program Files\MiKTeX 2.9\tex\latex\base\makeidx.sty"
 Package: makeidx 2014/09/29 v1.0m Standard LaTeX package
 ) ("C:\Program Files\MiKTeX 2.9\tex\latex\tools\multicol.sty"
-Package: multicol 2015/08/19 v1.8n multicolumn formatting (FMi)
+Package: multicol 2016/02/08 v1.8o multicolumn formatting (FMi)
 \c@tracingmulticols=\count103
 \mult@box=\box28
 \multicol@leftmargin=\dimen138
@@ -571,7 +571,7 @@ l.33 ...ODLP_Results_Summary/ODLP_Results_Summary}
 Here is how much of TeX's memory you used:
  10430 strings out of 493622
  159096 string characters out of 3143641
- 296018 words of memory out of 3000000
+ 296019 words of memory out of 3000000
  13614 multiletter control sequences out of 15000+200000
  21174 words of font info for 67 fonts, out of 3000000 for 9000
  1025 hyphenation exceptions out of 8191

@@ -22,4 +22,70 @@
 Details of the experimental setup are presented in Table~
 \ref{table:experimental_setup}.
 %-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+	\def\svgwidth{0.475\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/sb_active_scal_mtcb_crop_final.pdf_tex}
+    %\includegraphics[width=0.45\textwidth]{part_A_switch_scalability_tests/Figures/sb_active_scal_mtcb_crop_final}
+    \caption{Representation of switch scalability stress test with \textbf{active} MT--Cbench switches. 
+		The switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} messages to the controller, 
+		which replies with also artificial OF1.0 \texttt{FLOW\_MOD} messages.}
+    \label{fig:switch_scalability_stress_test_with_active_MT_Cbench_switches}
+\end{figure}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{table*}[!t]
+\caption{Stress tests experimental setup.}
+\label{table:experimental_setup}
+\centering
+    \begin{tabular}{|c||c|}
+    \hline
+    Host operating system & Centos 7, kernel 3.10.0 \\
+    \hline
+    Server platform & Dell R720 \\
+    \hline
+    Processor model & Intel Xeon CPU E5--2640 v2 \@ 2.00GHz\\
+    \hline
+    Total system CPUs & 32 \\
+    \hline
+    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
+    \hline
+    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+		\hline
+    Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
+    \hline
+    SDN Controllers under test &  \href{https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/}{OpenDaylight Beryllium RC2},  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium SR3} \\
+    \hline
+    OpenDaylight configuration  & persistence: disabled, openflow plugin implementation: `Helium design'\\
+    \hline
+     Multinet OVS version  & 2.0.2\\
+    \hline
+    \end{tabular}
+\end{table*}
+%-------------------------------------------------------------------------------
+\par As mentioned in section \ref{sec:NSTAT_Introduction} In our stress tests we 
+have experimented with emulated switches operating in idle and active 
+\textbf{mode} using both MT--Cbench and Multinet for emulating the network 
+topology.
+%-------------------------------------------------------------------------------
+\par In MT--Cbench tests the controller is configured to start with the 
+"drop-test" feature installed. The emulated switches are arranged in a 
+disconnected topology, meaning they do not have any interconnection between 
+them. As we have already mentioned, this feature, along with the limited 
+protocol support, constitute MT--Cbench a special-purpose OpenFlow generator 
+and not a full--fledged, realistic OpenFlow switch emulator. 
+%-------------------------------------------------------------------------------
+\par Two dif\mbox{}ferent configurations of the controller are evaluated with MT--
+Cbench active switches: in "RPC mode" configuration, the controller is 
+configured to directly reply to Packet--In’s sent by the switches with a 
+predefined message at the OpenFlow plugin level. In "DataStore mode" 
+configuration, the controller additionally performs updates in its data 
+store. In all cases, MT--Cbench is configured to operate in "Latency mode", 
+meaning that each switch sends a Packet--In message only after it has received 
+a reply for the previous one.
+%-------------------------------------------------------------------------------
+\par In all stress tests the baseline the OpenFlow plugin 
+implementation is deployed, codenamed "Helium--design".
+%-------------------------------------------------------------------------------
 % EOF ODLP_Experimental_Setup

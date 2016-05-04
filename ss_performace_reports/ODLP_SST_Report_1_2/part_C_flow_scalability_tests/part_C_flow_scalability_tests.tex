@@ -55,8 +55,10 @@ created and managed from the NB generator.
 These threads emulate the different NB applications that may send simultaneous 
 requests. In order to control the rate of these requests we use a configurable 
 delay between each request transmission from the worker threads. Each worker 
-controls a subset of switches. Switches are distributed evenly among workers and 
-a worker may control more than one switches. The total number of requests is 
+controls a subset of switches.
+%-------------------------------------------------------------------------------
+\par Switches are distributed evenly among workers and 
+a {wor-ker} may control more than one switches. The total number of requests is 
 defined and distributed evenly among the worker threads and the switches of the 
 connected topology.
 %-------------------------------------------------------------------------------

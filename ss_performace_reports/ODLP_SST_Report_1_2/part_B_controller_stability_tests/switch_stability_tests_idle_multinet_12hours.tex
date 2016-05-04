@@ -22,30 +22,36 @@
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
-    \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01}
+    % \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01}
+	\def\svgwidth{0.475\textwidth}
+	\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf_tex}  
     \caption{Controller stability stress test with idle Multinet switches. Comparison
-		analysis for outgoing packets per $s$ between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions.}
+		analysis for outgoing packets per s between OpenDaylight Lithium (SR3) 
+		and Beryllium (RC2) versions.}
     \label{fig:05_01_01_12_hours_stress_test_01}
 \end{figure}
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
-    \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02}
+    % \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02}
+	\def\svgwidth{0.475\textwidth}
+	\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02.pdf_tex}  
     \caption{Controller stability stress test with idle Multinet switches. Comparison
-		analysis for outgoing $kbytes/s$ between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions.}
+		analysis for outgoing $kbytes/s$ between OpenDaylight Lithium (SR3) 
+		and Beryllium (RC2) versions.}
     \label{fig:05_01_01_12_hours_stress_test_02}
 \end{figure}
 %-------------------------------------------------------------------------------
 \begin{itemize}
-	\item Topology size: (number of topology switches per worker node) 200
-	\item Number of worker nodes: $16$
-	\item Group size: $1$
-	\item Group delay: $2000ms$
+	\item Topology size (number of topology switches per worker node): 200
+	\item Number of worker nodes: 16
+	\item Group size: 1
+	\item Group delay: 2000ms
 	\item Topology type: "Linear"
-	\item Hosts per switch: $1$
-	\item oftraf monitoring interval: 10000$ms$
-	\item Monitor repeats: $4320$
-	\item OpenVSwitch version: $2.0.2$
+	\item Hosts per switch: 1
+	\item oftraf monitoring interval: 10000ms
+	\item Monitor repeats: 4320
+	\item OpenVSwitch version: 2.0.2
 \end{itemize}
-In this case switch topology size is equal to $3200$
+In this case switch topology size is equal to 3200
 %-------------------------------------------------------------------------------

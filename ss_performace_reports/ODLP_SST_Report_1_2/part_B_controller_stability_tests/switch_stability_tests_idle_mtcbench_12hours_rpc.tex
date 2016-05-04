@@ -23,13 +23,15 @@
 	\item Controller: RPC mode
 	\item MT--Cbench generator: Latency mode, 500 switches (50 switches per thread, 10 threads, 
 	\item $8s$ between thread creation) 
-	\item 4320 internal generator repeats, 10 secs each ($12h$ total running time)
+	\item 4320 internal generator repeats, 10 secs each (12h total running time)
 \end{itemize}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[h]
 \centering
-    \includegraphics[width=\textwidth]{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours}
+    %\includegraphics[width=\textwidth]{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours}
+		\def\svgwidth{\textwidth}
+		\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
     \caption{Controller stability stress test with idle MT--Cbench switches. Throughput Comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions.}
     \label{fig:05_02_02_rpc_mode_12_hours}
 \end{figure*}

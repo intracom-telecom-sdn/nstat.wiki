@@ -19,6 +19,7 @@
 %  COMMANDS for: defining newcommands
 %-------------------------------------------------------------------------------
 \newcommand{\paperTitle}{OpenDaylight Performance Stress Tests Report}
+\newcommand{\paperTitleTitleBar}{INTRACOM TELECOM: SDN/NFV Lab/ Greece: \paperTitle}
 \newcommand{\releaseNumber}{1.2}
 % \newcommand{\authors}{\textbf{Athens}:~
 %                       Nikos Anastopoulos,
@@ -53,6 +54,8 @@
 \usepackage{pstricks}
 \usepackage{graphicx}
 \usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: creating INDEX
 %-------------------------------------------------------------------------------
@@ -82,9 +85,11 @@
             citecolor=linkscolor,
             linkcolor=linkscolor,
             bookmarksopen=false,
-            pdftitle={\paperTitle},
+            pdftitle={\paperTitleTitleBar},
             pdfauthor={nstat@intracom-telecom.com},
             pdfstartpage=1,
+						bookmarksopenlevel=2,
+						pdfdisplaydoctitle=true,
             latex2html
             }
 \usepackage{bookmark}\bookmarksetup{numbered,open,}

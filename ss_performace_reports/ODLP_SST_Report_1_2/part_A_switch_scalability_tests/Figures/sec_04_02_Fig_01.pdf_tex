@@ -36,7 +36,7 @@
   }%
   \providecommand\rotatebox[2]{#2}%
   \ifx\svgwidth\undefined%
-    \setlength{\unitlength}{482.60019531bp}%
+    \setlength{\unitlength}{482.86577148bp}%
     \ifx\svgscale\undefined%
       \relax%
     \else%
@@ -48,39 +48,40 @@
   \global\let\svgwidth\undefined%
   \global\let\svgscale\undefined%
   \makeatother%
-  \begin{picture}(1,0.78682207)%
+  \begin{picture}(1,0.78640388)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf}}%
-		{\tiny
-    \put(0.04127821,0.032334){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.06764497,0.04431337){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2}}}%
-    \put(0.50377286,0.032334){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.53013961,0.04431337){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3}}}%
-    \put(0.9662675,0.03251531){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.99263427,0.04449468){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4}}}%
-    \put(0.35785081,0.00411791){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
-    \put(0.04221708,0.05582339){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
-    \put(0.0430913,0.15798067){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2}}}%
-    \put(0.04166673,0.26041427){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4}}}%
-    \put(0.04224962,0.36273293){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{6}}}%
-    \put(0.04231426,0.46503504){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{8}}}%
-    \put(0.02994647,0.56733711){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.03065865,0.66949621){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{12}}}%
-    \put(0.02975211,0.77192879){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{14}}}%
-    \put(0.01508552,0.36871928){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes/s]}}}}%
-    \put(0.15296487,0.73820108){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.15296487,0.70168016){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
-    \put(0.13205405,0.5526948){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|9.34}}}%
-    \put(0.28336599,0.56334653){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|9.50}}}%
-    \put(0.42973992,0.57950047){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|9.75}}}%
-    \put(0.55375206,0.59875839){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|10.14}}}%
-    \put(0.69314244,0.64609175){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|11.05}}}%
-    \put(0.77391339,0.74421525){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|12.95}}}%
-    \put(0.77673462,0.55389344){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|9.22}}}%
-    \put(0.6942008,0.26410815){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|4.59}}}%
-    \put(0.5538934,0.1989981){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|2.27}}}%
-    \put(0.43192679,0.14143486){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|1.18}}}%
-    \put(0.29373498,0.1129376){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|0.59}}}%
-    \put(0.14270573,0.09551378){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|0.23}}}%
-		}
+	{\tiny
+    \put(0.04180556,0.03231626){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.06815781,0.04428905){\makebox(0,0)[lb]{\smash{2}}}%
+    \put(0.50404582,0.03231626){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.53039807,0.04428905){\makebox(0,0)[lb]{\smash{3}}}%
+    \put(0.96628609,0.03249747){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.99263834,0.04447026){\makebox(0,0)[lb]{\smash{4}}}%
+    \put(0.35820405,0.00411567){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    \put(0.04342361,0.0559222){\makebox(0,0)[lb]{\smash{5}}}%
+    \put(0.03048005,0.17508057){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.03093297,0.29449803){\makebox(0,0)[lb]{\smash{15}}}%
+    \put(0.02973575,0.41365537){\makebox(0,0)[lb]{\smash{20}}}%
+    \put(0.03018867,0.53294318){\makebox(0,0)[lb]{\smash{25}}}%
+    \put(0.02980036,0.65223099){\makebox(0,0)[lb]{\smash{30}}}%
+    \put(0.03025349,0.7715188){\makebox(0,0)[lb]{\smash{35}}}%
+    \put(0.01507722,0.36851653){\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes/s]}}}}%
+
+    \put(0.14260632,0.20252644){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|9.98}}}%
+    \put(0.29052149,0.20654521){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|10.02}}}%
+    \put(0.43018782,0.20612253){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|10.11}}}%
+    \put(0.55413174,0.21211564){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|10.36}}}%
+    \put(0.69344546,0.22628747){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|11.09}}}%
+    \put(0.77748554,0.2779673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|13.02}}}%
+    \put(0.14394845,0.51406463){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|23.20}}}%
+    \put(0.29240301,0.52309868){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|23.48}}}%
+    \put(0.4305474,0.53100481){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|23.93}}}%
+    \put(0.55269971,0.54855041){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|24.75}}}%
+    \put(0.69058139,0.61215578){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|27.15}}}%
+    \put(0.77596361,0.73261106){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|32.19}}}%
+
+    \put(0.15343078,0.73779514){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.15343078,0.70129431){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
   \end{picture}%
 \endgroup%

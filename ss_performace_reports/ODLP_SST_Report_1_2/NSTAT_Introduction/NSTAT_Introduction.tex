@@ -24,35 +24,6 @@ OpenDaylight Beryllium RC2 controller and compare them against the Lithium S3
 release. The investigation focuses both on the SouthBound (SB) and NorthBound 
 (NB) controller's interface and targets the following objectives:
 %-------------------------------------------------------------------------------
-\begin{table*}[!t]
-\caption{stress tests experimental setup}
-\label{table:experimental_setup}
-\centering
-    \begin{tabular}{|c||c|}
-    \hline
-    Host operating system & Centos 7, kernel 3.10.0 \\
-    \hline
-    Server platform & Dell R720 \\
-    \hline
-    Processor model & Intel Xeon CPU E5--2640 v2 \@ 2.00GHz\\
-    \hline
-    Total system CPUs & 32 \\
-    \hline
-    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
-    \hline
-    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
-		\hline
-    Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
-    \hline
-    SDN Controllers under test &  \href{https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/}{OpenDaylight Beryllium RC2},  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium SR3} \\
-    \hline
-    OpenDaylight configuration  & persistence: disabled, openflow plugin implementation: `Helium design'\\
-    \hline
-     Multinet OVS version  & 2.0.2\\
-    \hline
-    \end{tabular}
-\end{table*}
-%-------------------------------------------------------------------------------
 \begin{itemize}
   \item controller throughput,
 	\item switch scalability,
@@ -106,7 +77,9 @@ large--scale topology.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-    \includegraphics[width=0.45\textwidth]{Figures/nstat_architecture}
+    %\includegraphics[width=0.45\textwidth]{Figures/nstat_architecture}
+		\def\svgwidth{0.455\textwidth}
+		\input{Figures/nstat_architecture.pdf_tex}
     \caption{NSTAT architecture}
     \label{fig:nstat_architecture}
 \end{figure}

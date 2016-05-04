@@ -61,18 +61,11 @@
     \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.04972678,0.24078646){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{5}}}%
     \put(0.03411725,0.30056474){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.03405231,0.37249347){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{16}}}%
-    \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.03369454,0.50418383){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{27}}}%
     \put(0.03414992,0.56430343){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{32}}}%
-    \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.03327184,0.67217988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{41}}}%
-    \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
-    \put(0.02962961,0.16867833){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.01489817,0.35007194){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-    \put(0.16226507,0.74770921){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.16226507,0.71102681){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
     \put(0.29575704,0.20654522){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{50}}}%
     \put(0.38109022,0.22206025){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
     \put(0.47987134,0.17842398){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
@@ -86,6 +79,10 @@
     \put(0.8809042,0.68557464){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4000}}}%
     \put(0.91235538,0.17648468){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{5000}}}%
     \put(0.84211639,0.57599917){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3000}}}%
+	}
+	{\tiny
+    \put(0.16226507,0.74770921){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.16226507,0.71102681){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%		
 	}
   \end{picture}%
 \endgroup%

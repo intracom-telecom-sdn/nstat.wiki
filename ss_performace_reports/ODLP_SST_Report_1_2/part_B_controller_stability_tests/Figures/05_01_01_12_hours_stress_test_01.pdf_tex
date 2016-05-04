@@ -49,8 +49,9 @@
   \global\let\svgscale\undefined%
   \makeatother%
   \begin{picture}(1,0.75859018)%
-    \put(0,0){\includegraphics[width=\unitlength]{05_01_01_12_hours_stress_test_01.pdf}}%
-    \put(0.0869392,0.02919679){\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0,0){\includegraphics[width=\unitlength]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf}}%
+    {\footnotesize
+	\put(0.0869392,0.02919679){\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.24054348,0.02919679){\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.41575616,0.02919679){\makebox(0,0)[lb]{\smash{2000}}}%
     \put(0.59144494,0.02919679){\makebox(0,0)[lb]{\smash{3000}}}%
@@ -66,7 +67,10 @@
     \put(0.02827273,0.72590668){\makebox(0,0)[lb]{\smash{3000}}}%
     \put(0.01425548,0.27516501){\rotatebox{90}{\makebox(0,0)[lb]{\smash{outgoing packets per [s]}}}}%
     \put(0.32006113,0.74433469){\makebox(0,0)[lb]{\smash{outgoing packets per [s] Vs repeat number}}}%
-    \put(0.80108399,0.70185209){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+	}
+    {\tiny
+	\put(0.80108399,0.70185209){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
     \put(0.80108399,0.67298738){\makebox(0,0)[lb]{\smash{Lithium SR3}}}%
+	}
   \end{picture}%
 \endgroup%

@@ -50,7 +50,8 @@
   \makeatother%
   \begin{picture}(1,0.76162313)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf}}%
-    \put(0.07451522,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
+    {\footnotesize
+	\put(0.07451522,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.10484496,0.04659057){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.37007597,0.03259335){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.4004057,0.04637327){\makebox(0,0)[lb]{\smash{2}}}%
@@ -70,8 +71,8 @@
     \put(0.04642781,0.66821759){\makebox(0,0)[lb]{\smash{700}}}%
     \put(0.04608637,0.74449133){\makebox(0,0)[lb]{\smash{800}}}%
     \put(0.01446077,0.25643076){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows installation rate [Flows/s]}}}}%
-    \put(0.77717911,0.71358855){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.77717911,0.67858009){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+}
+{\tiny
     \put(0.12106378,0.6351354){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|617.12}}}%
     \put(0.21116131,0.70996889){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|718.00}}}%
     \put(0.11995278,0.48277549){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|483.38}}}%
@@ -84,5 +85,10 @@
     \put(0.84684223,0.15778063){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|2.5}}}%
     \put(0.6887272,0.15713954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|55.25}}}%
     \put(0.84563251,0.11311691){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|-1}}}%
+    }
+	{\tiny
+    \put(0.77717911,0.71358855){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.77717911,0.67858009){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}	
   \end{picture}%
 \endgroup%

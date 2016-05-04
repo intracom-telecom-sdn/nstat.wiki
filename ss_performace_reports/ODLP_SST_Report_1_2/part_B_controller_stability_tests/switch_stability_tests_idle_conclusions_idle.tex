@@ -23,23 +23,32 @@ As we can see from the figures, Beryllium RC2 has significantly lower idle
 traf\mbox{}fic overhead, compared to Lithium SR3. Analyzing the OpenFlow message types, 
 using oftraf monitoring tool we took the following distribution of messages in 
 an interval of 60 secs. Both controllers were configured to request for 
-statistics with a minimum interval of $5000ms$ (setting min--request--net--monitor--interval$=5000$ in file \texttt{30-statistics-manager.xml}\footnote{file path:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}).
+statistics with a minimum interval of 5000ms (setting min--request--net--monitor--interval$=$5000 in file {30-stati-stics-manager.xml}\footnote{file path:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}).
 %-------------------------------------------------------------------------------
 \begin{table*}[!htb]
-	\caption{}
+	\caption{OpenFlow traf\mbox{}fic breakdown for a sample 1--min stability test with a Linear--switch Multinet topology.}
 	\label{table:idle_stability_tests_conclusions}
 	\centering
-    \begin{tabular}{|c||c|}
-    \hline
-		Lithium SR3 & Berilium RC2\\
-		\hline
-     PacketOut: [messages: 5037, bytes: 643848] & PacketOut: [messages: 5307, bytes: 678138]\\
-		\hline
-		EchoRes: [messages: 9135, bytes: 63945] & EchoRes: [messages: 8901, bytes: 62307]\\
-		\hline
-		MultipartReq: [messages: 80040, bytes: 4265880] & MultipartReq: [messages: 4797, bytes: 132531]\\
-    \hline
-    \end{tabular}
+    \begin{tabular}{*5c}
+\toprule
+{} &  \multicolumn{2}{c}{\textbf{Lithium SR3} } & \multicolumn{2}{c}{\textbf{Beryllium RC2}}\\
+\hline
+\hline
+{}   & Packets   & Bytes    & Packets & Bytes \\
+\hline
+\textbf{Incoming traf\mbox{}fic}   &  \multicolumn{4}{c}{}\\
+\hline
+\texttt{OFPT\_ECHO\_REQUEST}   &  6558    & 45906   & 6832  & 47824\\
+\texttt{OFPT\_PACKET\_IN}      &  4723    & 612772  & 4957  & 643468\\
+\texttt{OFPT\_MULTIPART\_REPLY}&  139528  &  8029791& 4787  & 3402334\\
+\hline
+\textbf{Outgoing traf\mbox{}fic}    &  \multicolumn{4}{c}{}\\
+\hline
+\texttt{OFPT\_PACKET\_OUT}          &  5037 & 643848   &  5307  & 678138\\
+\texttt{OFPT\_ECHO\_REPLY}          &  9135 & 63945    & 8901   & 62307\\
+\texttt{OFPT\_MULTIPART\_REQUEST}   &  80040& 4265880  & 4797  & 132531\\
+\midrule
+\end{tabular}
 \end{table*}
 %-------------------------------------------------------------------------------
 The increased idle traf\mbox{}fic of Lithium SR3 is due to the increased MultipartReq messages. This causes an overhead to the communication channel between the controller and switches.

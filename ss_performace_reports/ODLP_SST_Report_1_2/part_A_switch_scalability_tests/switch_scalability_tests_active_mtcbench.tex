@@ -27,6 +27,13 @@ controller can sustain while they consistently initiate traf\mbox{}fic to it (ac
 and how the controller servicing throughput scales as more switches are being
 added. MT--Cbench switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} 
 messages to the controller, which replies with also artificial OF1.0 
-\texttt{FLOW\_MOD} messages; these message types dominate the traf\mbox{}fic exchanged 
-between the switches and the controller.
+\texttt{FLOW\_MOD} messages; these message types dominate the traf\mbox{}fic 
+exchanged between the switches and the controller.
+%-------------------------------------------------------------------------------
+In order to push the controller performance to its limits, all test nodes 
+(controller, MT--Cbench) were executed on bare metal. To isolate the nodes from 
+each other, the 
+\href{https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares}{CPU shares}\footnote{see NSTAT
+wiki section \href{https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests}{Capping controller and emulator CPU resources in collocated tests}} 
+feature of NSTAT was used.
 %-------------------------------------------------------------------------------

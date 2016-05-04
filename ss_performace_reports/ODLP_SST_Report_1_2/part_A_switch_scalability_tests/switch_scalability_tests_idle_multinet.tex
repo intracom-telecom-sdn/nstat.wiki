@@ -23,9 +23,9 @@ This is a switch scalability test with idle switches emulated using Multinet.
 The objective of this test is twofold:
 %-------------------------------------------------------------------------------
 \begin{itemize}
-  \item first, to find the largest number of idle switches the controller can
+  \item to find the largest number of idle switches the controller can
   accept and maintain.
-  \item second, to find the combination of boot--up--related configuration keys
+  \item to find the combination of boot--up--related configuration keys
   that leads to the fastest successful network boot--up.
 \end{itemize}
 %-------------------------------------------------------------------------------
@@ -39,14 +39,14 @@ by the controller, and the discovery time.
 messages sent by the controller at regular intervals. These types of messages
 dominate the total traf\mbox{}fic volume during execution.
 %-------------------------------------------------------------------------------
-\par The topology types currently supported are:
+\par The topology types currently supported by Multinet are:
 \begin{my_enumerate}
   \item "Disconnected"
   \item "Linear"
   \item "Mesh"
   \item "Ring"
 \end{my_enumerate}
-For the Multinet based tests in this section we make use of "Linear" and
+However, for the Multinet based tests in this section we make use of "Linear" and
 "Disconnected" topologies.
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, the controller
