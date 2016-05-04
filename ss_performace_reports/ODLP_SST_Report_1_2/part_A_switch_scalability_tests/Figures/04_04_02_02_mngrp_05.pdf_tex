@@ -50,6 +50,11 @@
   \makeatother%
   \begin{picture}(1,0.75725108)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_05.pdf}}%
+    {\tiny
+    \put(0.18120637,0.71651977){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.18120637,0.68136751){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
+	{\footnotesize
     \put(0.07071359,0.03272723){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.10116791,0.04656376){\makebox(0,0)[lb]{\smash{3}}}%
     \put(0.96103807,0.03294543){\makebox(0,0)[lb]{\smash{10}}}%
@@ -62,13 +67,12 @@
     \put(0.05410357,0.13445379){\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.05410357,0.13445379){\makebox(0,0)[lb]{\smash{−1}}}%
     \put(0.01427671,0.33546927){\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-    \put(0.18120637,0.71651977){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.18120637,0.68136751){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
     \put(0.2453909,0.20930402){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600}}}%
     \put(0.51655814,0.28972621){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200}}}%
     \put(0.666061,0.38355215){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800}}}%
     \put(0.78050802,0.66399889){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{6400}}}%
     \put(0.86711657,0.10929177){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{8000}}}%
     \put(0.93929036,0.11032279){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{9600}}}%
+	}
   \end{picture}%
 \endgroup%
