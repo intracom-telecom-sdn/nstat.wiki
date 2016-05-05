@@ -10,8 +10,8 @@
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.0
 %      CREATED:  |21.11.2014|
 %     REVISION:  ---
@@ -244,11 +244,11 @@
 %  REFERENCES
 %-------------------------------------------------------------------------------
 % Remove brackets from numbering in List of References
-%\renewcommand{\@biblabel}[1]{\bfseries\color{color3}\textsuperscript{[#1]}}
-%%\setlength{\bibitemsep}{0cm}
-%\let\oldbibliography\thebibliography
-%\renewcommand{\thebibliography}[1]{%
-%\addcontentsline{toc}{section}{\refname}%
-%\oldbibliography{#1}%
-%\setlength\itemsep{0pt}}%
+\renewcommand{\@biblabel}[1]{\bfseries\color{color3}\textsuperscript{[#1]}}
+%\setlength{\bibitemsep}{0cm}
+\let\oldbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+\addcontentsline{toc}{section}{\refname}%
+\oldbibliography{#1}%
+\setlength\itemsep{0pt}}%
 %-------------------------------------------------------------------------------

@@ -50,12 +50,16 @@
   \makeatother%
   \begin{picture}(1,0.75693489)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/Figure_rpc.pdf}}%
-    {\tiny
+    {\footnotesize
+		\put(0.39477101,0.00396139){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+		\put(0.01451223,0.28056188){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/s]}}}}%
+		}
+		{\tiny
 		\put(0.38684141,0.0311053){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.41220615,0.04262943){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2}}}%
     \put(0.68345387,0.0311053){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.70881864,0.04262943){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3}}}%
-    \put(0.39477101,0.00396139){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    
     \put(0.04051945,0.05370204){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60000}}}%
     \put(0.04051945,0.13024719){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{65000}}}%
     \put(0.04076862,0.20679157){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{70000}}}%
@@ -66,7 +70,7 @@
     \put(0.04036376,0.58951728){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{95000}}}%
     \put(0.02862166,0.66606244){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100000}}}%
     \put(0.02862166,0.74260759){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{105000}}}%
-    \put(0.01451223,0.28056188){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/s]}}}}%
+    
     \put(0.69824861,0.26129808){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2) [mean]}}}%
     \put(0.69824861,0.22616505){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium SR3 [mean]}}}%
     \put(0.69824861,0.19103202){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2) [min]}}}%

@@ -2,17 +2,17 @@
 %
 %         FILE:  |part_C_flow_scalability_tests.tex|
 %
-%        USAGE:  part_C_flow_scalability_tests.tex <usage description how the scipt runs/called
+%        USAGE:  part_C_flow_scalability_tests.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -27,7 +27,7 @@ of the controller. To the NB interface we send requests for flow operations that
 are finally applied, through the SB interface of the controller, on a topology 
 of switches. Specifically, the target metrics that can be explored are:
 %-------------------------------------------------------------------------------
-\begin{itemize}
+\begin{my_itemize}
 	\item maximum rate of flows the controller can handle from the NB interface. 
 	For each request we send to the NB interface of the controller we wait to 
 	receive a successful status code. We do this for all transmitted requests and 
@@ -35,12 +35,12 @@ of switches. Specifically, the target metrics that can be explored are:
 	status codes are received for all of them. Dividing this time with the total 
 	transmitted flows, we get the transmission rate of requests, that the 
 	controller can handle.
-	\item installation rate of flows end to end. With end-to-end we mean that the 
+	\item installation rate of flows end to end. With end--to--end we mean that the 
 	time is counted from the moment the first request is transmitted to the NB 
 	interface of the controller, until we see all transmitted requests in the 
-	operational datastore of the controller. We divide this time with the number 
+	operational "Datastore" of the controller. We divide this time with the number 
 	of total flow operations and we get the installation rate.
-\end{itemize}
+\end{my_itemize}
 This test tries to emulate as closely as possible a situation where multiple NB 
 applications, that each one controls a subset of OpenFlow switches in a topology 
 connected to the SB interface of the controller, sends requests for flows 
@@ -58,7 +58,7 @@ delay between each request transmission from the worker threads. Each worker
 controls a subset of switches.
 %-------------------------------------------------------------------------------
 \par Switches are distributed evenly among workers and 
-a {wor-ker} may control more than one switches. The total number of requests is 
+a worker may control more than one switches. The total number of requests is 
 defined and distributed evenly among the worker threads and the switches of the 
 connected topology.
 %-------------------------------------------------------------------------------

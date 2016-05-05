@@ -2,17 +2,17 @@
 %
 %         FILE:  |flow_scalability_test_configuration.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  flow_scalability_test_configuration.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -20,7 +20,7 @@
 \label{sec:flow_scalability_test_configuration}
 %-------------------------------------------------------------------------------
 For both Lithium (SR3) and Beryllium (RC2) we used the following setup
-\begin{itemize}
+\begin{my_itemize}
 	\item Topology size (number of topology switches per worker node: {1, 2, 4, 35, 70, 330}.
 	\item Number of worker nodes: 15
 	\item Group size: 1
@@ -31,7 +31,7 @@ For both Lithium (SR3) and Beryllium (RC2) we used the following setup
 	\item Flow creation delay: 0ms
 	\item Flow worker threads:  5
 	\item Delete flows after addition: False
-	\item OpenVSwitch version: 2.0.2
-\end{itemize}
+	\item persistence: disabled
+\end{my_itemize}
 In this case switch topology size is equal: 15, 30, 60, 525, 1050, 4950
 %-------------------------------------------------------------------------------

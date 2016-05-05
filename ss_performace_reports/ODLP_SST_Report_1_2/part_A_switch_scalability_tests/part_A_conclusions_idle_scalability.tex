@@ -2,17 +2,17 @@
 %
 %         FILE:  |part_A_conclusions_idle_scalability.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  part_A_conclusions_idle_scalability.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -20,21 +20,38 @@
 \label{sec:part_A_conclusions_idle_scalability}
 %-------------------------------------------------------------------------------
 In idle MT--Cbench switch scalability tests we can observe more clearly the 
-improved Berylium RC2 performance. The only failed cases are observed for group 
-delay\footnote{\texttt{json} input parameter \texttt{cbench\_thread\_creation\_delay\_ms}} 
-of 500ms. All other 
-cases are successful while Lithium fails for bigger group delays than 500ms. 
-Again the performance improvement is focused on the sizes of the topologies 
-Beryllium can handle and not the bootup times.
+improved Beryllium (RC2) performance. The only failed cases are observed for 
+group delay\footnote{\texttt{json} input parameter \texttt{cbench\_thread\_creation
+\_delay\_ms}} of 500ms. All other cases are successful while Lithium fails for bigger group 
+delays than 500ms. Again the performance improvement is focused on the sizes of 
+the topologies Beryllium (RC2) can handle and not the boot--up times.
 %-------------------------------------------------------------------------------
-\par In idle Multinet switch scalability tests we can see that Beryllium RC2 
+\par In idle Multinet switch scalability tests we can see that Beryllium (RC2) 
 controller has a significantly improved performance as it manages to handle 
-larger switch topologies than Lithium SR3. Beryllium can successfully boot 
+larger switch topologies than Lithium (SR3). Beryllium can successfully boot 
 Linear topologies of 6400 switches in groups of 1--group delay 5000ms 
 and $4800$ switches in groups of 5--group delay 500ms.
 %-------------------------------------------------------------------------------
-\par For "`Disconnected" topologies Beryllium RC2 manages to boot topologies 
+\par For "`Disconnected" topologies Beryllium (RC2) manages to boot topologies 
 of 8000 switches for both combinations of group size and delay. For the common 
-successful cases of both controllers, Beryllium RC2 does not have better boot--up 
-times. It just manages to handle larger topologies with equivalent to Lithium SR3, 
-boot--up times.
+successful cases of both controllers, Beryllium (RC2) does not have better boot
+--up times. It just manages to handle larger topologies with equivalent to Lithium 
+(SR3), boot--up times.
+%-------------------------------------------------------------------------------
+\begin{figure*}[t]
+\centering
+		\def\svgwidth{\textwidth}
+		\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
+    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and controller consumed memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
+    \label{fig:05_02_01_ds_mode_12_hours}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[t]
+\centering
+		\def\svgwidth{\textwidth}
+		\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
+    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and controller consumed memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
+    \label{fig:05_02_02_rpc_mode_12_hours}
+\end{figure*}
+%-------------------------------------------------------------------------------

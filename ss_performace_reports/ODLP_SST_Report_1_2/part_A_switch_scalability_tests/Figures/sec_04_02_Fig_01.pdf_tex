@@ -50,6 +50,10 @@
   \makeatother%
   \begin{picture}(1,0.78640388)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf}}%
+		{\footnotesize
+    \put(0.01507722,0.36851653){\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes/s]}}}}%
+    \put(0.35820405,0.00411567){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+		}
 	{\tiny
     \put(0.04180556,0.03231626){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.06815781,0.04428905){\makebox(0,0)[lb]{\smash{2}}}%
@@ -57,7 +61,7 @@
     \put(0.53039807,0.04428905){\makebox(0,0)[lb]{\smash{3}}}%
     \put(0.96628609,0.03249747){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.99263834,0.04447026){\makebox(0,0)[lb]{\smash{4}}}%
-    \put(0.35820405,0.00411567){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+
     \put(0.04342361,0.0559222){\makebox(0,0)[lb]{\smash{5}}}%
     \put(0.03048005,0.17508057){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.03093297,0.29449803){\makebox(0,0)[lb]{\smash{15}}}%
@@ -65,7 +69,6 @@
     \put(0.03018867,0.53294318){\makebox(0,0)[lb]{\smash{25}}}%
     \put(0.02980036,0.65223099){\makebox(0,0)[lb]{\smash{30}}}%
     \put(0.03025349,0.7715188){\makebox(0,0)[lb]{\smash{35}}}%
-    \put(0.01507722,0.36851653){\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes/s]}}}}%
 
     \put(0.14260632,0.20252644){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|9.98}}}%
     \put(0.29052149,0.20654521){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|10.02}}}%

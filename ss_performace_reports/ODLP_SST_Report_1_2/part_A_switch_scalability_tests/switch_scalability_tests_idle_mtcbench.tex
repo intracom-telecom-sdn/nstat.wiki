@@ -2,27 +2,27 @@
 %
 %         FILE:  |switch_scalability_tests_idle_mtcbench.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  switch_scalability_tests_idle_mtcbench.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsection{Idle MT--Cbench switches}
 \label{sec:switch_scalability_tests_idle_mtcbench}
 %-------------------------------------------------------------------------------
-This is a switch scalability test with idle switches emulated using MT--Cbench.
-As in the Multinet case, the goal is to explore the maximum number of idle
-switches the controller can sustain, and how a certain-sized topology should be
-optimally connected to it.
+This is a switch scalability test with idle switches emulated using MT--Cbench, 
+\figurename\ref{fig:sb_idle_scal_mtcb_crop_final}. As in the Multinet case, the 
+goal is to explore the maximum number of idle switches the controller can 
+sustain, and how a certain--sized topology should be optimally connected to it.
 %-------------------------------------------------------------------------------
 \par In contrast to idle Multinet switches that exchange
 \texttt{ECHO}, \texttt{PACKET\_IN}s with \texttt{LLDP} payload and \texttt{MULTIPART} 
@@ -31,40 +31,28 @@ operation, without sending or receiving any kind of messages. Due to this fact,
 the ability of the controller to accept and maintain MT--Cbench switches is 
 expected to be much larger than the case of using realistic OpenFlow switches.
 %-------------------------------------------------------------------------------
- \begin{figure}[t]
- \centering
-     %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/png/switch_scalability_stress_test_with_idle_Mininet_switches}
-		  \def\svgwidth{0.475\textwidth}
-			\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
-     \caption{Representation of a switch scalability test with idle Multinet
-    switches. Multinet switches sit \textbf{idle} during main operation. \texttt{ECHO\_REQUESTS},  and \texttt{MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.}
-     \label{fig:switch_scalability_stress_test_with_idle_Mininet_switches}
- \end{figure}
-%-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, all test nodes
 (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
 each other, the CPU shares feature of NSTAT was used.
 %-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-		%\includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec}
-		\def\svgwidth{0.475\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec.pdf_tex}    
-    \caption{Switch scalability stress test result with idle MT--Cbench switches. 
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Inter--thread creation delay: 0.5s.]
+        {
+        \def\svgwidth{0.475\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec.pdf_tex}    
+				\label{fig:sec_04_03_01_Fig_05sec}
+        }
+        \subfigure[Inter--thread creation delay: 1s.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec.pdf_tex}
+        \label{fig:sec_04_03_01_Fig_1sec}
+        }
+        }
+\caption{Switch scalability stress test result with idle MT--Cbench switches. 
 		Network size scales from 50 $\rightarrow$ 5000 switches. Boot--up time 
-		comparison analysis both for Beryllium (RC2) and Lithium (SR3). Inter--thread 
-		creation delay: 0.5s.}
-    \label{fig:sec_04_03_01_Fig_05sec}
-\end{figure}
+		comparison analysis both for Beryllium (RC2) and Lithium (SR3).}
+\label{fig:sec_04_03_01_Fig_05sec_1sec}
+\end{figure*}
 %-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-		\def\svgwidth{0.475\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec.pdf_tex}
-    %\includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec}
-    \caption{Switch scalability stress test result with idle MT--Cbench switches. 
-		Network size scales from 50 $\rightarrow$ 5000 switches. Boot--up time 
-		comparison analysis both for Beryllium (RC2) and Lithium (SR3). Inter--thread 
-		creation delay: 1s.}
-    \label{fig:sec_04_03_01_Fig_1sec}
-\end{figure}

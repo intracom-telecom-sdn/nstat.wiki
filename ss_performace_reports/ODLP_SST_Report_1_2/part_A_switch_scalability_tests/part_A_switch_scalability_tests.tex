@@ -2,17 +2,17 @@
 %
 %         FILE:  |part_A_switch_scalability_tests.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  part_A_switch_scalability_tests.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -23,30 +23,7 @@ Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in idle
 or active mode. Apart from the maximum number of switches the controller can
 successfully see, a few more additional metrics are reported.
-%-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-		\def\svgwidth{0.475\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/Figure_rpc.pdf_tex}
-    %\includegraphics[width=0.5\textwidth]{part_A_switch_scalability_tests/Figures/Figure_rpc}
-    \caption{Switch scalability stress test result with active MT--Cbench switches. 
-		Comparison analysis of controller throughput variation [responses/s] vs 
-		number of network switches $N$ with OpenDaylight running on \textbf{RPC} mode.}
-    \label{fig:Figure_rpc}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-	\def\svgwidth{0.455\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/Figure_ds.pdf_tex}
-    %\includegraphics[width=0.475\textwidth]{part_A_switch_scalability_tests/Figures/Figure_ds}
-    \caption{Switch scalability stress test result with active MT--Cbench switches. 
-		Comparison analysis of controller throughput variation [responses/s] vs number 
-		of network switches $N$ with OpenDaylight running on \textbf{DataStore} mode.}
-    \label{fig:Figure_ds}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{itemize}
+\begin{my_itemize}
 	\item In \textbf{idle} mode tests, NSTAT also reports the topology boot--up time for
 different policies of connecting switches to the controller. From these results
 we can deduce how to optimally boot-up a certain--sized topology and connect it
@@ -56,6 +33,6 @@ minimum time.
 	throughput, i.e. the rate at which the controller replies back to the
 	switch--initiated messages. Therefore, in this case, we also get an overview of
 	how controller throughput scales as the topology scales.
-\end{itemize}
+\end{my_itemize}
 %-------------------------------------------------------------------------------
 % EOF  part_A_switch_scalability_tests.tex

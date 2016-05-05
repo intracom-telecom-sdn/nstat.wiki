@@ -2,55 +2,32 @@
 %
 %         FILE:  |flow_scalability_test_results_add_controller_rt.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  flow_scalability_test_results_add_controller_rt.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsubsection{Add controller time/rate}
 \label{sec:flow_scalability_test_results_add_controller_rt}
 %-------------------------------------------------------------------------------
-\begin{itemize}
+\begin{my_itemize}
 	\item Add controller time $t_{add}$: time for all add REST requests to be sent and their response to be received, see \cite{OPENDAYLIGHT}.
- \item Add controller rate $f_{rate}$: Number of flows $[N]$ /Add controller time
+ \item Add controller rate $f_{rate}$:
 		\begin{equation}
 			\label{eq:sec.sm.09}
 				 {f_{rate}} = \frac{N}{{{t_{add}}}}
 		\end{equation}
-\end{itemize}
-Results of this experiment are presented in 
-\figurenames\ref{fig:add_controller_time_N_10000_100000},~
-\ref{fig:add_controller_rate_N_10000_100000}.
-%-------------------------------------------------------------------------------
-\begin{figure*}[!t]
-\centerline{
-        \subfigure[Flow modifications: N=10000.]
-        {
-        %\includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000}
-				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
-        \label{fig:add_controller_rate_N_10000}
-        }
-        \subfigure[Flow modifications: N=100000.]
-        {
-        %\includegraphics[width=0.475\textwidth]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000}
-				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
-        \label{fig:add_controller_rate_N_100000}
-        }
-        }
-\caption{Flow scalability stress test results. Comparison performance 
-				for flow controller rate vs number of switches for various numbers of 
-				flow modifications N. Flow controller time is forced to $-1$ when test fails.}
-\label{fig:add_controller_rate_N_10000_100000}
-\end{figure*}
-%-------------------------------------------------------------------------------
+\end{my_itemize}
+where $N$ the number of flows and $t_{add}$ the add controller time as this 
+defined in \cite{OPENDAYLIGHT}. Results of this experiment are presented in 
+\figurenames\ref{fig:add_controller_time_N_10000},~
+\ref{fig:add_controller_time_N_100000}.

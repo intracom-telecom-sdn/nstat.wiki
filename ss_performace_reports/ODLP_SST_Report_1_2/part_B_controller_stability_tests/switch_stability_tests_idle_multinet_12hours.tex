@@ -2,47 +2,24 @@
 %
 %         FILE:  |switch_stability_tests_idle_multinet_12hours.tex|
 %
-%        USAGE:  ODLP_Technical_Analysis.tex <usage description how the scipt runs/called
+%        USAGE:  switch_stability_tests_idle_multinet_12hours.tex
 %
 %  DESCRIPTION:  TODO - to be filled
 %      OPTIONS:  ---
 % REQUIREMENTS:  ---
 %         BUGS:  ---
 %        NOTES:  ---
-%       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.0
-%      CREATED:  |28.11.2014|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsubsection{12 hours stress test}
 \label{sec:switch_stability_tests_idle_multinet_12hours}
 %-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure}[h]
-\centering
-    % \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01}
-	\def\svgwidth{0.475\textwidth}
-	\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf_tex}  
-    \caption{Controller stability stress test with idle Multinet switches. Comparison
-		analysis for outgoing packets per s between OpenDaylight Lithium (SR3) 
-		and Beryllium (RC2) versions.}
-    \label{fig:05_01_01_12_hours_stress_test_01}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{figure}[h]
-\centering
-    % \includegraphics[width=0.475\textwidth]{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02}
-	\def\svgwidth{0.475\textwidth}
-	\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02.pdf_tex}  
-    \caption{Controller stability stress test with idle Multinet switches. Comparison
-		analysis for outgoing $kbytes/s$ between OpenDaylight Lithium (SR3) 
-		and Beryllium (RC2) versions.}
-    \label{fig:05_01_01_12_hours_stress_test_02}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{itemize}
+\begin{my_itemize}
 	\item Topology size (number of topology switches per worker node): 200
 	\item Number of worker nodes: 16
 	\item Group size: 1
@@ -51,7 +28,7 @@
 	\item Hosts per switch: 1
 	\item oftraf monitoring interval: 10000ms
 	\item Monitor repeats: 4320
-	\item OpenVSwitch version: 2.0.2
-\end{itemize}
+	\item persistence: enabled
+\end{my_itemize}
 In this case switch topology size is equal to 3200
 %-------------------------------------------------------------------------------

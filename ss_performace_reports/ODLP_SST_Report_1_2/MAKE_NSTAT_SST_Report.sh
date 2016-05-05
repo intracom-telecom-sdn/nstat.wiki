@@ -10,7 +10,7 @@
 # REQUIREMENTS:  ---
 #         BUGS:  ---
 #        NOTES:  ---
-#       AUTHOR:  |ODLP1| (|AUTHORREF|), |odlp1@intracom-telecom|
+#       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
 #      COMPANY:  |INTRACOM-TELECOM SA|
 #      VERSION:  1.0
 #      CREATED:  |28.11.2014|

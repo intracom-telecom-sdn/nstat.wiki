@@ -10,9 +10,9 @@
 %         BUGS:  ---
 %        NOTES:  ---
 %       AUTHOR:  |AUTHORREF|, |nstat@intracom-telecom|
-%      COMPANY:  |INTRACOM-TELECOM SA|
+%      COMPANY:  |INTRACOM TELECOM SA|
 %      VERSION:  1.2
-%      CREATED:  |21.04.2016|
+%      CREATED:  |01.05.2016|
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
@@ -20,13 +20,13 @@
 \label{sec:NSTAT_Τoolkit}
 %-------------------------------------------------------------------------------
 The key components in NSTAT tests are
-\begin{itemize}
+\begin{my_itemize}
    \item the SDN controller node,
 	 \item the SB traf\mbox{}fic generator node that emulates OpenFlow switches, and
 	 \item optionally a NB node generating RESTCONF traf\mbox{}fic towards the controller.
-\end{itemize}
-The NSTAT node lies at the heart of the environment and controls all others.
-The general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
+\end{my_itemize}
+The NSTAT node lies at the heart of the environment and controls all others. The 
+general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
 Every node is mapped on one or more physical or virtual interconnected machines.
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
@@ -41,7 +41,7 @@ system.
 interaction of the SB and NB components with the controller, and subsequently
 trigger varying controller behavior. Such parameters are for example the number 
 of OpenFlow switches, the way they connect to the controller, the number of NB 
-application instances, the rate of NB/SB {tra-f\mbox{}fic} and others, and in a 
+application instances, the rate of NB/SB traf\mbox{}fic and others, and in a 
 sense they define the "dimensions" of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
