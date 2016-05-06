@@ -1,0 +1,67 @@
+%===============================================================================
+%
+%         FILE:  |switch_scalability_tests_active_multinet.tex|
+%
+%        USAGE:  switch_scalability_tests_active_multinet.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Active Multinet switches}
+\label{sec:switch_scalability_tests_active_multinet}
+%-------------------------------------------------------------------------------
+This is a switch scalability test with switches in active mode emulated using
+Multinet, \figurename\ref{fig:sb_active_scal_min_crop_final}.
+%-------------------------------------------------------------------------------
+\par OpenFlow 1.3 \href{https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload}{\texttt{PACKET\_IN} traf\mbox{}fic} is triggered from the topology switches which leads to \texttt{FLOW\_MOD} messages being sent by the controller to the topology switches.
+%-------------------------------------------------------------------------------
+\par The topology is created with the use of Multinet tool and the type of 
+switches used are OVS. With this test we emulate a more realistic testing 
+scenario, compared to the one we have with MT--Cbench. The traf\mbox{}fic statistics of 
+the communication between the controller and OVS switches are monitored with the 
+use of oftraf \cite{OFTRAF} OpenFlow traf\mbox{}fic monitor tool which returns the
+ throughput value of the controller's outgoing traf\mbox{}fic.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Multinet switches sit \textbf{idle} during main operation. \texttt{ECHO\_REQUESTS},  and \texttt{MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.]
+        {
+        \def\svgwidth{0.495\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
+				\label{fig:sb_idle_scal_min_crop_final}
+        }
+        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation, 
+				without sending or receiving any kind of messages.]
+        {
+				\def\svgwidth{0.5\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_mtcb_crop_final}
+        }
+        }
+\caption{Representation of a switch scalability test with idle Multinet and MT-Cbench switches. }
+\label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
+\end{figure*}
+%-------------------------------------------------------------------------------
+\begin{my_itemize}
+	\item Controller: with \texttt{l2switch} plugin installed, configured to respond with
+		 mac--to--mac \texttt{FLOW\_MOD}s to \texttt{PACKET\_IN} messages with \texttt{ARP} payload
+	\item Multinet topology: (number of topology switches per worker node) 12, 25, 50, 100, 200, 300
+	\item Number of worker nodes: 16
+	\item Group size: 1
+	\item Group delay: 3000ms
+	\item Topology type: "Linear"
+	\item Hosts per switch: 2
+	\item Traf\mbox{}fic generation interval: 60000ms
+	\item Packet--In transmission delay: 500ms
+	\item persistence: disabled
+\end{my_itemize}
+In this case switch topology size scales as follows:~192, 400, 800, 1600, 4800.

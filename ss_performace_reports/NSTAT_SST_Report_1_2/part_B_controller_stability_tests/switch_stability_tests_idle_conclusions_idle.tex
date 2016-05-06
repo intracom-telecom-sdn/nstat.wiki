@@ -1,0 +1,100 @@
+%===============================================================================
+%
+%         FILE:  |switch_stability_tests_idle_conclusions.tex|
+%
+%        USAGE:  switch_stability_tests_idle_conclusions.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{Idle stability tests}
+\label{sec:switch_stability_tests_idle_conclusions_idle}
+%-------------------------------------------------------------------------------
+As we can see from the figures, Beryllium (RC2) has significantly lower idle 
+traf\mbox{}fic overhead, compared to Lithium (SR3). Analyzing the OpenFlow message types, 
+using oftraf monitoring tool we took the following distribution of messages in 
+an interval of 60 secs. Both controllers were configured to request for 
+statistics with a minimum interval of 5000ms\footnote{Set min--request--net--monitor--interval$=$5000 attribute in file located at:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}.
+%-------------------------------------------------------------------------------
+\begin{table*}[!htb]
+	\caption{OpenFlow traf\mbox{}fic breakdown for a sample 1--min stability test with a Linear--switch Multinet topology.}
+	\label{table:idle_stability_tests_conclusions}
+	\centering
+    \begin{tabular}{*5c}
+\toprule
+{} &  \multicolumn{2}{c}{\textbf{Lithium (SR3)} } & \multicolumn{2}{c}{\textbf{Beryllium (RC2)}}\\
+\hline
+\hline
+{}   & Packets   & Bytes    & Packets & Bytes \\
+\hline
+\textbf{Incoming traf\mbox{}fic}   &  \multicolumn{4}{c}{}\\
+\hline
+\texttt{OFPT\_ECHO\_REQUEST}   &  6558    & 45906   & 6832  & 47824\\
+\texttt{OFPT\_PACKET\_IN}      &  4723    & 612772  & 4957  & 643468\\
+\texttt{OFPT\_MULTIPART\_REPLY}&  139528  &  8029791& 4787  & 3402334\\
+\hline
+\textbf{Outgoing traf\mbox{}fic}    &  \multicolumn{4}{c}{}\\
+\hline
+\texttt{OFPT\_PACKET\_OUT}          &  5037 & 643848   &  5307  & 678138\\
+\texttt{OFPT\_ECHO\_REPLY}          &  9135 & 63945    & 8901   & 62307\\
+\texttt{OFPT\_MULTIPART\_REQUEST}   &  80040& 4265880  & 4797  & 132531\\
+\midrule
+\end{tabular}
+\end{table*}
+%-------------------------------------------------------------------------------
+The increased idle traf\mbox{}fic of Lithium (SR3) is due to the increased 
+\texttt{MultipartReq} messages. This causes an overhead to the communication 
+channel between the controller and switches.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow modifications: N=10000.]
+        {
+		    \def\svgwidth{0.465\textwidth}
+			  \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
+				\label{fig:add_controller_time_N_10000}
+        }
+        \subfigure[Flow modifications: N=100000.]
+        {
+				\def\svgwidth{0.475\textwidth}
+		    \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+        \label{fig:add_controller_time_N_100000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for flow controller time vs number of switches for various numbers of 
+				flow modifications N. Flow controller time is forced to -1 when test fails.}
+\label{fig:add_controller_time_N_10000_100000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow modifications: N=10000.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+        \label{fig:add_controller_rate_N_10000}
+        }
+        \subfigure[Flow modifications: N=100000.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+        \label{fig:add_controller_rate_N_100000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for flow controller rate vs number of switches for various numbers of 
+				flow modifications N. Flow controller time is forced to -1 when test fails.}
+\label{fig:add_controller_rate_N_10000_100000}
+\end{figure*}
+%-------------------------------------------------------------------------------
