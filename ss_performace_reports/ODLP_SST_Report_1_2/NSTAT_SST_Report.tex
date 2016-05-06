@@ -23,21 +23,18 @@
 %-------------------------------------------------------------------------------
 \pagestyle{empty} % Removes page numbers
 \titleGM          % This command includes the title page
-%\afterpage{\nopagecolor}
-%\newpage
-%\thispagestyle{empty}
-%\afterpage{\nopagecolor}
+%-------------------------------------------------------------------------------
 \mbox{}
-
-  \flushbottom          % Makes all text pages the same height
-  \maketitle            % Print the title and abstract box
-  \tableofcontents      % Print the contents section
-  \thispagestyle{fancy} % Removes page numbering from the first page
+\flushbottom          % Makes all text pages the same height
+\maketitle            % Print the title and abstract box
+\tableofcontents      % Print the contents section
+\thispagestyle{fancy} % Removes page numbering from the first page
 %-------------------------------------------------------------------------------
 %  ARTICLE CONTENTS
 %-------------------------------------------------------------------------------
-\setlength\parindent{0pt}
-\setlength{\parskip}{6pt}
+\setlength\parindent{0pt} % set parindent to 0 for the whole document
+\setlength{\parskip}{6pt} % set parskip to 6pt for the whole document
+%-------------------------------------------------------------------------------
 \input{NSTAT_Introduction/NSTAT_Introduction}
 \pagestyle{fancy}
 \input{NSTAT_Τoolkit/NSTAT_Τoolkit}
@@ -82,12 +79,8 @@
 %-------------------------------------------------------------------------------
 \phantomsection
 \bibliographystyle{plain}
-%\linespread{1}
-%\footnotesize{
 \bibliography{NSTAT_SST_Report}
-%}
 \printindex
 %-------------------------------------------------------------------------------
 \end{document}
 %-------------------------------------------------------------------------------
-% EOF ODLP_Performance_SST_Report.tex

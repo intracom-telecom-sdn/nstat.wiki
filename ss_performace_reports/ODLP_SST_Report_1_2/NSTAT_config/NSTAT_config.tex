@@ -46,16 +46,21 @@
                                          % headings
 \definecolor{color3}{RGB}{204,0,0}       % Intracom red color
 \definecolor{linkscolor}{RGB}{0,0,102}   % Intracom red color
-\definecolor{color4}{RGB}{0,0,0}       % Intracom red color
+\definecolor{color4}{RGB}{0,0,0}         % Intracom red color
+%-------------------------------------------------------------------------------
+%  Various necessary packages
+%-------------------------------------------------------------------------------
 \usepackage{sansmath}
 \usepackage{mathspec}
-\setmainfont[Mapping=tex-text]{Myriad Pro Light}
-
 \usepackage{pstricks}
 \usepackage{graphicx}
 \usepackage{fontspec}
 \usepackage{booktabs}
 \usepackage{array}
+%-------------------------------------------------------------------------------
+%  Fonts definition
+%-------------------------------------------------------------------------------
+\setmainfont[Mapping=tex-text]{Myriad Pro Light}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: creating INDEX
 %-------------------------------------------------------------------------------
@@ -137,16 +142,14 @@
 %-------------------------------------------------------------------------------
 % PACKAGES for: subfigures, and adding app
 %-------------------------------------------------------------------------------
-% \usepackage[titletoc]{appendix}
-% \usepackage[subrefformat=parens,labelformat=parens]{subfig}
 \usepackage[tight,footnotesize]{subfigure}
 \usepackage{pagecolor}
 %-------------------------------------------------------------------------------
 %  Line NUMBERING package
 %-------------------------------------------------------------------------------
-% \usepackage{lineno}
-% \modulolinenumbers[x]  % every [x] lines line numbering will be printed out
-% \linenumbers           % comment out to print out line numbers
+\usepackage{lineno}
+\modulolinenumbers[1]  % every [x] lines line numbering will be printed out
+\linenumbers           % comment out to print out line numbers
 %-------------------------------------------------------------------------------
 %  ARTICLE INFORMATION
 %-------------------------------------------------------------------------------
@@ -246,4 +249,3 @@
 }
 \endgroup}
 %-------------------------------------------------------------------------------
-%EOF ODLP_config.tex

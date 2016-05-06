@@ -1,9 +1,9 @@
 #!/bin/bash
 #===============================================================================
 #
-#         FILE:  |ODLP_TER_template.sh|
+#         FILE:  |MAKE_NSTAT_SST_Report.sh|
 #
-#        USAGE:  sh ODLP_TER_template.sh
+#        USAGE:  sh MAKE_NSTAT_SST_Report.sh
 #
 #  DESCRIPTION:  TODO - to be filled
 #      OPTIONS:  ---
@@ -13,7 +13,7 @@
 #       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
 #      COMPANY:  |INTRACOM-TELECOM SA|
 #      VERSION:  1.0
-#      CREATED:  |28.11.2014|
+#      CREATED:  |01.05.2016|
 #     REVISION:  ---
 #    COPYRIGHT:  ---
 #===============================================================================

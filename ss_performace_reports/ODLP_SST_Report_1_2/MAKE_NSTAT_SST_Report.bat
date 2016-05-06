@@ -1,12 +1,12 @@
 rem --------------------------------------------------------------------------
-rem                  COPYRIGHT (C) 2013 ABB SWITZERLAND Ltd                  |
+rem  COPYRIGHT (C) 2016 INTRACOM TELECOM SA                                  |
 rem --------------------------------------------------------------------------
 rem   filename: NSTAT_SST_Report.bat                                         |
 rem                                                                          |
 rem                                                                          |
 rem   MikTex Distribution: 2.9 or later                                      |
-rem   Programmer: Konstantinos G. Papadopoulos                               |
-rem               konstantinos.papadopoulos@ch.abb.com                       |
+rem   Programmer: Konstantinos Papadopoulos                                  |
+rem               nstat@intracom-telecom.com                                 |
 rem --------------------------------------------------------------------------
 rem Copy the SW version below                                                |
 rem --------------------------------------------------------------------------
