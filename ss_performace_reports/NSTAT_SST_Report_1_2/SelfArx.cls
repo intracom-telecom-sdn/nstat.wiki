@@ -82,33 +82,38 @@
 %-------------------------------------------------------------------------------
 \RequirePackage[explicit]{titlesec}
 \titleformat{\section}
-  {\color{color3}\large\sffamily}
+  %{\color{color3}\large\sffamily}
+	{\color{color3}\large\bfseries}
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\arabic{section}. #1}}}
   {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\arabic{section}. #1}}}
   []
   \titleformat{name=\section,numberless}
-  {\color{color3}\large\sffamily}
+  %{\color{color3}\large\sffamily}
+	{\color{color3}\large\bfseries}
   {}
   {0em}
   %{\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering#1}}}
   {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}}
   []
 \titleformat{\subsection}
-  {\color{color3}\sffamily}
+  %{\color{color3}\sffamily}
+	{\color{color3}\bfseries}
   {\thesubsection}
   {0.5em}
   {#1}
   []
   \titleformat{\subsubsection}
-  {\sffamily\small}
+  %{\sffamily\small}
+	{\bfseries\small}
   {\thesubsubsection}
   {0.5em}
   {#1}
   []
 \titleformat{\paragraph}[runin]
-  {\sffamily\small}
+  %{\sffamily\small}
+	{\bfseries\small}
   {}
   {0em}
   {#1}
@@ -126,19 +131,22 @@
 \usepackage{titletoc}
 \contentsmargin{0cm}
 \titlecontents{section}[\tocsep]
-  {\addvspace{4pt}\small\sffamily}
+  %{\addvspace{4pt}\small\sffamily}
+	{\addvspace{4pt}\small\mdseries}
   {\contentslabel[\thecontentslabel]{\tocsep}}
   {}
   {\hfill\thecontentspage}
   []
-\titlecontents{subsection}[\tocsep]
-  {\addvspace{2pt}\footnotesize\sffamily}
+	\titlecontents{subsection}[\tocsep]
+  %{\addvspace{2pt}\footnotesize\sffamily}
+	{\addvspace{2pt}\footnotesize}
   {\contentslabel[\thecontentslabel]{\tocsep}}
   {}
   {\ \titlerule*[.5pc]{.}\ \thecontentspage}
   []
-\titlecontents*{subsubsection}[\tocsep]
-  {\footnotesize\sffamily}
+	\titlecontents*{subsubsection}[\tocsep]
+  %{\footnotesize\sffamily}
+	{\footnotesize}
   {}
   {}
   {}
@@ -188,7 +196,8 @@
         {
           \raggedleft
           \small
-          \sffamily
+					\rmfamily
+          %\sffamily
           \bfseries
           \@JournalInfo\\\@Archive\par
         }
@@ -198,7 +207,9 @@
           %\raggedright
           %\centering
           \color{color3}
-          \sffamily\bfseries
+          %\sffamily
+					\rmfamily
+					\bfseries
           \fontsize{16}{12}
           \selectfont \@PaperTitle\par
         }%
@@ -207,7 +218,9 @@
          %\raggedright
          %\centering
          \color{color3}
-         \sffamily\fontsize{14}{14}
+         %\sffamily
+				 \rmfamily
+				 \fontsize{14}{14}
          \selectfont \@Authors\par
         }
 %-------------------------------------------------------------------------------
@@ -221,9 +234,11 @@
           \parbox{\textwidth-4\fboxsep-2\fboxrule}
             {%
               \ifx\@Keywords\@empty%
-              \sffamily\textbf{Executive Summary}\\\@Abstract%
+              %\sffamily\textbf{Executive Summary}\\\@Abstract%
+							\rmfamily\textbf{Executive Summary}\\\@Abstract%
               \else%
-              \sffamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
+              %\sffamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
+							\rmfamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
               \textbf{\keywordname}\\\@Keywords%
               \fi%
             }%
@@ -231,7 +246,8 @@
 %-------------------------------------------------------------------------------
           \vskip4pt%
           \begingroup%
-          \raggedright\sffamily\small%
+          %\raggedright\sffamily\small%
+					\raggedright\rmfamily\small%
           \footnotesize\@affiliation\par%
           \endgroup%%
           }%

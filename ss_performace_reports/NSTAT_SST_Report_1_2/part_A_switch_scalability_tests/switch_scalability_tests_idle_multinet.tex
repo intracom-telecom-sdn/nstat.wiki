@@ -40,9 +40,7 @@ by the controller, and the discovery time.
 messages sent by the controller at regular intervals. These types of messages
 dominate the total traf\mbox{}fic volume during execution.
 %-------------------------------------------------------------------------------
-\par The topology types currently supported by Multinet are "Disconnected", 
-"Linear", "Mesh", "Ring". However, for the Multinet based tests in this section 
-we make use of
+\par For the Multinet based tests in this section we make use of
 \begin{my_enumerate}
   \item "Linear"
   \item "Disconnected"
@@ -51,7 +49,7 @@ topologies.
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, the controller
 node is executed on bare metal. Multinet is executed within a set of virtual
-machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{master/worker} functionality of Multinet.
+machine, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
@@ -92,7 +90,7 @@ machine, see \href{https://github.com/intracom-telecom-sdn/multinet#features}{ma
         }
         }
 \caption{Switch scalability stress test result for idle Multinet switches. Network
-		topology scales from 1600$\rightarrow$9600 switches. Topology type: 
+		size scales from 1600$\rightarrow$9600 switches. Topology type: 
 		\textbf{Disconnected}. In case where N$\ge$3200, OpenDaylight Lithium (SR3) 
 		fails to discover successfully the network topology for .}
 \label{fig:04_04_02_02_mngrp_01_05}

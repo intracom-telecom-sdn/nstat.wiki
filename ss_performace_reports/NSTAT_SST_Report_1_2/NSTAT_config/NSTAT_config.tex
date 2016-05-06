@@ -18,8 +18,8 @@
 %===============================================================================
 %  COMMANDS for: defining newcommands
 %-------------------------------------------------------------------------------
-\newcommand{\paperTitle}{OpenDaylight Performance Stress Tests Report}
-\newcommand{\paperTitleTitleBar}{INTRACOM TELECOM: SDN/NFV Lab/ Greece: \paperTitle}
+\newcommand{\paperTitle}{OpenDaylight Performance Stress Tests Report \newline v1.2: Lithium vs Beryllium}
+\newcommand{\paperTitleTitleBar}{INTRACOM TELECOM: SDN/NFV Lab: \paperTitle}
 \newcommand{\releaseNumber}{1.2}
 % \newcommand{\authors}{\textbf{Athens}:~
 %                       Nikos Anastopoulos,
@@ -31,7 +31,7 @@
 %                       Konstantinos Papadopoulos~
 %             }
 \newcommand{\authors}{}
-\newcommand{\myCompany}{INTRACOM TELECOM Greece}
+\newcommand{\myCompany}{INTRACOM TELECOM}
 \newcommand{\thefilename}{}
 %-------------------------------------------------------------------------------
 %  COMMANDS for: customizing the double columns distance
@@ -51,6 +51,7 @@
 %  Various necessary packages
 %-------------------------------------------------------------------------------
 \usepackage{sansmath}
+\usepackage{amsmath}
 \usepackage{mathspec}
 \usepackage{pstricks}
 \usepackage{graphicx}
@@ -80,7 +81,8 @@
                {}
 \makeatother
 %-------------------------------------------------------------------------------
-%  PACKAGES for: HYPERLINKS
+% PACKAGES for: HYPERLINKS
+% https://www.tug.org/applications/hyperref/manual.html
 %-------------------------------------------------------------------------------
 \usepackage{hyperref}              % Required for hyperlinks
 \hypersetup{hidelinks,
@@ -91,14 +93,14 @@
             linkcolor=linkscolor,
             bookmarksopen=false,
             pdftitle={\paperTitleTitleBar},
-            pdfauthor={nstat@intracom-telecom.com},
-            pdfstartpage=1,
+            pdfauthor={sdn-nfv@intracom-telecom.com},
+            pdfstartpage=13,
 						bookmarksopenlevel=2,
 						pdfdisplaydoctitle=true,
-						pdfpagelayout=TwoPageLeft,
+						pdfpagelayout=SinglePage, %OneColumn, TwoPageLeft
             latex2html
             }
-\usepackage{bookmark}\bookmarksetup{numbered,open,}
+\usepackage{bookmark}\bookmarksetup{numbered,open}
 %-------------------------------------------------------------------------------
 %  PACKAGES for: FONTS
 %-------------------------------------------------------------------------------
@@ -147,21 +149,21 @@
 %-------------------------------------------------------------------------------
 %  Line NUMBERING package
 %-------------------------------------------------------------------------------
-\usepackage{lineno}
-\modulolinenumbers[1]  % every [x] lines line numbering will be printed out
-\linenumbers           % comment out to print out line numbers
+%\usepackage{lineno}
+%\modulolinenumbers[1]  % every [x] lines line numbering will be printed out
+%\linenumbers           % comment out to print out line numbers
 %-------------------------------------------------------------------------------
 %  ARTICLE INFORMATION
 %-------------------------------------------------------------------------------
-\JournalInfo{Intracom Telecom, Software Development Center, Greece, \the\year} % Journal information
+\JournalInfo{Intracom Telecom~|~SDN/NFV Lab~\ding{71}~\the\year} % Journal information
 \Archive{} % Additional notes (e.g. copyright, DOI, review/research article)
 
 \PaperTitle{\paperTitle}   % Article title
 
 \Authors{\small{\authors}} % Authors
-\affiliation{\textsuperscript{1}{Intracom Telecom, SDC, Greece}} % Author affiliation
+\affiliation{\textsuperscript{1}{Intracom Telecom, SDN/NFV Lab, Greece}} % Author affiliation
 \affiliation{*\textbf{Corresponding author}:
-              \href{mailto:nstat@intracom--telecom.com}{nstat@intracom--telecom.com}} % Corresponding author
+              \href{mailto:sdn-nfv@intracom-telecom.com}{sdn-nfv@intracom-telecom.com}} % Corresponding author
 
 \Keywords{}                         % Keywords - if you don't want any simply
                                     % remove all the text between the curly brackets
@@ -237,10 +239,10 @@
 \parbox[b]{0.75\textwidth}
   {                         % Paragraph box which restricts text to less than the width of the page
 
-{\noindent\bfseries \textcolor{white}{\sffamily \LARGE{OpenDaylight}} \\[0.5\baselineskip]
-                    \textcolor{white}{\sffamily \LARGE Performance Stress Test Report}
+{\noindent\bfseries \textcolor{white}{\rmfamily \LARGE{OpenDaylight Performance Stress Test Report}} \\[0.5\baselineskip]
+                    \textcolor{white}{\rmfamily \Large v1.2: Lithium vs Beryllium}
 }\\[2\baselineskip]         % Title
-{\LARGE{\textbf{ \textcolor{white}{\sffamily Intracom Telecom SDN/NFV Lab}}}}\\[4\baselineskip] 						 % Tagline or further description
+{\LARGE{\textbf{ \textcolor{white}{\rmfamily Intracom Telecom SDN/NFV Lab}}}}\\[4\baselineskip] 						 % Tagline or further description
 {\large  } 									% Author name
 
 \vspace{0.5\textheight}     % Whitespace between the title block and the publisher

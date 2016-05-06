@@ -20,7 +20,7 @@
 \label{sec:NSTAT_Introduction}
 %-------------------------------------------------------------------------------
 In this report we investigate several performance and scalability aspects of the
-OpenDaylight Beryllium (RC2) controller and compare them against the Lithium S3 
+OpenDaylight Beryllium (RC2) controller and compare them against the Lithium (SR3) 
 release. The investigation focuses both on the SouthBound (SB) and NorthBound 
 (NB) controller's interface and targets the following objectives:
 %-------------------------------------------------------------------------------
@@ -28,7 +28,7 @@ release. The investigation focuses both on the SouthBound (SB) and NorthBound
   \item controller throughput,
 	\item switch scalability,
 	\item controller stability (sustained throughput),
-	\item flow scalability, add controller time/rate, end--to--end flows installation time/rate.
+	\item flow scalability and flow provisioning time
 \end{my_itemize}
 %-------------------------------------------------------------------------------
 \par For our evaluation we have used NSTAT \cite{NSTAT}, an open {source} environment
@@ -39,7 +39,7 @@ are the
 \begin{my_itemize}
    \item SDN controller,
 	 \item SouthBound OpenFlow traf\mbox{}fic generator,
-	 \item NorthBound (RESTCONF traf\mbox{}fic) generator.
+	 \item NorthBound flow generator (RESTCONF traf\mbox{}fic).
 \end{my_itemize}
 %-------------------------------------------------------------------------------
 The \textbf{SDN controller} NSTAT uses in this series of experiments is OpenDaylight 
@@ -61,15 +61,17 @@ expected to vary in real--world deployments.
 additional SB traffic generator, as it uses OVS virtual switches that 
 accurately emulate the OpenFlow 1.3 protocol. 
 %-------------------------------------------------------------------------------
-\par Multinet builds on the Mininet project \cite{MININET}, to emulate SDN 
+\par The goal of Multinet is to provide a fast, controlled and resource efficient 
+way to boot large--scale SDN topologies. This is {achiev-ed} by booting in 
+parallel multiple isolated Mininet topologies, each launched on a separate 
+virtual machine, and all connected to the same controller\footnote{As an example, 
+Multinet can create more than 3000 Openvswitch OF1.3 switches over moderate 
+virtual resources (10 vCPUs, $<$40GB memory) in less than 10 minutes.}. 
+
+Multinet builds on the Mininet project \cite{MININET}, to emulate SDN 
 networks via multiple isolated topologies, each launched on a separate machine, 
-and all connected to the same controller. The goal of Multinet is to provide with 
-a fast, controlled and resource--efficient way to boot large--scale SDN topologies. This 
-is {achieved} by booting in parallel multiple isolated Mininet topologies, each 
-launched on a separate virtual machine, and all connected to the same 
-controller\footnote{As an example, Multinet can create more than 3000 Openvswitch 
-OF1.3 switches over moderate virtual resources (10 vCPUs, $<$40GB memory) in 
-less than 10 minutes.}. 
+and all connected to the same controller.
+
 %-------------------------------------------------------------------------------
 \par Finally, by providing control on the way that switches are being connected 
 to the SDN controller, one can easily test various switch group size/delay 
@@ -84,7 +86,8 @@ large--scale topology.
     \label{fig:nstat_architecture}
 \end{figure}
 %-------------------------------------------------------------------------------
-\par For \href{https://github.com/intracom-telecom-sdn/nstat/wiki/NorthBound-flow-generator}{\textbf{NorthBound}} (NB) traf\mbox{}fic generation NSTAT uses custom scripts, 
+\par For {\textbf{NorthBound}} (NB) traf\mbox{}fic generation NSTAT uses custom 
+scripts \cite{NORTHBOUNDFLOWGENERATOR}, 
 originally developed by the OpenDaylight \href{https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test}{community} \cite{OPENDAYLIGHT}, for 
 creating and writing flows to the controller configuration data store.
 %-------------------------------------------------------------------------------
@@ -93,7 +96,7 @@ two modes, \textbf{idle} and \textbf{active} mode: swit-ches in \textbf{idle mod
 do not initiate any traf\mbox{}fic to the controller, but rather respond to 
 messages sent by it.
 %-------------------------------------------------------------------------------
-\par Switches in \textbf{active mode} consistently initiate traf\mbox{}fic to 
+\par Switches in \textbf{active} consistently initiate traf\mbox{}fic to 
 the controller, in the form of Packet--In messages. MT--Cbench {switch-es} are 
 tested in both modes, while Multinet is operating only in idle mode.
 %-------------------------------------------------------------------------------

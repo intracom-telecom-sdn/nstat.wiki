@@ -25,25 +25,22 @@ Details of the experimental setup are presented in Table~
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[OpenFlow 1.3 \texttt{PACKET\_IN} traf\mbox{}fic is triggered, from the 
-		topology switches, which leads to \texttt{FLOW\_MOD} messages being sent by the 
-		controller to the topology switches.]
+        \subfigure[Multinet switches sit \textbf{idle} during main operation. {ECHO\_REQUESTS},  and {MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.]
         {
-        \def\svgwidth{0.465\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_active_scal_min_crop_final.pdf_tex}
-				\label{fig:sb_active_scal_min_crop_final}
-        }
-        \subfigure[The switches send artificial OpenFlow 1.0 \texttt{PACKET\_IN} messages to the controller, 
-		which replies with also artificial OF1.0 \texttt{FLOW\_MOD} messages.]
+        \def\svgwidth{0.495\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
+				\label{fig:sb_idle_scal_min_crop_final}
+        }\hspace{6pt}
+        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation, 
+				without sending or receiving any kind of messages.]
         {
-				\def\svgwidth{0.475\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_active_scal_mtcb_crop_final.pdf_tex}
-        \label{fig:sb_active_scal_mtcb_crop_final}
+				\def\svgwidth{0.5\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_mtcb_crop_final}
         }
         }
-\caption{Representation of switch scalability stress test with (a) \textbf{active} Multinet and (b) \textbf{active} MT--Cbench
-		switches.}
-\label{fig:}
+\caption{Representation of a switch scalability test with idle Multinet and MT-Cbench switches. }
+\label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -57,7 +54,7 @@ Details of the experimental setup are presented in Table~
     \hline
     Server platform & Dell R720 \\
     \hline
-    Processor model & Intel Xeon CPU E5--2640 v2 \@ 2.00GHz\\
+    Processor model & Intel Xeon CPU E5--2640 v2 {@} 2.00GHz\\
     \hline
     Total system CPUs & 32 \\
     \hline
@@ -67,9 +64,9 @@ Details of the experimental setup are presented in Table~
 		\hline
     Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
-    SDN Controllers under test &  \href{https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/}{OpenDaylight Beryllium (RC2)},  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium (SR3)} \\
+    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
     \hline
-    OpenDaylight configuration  & openflow plugin implementation: `Helium design'\\
+    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
     \hline
      Multinet OVS version  & 2.0.2\\
     \hline
@@ -81,7 +78,7 @@ Details of the experimental setup are presented in Table~
 \centering
 		\def\svgwidth{0.465\textwidth}
 		\input{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf_tex}
-    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of controller throughput variation $Mbytes/s$ vs number of network switches $N$. Topology size scales from 192 $\rightarrow$ 4800 switches.}
+    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of controller throughput variation Mbytes/s vs number of network switches $N$. Topology size scales from 192 $\rightarrow$ 4800 switches.}
     \label{fig:sec_04_02_Fig_01}
 \end{figure}
 %-------------------------------------------------------------------------------
@@ -121,12 +118,12 @@ protocol support, constitute MT--Cbench a special-purpose OpenFlow generator
 and not a full--fledged, realistic OpenFlow switch emulator. 
 %-------------------------------------------------------------------------------
 \par Two dif\mbox{}ferent configurations of the controller are evaluated with MT--
-Cbench active switches: in "RPC mode" configuration, the controller is 
+Cbench active switches: in "RPC" mode configuration, the controller is 
 configured to directly reply to Packet--In’s sent by the switches with a 
 predefined message at the OpenFlow plugin level. 
-\par In "DataStore mode" configuration, the controller additionally performs 
+\par In "DataStore" mode configuration, the controller additionally performs 
 updates in its data store. In all cases, MT--Cbench is configured to operate in 
-"Latency mode", meaning that each switch sends a Packet--In message only after 
+"Latency" mode, meaning that each switch sends a Packet--In message only after 
 it has received a reply for the previous one.
 %-------------------------------------------------------------------------------
 \par In all stress tests the baseline the OpenFlow plugin 

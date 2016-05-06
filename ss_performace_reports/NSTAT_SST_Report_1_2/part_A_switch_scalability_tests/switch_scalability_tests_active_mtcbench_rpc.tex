@@ -20,7 +20,7 @@
 \label{sec:switch_scalability_tests_active_mtcbench_rpc}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
-    \item Controller: RPC mode
+    \item Controller: "RPC" mode
     \item MT--Cbench generator: latency mode, 50 switches per thread,
     1,~2,~4,~8,~16,~20,~40,~60,~80,~100 threads, 15s inter--thread creation 
 		delay
@@ -28,9 +28,8 @@
 		\item persistence: enabled
 \end{my_itemize}
 Results of this test are presented in \figurename\ref{fig:Figure_rpc}. The test
-is repeated for various switch topologies, whereas the number of switches within 
+is repeated for various switch topologies, where the number of switches within 
 a topology is equal to: number of switches $=$ switches per thread $\times$ 
-number of threads. To this end, network topology scales from 50 $\times$ 1 $\rightarrow$
-50 \texttt{switches per thread }$\times$ 100 \texttt{threads}, resulting in 5000 
+number of threads. To this end, network topology scales from 50 $\rightarrow$ 5000 
 switches.
 %-------------------------------------------------------------------------------
