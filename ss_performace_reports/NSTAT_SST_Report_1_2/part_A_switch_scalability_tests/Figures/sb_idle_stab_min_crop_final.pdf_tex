@@ -49,22 +49,13 @@
   \global\let\svgscale\undefined%
   \makeatother%
   \begin{picture}(1,0.66916269)%
-    \put(0,0){\includegraphics[width=\unitlength]{sb_idle_stab_min_crop_final.pdf}}%
-    \put(0.44067776,0.61165398){\makebox(0,0)[lb]{\smash{SDN
-controller}}}%
-    \put(0.01796442,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
-switch 1}}}%
+    \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf}}%
+    \put(0.44067776,0.61165398){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+    \put(0.01796442,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench switch 1}}}%
     \put(0.89544661,0.2126078){\makebox(0,0)[lb]{\smash{...}}}%
-    \put(0.32683576,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
-switch 2}}}%
-    \put(0.64978755,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench
-switch 3}}}%
-    \put(0.20011163,0.35790615){\rotatebox{41.50021453}{\makebox(0,0)[lb]{\smash{OF1.0tra
-f
-f
-i
-c
-*}}}}%
+    \put(0.32683576,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench switch 2}}}%
+    \put(0.64978755,0.22548992){\makebox(0,0)[lb]{\smash{MT-Cbench switch 3}}}%
+    \put(0.20011163,0.35790615){\rotatebox{41.50021453}{\makebox(0,0)[lb]{\smash{OF1.0traffic*}}}}%
     \put(0.01197274,0.00649385){\makebox(0,0)[lb]{\smash{*, ** a few messages during initialization, idle during main execution}}}%
     \put(0.24355134,0.32555105){\rotatebox{41.4004586}{\makebox(0,0)[lb]{\smash{OF1.0traffic**}}}}%
   \end{picture}%

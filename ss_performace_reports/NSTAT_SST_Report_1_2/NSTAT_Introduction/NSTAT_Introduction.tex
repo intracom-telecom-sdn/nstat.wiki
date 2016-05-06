@@ -24,12 +24,41 @@ OpenDaylight Beryllium (RC2) controller and compare them against the Lithium (SR
 release. The investigation focuses both on the SouthBound (SB) and NorthBound 
 (NB) controller's interface and targets the following objectives:
 %-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+		\def\svgwidth{0.455\textwidth}
+		\input{Figures/nstat_architecture.pdf_tex}
+    \caption{NSTAT architecture}
+    \label{fig:nstat_architecture}
+\end{figure}
+%-------------------------------------------------------------------------------
 \begin{my_itemize}
   \item controller throughput,
 	\item switch scalability,
 	\item controller stability (sustained throughput),
 	\item flow scalability and flow provisioning time
 \end{my_itemize}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Multinet switches sit \textbf{idle} during main operation. {ECHO\_REQUESTS},  and {MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.]
+        {
+        \def\svgwidth{0.495\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
+				\label{fig:sb_idle_scal_min_crop_final}
+        }\hspace{6pt}
+        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation, 
+				without sending or receiving any kind of messages.]
+        {
+				\def\svgwidth{0.5\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_mtcb_crop_final}
+        }
+        }
+\caption{Representation of a switch scalability test with idle Multinet and MT-Cbench switches. }
+\label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
+\end{figure*}
+%-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \par For our evaluation we have used NSTAT \cite{NSTAT}, an open {source} environment
 written in Python for easily writing SDN controller stress tests and executing
@@ -67,24 +96,11 @@ parallel multiple isolated Mininet topologies, each launched on a separate
 virtual machine, and all connected to the same controller\footnote{As an example, 
 Multinet can create more than 3000 Openvswitch OF1.3 switches over moderate 
 virtual resources (10 vCPUs, $<$40GB memory) in less than 10 minutes.}. 
-
-Multinet builds on the Mininet project \cite{MININET}, to emulate SDN 
-networks via multiple isolated topologies, each launched on a separate machine, 
-and all connected to the same controller.
-
 %-------------------------------------------------------------------------------
 \par Finally, by providing control on the way that switches are being connected 
 to the SDN controller, one can easily test various switch group size/delay 
 combinations and discover configurations that yield optimal boot--up times for a 
 large--scale topology.
-%-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-		\def\svgwidth{0.455\textwidth}
-		\input{Figures/nstat_architecture.pdf_tex}
-    \caption{NSTAT architecture}
-    \label{fig:nstat_architecture}
-\end{figure}
 %-------------------------------------------------------------------------------
 \par For {\textbf{NorthBound}} (NB) traf\mbox{}fic generation NSTAT uses custom 
 scripts \cite{NORTHBOUNDFLOWGENERATOR}, 
@@ -103,5 +119,6 @@ tested in both modes, while Multinet is operating only in idle mode.
 \par We have performed all active/idle scalability test scenarios 
 (part \ref{sec:part_A_switch_scalability_tests}), all active/idle
 stability test scenarios (part \ref{sec:part_B_controller_stability_tests}) 
-and flow scalability test scenarios (part \ref{sec:part_C_flow_scalability_tests}), using MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET} as the SouthBound traf\mbox{}fic generators.
+and flow scalability test scenarios (part \ref{sec:part_C_flow_scalability_tests}),
+ using MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET} as the SouthBound traf\mbox{}fic generators.
 %-------------------------------------------------------------------------------

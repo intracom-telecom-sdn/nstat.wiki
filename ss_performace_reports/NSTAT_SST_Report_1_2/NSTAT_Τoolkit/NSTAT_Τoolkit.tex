@@ -29,6 +29,36 @@ The NSTAT node lies at the heart of the environment and controls all others. The
 general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
 Every node is mapped on one or more physical or virtual interconnected machines.
 %-------------------------------------------------------------------------------
+\begin{table*}[!t]
+\caption{Stress tests experimental setup.}
+\label{table:experimental_setup}
+\centering
+    \begin{tabular}{|c||c|}
+    \hline
+    Host operating system & Centos 7, kernel 3.10.0 \\
+    \hline
+    Server platform & Dell R720 \\
+    \hline
+    Processor model & Intel Xeon CPU E5--2640 v2 {@} 2.00GHz\\
+    \hline
+    Total system CPUs & 32 \\
+    \hline
+    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
+    \hline
+    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+		\hline
+    Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
+    \hline
+    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
+    \hline
+    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
+    \hline
+     Multinet OVS version  & 2.0.2\\
+    \hline
+    \end{tabular}
+\end{table*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
 nodes, initiating and scaling SB and NB traf\mbox{}fic, monitoring controller operation

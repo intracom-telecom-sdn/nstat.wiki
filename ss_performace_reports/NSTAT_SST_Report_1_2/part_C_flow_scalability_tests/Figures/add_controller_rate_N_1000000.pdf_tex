@@ -50,7 +50,8 @@
   \makeatother%
   \begin{picture}(1,0.76537635)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/add_controller_rate_N_1000000.pdf}}%
-    {\footnotesize
+	{\footnotesize
+	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=1000000}}}%
 	\put(0.0699545,0.03297234){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.1004337,0.04682017){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.36697174,0.03275396){\makebox(0,0)[lb]{\smash{10}}}%

@@ -70,7 +70,6 @@
     \put(0.03112718,0.74449133){\makebox(0,0)[lb]{\smash{3000}}}%
     \put(0.01446077,0.28537108){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows installation time [s]}}}}%
 	}
-	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=100000}}}%
 	{\tiny
     \put(0.12816353,0.17657359){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|-1}}}%
     \put(0.12565724,0.13522033){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|-1}}}%

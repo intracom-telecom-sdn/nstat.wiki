@@ -49,19 +49,15 @@
   \global\let\svgscale\undefined%
   \makeatother%
   \begin{picture}(1,1.10520652)%
-    \put(0,0){\includegraphics[width=\unitlength]{nb_flow_scal_min_crop_final.pdf}}%
-    \put(0.46679018,0.64664204){\makebox(0,0)[lb]{\smash{SDN
-controller}}}%
-    \put(0.05762862,0.23811385){\makebox(0,0)[lb]{\smash{Mininet
-switch 1}}}%
-    \put(0.38445117,0.23811385){\makebox(0,0)[lb]{\smash{Mininet
-switch 2}}}%
-    \put(0.72584139,0.23811385){\makebox(0,0)[lb]{\smash{Mininet
-switch 3}}}%
+    \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf}}%
+    \put(0.46679018,0.64664204){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+    \put(0.05762862,0.23811385){\makebox(0,0)[lb]{\smash{Mininet switch 1}}}%
+    \put(0.38445117,0.23811385){\makebox(0,0)[lb]{\smash{Mininet switch 2}}}%
+    \put(0.72584139,0.23811385){\makebox(0,0)[lb]{\smash{Mininet switch 3}}}%
     \put(0.17416999,0.39709149){\rotatebox{41.49895736}{\makebox(0,0)[lb]{\smash{OF1.0/1.3traffic}}}}%
-    \put(0.14503465,0.31855273){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO_REPLYs,MULTIPART_REPLYs*}}}}%
+    \put(0.14503465,0.31855273){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO\_REPLYs,MULTIPART\_REPLYs*}}}}%
     \put(0.01329222,0.00693123){\makebox(0,0)[lb]{\smash{* the vast majority of packets}}}%
-    \put(0.20330533,0.30651857){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{FLOW_MODs,ECHO_REQUESTs,MULTIPART_REQUESTS*}}}}%
+    \put(0.20330533,0.30651857){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{FLOW\_MODs,ECHO\_REQUESTs,MULTIPART\_REQUESTS*}}}}%
     \put(0.03862731,0.96649744){\makebox(0,0)[lb]{\smash{NB app 1}}}%
     \put(0.36481648,0.96649744){\makebox(0,0)[lb]{\smash{NB app 2}}}%
     \put(0.7062067,0.96649744){\makebox(0,0)[lb]{\smash{NB app 3}}}%

@@ -23,57 +23,6 @@ Details of the experimental setup are presented in Table~
 \ref{table:experimental_setup}.
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
-\begin{figure*}[!t]
-\centerline{
-        \subfigure[Multinet switches sit \textbf{idle} during main operation. {ECHO\_REQUESTS},  and {MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.]
-        {
-        \def\svgwidth{0.495\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
-				\label{fig:sb_idle_scal_min_crop_final}
-        }\hspace{6pt}
-        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation, 
-				without sending or receiving any kind of messages.]
-        {
-				\def\svgwidth{0.5\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
-        \label{fig:sb_idle_scal_mtcb_crop_final}
-        }
-        }
-\caption{Representation of a switch scalability test with idle Multinet and MT-Cbench switches. }
-\label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
-\end{figure*}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{table*}[!t]
-\caption{Stress tests experimental setup.}
-\label{table:experimental_setup}
-\centering
-    \begin{tabular}{|c||c|}
-    \hline
-    Host operating system & Centos 7, kernel 3.10.0 \\
-    \hline
-    Server platform & Dell R720 \\
-    \hline
-    Processor model & Intel Xeon CPU E5--2640 v2 {@} 2.00GHz\\
-    \hline
-    Total system CPUs & 32 \\
-    \hline
-    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
-    \hline
-    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
-		\hline
-    Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
-    \hline
-    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
-    \hline
-    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
-    \hline
-     Multinet OVS version  & 2.0.2\\
-    \hline
-    \end{tabular}
-\end{table*}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
 		\def\svgwidth{0.465\textwidth}

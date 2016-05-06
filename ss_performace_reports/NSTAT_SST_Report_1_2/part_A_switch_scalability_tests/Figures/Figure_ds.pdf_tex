@@ -70,26 +70,26 @@
     
     \put(0.16657327,0.73767271){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
     \put(0.16657327,0.70117794){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
-    \put(0.21656275,0.11217642){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{19.475}}}%
-    \put(0.21812077,0.08257436){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{11.075}}}%
-    \put(0.36093791,0.11840851){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15.735}}}%
-    \put(0.36145724,0.07634237){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15.325}}}%
-    \put(0.45581967,0.16580754){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{39.85}}}%
-    \put(0.45459195,0.08665232){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{19.075}}}%
-    \put(0.54645578,0.18432538){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{46.95}}}%
-    \put(0.56561453,0.12728844){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{36.75}}}%
-    \put(0.65183494,0.17140773){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{57.27}}}%
-    \put(0.62251992,0.22637444){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{66.65}}}%
-    \put(0.68929183,0.199684){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{67.72}}}%
-    \put(0.6772365,0.24767357){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{74.45}}}%
-    \put(0.7902789,0.31939951){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{113.925}}}%
-    \put(0.71102126,0.36812351){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{124.725}}}%
-    \put(0.8457299,0.44242003){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{161.9}}}%
-    \put(0.76904286,0.48490112){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{174.65}}}%
-    \put(0.88428852,0.54377421){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{203.25}}}%
-    \put(0.81678209,0.59470149){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{223.5}}}%
-    \put(0.91293211,0.66679469){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{253.9}}}%
-    \put(0.84873079,0.70303296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{267.8}}}%
+    \put(0.21656275,0.11217642){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{19.475|50}}}%
+    \put(0.21812077,0.08257436){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{11.075|50}}}%
+    \put(0.36093791,0.11840851){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15.735|100}}}%
+    \put(0.36145724,0.07634237){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15.325|100}}}%
+    \put(0.45581967,0.16580754){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{39.85|200}}}%
+    \put(0.45459195,0.08665232){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{19.075|200}}}%
+    \put(0.54645578,0.18432538){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{46.95|400}}}%
+    \put(0.56561453,0.12728844){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{36.75|400}}}%
+    \put(0.65183494,0.17140773){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{57.27|800}}}%
+    \put(0.62251992,0.22637444){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{66.65|800}}}%
+    \put(0.68929183,0.199684){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{67.72|1000}}}%
+    \put(0.6772365,0.24767357){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{74.45|1000}}}%
+    \put(0.7902789,0.31939951){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{113.925|2000}}}%
+    \put(0.71102126,0.36812351){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{124.725|2000}}}%
+    \put(0.8457299,0.44242003){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{161.9|3000}}}%
+    \put(0.76904286,0.48490112){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{174.65|3000}}}%
+    \put(0.88428852,0.54377421){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{203.25|4000}}}%
+    \put(0.81678209,0.59470149){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{223.5|4000}}}%
+    \put(0.91293211,0.66679469){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{253.9|5000}}}%
+    \put(0.84873079,0.70303296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{267.8|5000}}}%
 	}
   \end{picture}%
 \endgroup%
