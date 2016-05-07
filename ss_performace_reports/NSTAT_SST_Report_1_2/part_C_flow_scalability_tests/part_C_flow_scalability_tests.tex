@@ -20,7 +20,8 @@
 \label{sec:part_C_flow_scalability_tests}
 %-------------------------------------------------------------------------------
 With flow scalability stress tests we try to investigate both capacity and 
-timing aspects of flows installation via the controller NB (RESTCONF) interface. 
+timing aspects of flows installation via the controller NB (RESTCONF) interface,
+\figurename\ref{fig:nb_flow_scal_min_crop_final}. 
 %-------------------------------------------------------------------------------
 \par In this test category we manage to actively engage both NB and SB interfaces 
 of the controller. To the NB interface we send requests for flow operations that 
@@ -71,20 +72,22 @@ operational data store.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[]
+        \subfigure[Representation of switch stability stress test with active MT-Cbench switches. The controller accepts a standard rate of incoming 
+traf\mbox{}fic and its response throughput is being sampled periodically.]
         {
         \def\svgwidth{0.495\textwidth}
 				\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
-				\label{fig:}
+				\label{fig:sb_idle_stab_min_crop_final}
         }\hspace{6pt}
-        \subfigure[]
+        \subfigure[Representation of flow scalability stress test. An increasing 
+				number of NB clients (NB app\textsubscript{j}, j=1,2,$\ldots$) install flows on the switches of an underlying OpenFlow switch topology.]
         {
 				\def\svgwidth{0.5\textwidth}
 				\input{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf_tex}
-        \label{fig:}
+        \label{fig:nb_flow_scal_min_crop_final}
         }
         }
-\caption{}
-\label{fig:}
+\caption{Representation of switch stability stress test with active MT-Cbench switches and flow scalability stress test.}
+\label{fig:nb_flow_scal_min_crop_final_nb_flow_scal_min_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
