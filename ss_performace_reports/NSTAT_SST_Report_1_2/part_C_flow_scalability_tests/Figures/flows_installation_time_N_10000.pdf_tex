@@ -51,6 +51,7 @@
   \begin{picture}(1,0.76162313)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/flows_installation_time_N_10000.pdf}}%
 	{\footnotesize
+	\put(0.39690342,0.76685967){\makebox(0,0)[lb]{\smash{number of flows: N=10000}}}%
     \put(0.07451522,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.10484495,0.04659057){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.37007596,0.03259335){\makebox(0,0)[lb]{\smash{10}}}%
