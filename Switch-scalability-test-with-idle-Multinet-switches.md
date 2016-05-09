@@ -192,6 +192,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_status_handler`             | string                   | executable for querying controller status (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_clean_handler`              | string                   | executable for cleaning up controller directory (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_statistics_handler`         | string                   | executable for changing the period that the controller collects topology statistics (relative to `--ctrl-base-dir` command line parameter) |
+| `controller_persistent_handler`         | string                   | disables persistence of controller. This can be acchieved by adding the attribute `persistent=false` in file `<controller_base_dir>/etc/org.opendaylight.controller.cluster.datastore.cfg` |
 | `controller_logs_dir`                   | string                   | controllers logs directory (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_rebuild`                    | boolean                  | whether to build controller during test initialization |
 | `controller_cleanup`                    | boolean                  | whether to cleanup controller after test completion |
@@ -257,9 +258,12 @@ subsequently to generate custom plots, are the following:
 | `global_sample_id`                     | number            | unique (serial) ID for this sample                |
 | `timestamp`                            | number            | unique timestamp for this sample                  |
 | `date`                                 | string            | date this sample was taken                        |
-| `bootup_time_secs`                     | number            | __Topology Bootup Time. This is the time interval (in seconds) between the start of topology elements until the controller topology discovery from datastore.__  |
-| `discovered_switches`                  | number            | __The number of discovered switches from controller__   |
-| `multinet_size`                        | number            | number of Multinet switches connected to the controller |
+| `discovered_switches_error_code`       | number            | identification of what went wrong during switch discovery (0 successful switch discovery, 201 maximum polling deadline was reached without any new switch discovery. This deadline resets to its initial value if new switches are discovered from the polling function) |
+| `successful_bootup_time`               | number            | __has bootup times of successful test iterations. This is helper to make easy ploting of successful cases. For unsuccessful cases it has -1 value.__ |
+| `bootup_time_secs`                     | number            | time in secs in order to discover switches. We can see the number of discovered switches in `discovered_switches` result key. |
+| `max_discovered_switches`              | number            | the maximum number of discovered switches recorded in the controller datastore from the polling function. |
+| `discovered_switches`                  | number            | the final number of recorded switches recorded from the polling function. If this number is 0 it means that the controller was collapsed before the topology is booted up. Polling function starts after topology bootup. The time we get for `bootup_time_secs` in this case is the sum of time it took for the topology to bootup plus the discovery deadline time. |
+| `multinet_size`                        | number            | __number of Multinet switches connected to the controller__ |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
 | `multinet_topology_type`               | string            | Multinet network topology type {ring, linear, disconnected, mesh} |
@@ -281,10 +285,10 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result key in bold (`bootup_time_secs`) is the main performance
+The result key in bold (`successful_bootup_time`) is the main performance
 metric produced by this test scenario. Another important parameter is
-`discovered_switches`. In success test cases the value of this result key
-must be the same with `multinet_size`.
+`multinet_size`. In cases of successful topology bootup the number of
+`discovered_switches` is the same with `multinet_size`.
 
 ## Sample experimental results
 
