@@ -94,16 +94,38 @@ traf\mbox{}fic and its response throughput is being sampled periodically.]
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
+        \subfigure[Flow modifications: 10\textsuperscript{3}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000}
+        }
         \subfigure[Flow modifications: 10\textsuperscript{4}.]
         {
 				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/flows_installation_time_N_10000.pdf_tex}
-        \label{fig:flows_installation_rate_N_10000}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf_tex}
+        \label{fig:flows_installation_time_N_10000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for flow controller installation rate vs number of switches for various numbers of 
+				flow modifications N. Flow controller installation rate is forced to -1 when test fails.}
+\label{fig:add_controller_rate_N_1000_10000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow modifications: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_100000.pdf_tex}
+        \label{fig:flows_installation_rate_N_100000}
         }
         \subfigure[Flow modifications: 10\textsuperscript{6}.]
         {
 				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/flows_installation_time_N_1000000.pdf_tex}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000000.pdf_tex}
         \label{fig:flows_installation_time_N_1000000}
         }
         }

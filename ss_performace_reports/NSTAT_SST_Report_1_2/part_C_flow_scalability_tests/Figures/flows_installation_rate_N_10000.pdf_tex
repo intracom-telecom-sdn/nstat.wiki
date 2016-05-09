@@ -36,7 +36,7 @@
   }%
   \providecommand\rotatebox[2]{#2}%
   \ifx\svgwidth\undefined%
-    \setlength{\unitlength}{503.44980469bp}%
+    \setlength{\unitlength}{494.05908203bp}%
     \ifx\svgscale\undefined%
       \relax%
     \else%
@@ -48,47 +48,47 @@
   \global\let\svgwidth\undefined%
   \global\let\svgscale\undefined%
   \makeatother%
-  \begin{picture}(1,0.76162313)%
+  \begin{picture}(1,0.77609951)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf}}%
-    {\footnotesize
-	\put(0.07451522,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.10484496,0.04659057){\makebox(0,0)[lb]{\smash{1}}}%
-    \put(0.37007597,0.03259335){\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.4004057,0.04637327){\makebox(0,0)[lb]{\smash{2}}}%
-    \put(0.66563671,0.03259335){\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.69596645,0.04637327){\makebox(0,0)[lb]{\smash{3}}}%
-    \put(0.96119746,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
-    \put(0.9915272,0.04659057){\makebox(0,0)[lb]{\smash{4}}}%
-    \put(0.38095689,0.00394739){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
-    \put(0.02699926,0.05802726){\makebox(0,0)[lb]{\smash{−100}}}%
-    \put(0.07640836,0.134301){\makebox(0,0)[lb]{\smash{0}}}%
-    \put(0.04707952,0.21057514){\makebox(0,0)[lb]{\smash{100}}}%
-    \put(0.04621051,0.28684888){\makebox(0,0)[lb]{\smash{200}}}%
-    \put(0.04630367,0.36312262){\makebox(0,0)[lb]{\smash{300}}}%
-    \put(0.04565197,0.43939636){\makebox(0,0)[lb]{\smash{400}}}%
-    \put(0.04630367,0.51567011){\makebox(0,0)[lb]{\smash{500}}}%
-    \put(0.04614854,0.59194385){\makebox(0,0)[lb]{\smash{600}}}%
-    \put(0.04642781,0.66821759){\makebox(0,0)[lb]{\smash{700}}}%
-    \put(0.04608637,0.74449133){\makebox(0,0)[lb]{\smash{800}}}%
-    \put(0.01446077,0.25643076){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows installation rate [Flows/s]}}}}%
-}
-{\tiny
-    \put(0.12106378,0.6351354){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|617.12}}}%
-    \put(0.21116131,0.70996889){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|718.00}}}%
-    \put(0.11995278,0.48277549){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|483.38}}}%
-    \put(0.20418498,0.57293085){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|611.44}}}%
-    \put(0.299063,0.62549867){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60|611.79}}}%
-    \put(0.5647237,0.30756524){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525|192.86}}}%
-    \put(0.2983089,0.46416057){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60|457.90}}}%
-    \put(0.5636853,0.2094406){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525|120.67}}}%
-    \put(0.69329602,0.2157821){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|77.56}}}%
-    \put(0.84684223,0.15778063){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|2.5}}}%
-    \put(0.6887272,0.15713954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|55.25}}}%
-    \put(0.84563251,0.11311691){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|-1}}}%
-    }
-	{\tiny
-    \put(0.77717911,0.71358855){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
-    \put(0.77717911,0.67858009){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
-	}	
+    {\tiny
+	\put(0.77294394,0.72715193){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.77294394,0.69147806){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
+	{\footnotesize
+    \put(0.05692431,0.03343429){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.08783054,0.04747613){\makebox(0,0)[lb]{\smash{1}}}%
+    \put(0.35810287,0.03321286){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.38900909,0.0472547){\makebox(0,0)[lb]{\smash{2}}}%
+    \put(0.65928142,0.03321286){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.69018764,0.0472547){\makebox(0,0)[lb]{\smash{3}}}%
+    \put(0.96045998,0.03343429){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.9913662,0.04747613){\makebox(0,0)[lb]{\smash{4}}}%
+    \put(0.36919061,0.00402242){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    \put(0.05885343,0.10027771){\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0.02896713,0.18257354){\makebox(0,0)[lb]{\smash{100}}}%
+    \put(0.02808161,0.26486916){\makebox(0,0)[lb]{\smash{200}}}%
+    \put(0.02817654,0.34716498){\makebox(0,0)[lb]{\smash{300}}}%
+    \put(0.02751245,0.42946081){\makebox(0,0)[lb]{\smash{400}}}%
+    \put(0.02817654,0.51175461){\makebox(0,0)[lb]{\smash{500}}}%
+    \put(0.02801846,0.59405044){\makebox(0,0)[lb]{\smash{600}}}%
+    \put(0.02830304,0.67634626){\makebox(0,0)[lb]{\smash{700}}}%
+    \put(0.02795511,0.75864209){\makebox(0,0)[lb]{\smash{800}}}%
+    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows controller installation rate [Flows/s]}}}}%
+	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=10000}}}%
+	}
+	{\tiny	
+    \put(0.10403593,0.63719763){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|617.12}}}%
+    \put(0.19584596,0.71345349){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|718.00}}}%
+    \put(0.10290381,0.48194177){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|483.38}}}%
+    \put(0.18873703,0.57381073){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|611.44}}}%
+    \put(0.28541843,0.62737773){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60|611.79}}}%
+    \put(0.55612861,0.30340124){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525|192.86}}}%
+    \put(0.28464999,0.46297303){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60|457.90}}}%
+    \put(0.55507048,0.20341152){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525|120.67}}}%
+    \put(0.68714475,0.20987355){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|77.56}}}%
+    \put(0.84360945,0.15076963){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|2.5}}}%
+    \put(0.68248909,0.15011636){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|55.25}}}%
+    \put(0.84237674,0.10525698){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|-1}}}%
+	}
   \end{picture}%
 \endgroup%
