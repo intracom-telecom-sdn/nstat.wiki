@@ -20,15 +20,16 @@
 \label{sec:switch_stability_tests_idle_multinet_12hours}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
-	\item Topology size (number of topology switches per worker node): 200
-	\item Number of worker nodes: 16
-	\item Group size: 1
-	\item Group delay: 2000ms
-	\item Topology type: "Linear"
-	\item Hosts per switch: 1
-	\item oftraf monitoring interval: 10000ms
-	\item Monitor repeats: 4320
+	\item topology size per worker node: 200
+	\item number of worker nodes: 16
+	\item group size: 1
+	\item group delay: 2000ms
+	\item topology type: "Linear"
+	\item hosts per switch: 1
+	\item period between samples: 10ms
+	\item number of samples: 4320
 	\item persistence: enabled
 \end{my_itemize}
-In this case switch topology size is equal to 3200
+In this case switch topology size is equal to 3200. Results of this test are 
+presented on \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}
 %-------------------------------------------------------------------------------

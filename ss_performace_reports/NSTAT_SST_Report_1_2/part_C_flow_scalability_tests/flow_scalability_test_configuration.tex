@@ -19,19 +19,19 @@
 \subsection{Test configuration setup}
 \label{sec:flow_scalability_test_configuration}
 %-------------------------------------------------------------------------------
-For both Lithium (SR3) and Beryllium (RC2) we used the following setup
+For both Lithium and Beryllium we used the following setup
 \begin{my_itemize}
-	\item Topology size (number of topology switches per worker node: {1, 2, 4, 35, 70, 330}.
-	\item Number of worker nodes: 15
-	\item Group size: 1
-	\item Group delay: 3000ms
-	\item Topology type: "Linear"
-	\item Hosts per switch: 1
-	\item Total flows to be added: 10\textsuperscript{3}, 10\textsuperscript{4}, 10\textsuperscript{5}, 10\textsuperscript{6}
-	\item Flow creation delay: 0ms
-	\item Flow worker threads:  5
-	\item Delete flows after addition: False
+	\item topology size per worker node: {1, 2, 4, 35, 70, 330}.
+	\item number of worker nodes: 15
+	\item group size: 1
+	\item group delay: 3000ms
+	\item gopology type: "Linear"
+	\item hosts per switch: 1
+	\item total flows to be added: 10\textsuperscript{3}, 10\textsuperscript{4}, 10\textsuperscript{5}, 10\textsuperscript{6}
+	\item flow creation delay: 0ms
+	\item flow worker threads:  5
+	\item delete flows after addition: False
 	\item persistence: disabled
 \end{my_itemize}
-In this case switch topology size is equal: 15, 30, 60, 525, 1050, 4950
+In this case switch topology size is equal: 15, 30, 60, 525, 1050, 4950.
 %-------------------------------------------------------------------------------

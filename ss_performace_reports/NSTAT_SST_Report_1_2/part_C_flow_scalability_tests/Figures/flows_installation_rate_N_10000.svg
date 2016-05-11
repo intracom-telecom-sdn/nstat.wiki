@@ -353,7 +353,7 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.6378094"
+     inkscape:zoom="1.5793907"
      inkscape:cx="308.78694"
      inkscape:cy="239.64939"
      inkscape:document-units="px"
@@ -1932,19 +1932,5 @@
          x="576.52356"
          y="719.15259"
          style="font-size:14px">4950|-1</tspan></text>
-    <rect
-       style="fill:#000000;fill-opacity:0.11764706;stroke:#000000;stroke-width:0.9966988;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:2.99009627, 0.99669876;stroke-dashoffset:0"
-       id="rect3378"
-       width="185.98039"
-       height="205.53458"
-       x="112.53433"
-       y="317.07288" />
-    <rect
-       y="579.11633"
-       x="394.20105"
-       height="156.58067"
-       width="245.01265"
-       id="rect3384"
-       style="fill:#000000;fill-opacity:0.11764706;stroke:#000000;stroke-width:0.99850726;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:2.99552177, 0.99850726;stroke-dashoffset:0" />
   </g>
 </svg>

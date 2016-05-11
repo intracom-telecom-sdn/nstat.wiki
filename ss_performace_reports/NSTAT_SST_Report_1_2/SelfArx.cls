@@ -129,28 +129,28 @@
 \setcounter{tocdepth}{5} % Three levels in the table of contents section: sections, subsections and subsubsections
 
 \usepackage{titletoc}
-\contentsmargin{0cm}
-\titlecontents{section}[\tocsep]
-  %{\addvspace{4pt}\small\sffamily}
-	{\addvspace{4pt}\small\mdseries}
-  {\contentslabel[\thecontentslabel]{\tocsep}}
-  {}
-  {\hfill\thecontentspage}
-  []
-	\titlecontents{subsection}[\tocsep]
-  %{\addvspace{2pt}\footnotesize\sffamily}
-	{\addvspace{2pt}\footnotesize}
-  {\contentslabel[\thecontentslabel]{\tocsep}}
-  {}
-  {\ \titlerule*[.5pc]{.}\ \thecontentspage}
-  []
-	\titlecontents*{subsubsection}[\tocsep]
-  %{\footnotesize\sffamily}
-	{\footnotesize}
-  {}
-  {}
-  {}
-  [\ \textbullet\ ]
+%\contentsmargin{0cm}
+%\titlecontents{section}[\tocsep]
+  %%{\addvspace{4pt}\small\sffamily}
+	%{\addvspace{4pt}\small\mdseries}
+  %{\contentslabel[\thecontentslabel]{\tocsep}}
+  %{}
+  %{\hfill\thecontentspage}
+  %[]
+	%\titlecontents{subsection}[\tocsep]
+  %%{\addvspace{2pt}\footnotesize\sffamily}
+	%{\addvspace{2pt}\footnotesize}
+  %{\contentslabel[\thecontentslabel]{\tocsep}}
+  %{}
+  %{\ \titlerule*[.5pc]{.}\ \thecontentspage}
+  %[]
+	%\titlecontents*{subsubsection}[\tocsep]
+  %%{\footnotesize\sffamily}
+	%{\footnotesize}
+  %{}
+  %{}
+  %{}
+  %[\ \textbullet\ ]
 
 %-------------------------------------------------------------------------------
 %  MULTIPLE AUTHOR SET

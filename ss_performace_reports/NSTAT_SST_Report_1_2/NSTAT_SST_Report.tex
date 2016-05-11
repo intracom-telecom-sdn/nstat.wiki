@@ -27,7 +27,9 @@
 \mbox{}
 \flushbottom          % Makes all text pages the same height
 \maketitle            % Print the title and abstract box
+{\footnotesize
 \tableofcontents      % Print the contents section
+}
 \thispagestyle{fancy} % Removes page numbering from the first page
 %-------------------------------------------------------------------------------
 %  ARTICLE CONTENTS
@@ -54,8 +56,8 @@
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_rpc}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_ds}
 \input{part_A_switch_scalability_tests/part_A_conclusions}
-\input{part_A_switch_scalability_tests/part_A_conclusions_active_scalability}
 \input{part_A_switch_scalability_tests/part_A_conclusions_idle_scalability}
+\input{part_A_switch_scalability_tests/part_A_conclusions_active_scalability}
 %%-------------------------------------------------------------------------------
 \input{part_B_controller_stability_tests/part_B_controller_stability_tests}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet}
