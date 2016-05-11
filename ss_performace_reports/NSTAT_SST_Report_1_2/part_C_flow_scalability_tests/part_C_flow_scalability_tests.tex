@@ -72,41 +72,70 @@ operational data store.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Representation of switch stability stress test with active MT-Cbench switches. The controller accepts a standard rate of incoming 
-traf\mbox{}fic and its response throughput is being sampled periodically.]
+        \subfigure[Representation of switch stability stress test with idle Multinet switches. ]
         {
         \def\svgwidth{0.495\textwidth}
 				\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
 				\label{fig:sb_idle_stab_min_crop_final}
         }\hspace{6pt}
-        \subfigure[Representation of flow scalability stress test. An increasing 
-				number of NB clients (NB app\textsubscript{j}, j=1,2,$\ldots$) install flows on the switches of an underlying OpenFlow switch topology.]
+				\subfigure[Representation of switch stability stress test with active MT--Cbench switches.]
         {
 				\def\svgwidth{0.5\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf_tex}
-        \label{fig:nb_flow_scal_min_crop_final}
+				\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_active_stab_mtcb_crop_final}
         }
         }
-\caption{Representation of switch stability stress test with active MT-Cbench switches and flow scalability stress test.}
-\label{fig:nb_flow_scal_min_crop_final_nb_flow_scal_min_crop_final}
+\caption{Representation of switch stability stress test with active MT-Cbench and idle Multinet switches. The controller accepts a standard rate of incoming traf\mbox{}fic and its response throughput is being sampled periodically.}
+\label{fig:nb_flow_scal_min_crop_final_sb_active_stab_mtcb_crop_final}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+		\def\svgwidth{0.455\textwidth}
+		\input{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf_tex}
+    \caption{Representation of flow scalability stress test. An increasing 
+				number of NB clients (NB app\textsubscript{j}, j=1,2,$\ldots$) install flows on the switches of an underlying OpenFlow switch topology.}
+    \label{fig:nb_flow_scal_min_crop_final}
+\end{figure}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow modifications: 10\textsuperscript{3}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000}
+        }
+        \subfigure[Flow modifications: 10\textsuperscript{4}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf_tex}
+        \label{fig:flows_installation_time_N_10000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for flow controller installation rate vs number of switches for various numbers of 
+				flow modifications N. Flow controller installation rate is forced to -1 when test fails.}
+\label{fig:flows_installation_rate_N_1000_10000}
 \end{figure*}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Flow modifications: 10\textsuperscript{4}.]
+        \subfigure[Flow modifications: 10\textsuperscript{5}.]
         {
 				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/flows_installation_time_N_10000.pdf_tex}
-        \label{fig:flows_installation_rate_N_10000}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_100000.pdf_tex}
+        \label{fig:flows_installation_rate_N_100000}
         }
         \subfigure[Flow modifications: 10\textsuperscript{6}.]
         {
 				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/flows_installation_time_N_1000000.pdf_tex}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000000.pdf_tex}
         \label{fig:flows_installation_time_N_1000000}
         }
-        }
+						}
 \caption{Flow scalability stress test results. Comparison performance 
 				for flow controller installation rate vs number of switches for various numbers of 
 				flow modifications N. Flow controller installation rate is forced to -1 when test fails.}

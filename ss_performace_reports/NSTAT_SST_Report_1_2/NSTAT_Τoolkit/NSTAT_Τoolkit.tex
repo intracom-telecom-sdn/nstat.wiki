@@ -19,12 +19,6 @@
 \section{NSTAT Toolkit}
 \label{sec:NSTAT_Τoolkit}
 %-------------------------------------------------------------------------------
-The key components in NSTAT tests are
-\begin{my_itemize}
-   \item the SDN controller node,
-	 \item the SB traf\mbox{}fic generator node that emulates OpenFlow switches, and
-	 \item optionally a NB node generating RESTCONF traf\mbox{}fic towards the controller.
-\end{my_itemize}
 The NSTAT node lies at the heart of the environment and controls all others. The 
 general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
 Every node is mapped on one or more physical or virtual interconnected machines.
@@ -33,6 +27,7 @@ Every node is mapped on one or more physical or virtual interconnected machines.
 \caption{Stress tests experimental setup.}
 \label{table:experimental_setup}
 \centering
+{\footnotesize
     \begin{tabular}{|c||c|}
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
@@ -46,16 +41,17 @@ Every node is mapped on one or more physical or virtual interconnected machines.
     CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
     \hline
     Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+    \hline
+    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
 		\hline
     Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
     SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
     \hline
-    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
-    \hline
      Multinet OVS version  & 2.0.2\\
     \hline
     \end{tabular}
+		}
 \end{table*}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------

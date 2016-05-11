@@ -49,31 +49,31 @@ use of oftraf \cite{OFTRAF} OpenFlow traf\mbox{}fic monitor tool which returns t
         \label{fig:sb_active_scal_mtcb_crop_final}
         }
         }
-\caption{Representation of switch scalability stress test with (a) \textbf{active} Multinet and (b) \textbf{active} MT--Cbench
+\caption{Representation of switch scalability stress test with \textbf{active} (a) Multinet and (b) MT--Cbench
 		switches.}
 \label{fig:sb_active_scal_min_crop_final_sb_active_scal_min_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
-	\item Controller: with {l2switch} plugin installed, configured to respond with
-		 mac--to--mac {FLOW\_MOD}s to {PACKET\_IN} messages with {ARP} payload
-	\item Multinet topology: (number of topology switches per worker node) 12, 25, 50, 100, 200, 300
-	\item Number of worker nodes: 16
-	\item Group size: 1
-	\item Group delay: 3000ms
-	\item Topology type: "Linear"
-	\item Hosts per switch: 2
-	\item Traf\mbox{}fic generation interval: 60000ms
+	\item controller: with {l2switch} plugin installed, configured to respond 
+with mac--to--mac {FLOW\_MOD}s to {PACKET\_IN} messages with {ARP} payload
+	\item topology size per worker node: 12, 25, 50, 100, 200, 300
+	\item number of worker nodes: 16
+	\item group size: 1
+	\item group delay: 3000ms
+	\item topology type: "Linear"
+	\item hosts per switch: 2
+	\item traf\mbox{}fic generation interval: 60000ms
 	\item Packet--In transmission delay: 500ms
 	\item persistence: disabled
 \end{my_itemize}
-In this case switch topology size scales as follows:~192, 400, 800, 1600, 4800.
+Switch topology size scales as follows:~192, 400, 800, 1600, 4800.
 %-------------------------------------------------------------------------------
 \begin{figure*}[t]
 \centering
 		\def\svgwidth{\textwidth}
 		\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
-    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and controller consumed memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
+    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
     \label{fig:05_02_01_ds_mode_12_hours}
 \end{figure*}
 %-------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ In this case switch topology size scales as follows:~192, 400, 800, 1600, 4800.
 \centering
 		\def\svgwidth{\textwidth}
 		\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
-    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and controller consumed memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
+    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
     \label{fig:05_02_02_rpc_mode_12_hours}
 \end{figure*}
 %-------------------------------------------------------------------------------

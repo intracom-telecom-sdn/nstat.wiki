@@ -26,14 +26,16 @@ The objective of this test is twofold:
 \begin{my_itemize}
   \item to find the largest number of idle switches the controller can
   accept and maintain.
-  \item to find the combination of boot--up--related configuration keys
+  \item to find the combination of boot--up--related configuration options
   that leads to the fastest successful network boot--up.
 \end{my_itemize}
 %-------------------------------------------------------------------------------
-Specifically, these keys are the group size at which switches are being
+Specifically, these options are the group size at which switches are being
 connected, and the delay between each group. We consider a boot--up as
-successful when all network switches have become visible in the operational data
-store of the controller. NSTAT reports the number of switches finally discovered
+successful when all network switches have become visible in the operational 
+data store of the controller. If not all switches have been reflected in the 
+data store within a certain deadline after the last update, we declare the 
+boot--up as failed. NSTAT reports the number of switches finally discovered
 by the controller, and the discovery time.
 %-------------------------------------------------------------------------------
 \par During main test execution Multinet switches respond to ECHO and MULTIPART

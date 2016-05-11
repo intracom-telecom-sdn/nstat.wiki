@@ -19,18 +19,17 @@
 \subsubsection{Active stability tests}
 \label{sec:switch_stability_tests_idle_conclusions_active}
 %-------------------------------------------------------------------------------
-As we can see figures \figurenames\ref{fig:05_02_01_ds_mode_12_hours},
-\ref{fig:05_02_02_rpc_mode_12_hours} of these tests, both controllers have the same 
-level of throughput performance in time for "DataStore" mode. Berylium (RC2) has 
-slightly worse performance in "RPC" mode. We have observed that there is a 
-performance degradation interval on "DataStore" mode stability tests, for both 
-controllers.
+As we can see in  \figurenames\ref{fig:05_02_01_ds_mode_12_hours},
+\ref{fig:05_02_02_rpc_mode_12_hours}, both controllers exhibit in general 
+stable performance, at almost the same throughput levels. 
 %-------------------------------------------------------------------------------
-\par After this interval the throughput level reaches again its 
-initial value. If we compare this degradation with the memory consumption in 
-time, we see that there is a significant increase of memory consumption 
-during the same interval, in which we observe the performance degradation. 
-After this interval the memory consumption reaches again its initial level. 
-This could be an indication of a memory leak issue of the controller. This 
-behavior also appears in RPC stability tests for both controllers.
+\par Lithium performs slightly better than Beryllium in "RPC" mode. In all 
+four cases, a transient performance degradation is observed for a relatively 
+large period.
+%-------------------------------------------------------------------------------
+\par After analyzing system metrics we concluded that this behavior 
+could be related to an increase in total system used memory we observed, and 
+which generally follows the performance trend. Further analysis should reveal 
+whether this increase is inherent to the controller or not, and will be a 
+matter of future research.
 %-------------------------------------------------------------------------------
