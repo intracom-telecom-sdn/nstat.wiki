@@ -77,9 +77,9 @@
 		\put(0.37,0.19){\makebox(0,0)[lb]{\smash{switch 2}}}%
     \put(0.66,0.22548992){\makebox(0,0)[lb]{\smash{MT--Cbench}}}%
 		\put(0.68,0.19){\makebox(0,0)[lb]{\smash{switch 3}}}%
-    \put(0.20011163,0.35790615){\rotatebox{41.50021453}{\makebox(0,0)[lb]{\smash{OF1.0traffic}}}}%
+    \put(0.20011163,0.35790615){\rotatebox{41.50021453}{\makebox(0,0)[lb]{\smash{OF1.0traffic$*$}}}}%
     \put(0.01197274,0.00649385){\makebox(0,0)[lb]{\smash{a few messages during initialization, idle during main execution.}}}%
-    \put(0.24355134,0.32555105){\rotatebox{41.4004586}{\makebox(0,0)[lb]{\smash{OF1.0traffic}}}}%
+    \put(0.24355134,0.32555105){\rotatebox{41.4004586}{\makebox(0,0)[lb]{\smash{OF1.0traffic$**$}}}}%
 		}
   \end{picture}%
 \endgroup%

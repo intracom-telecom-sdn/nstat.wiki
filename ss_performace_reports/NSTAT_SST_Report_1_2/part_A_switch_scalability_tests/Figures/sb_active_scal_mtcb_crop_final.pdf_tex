@@ -78,9 +78,9 @@
     \put(0.67,0.22538935){\makebox(0,0)[lb]{\smash{MT-Cbench}}}%
 		\put(0.7,0.19){\makebox(0,0)[lb]{\smash{switch 3}}}%
     \put(0.18044542,0.39085963){\rotatebox{41.49895736}{\makebox(0,0)[lb]{\smash{OF1.0traffic}}}}%
-    \put(0.17145247,0.33330475){\rotatebox{41.49906162}{\makebox(0,0)[lb]{\smash{artificialPACKET\_INs}}}}%
+    \put(0.17145247,0.33330475){\rotatebox{41.49906162}{\makebox(0,0)[lb]{\smash{artificialPACKET\_INs$*$}}}}%
     \put(0.01197748,0.00656089){\makebox(0,0)[lb]{\smash{ the vast majority of packets}}}%
-    \put(0.21521816,0.30093013){\rotatebox{41.40095258}{\makebox(0,0)[lb]{\smash{artificialFLOW\_MODs}}}}%
+    \put(0.21521816,0.30093013){\rotatebox{41.40095258}{\makebox(0,0)[lb]{\smash{artificialFLOW\_MODs$*$}}}}%
 		}
   \end{picture}%
 \endgroup%

@@ -80,8 +80,8 @@
 	\put(0.01329222,0.00693123){\makebox(0,0)[lb]{\smash{* the vast majority of packets}}}%
 	}
 	{\tiny
-    \put(0.14503465,0.31855273){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO\_REPLYs,MULTIPART\_REPLYs*}}}}%
-    \put(0.20330533,0.30651857){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{FLOW\_MODs,ECHO\_REQUESTs}}}}%
+    \put(0.14503465,0.31855273){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO\_REPLYs,MULTIPART\_REPLYs$*$}}}}%
+    \put(0.20330533,0.30651857){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{FLOW\_MODs,ECHO\_REQUESTs$*$}}}}%
 	\put(0.21,0.29){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{MULTIPART\_REQUESTS*}}}}%
 	}
 	{\footnotesize
