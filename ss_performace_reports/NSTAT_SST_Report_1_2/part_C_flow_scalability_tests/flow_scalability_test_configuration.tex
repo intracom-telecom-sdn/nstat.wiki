@@ -25,12 +25,11 @@ For both Lithium and Beryllium we used the following setup
 	\item number of worker nodes: 15
 	\item group size: 1
 	\item group delay: 3000ms
-	\item gopology type: "Linear"
+	\item topology type: "Linear"
 	\item hosts per switch: 1
-	\item total flows to be added: 10\textsuperscript{3}, 10\textsuperscript{4}, 10\textsuperscript{5}, 10\textsuperscript{6}
-	\item flow creation delay: 0ms
-	\item flow worker threads:  5
-	\item delete flows after addition: False
+	\item total f\mbox{}lows to be added: 1K, 10K, 100K, 1M
+	\item f\mbox{}low creation delay: 0ms
+	\item f\mbox{}low worker threads:  5
 	\item persistence: disabled
 \end{my_itemize}
 In this case switch topology size is equal: 15, 30, 60, 525, 1050, 4950.

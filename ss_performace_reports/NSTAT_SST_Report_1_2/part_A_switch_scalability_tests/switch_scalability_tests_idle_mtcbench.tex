@@ -33,26 +33,4 @@ of using realistic OpenFlow switches.
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, all test nodes
 (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from
-each other, the CPU shares feature of NSTAT was used.
-%-------------------------------------------------------------------------------
-\begin{figure*}[!t]
-\centerline{
-        \subfigure[Inter--thread creation delay: 0.5s.]
-        {
-        \def\svgwidth{0.475\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_05sec.pdf_tex}    
-				\label{fig:sec_04_03_01_Fig_05sec}
-        }
-        \subfigure[Inter--thread creation delay: 1s.]
-        {
-				\def\svgwidth{0.475\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sec_04_03_01_Fig_1sec.pdf_tex}
-        \label{fig:sec_04_03_01_Fig_1sec}
-        }
-        }
-\caption{Switch scalability stress test result with idle MT--Cbench switches. 
-		Network size scales from 50 $\rightarrow$ 5000 switches. Boot--up time 
-		comparison analysis both for Beryllium (RC2) and Lithium (SR3).}
-\label{fig:sec_04_03_01_Fig_05sec_1sec}
-\end{figure*}
-%-------------------------------------------------------------------------------
+each other, the CPU shares feature of NSTAT was used, \cite{NSTATCPUSHARES}.

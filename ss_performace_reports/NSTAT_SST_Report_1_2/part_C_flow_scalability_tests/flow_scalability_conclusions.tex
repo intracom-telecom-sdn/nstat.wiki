@@ -16,15 +16,18 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsection{Conclusions on flow scalability tests}
+\subsection{Conclusions}
 \label{sec:flow_scalability_conclusions}
 %-------------------------------------------------------------------------------
-As we can see from the figures, Beryllium has a significantly improved rate
-for "end--to--end flows installation rate" for all cases of topology sizes and 
-total flows, while Lithium has better performance for all cases of
-`Requests transmission rate for Flow additions`.
+Regarding NB performance, as it is expressed in terms of add controller time/
+rate, Li performs generally better than Be, but this trend tends to diminish 
+and finally gets reversed for large topologies. Notably, Be outperforms Li by 
+a large factor in the 1M f\mbox{}lows/5K switches case. 
 %-------------------------------------------------------------------------------
-\par Additionally, Beryllium manages to install successfully 10\textsuperscript{6} flows 
-in cases of 525 and 1050 topology sizes, where {Lithium} fails. The 
-overall performance of Beryllium is improved.
+\par However, regarding end--to--end performance, Beryllium is the clear 
+winner, outperforming Lithium in all cases of topology sizes and f\mbox{}low counts. 
+In many extreme cases where Lithium fails, Beryllium manages to successfully 
+install f\mbox{}lows. This happens for example in the case for 1M f\mbox{}lows, or in some 
+5K switch topologies. This witnesses improvements in the Beryllium release 
+relating to f\mbox{}low installation and discovery. 
 %-------------------------------------------------------------------------------

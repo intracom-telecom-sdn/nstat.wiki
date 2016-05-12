@@ -91,8 +91,8 @@
     \put(0.02801845,0.59405044){\makebox(0,0)[lb]{\smash{600}}}%
     \put(0.02830303,0.67634626){\makebox(0,0)[lb]{\smash{700}}}%
     \put(0.0279551,0.75864209){\makebox(0,0)[lb]{\smash{800}}}%
-    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows controller installation rate [Flows/s]}}}}%
-	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=100000}}}%
+    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{f\mbox{}lows controller installation rate [Flows/s]}}}}%
+	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=100000}}}%
 	}
 	{\tiny
     \put(0.10366951,0.25489336){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|147.72}}}%

@@ -69,7 +69,7 @@
   \begin{picture}(1,0.76162313)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/flows_installation_time_N_10000.pdf}}%
 	{\footnotesize
-	\put(0.39690342,0.76685967){\makebox(0,0)[lb]{\smash{number of flows: N=10000}}}%
+	\put(0.39690342,0.76685967){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=10000}}}%
     \put(0.07451522,0.03281065){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.10484495,0.04659057){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.37007596,0.03259335){\makebox(0,0)[lb]{\smash{10}}}%
@@ -89,7 +89,7 @@
     \put(0.03112718,0.59194385){\makebox(0,0)[lb]{\smash{3000}}}%
     \put(0.03112718,0.66821759){\makebox(0,0)[lb]{\smash{3500}}}%
     \put(0.03047528,0.74449133){\makebox(0,0)[lb]{\smash{4000}}}%
-    \put(0.01446077,0.28537108){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows installation time [s]}}}}%
+    \put(0.01446077,0.28537108){\rotatebox{90}{\makebox(0,0)[lb]{\smash{f\mbox{}lows installation time [s]}}}}%
 	}
 {\tiny
     \put(0.11594257,0.11483412){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|16.20}}}%

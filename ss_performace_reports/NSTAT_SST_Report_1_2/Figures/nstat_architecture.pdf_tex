@@ -82,7 +82,7 @@
     \put(0.78,1.17){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{NB generator}}}%
     \put(0.8,0.64687764){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller}}}%
     \put(0.79,0.12921622){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{SB generator}}}%
-    \put(0.85592711,0.85){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{config traffic}}}}%
+    \put(0.85592711,0.85){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{config traf\mbox{}f\mbox{}ic}}}}%
     \put(0.8663498,0.33){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{OF traffic}}}}%
 		}
   \end{picture}%

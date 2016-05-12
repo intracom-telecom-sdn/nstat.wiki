@@ -74,7 +74,7 @@
 	}
 	{\footnotesize
     \put(0.0279551,0.75864209){\makebox(0,0)[lb]{\smash{800}}}%
-    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows controller installation rate [Flows/s]}}}}%
+    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{f\mbox{}lows controller installation rate [Flows/s]}}}}%
     \put(0.05692431,0.03343429){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.08783053,0.04747613){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.35810287,0.03321286){\makebox(0,0)[lb]{\smash{10}}}%
@@ -92,7 +92,7 @@
     \put(0.02817654,0.51175461){\makebox(0,0)[lb]{\smash{500}}}%
     \put(0.02801846,0.59405044){\makebox(0,0)[lb]{\smash{600}}}%
     \put(0.02830304,0.67634626){\makebox(0,0)[lb]{\smash{700}}}%
-	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=1000000}}}%
+	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=1000000}}}%
 	}
     {\tiny
     \put(0.10699079,0.12717772){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|-1}}}%

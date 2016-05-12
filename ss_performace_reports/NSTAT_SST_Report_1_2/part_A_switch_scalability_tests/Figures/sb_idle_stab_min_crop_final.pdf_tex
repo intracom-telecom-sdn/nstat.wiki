@@ -59,8 +59,8 @@
 	\put(0.795,0.225){\makebox(0,0)[lb]{\smash{switch 3}}}%
     \put(0.01329065,0.00766355){\makebox(0,0)[lb]{\smash{* the vast majority of packets}}}%
 	{\footnotesize
-	\put(0.19116562,0.43904537){\rotatebox{41.49895736}{\makebox(0,0)[lb]{\smash{OF1.0/1.3traffic*}}}}%
-    \put(0.12,0.33){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO\_REPLYs,MULTIPART\_REPLYs*}}}}%
+	\put(0.19116562,0.43904537){\rotatebox{41.49895736}{\makebox(0,0)[lb]{\smash{OF1.0/1.3 traffic*}}}}%
+    \put(0.12,0.33){\rotatebox{41.49918191}{\makebox(0,0)[lb]{\smash{ECHO\_REPLYs,~MULTIPART\_REPLYs*}}}}%
     \put(0.26,0.35){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{ECHO\_REQUESTs}}}}%
 	\put(0.26,0.31){\rotatebox{41.39708071}{\makebox(0,0)[lb]{\smash{MULTIPART\_REQUESTS*}}}}%
 	}

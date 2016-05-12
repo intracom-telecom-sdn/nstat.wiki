@@ -89,7 +89,7 @@
     \put(0.02713231,0.67151052){\makebox(0,0)[lb]{\smash{1600}}}%
     \put(0.02713231,0.74816013){\makebox(0,0)[lb]{\smash{1800}}}%
     \put(0.01453203,0.2722279){\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller rate [Flows/s]}}}}%
-    \put(0.39690342,0.76685967){\makebox(0,0)[lb]{\smash{number of flows: N=100000}}}%
+    \put(0.39690342,0.76685967){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=100000}}}%
 }
 {\tiny
     \put(0.10128357,0.70372461){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|1616.96}}}%

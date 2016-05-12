@@ -19,95 +19,37 @@
 \section{Flow scalability tests}
 \label{sec:part_C_flow_scalability_tests}
 %-------------------------------------------------------------------------------
-With flow scalability stress tests we try to investigate both capacity and 
-timing aspects of flows installation via the controller NB (RESTCONF) interface,
-\figurename\ref{fig:nb_flow_scal_min_crop_final}. 
+With f\mbox{}low scalability stress tests we try to investigate both capacity and 
+timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) interface,
+\figurename\ref{fig:nb_flow_scal_min_crop_final}.
 %-------------------------------------------------------------------------------
-\par In this test category we manage to actively engage both NB and SB interfaces 
-of the controller. To the NB interface we send requests for flow operations that 
-are finally applied, through the SB interface of the controller, on a topology 
-of switches. Specifically, the target metrics that can be explored are:
+\par This test uses the NorthBound flow generator \cite{NORTHBOUNDFLOWGENERATOR} to create flows in a scalable and configurable manner (number of flows, delay between flows, number of flow writer threads). The flows are being written to the controller configuration data store via its NB interface, and then forwarded to an underlying Multinet topology as flow modifications, where they are distributed into switches in a balanced fashion. 
 %-------------------------------------------------------------------------------
+\par The test verifies the success or failure of flow operations via the controller's operational data store. An experiment is considered successful when all flows have been installed on switches and have reflected in the operational data store of the controller. If not all of them have become visible in the data  store within a certain deadline after the last update, the experiment is considered failed. 
+%-------------------------------------------------------------------------------
+\par  Intuitively, this test emulates a scenario where multiple NB applications, each controlling a subset of the topology [footnote: subsets are non-overlapping and equally sized], send simultaneously flows to their switches via the controller's NB interface at a configurable rate. 
+%-------------------------------------------------------------------------------
+\par The metrics measured in this test are: 
 \begin{my_itemize}
-	\item maximum rate of flows the controller can handle from the NB interface. 
-	For each request we send to the NB interface of the controller we wait to 
-	receive a successful status code. We do this for all transmitted requests and 
-	we count the total time, until all requests are transmitted and successful 
-	status codes are received for all of them. Dividing this time with the total 
-	transmitted flows, we get the transmission rate of requests, that the 
-	controller can handle.
-	\item installation rate of flows end to end. With end--to--end we mean that the 
-	time is counted from the moment the first request is transmitted to the NB 
-	interface of the controller, until we see all transmitted requests in the 
-	operational "DataStore" of the controller. We divide this time with the number 
-	of total flow operations and we get the installation rate.
+	\item Add controller time (t\textsubscript{add}): the time needed for all requests to be sent 
+	and their response to be received (as in \cite{OPENDAYLIGHT}). 
+	\item Add controller rate (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows installed by worker threads.
+	\item  End--to--end installation time (t\textsubscript{e2e}): the time from the first flow installation request until all flows have been installed and become visible in the operational data store.
+	\item End-to-end installation rate (r\textsubscript{e2e}): r\textsubscript{e2e} = N / t\textsubscript{e2e} 
 \end{my_itemize}
-This test tries to emulate as closely as possible a situation where multiple NB 
-applications, that each one controls a subset of OpenFlow switches in a topology 
-connected to the SB interface of the controller, sends requests for flows 
-installations and deletions. Only one flow operation is sent per request. 
-%-------------------------------------------------------------------------------
-\par To emulate the above situation we have created a NB flow generator that creates 
-flows in a scalable and configurable manner (number of flows, delay between flow 
-creation, number of worker threads).
-%-------------------------------------------------------------------------------
-\par Multiple worker threads (the number of these threads is configurable) are 
-created and managed from the NB generator. 
-These threads emulate the different NB applications that may send simultaneous 
-requests. In order to control the rate of these requests we use a configurable 
-delay between each request transmission from the worker threads. Each worker 
-controls a subset of switches.
-%-------------------------------------------------------------------------------
-\par Switches are distributed evenly among workers and 
-a worker may control more than one switches. The total number of requests is 
-defined and distributed evenly among the worker threads and the switches of the 
-connected topology.
-%-------------------------------------------------------------------------------
-\par The flows are being written to the controller configuration data store via 
-its NB interface, and then forwarded to the underlying OpenFlow switch topology 
-as flow modifications. The test verifies that the specified number of flows has 
-been successfully installed on the switches by checking the controller's 
-operational data store.
-%-------------------------------------------------------------------------------
+In this test, Multinet switches operate in idle mode, without initiating any 
+\traffic apart from the MULTIPART and ECHO messages with which they reply to 
+controller's requests at regular intervals. 
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Representation of switch stability stress test with idle Multinet switches. ]
-        {
-        \def\svgwidth{0.495\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
-				\label{fig:sb_idle_stab_min_crop_final}
-        }\hspace{6pt}
-				\subfigure[Representation of switch stability stress test with active MT--Cbench switches.]
-        {
-				\def\svgwidth{0.5\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
-        \label{fig:sb_active_stab_mtcb_crop_final}
-        }
-        }
-\caption{Representation of switch stability stress test with active MT-Cbench and idle Multinet switches. The controller accepts a standard rate of incoming traf\mbox{}fic and its response throughput is being sampled periodically.}
-\label{fig:nb_flow_scal_min_crop_final_sb_active_stab_mtcb_crop_final}
-\end{figure*}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure}[t]
-\centering
-		\def\svgwidth{0.455\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf_tex}
-    \caption{Representation of flow scalability stress test. An increasing 
-				number of NB clients (NB app\textsubscript{j}, j=1,2,$\ldots$) install flows on the switches of an underlying OpenFlow switch topology.}
-    \label{fig:nb_flow_scal_min_crop_final}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{figure*}[!t]
-\centerline{
-        \subfigure[Flow modifications: 10\textsuperscript{3}.]
+        \subfigure[Flow operations: 10\textsuperscript{3}.]
         {
 				\def\svgwidth{0.475\textwidth}
 				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000.pdf_tex}
         \label{fig:flows_installation_rate_N_1000}
         }
-        \subfigure[Flow modifications: 10\textsuperscript{4}.]
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
 				\def\svgwidth{0.475\textwidth}
 				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf_tex}
@@ -115,21 +57,21 @@ operational data store.
         }
         }
 \caption{Flow scalability stress test results. Comparison performance 
-				for flow controller installation rate vs number of switches for various numbers of 
-				flow modifications N. Flow controller installation rate is forced to -1 when test fails.}
+				for f\mbox{}low controller installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Flow controller installation rate is forced to -1 when test fails.}
 \label{fig:flows_installation_rate_N_1000_10000}
 \end{figure*}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Flow modifications: 10\textsuperscript{5}.]
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
 				\def\svgwidth{0.475\textwidth}
 				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_100000.pdf_tex}
         \label{fig:flows_installation_rate_N_100000}
         }
-        \subfigure[Flow modifications: 10\textsuperscript{6}.]
+        \subfigure[Flow operations: 10\textsuperscript{6}.]
         {
 				\def\svgwidth{0.475\textwidth}
 				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000000.pdf_tex}
@@ -137,8 +79,8 @@ operational data store.
         }
 						}
 \caption{Flow scalability stress test results. Comparison performance 
-				for flow controller installation rate vs number of switches for various numbers of 
-				flow modifications N. Flow controller installation rate is forced to -1 when test fails.}
+				for f\mbox{}low controller installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Flow controller installation rate is forced to -1 when test fails.}
 \label{fig:add_controller_rate_N_100000_1000000}
 \end{figure*}
 %-------------------------------------------------------------------------------

@@ -86,7 +86,7 @@
     \put(0.02731184,0.64315133){\makebox(0,0)[lb]{\smash{100}}}%
     \put(0.02731184,0.75993532){\makebox(0,0)[lb]{\smash{120}}}%
     \put(0.01451325,0.30605314){\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
-	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of flows: N=100000}}}%
+	\put(0.39690342,0.78){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=100000}}}%
 	}
 	{\tiny
     \put(0.10692832,0.49375744){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|69.46}}}%

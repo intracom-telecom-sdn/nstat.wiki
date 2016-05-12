@@ -19,43 +19,59 @@
 \subsection{Idle Multinet switches}
 \label{sec:switch_stability_tests_idle_multinet}
 %-------------------------------------------------------------------------------
+The purpose of this test is to investigate the stability of the controller to serve 
+standard \traffic requirements of a large scale topology of idle switches.
+%-------------------------------------------------------------------------------
+\par However there is always \traffic to be served between the controller 
+and the switches, even when we do not have data to be transferred between hosts 
+connected on different switches of the topology. The message types dominating the \traffic between the controller and the switches are OF1.3 MULTIPART\_REQUEST and ECHO\_REQUEST messages accompanied by the corresponding 
+MULTIPART\_REPLY and ECHO\_REPLY messages. 
+%-------------------------------------------------------------------------------
+\par Using the oftraf monitoring tool we measure both the incoming and outgoing \traffic between the controller and the switches. The measured metrics are the OpenFlow packets and OpenFlow bytes and are
+collected by NSTAT every second (packets/s and bytes/s), see 
+\figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}.
+%-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Comparison analysis for outgoing packets/s between OpenDaylight Lithium (SR3) and Beryllium (RC2) releases.]
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
-        \def\svgwidth{0.475\textwidth}
-			  \input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf_tex}  
-			  \label{fig:05_01_01_12_hours_stress_test_01}
-        }\hspace{6pt}
-        \subfigure[Comparison analysis for outgoing kbytes/s between OpenDaylight Lithium (SR3) 
-		and Beryllium (RC2) releases.]
+		    \def\svgwidth{0.465\textwidth}
+			  \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
+				\label{fig:add_controller_time_N_10000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
-				\def\svgwidth{0.47\textwidth}
-				\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02.pdf_tex}  
-        \label{fig:05_01_01_12_hours_stress_test_02}
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+        \label{fig:add_controller_rate_N_100000}
         }
         }
-\caption{Controller 12--hour stability stress test with idle Multinet switches.}
-\label{fig:05_01_01_12_hours_stress_test_01_02}
+\caption{Flow scalability stress test results. Comparison performance 
+				for end--to--end flows installation time vs number of switches for various numbers of 
+				f\mbox{}low operations N. End--to--end flows installation time is forced to -1 when test fails.}
+\label{fig:add_controller_time_N_10000_100000}
 \end{figure*}
 %-------------------------------------------------------------------------------
-The purpose of this test is to investigate the stability of the controller to serve 
-standard traf\mbox{}fic requirements of a large scale topology of idle switches.
 %-------------------------------------------------------------------------------
-\par However there is always traf\mbox{}fic to be served between the controller 
-and the switches, even when we do not have data to be transferred between hosts 
-connected on different switches of the topology. 
-%-------------------------------------------------------------------------------
-\par The traffic exchanged between the controller and the switches consists of 
-MULTIPART\_REQUEST and ECHO\_REQUEST messages accompanied by the corresponding 
-MULTIPART\_REPLY and ECHO\_REPLY messages. 
-%-------------------------------------------------------------------------------
-\par The measured traf\mbox{}fic using the oftraf monitoring tool returns both 
-the incoming and outgoing traffic between the controller and the switches. The 
-measured metrics are the OpenFlow packets and OpenFlow bytes, and are
-collected by NSTAT every second (packets/s and bytes/s), see 
-\figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}. Finally, if the 
-topology is large enough a significant overhead to the controller is expected to 
-be caused.
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+		    \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+        \label{fig:add_controller_time_N_100000}				
+        }
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+        \label{fig:add_controller_rate_N_10000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for flow controller rate vs number of switches for various numbers of 
+				flow operations N. End--to--end flows installation time is forced to -1 when test fails.}
+\label{fig:add_controller_rate_N_10000_100000}
+\end{figure*}
 %-------------------------------------------------------------------------------

@@ -84,7 +84,7 @@
 % PACKAGES for: HYPERLINKS
 % https://www.tug.org/applications/hyperref/manual.html
 %-------------------------------------------------------------------------------
-\usepackage{hyperref}              % Required for hyperlinks
+\usepackage[breaklinks=true]{hyperref}              % Required for hyperlinks
 \hypersetup{hidelinks,
             colorlinks,
             breaklinks=true,
@@ -94,7 +94,7 @@
             bookmarksopen=false,
             pdftitle={\paperTitleTitleBar},
             pdfauthor={sdn-nfv@intracom-telecom.com},
-            pdfstartpage=3,
+            pdfstartpage=14,
 						bookmarksopenlevel=2,
 						pdfdisplaydoctitle=true,
 						pdfpagelayout=SinglePage, %OneColumn, TwoPageLeft
@@ -251,3 +251,6 @@
 }
 \endgroup}
 %-------------------------------------------------------------------------------
+%  Ligatures definition
+%-------------------------------------------------------------------------------
+\newcommand{\traffic}{traf\mbox{}f\mbox{}ic~} % Generic publisher logo

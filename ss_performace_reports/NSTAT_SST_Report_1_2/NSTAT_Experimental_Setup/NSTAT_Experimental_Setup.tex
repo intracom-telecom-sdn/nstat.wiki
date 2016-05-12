@@ -22,38 +22,6 @@
 Details of the experimental setup are presented in Table~
 \ref{table:experimental_setup}.
 %-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure}[h]
-\centering
-		\def\svgwidth{0.465\textwidth}
-		\input{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf_tex}
-    \caption{Switch scalability stress test result with active Multinet switches. Comparison analysis of controller throughput variation Mbytes/s vs number of network switches N. Topology size scales from 192 $\rightarrow$ 4800 switches.}
-    \label{fig:sec_04_02_Fig_01}
-\end{figure}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure*}[t]
-\centerline{
-        \subfigure[OpenDaylight running on \textbf{RPC} mode.]
-        {
-        \def\svgwidth{0.485\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/Figure_rpc.pdf_tex}
-			  \label{fig:Figure_rpc}
-        }
-        \subfigure[OpenDaylight running on \textbf{DS} mode.]
-        {
-        \def\svgwidth{0.47\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/Figure_ds.pdf_tex}
-        \label{fig:Figure_ds}
-        }
-        }
-\caption{Switch scalability stress test result with active MT--Cbench switches. 
-		Comparison analysis of controller throughput variation [responses/s] vs number 
-		of network switches N with OpenDaylight running both on \textbf{RPC} and 
-		\textbf{DataStore} mode.}
-\label{fig:Figure_rpc_ds}
-\end{figure*}
-%-------------------------------------------------------------------------------
 \par As mentioned in section \ref{sec:NSTAT_Introduction}, in our stress tests we 
 have experimented with emulated switches operating in idle and active 
 mode using both MT--Cbench and Multinet for emulating the network 
@@ -64,7 +32,7 @@ topology.
 disconnected topology, meaning they do not have any interconnection between 
 them. As we have already mentioned, this feature, along with the limited 
 protocol support, constitute MT--Cbench a special-purpose OpenFlow generator 
-and not a full--fledged, realistic OpenFlow switch emulator. 
+and not a full--f\mbox{}ledged, realistic OpenFlow switch emulator. 
 %-------------------------------------------------------------------------------
 \par Two dif\mbox{}ferent configurations of the controller are evaluated with MT--
 Cbench active switches: in "RPC" mode configuration, the controller is 
@@ -77,4 +45,50 @@ it has received a reply for the previous one.
 %-------------------------------------------------------------------------------
 \par In all stress tests the baseline the OpenFlow plugin 
 implementation was used, codenamed "Helium--design".
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Group size: 1, topology type: \textbf{Linear}]
+        {
+				\def\svgwidth{0.465\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_01.pdf_tex}
+				\label{fig:04_04_02_01_mngrp_01}
+        }
+        \subfigure[Group size: 5, topology type: \textbf{Linear}]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_05.pdf_tex}
+        \label{fig:04_04_02_01_mngrp_05}
+        }
+        }
+		\caption{Switch scalability stress test result for idle Multinet switches. Network
+		topology scales from 1600$\rightarrow$9600 switches. Topology type: 
+		\textbf{Linear}. In case where N$\ge$3200, OpenDaylight Lithium (SR3) fails 
+		to discover successfully the network topology.
+		    }
+\label{fig:04_04_02_01_mngrp_01_05}
+\end{figure*}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Group size: 1, topology type: \textbf{Disconnected}.]
+        {
+				\def\svgwidth{0.465\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_01.pdf_tex}
+				\label{fig:04_04_02_02_mngrp_01}
+        }
+        \subfigure[Group size: 5, topology type: \textbf{Disconnected}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_05.pdf_tex}
+        \label{fig:04_04_02_02_mngrp_05}
+        }
+        }
+\caption{Switch scalability stress test result for idle Multinet switches. Network
+		size scales from 1600$\rightarrow$9600 switches. Topology type: 
+		\textbf{Disconnected}. In case where N$\ge$3200, OpenDaylight Lithium (SR3) 
+		fails to discover successfully the network topology for .}
+\label{fig:04_04_02_02_mngrp_01_05}
+\end{figure*}
 %-------------------------------------------------------------------------------

@@ -19,53 +19,32 @@
 \subsubsection{Idle stability tests}
 \label{sec:switch_stability_tests_idle_conclusions_idle}
 %-------------------------------------------------------------------------------
-As we can see from the figures, Both releases exhibit stable behavior in a time window of 12 hours.
-%-------------------------------------------------------------------------------
-\par Beryllium has lower idle traf\mbox{}fic overhead compared to Lithium. To investigate the exact reasons for this discrepancy we analyzed the traf\mbox{}fic during a sample 1--min stability test with a Linear--switch Multinet topology. Both controllers were configured to request statistics every 5000ms. The traf\mbox{}fic breakdown for both cases is depicted in Table \ref{table:idle_stability_tests_conclusions}. It is made clear that the reduced traf\mbox{}fic in Beryllium is attributed to the reduction of MULTIPART messages, both incoming and outgoing, possibly as a result of optimizations implemented in Beryllium in this area. 
-%-------------------------------------------------------------------------------
-\begin{table}[!htb]
-	\caption{OpenFlow traf\mbox{}fic breakdown for a sample 1--min stability test 
-	with a Linear--switch Multinet topology.}
-	\label{table:idle_stability_tests_conclusions}
-	\centering
-		{\footnotesize
-    \begin{tabular}{*5r}
-	\toprule
-	{} &  \multicolumn{2}{c}{\textbf{Lithium (SR3)} } & \multicolumn{2}{c}{\textbf{Beryllium (RC2)}}\\
-	\hline
-	\hline
-	{}   & Packets   & Bytes    & Packets & Bytes \\
-	\hline
-	\textbf{Incoming traf\mbox{}fic}   &  \multicolumn{4}{l}{  }\\
-	\hline
-	{\tiny OFPT\_ECHO\_REQUEST}   &  6558    & 45906   & 6832  & 47824\\
-	{\tiny OFPT\_PACKET\_IN}      &  4723    & 612772  & 4957  & 643468\\
-	{\tiny OFPT\_MULTIPART\_REPLY}&  139528  &  8029791& 4787  & 3402334\\
-	\hline
-	\textbf{Outgoing traf\mbox{}fic}    &  \multicolumn{4}{l}{  }\\
-	\hline
-	{\tiny OFPT\_PACKET\_OUT}          &  5037 & 643848   &  5307  & 678138\\
-	{\tiny OFPT\_ECHO\_REPLY}          &  9135 & 63945    & 8901   & 62307\\
-	{\tiny OFPT\_MULTIPART\_REQUEST}   &  80040& 4265880  & 4797  & 132531\\
-	\midrule
-\end{tabular}
-}
-\end{table}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure}[h]
-\centering
-		\def\svgwidth{0.475\textwidth}
-		\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_1000000.pdf_tex}
-    \caption{Flow controller time vs number of switches for flow modifications N=10\textsuperscript{6}.}
-    \label{fig:add_controller_time_N_1000000}
-\end{figure}
-%-------------------------------------------------------------------------------
-\begin{figure}[h]
-\centering
-		\def\svgwidth{0.475\textwidth}
-		\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_1000000.pdf_tex}
-    \caption{Flow controller rate vs number of switches for flow modifications N=10\textsuperscript{6}.}
-    \label{fig:add_controller_rate_N_1000000}
-\end{figure}
-%-------------------------------------------------------------------------------
+From \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02} it is apparent
+that both releases exhibit stable behavior in a time window of 12 hours.
+% ------------------------------------------------------------------------------
+\par Beryllium has lower idle \traffic overhead compared to Lithium. To 
+investigate the exact reasons for this discrepancy we analyzed the traf\mbox{}f\mbox{}ic 
+during a sample 1--min stability test with a Linear--switch Multinet 
+topology. Both controllers were configured to request statistics every 5000
+ms. The traf\mbox{}f\mbox{}ic breakdown for both cases is depicted in Table 
+\ref{table:idle_stability_tests_conclusions}. It is made clear that the reduced 
+\traffic in Beryllium is attributed to the reduction of MULTIPART 
+messages, both incoming and outgoing, possibly as a result of optimizations 
+implemented in Beryllium in this area. 
+%%-------------------------------------------------------------------------------
+%\begin{figure}[h]
+%\centering
+		%\def\svgwidth{0.475\textwidth}
+		%\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_1000000.pdf_tex}
+    %\caption{Flow controller time vs number of switches for f\mbox{}low operations N=10\textsuperscript{6}.}
+    %\label{fig:add_controller_time_N_1000000}
+%\end{figure}
+%%-------------------------------------------------------------------------------
+%\begin{figure}[h]
+%\centering
+		%\def\svgwidth{0.475\textwidth}
+		%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_1000000.pdf_tex}
+    %\caption{Flow controller rate vs number of switches for f\mbox{}low operations N=10\textsuperscript{6}.}
+    %\label{fig:add_controller_rate_N_1000000}
+%\end{figure}
+%%-------------------------------------------------------------------------------

@@ -69,7 +69,7 @@
   \begin{picture}(1,0.7573991)%
     \put(0,0){\includegraphics[width=\unitlength]{part_C_flow_scalability_tests/Figures/add_controller_time_N_1000000.pdf}}%
 	{\footnotesize
-	\put(0.39690342,0.77){\makebox(0,0)[lb]{\smash{number of flows: N=1000000}}}%
+	\put(0.39690342,0.77){\makebox(0,0)[lb]{\smash{number of f\mbox{}lows: N=1000000}}}%
 	\put(0.07053971,0.03295157){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.10099973,0.04679069){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.36737006,0.03273334){\makebox(0,0)[lb]{\smash{10}}}%

@@ -19,9 +19,6 @@
 \section{NSTAT Toolkit}
 \label{sec:NSTAT_Τoolkit}
 %-------------------------------------------------------------------------------
-The NSTAT node lies at the heart of the environment and controls all others. The 
-general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
-Every node is mapped on one or more physical or virtual interconnected machines.
 %-------------------------------------------------------------------------------
 \begin{table*}[!t]
 \caption{Stress tests experimental setup.}
@@ -42,11 +39,11 @@ Every node is mapped on one or more physical or virtual interconnected machines.
     \hline
     Main memory          &  256 GB, 1.6 GHz RDIMM  \\
     \hline
+    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
+    \hline
     OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
 		\hline
-    Controller JVM Options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
-    \hline
-    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
+    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
      Multinet OVS version  & 2.0.2\\
     \hline
@@ -54,10 +51,13 @@ Every node is mapped on one or more physical or virtual interconnected machines.
 		}
 \end{table*}
 %-------------------------------------------------------------------------------
+The NSTAT node lies at the heart of the environment and controls all others. The 
+general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
+Every node is mapped on one or more physical or virtual interconnected machines.
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
-nodes, initiating and scaling SB and NB traf\mbox{}fic, monitoring controller operation
+nodes, initiating and scaling SB and NB \traffic, monitoring controller operation
 in terms of correctness and performance, and producing performance reports along
 with system and application health state and profiling statistics. Each of these
 steps is highly configurable using a rich and simple JSON--based configuration
@@ -67,7 +67,7 @@ system.
 interaction of the SB and NB components with the controller, and subsequently
 trigger varying controller behavior. Such parameters are for example the number 
 of OpenFlow switches, the way they connect to the controller, the number of NB 
-application instances, the rate of NB/SB traf\mbox{}fic and others, and in a 
+application instances, the rate of NB/SB \traffic and others, and in a 
 sense they define the "dimensions" of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
