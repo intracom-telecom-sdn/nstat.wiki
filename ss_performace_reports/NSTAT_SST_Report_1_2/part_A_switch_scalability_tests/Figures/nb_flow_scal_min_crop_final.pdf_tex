@@ -89,7 +89,7 @@
     \put(0.39,0.96649744){\makebox(0,0)[lb]{\smash{NB app 2}}}%
     \put(0.73,0.96649744){\makebox(0,0)[lb]{\smash{NB app 3}}}%
     \put(0.96969155,0.97409797){\makebox(0,0)[lb]{\smash{...}}}%
-    \put(0.19633819,0.88415843){\rotatebox{-30.59901775}{\makebox(0,0)[lb]{\smash{config~\traffic(REST)}}}}%
+    \put(0.19633819,0.88415843){\rotatebox{-30.59901775}{\makebox(0,0)[lb]{\smash{config~\traffic~(REST)}}}}%
 	}
   \end{picture}%
 \endgroup%

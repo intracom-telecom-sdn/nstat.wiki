@@ -26,7 +26,7 @@ echo -----------------------------------------
 echo  Building BIBLIOGRAPHY for NSTAT_SST_Report to get cross references and TOC (Table of contents) right...
 echo -----------------------------------------
 bibtex "NSTAT_SST_Report"
-
+pause
 ECHO *******************************************************
 ECHO Rebuilding NSTAT_SST_Report to get cross references right...
 ECHO *******************************************************
