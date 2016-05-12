@@ -76,7 +76,12 @@ perform and demonstrate results from the Lithium SR3 and Beryllium RC2
 releases.
 %-------------------------------------------------------------------------------
 \par For SouthBound (SB) traf\mbox{}fic generation we have used both 
-MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET}. 
+MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET}.
+%-------------------------------------------------------------------------------
+\par For NorthBound (NB) traf\mbox{}fic generation NSTAT uses custom 
+scripts \cite{NORTHBOUNDFLOWGENERATOR}, 
+originally developed by the OpenDaylight \href{https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test}{community} \cite{OPENDAYLIGHT}, for 
+creating and writing flows to the controller configuration data store.
 %-------------------------------------------------------------------------------
 \par MT--Cbench is a direct extension of the Cbench \cite{CBENCH} emulator which 
 uses threading to generate OpenFlow traf\mbox{}fic from multiple streams in 
@@ -100,17 +105,12 @@ control on the way that switches are being connected to the SDN controller,
 one can easily test various switch group size/delay combinations and discover 
 configurations that yield optimal boot--up times for a large--scale topology.
 %-------------------------------------------------------------------------------
-\par For NorthBound (NB) traf\mbox{}fic generation NSTAT uses custom 
-scripts \cite{NORTHBOUNDFLOWGENERATOR}, 
-originally developed by the OpenDaylight \href{https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test}{community} \cite{OPENDAYLIGHT}, for 
-creating and writing flows to the controller configuration data store.
-%-------------------------------------------------------------------------------
-\par In our stress tests we have experimented with emulated {swit-ches} operating in 
+\par In our stress tests we have experimented with emulated {swi-tches} operating in 
 two modes, idle and active mode: swit-ches in \textbf{idle mode} 
 do not initiate any traf\mbox{}fic to the controller, but rather respond to 
 messages sent by it.
 %-------------------------------------------------------------------------------
 \par Switches in \textbf{active mode} consistently initiate traf\mbox{}fic to 
-the controller, in the form of Packet--In messages. MT--Cbench {switch-es} are 
-tested in both modes, while Multinet is operating only in idle mode.
+the controller, in the form of Packet--In messages. In all stress tests, 
+MT--Cbench and Multinet {switches} operate both in active and idle mode.
 %-------------------------------------------------------------------------------

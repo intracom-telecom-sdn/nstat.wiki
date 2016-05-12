@@ -19,11 +19,9 @@
 \subsubsection{Idle stability tests}
 \label{sec:switch_stability_tests_idle_conclusions_idle}
 %-------------------------------------------------------------------------------
-As we can see from the figures, Beryllium has significantly lower idle 
-traf\mbox{}fic overhead, compared to Lithium. Analyzing the OpenFlow message types, 
-using oftraf monitoring tool we took the following distribution of messages in 
-an interval of 60 secs. Both controllers were configured to request for 
-statistics with a minimum interval of 5000ms\footnote{Set min--request--net--monitor--interval$=$5000 attribute in file located at:\texttt{/etc/opendaylight/karaf/30-statistics-manager.xml}}.
+As we can see from the figures, Both releases exhibit stable behavior in a time window of 12 hours.
+%-------------------------------------------------------------------------------
+\par Beryllium has lower idle traf\mbox{}fic overhead compared to Lithium. To investigate the exact reasons for this discrepancy we analyzed the traf\mbox{}fic during a sample 1--min stability test with a Linear--switch Multinet topology. Both controllers were configured to request statistics every 5000ms. The traf\mbox{}fic breakdown for both cases is depicted in Table \ref{table:idle_stability_tests_conclusions}. It is made clear that the reduced traf\mbox{}fic in Beryllium is attributed to the reduction of MULTIPART messages, both incoming and outgoing, possibly as a result of optimizations implemented in Beryllium in this area. 
 %-------------------------------------------------------------------------------
 \begin{table}[!htb]
 	\caption{OpenFlow traf\mbox{}fic breakdown for a sample 1--min stability test 
@@ -54,9 +52,6 @@ statistics with a minimum interval of 5000ms\footnote{Set min--request--net--mon
 }
 \end{table}
 %-------------------------------------------------------------------------------
-The increased idle traf\mbox{}fic of Lithium is due to the increased 
-{MultipartReq} messages. This causes an overhead to the communication 
-channel between the controller and switches.
 %-------------------------------------------------------------------------------
 \begin{figure}[h]
 \centering
