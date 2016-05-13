@@ -19,3 +19,47 @@
 \subsection{Conclusions}
 \label{sec:switch_stability_tests_idle_conclusions.tex}
 %-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{3}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf_tex}
+        \label{fig:flows_installation_time_N_10000}
+        }
+        }
+\caption{Flow scalability stress test results. Comparison performance 
+				for f\mbox{}low controller installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Flow controller installation rate is forced to -1 when test fails.}
+\label{fig:flows_installation_rate_N_1000_10000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_100000.pdf_tex}
+        \label{fig:flows_installation_rate_N_100000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{6}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000000}
+        }
+						}
+\caption{Flow scalability stress test results. Comparison performance 
+				for f\mbox{}low controller installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Flow controller installation rate is forced to -1 when test fails.}
+\label{fig:flows_installation_rate_N_100000_1000000}
+\end{figure*}
+%-------------------------------------------------------------------------------

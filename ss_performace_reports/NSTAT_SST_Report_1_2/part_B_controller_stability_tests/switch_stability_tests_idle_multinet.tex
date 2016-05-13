@@ -20,15 +20,14 @@
 \label{sec:switch_stability_tests_idle_multinet}
 %-------------------------------------------------------------------------------
 The purpose of this test is to investigate the stability of the controller to serve 
-standard \traffic requirements of a large scale topology of idle switches.
+standard \traffic~requirements of a large scale topology of idle switches.
 %-------------------------------------------------------------------------------
-\par However there is always \traffic to be served between the controller 
+\par However there is always \traffic~to be served between the controller 
 and the switches, even when we do not have data to be transferred between hosts 
-connected on different switches of the topology. The message types dominating the \traffic between the controller and the switches are OF1.3 MULTIPART\_REQUEST and ECHO\_REQUEST messages accompanied by the corresponding 
+connected on different switches of the topology. The message types dominating the \traffic~between the controller and the switches are OF1.3 {MULTIPART\_-REQUEST} and ECHO\_REQUEST messages accompanied by the corresponding 
 MULTIPART\_REPLY and ECHO\_REPLY messages. 
 %-------------------------------------------------------------------------------
-\par Using the oftraf monitoring tool we measure both the incoming and outgoing \traffic between the controller and the switches. The measured metrics are the OpenFlow packets and OpenFlow bytes and are
-collected by NSTAT every second (packets/s and bytes/s), see 
+\par Using the oftraf monitoring tool we measure both the incoming and outgoing \traffic~between the controller and the {swi-tches}. The measured metrics are the OpenFlow packets and OpenFlow bytes and are collected by NSTAT every second (packets/s and bytes/s), see 
 \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}.
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -40,23 +39,23 @@ collected by NSTAT every second (packets/s and bytes/s), see
 			  \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
 				\label{fig:add_controller_time_N_10000}
         }
-        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
-				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
-        \label{fig:add_controller_rate_N_100000}
+			  \def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+        \label{fig:add_controller_rate_N_10000}
         }
         }
 \caption{Flow scalability stress test results. Comparison performance 
 				for end--to--end flows installation time vs number of switches for various numbers of 
 				f\mbox{}low operations N. End--to--end flows installation time is forced to -1 when test fails.}
-\label{fig:add_controller_time_N_10000_100000}
+\label{fig:add_controller_time_rate_N_10000}
 \end{figure*}
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
 				\def\svgwidth{0.475\textwidth}
 		    \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
@@ -64,14 +63,14 @@ collected by NSTAT every second (packets/s and bytes/s), see
         }
         \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
-				\def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
-        \label{fig:add_controller_rate_N_10000}
+			  \def\svgwidth{0.475\textwidth}
+				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+        \label{fig:add_controller_time_rate_N_100000}
         }
         }
 \caption{Flow scalability stress test results. Comparison performance 
 				for flow controller rate vs number of switches for various numbers of 
 				flow operations N. End--to--end flows installation time is forced to -1 when test fails.}
-\label{fig:add_controller_rate_N_10000_100000}
+\label{fig:add_controller_time_rate_N_100000}
 \end{figure*}
 %-------------------------------------------------------------------------------
