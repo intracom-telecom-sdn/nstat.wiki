@@ -21,22 +21,23 @@
 %-------------------------------------------------------------------------------
 In this report we investigate several performance and scalability aspects of the
 OpenDaylight Beryllium controller and compare them against the Lithium
-release. The investigation focuses both on the SouthBound (SB) and NorthBound 
+release. The investigation focuses both on the SouthBound (SB) and NorthBound
 (NB) controller's interface and targets the following objectives:
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
-		\def\svgwidth{0.48\textwidth}
-		\input{Figures/nstat_architecture.pdf_tex}
+    \def\svgwidth{0.48\textwidth}
+%     \input{Figures/nstat_architecture.pdf_tex}
+    \import{Figures/}{nstat_architecture.pdf_tex}
     \caption{NSTAT architecture}
     \label{fig:nstat_architecture}
 \end{figure}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
   \item controller throughput,
-	\item switch scalability,
-	\item controller stability (sustained throughput),
-	\item f\mbox{}low scalability and f\mbox{}low provisioning time
+  \item switch scalability,
+  \item controller stability (sustained throughput),
+  \item f\mbox{}low scalability and f\mbox{}low provisioning time
 \end{my_itemize}
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
@@ -44,14 +45,16 @@ release. The investigation focuses both on the SouthBound (SB) and NorthBound
         \subfigure[Multinet switches sit \textbf{idle} during main operation. {ECHO\_REQUESTS},  and {MULTIPART\_REQUESTS} are only exchanged between the controller and the switches.]
         {
         \def\svgwidth{0.495\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
-				\label{fig:sb_idle_scal_min_crop_final}
+%         \input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
+        \import{part_A_switch_scalability_tests/Figures/}{sb_idle_scal_min_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_min_crop_final}
         }\hspace{6pt}
-        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation, 
-				without sending or receiving any kind of messages.]
+        \subfigure[MT--Cbench switches sit \textbf{idle} during main operation,
+        without sending or receiving any kind of messages.]
         {
-				\def\svgwidth{0.5\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \def\svgwidth{0.5\textwidth}
+%         \input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \import{part_A_switch_scalability_tests/Figures/}{sb_idle_scal_mtcb_crop_final.pdf_tex}
         \label{fig:sb_idle_scal_mtcb_crop_final}
         }
         }
@@ -59,55 +62,55 @@ release. The investigation focuses both on the SouthBound (SB) and NorthBound
 \label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\par For our evaluation we have used NSTAT \cite{NSTAT}, an open {source} environment
-written in Python for easily writing SDN controller stress tests and executing
-them in a fully automated and end--to--end manner. NSTAT's architecture is 
-exhibited in \figurename\ref{fig:nstat_architecture} and its key components 
-are the
-\begin{my_itemize}
-   \item SDN controller,
-	 \item SouthBound OpenFlow \traffic~generator,
-	 \item NorthBound f\mbox{}low generator (RESTCONF \traffic).
-\end{my_itemize}
-%-------------------------------------------------------------------------------
-The SDN controller used in this series of experiments is OpenDaylight. We 
-perform and demonstrate results from the {Lithi-um} SR3 and Beryllium RC2 
-releases.
-%-------------------------------------------------------------------------------
-\par For SouthBound (SB) \traffic~generation we have used both 
-MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET}. For NorthBound (NB) \traffic~generation NSTAT uses custom scripts \cite{NORTHBOUNDFLOWGENERATOR}, 
-originally developed by the OpenDaylight \href{https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test}{community} \cite{OPENDAYLIGHT}, for 
-creating and writing f\mbox{}lows to the controller configuration data store.
-%-------------------------------------------------------------------------------
-\par MT--Cbench is a direct extension of the Cbench \cite{CBENCH} emulator which 
-uses threading to generate OpenFlow \traffic~from multiple streams in 
-parallel. The motivation behind this extension was to be able to boot--up and 
-operate network topologies much larger than those with the 
-original Cbench, by gradually adding switches in groups. We note here that, as 
-in the original Cbench, the MT--Cbench switches implement only a minimal subset 
-of the OpenFlow 1.0 protocol, and therefore the results presented here are 
-expected to vary in real--world deployments.
-%-------------------------------------------------------------------------------
-\par This gap is largely filled using Multinet \cite{MININET} in NSTAT as an 
-additional SB \traffic~generator, as it uses OVS virtual switches that 
-accurately emulate the OpenFlow 1.3 protocol. The goal of Multinet is to 
-provide a fast, controlled and resource efficient way to boot large--scale 
-SDN topologies. This is {achieved} by booting in parallel multiple isolated 
-Mininet topologies, each launched on a separate virtual machine, and all 
-connected to the same controller\footnote{As an example, Multinet can create 
-more than 3000 Openvswitch OF1.3 switches over moderate virtual resources (10 
-vCPUs, $<$40GB memory) in less than 10 minutes.}. Finally, by providing 
-control on the way that switches are being connected to the SDN controller, 
-one can easily test various switch group size/delay combinations and discover 
-configurations that yield optimal boot--up times for a large--scale topology.
-%-------------------------------------------------------------------------------
-\par In our stress tests we have experimented with emulated {swi-tches} operating in 
-two modes, idle and active mode: swit-ches in \textbf{idle mode} 
-do not initiate any \traffic~to the controller, but rather respond to 
-messages sent by it.
-%-------------------------------------------------------------------------------
-\par Switches in \textbf{active mode} consistently initiate \traffic~to 
-the controller, in the form of Packet--In messages. In most stress tests, 
-MT--Cbench and Multinet {switches} operate both in active and idle mode.
-%-------------------------------------------------------------------------------
+% %-------------------------------------------------------------------------------
+% \par For our evaluation we have used NSTAT \cite{NSTAT}, an open {source} environment
+% written in Python for easily writing SDN controller stress tests and executing
+% them in a fully automated and end--to--end manner. NSTAT's architecture is
+% exhibited in \figurename\ref{fig:nstat_architecture} and its key components
+% are the
+% \begin{my_itemize}
+%    \item SDN controller,
+%    \item SouthBound OpenFlow \traffic~generator,
+%    \item NorthBound f\mbox{}low generator (RESTCONF \traffic).
+% \end{my_itemize}
+% %-------------------------------------------------------------------------------
+% The SDN controller used in this series of experiments is OpenDaylight. We
+% perform and demonstrate results from the {Lithi-um} SR3 and Beryllium RC2
+% releases.
+% %-------------------------------------------------------------------------------
+% \par For SouthBound (SB) \traffic~generation we have used both
+% MT--Cbench \cite{MTCBENCH} and Multinet \cite{MULTINET}. For NorthBound (NB) \traffic~generation NSTAT uses custom scripts \cite{NORTHBOUNDFLOWGENERATOR},
+% originally developed by the OpenDaylight \href{https://github.com/opendaylight/integration/tree/master/test/tools/odl-mdsal-clustering-tests/clustering-performance-test}{community} \cite{OPENDAYLIGHT}, for
+% creating and writing f\mbox{}lows to the controller configuration data store.
+% %-------------------------------------------------------------------------------
+% \par MT--Cbench is a direct extension of the Cbench \cite{CBENCH} emulator which
+% uses threading to generate OpenFlow \traffic~from multiple streams in
+% parallel. The motivation behind this extension was to be able to boot--up and
+% operate network topologies much larger than those with the
+% original Cbench, by gradually adding switches in groups. We note here that, as
+% in the original Cbench, the MT--Cbench switches implement only a minimal subset
+% of the OpenFlow 1.0 protocol, and therefore the results presented here are
+% expected to vary in real--world deployments.
+% %-------------------------------------------------------------------------------
+% \par This gap is largely filled using Multinet \cite{MININET} in NSTAT as an
+% additional SB \traffic~generator, as it uses OVS virtual switches that
+% accurately emulate the OpenFlow 1.3 protocol. The goal of Multinet is to
+% provide a fast, controlled and resource efficient way to boot large--scale
+% SDN topologies. This is {achieved} by booting in parallel multiple isolated
+% Mininet topologies, each launched on a separate virtual machine, and all
+% connected to the same controller\footnote{As an example, Multinet can create
+% more than 3000 Openvswitch OF1.3 switches over moderate virtual resources (10
+% vCPUs, $<$40GB memory) in less than 10 minutes.}. Finally, by providing
+% control on the way that switches are being connected to the SDN controller,
+% one can easily test various switch group size/delay combinations and discover
+% configurations that yield optimal boot--up times for a large--scale topology.
+% %-------------------------------------------------------------------------------
+% \par In our stress tests we have experimented with emulated {swi-tches} operating in
+% two modes, idle and active mode: swit-ches in \textbf{idle mode}
+% do not initiate any \traffic~to the controller, but rather respond to
+% messages sent by it.
+% %-------------------------------------------------------------------------------
+% \par Switches in \textbf{active mode} consistently initiate \traffic~to
+% the controller, in the form of Packet--In messages. In most stress tests,
+% MT--Cbench and Multinet {switches} operate both in active and idle mode.
+% %-------------------------------------------------------------------------------
