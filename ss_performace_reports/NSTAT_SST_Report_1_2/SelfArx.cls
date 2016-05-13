@@ -68,6 +68,7 @@
 % \cfoot{}%
 % \rfoot{}%
 \fancyhead[CO,LO,RO]{} %% clear out all headers
+%\fancyhead[RO]{kostas}
 \fancyfoot[C]{%
           \begin{tabular}{ m{10.0cm}m{3.0cm}m{3.5cm} }
           \hline

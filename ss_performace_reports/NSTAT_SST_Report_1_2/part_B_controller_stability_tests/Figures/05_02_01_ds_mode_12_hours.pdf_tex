@@ -132,8 +132,8 @@
     \put(0.5219039,0.33103409){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{250}}}%
     \put(0.51099001,0.1724281){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Gbytes]}}}}%
 
-	\put(0.11878247,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium (RC2)]}}}%
-	\put(0.62941754,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Lithium (SR3)}}}%
+	\put(0.16,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium (RC2)]}}}%
+	\put(0.66,0.76435296){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Lithium (SR3)}}}%
 	\put(0.11504788,0.37497489){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{system total used memory Gbytes, [Beryllium (RC2)]}}}%
     \put(0.62256206,0.37497489){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{system total used memory Gbytes, [Lithium (RC2)]}}}%
 	}

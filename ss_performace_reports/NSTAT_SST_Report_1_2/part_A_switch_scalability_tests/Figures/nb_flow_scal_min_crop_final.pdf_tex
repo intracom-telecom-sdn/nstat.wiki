@@ -69,7 +69,7 @@
   \begin{picture}(1,1.10520652)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/nb_flow_scal_min_crop_final.pdf}}%
     {\footnotesize
-	\put(0.42,0.62){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+	\put(0.41,0.62){\makebox(0,0)[lb]{\smash{SDN controller}}}%
     \put(0.05762862,0.23811385){\makebox(0,0)[lb]{\smash{Mininet}}}%
 	\put(0.05762862,0.2){\makebox(0,0)[lb]{\smash{switch 1}}}%
     \put(0.39,0.23811385){\makebox(0,0)[lb]{\smash{Mininet}}}%
