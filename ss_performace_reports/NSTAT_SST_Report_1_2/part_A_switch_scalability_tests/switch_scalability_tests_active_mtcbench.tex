@@ -19,21 +19,13 @@
 \subsection{Active MT--Cbench switches}
 \label{sec:switch_scalability_tests_active_mtcbench}
 %-------------------------------------------------------------------------------
-This test is equivalent to the active Mutlinet switches test, described in
+This test is equivalent to the active Multinet switch scalability test described in
 section \ref{sec:switch_scalability_tests_active_multinet}
 %-------------------------------------------------------------------------------
-\par Its target is to explore the maximum number of switches the
-controller can sustain while they consistently initiate \traffic~to it (active),
-and how the controller servicing throughput scales as more switches are being
-added. MT--Cbench switches send artificial OpenFlow 1.0 {PACKET\_IN} 
-messages to the controller, which replies with also artificial OF1.0 
-{FLOW\_MOD} messages; these message types dominate the \traffic~
-exchanged between the switches and the controller.
-%-------------------------------------------------------------------------------
-In order to push the controller performance to its limits, all test nodes 
+\par MT--Cbench switches send artificial OF1.0 {PACKET\_IN} 
+{messa-ges} to the controller, which replies with also artificial OF1.0 
+{FLOW\_-MOD} messages; these message types are the dominant message types during 
+execution. In order to push the controller performance to its limits, all test nodes 
 (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from 
-each other, the 
-\href{https://github.com/intracom-telecom-sdn/nstat/wiki/CPU-shares}{CPU shares}\footnote{see NSTAT
-wiki section \href{https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests}{Capping controller and emulator CPU resources in collocated tests}} 
-feature of NSTAT was used.
+each other, the CPU shares feature \cite{NSTATCPUSHARES} of NSTAT was used.
 %-------------------------------------------------------------------------------

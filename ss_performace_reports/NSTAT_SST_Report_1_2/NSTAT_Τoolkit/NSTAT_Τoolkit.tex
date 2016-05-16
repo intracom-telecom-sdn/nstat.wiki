@@ -28,6 +28,10 @@
     \begin{tabular}{|c||c|}
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
+		\hline
+    Hypervisor &  QEMU v.<2.0.0>/KVM \\
+		\hline
+    Guest operating system &  Ubuntu <14.04>, 14.04.3 LTS \\		
     \hline
     Server platform & Dell R720 \\
     \hline
@@ -51,9 +55,11 @@
 		}
 \end{table*}
 %-------------------------------------------------------------------------------
-The NSTAT node lies at the heart of the environment and controls all others. The 
-general architecture is depicted in \figurename\ref{fig:nstat_architecture}.
-Every node is mapped on one or more physical or virtual interconnected machines.
+The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
+ The NSTAT node lies at the heart of the environment and controls all others. 
+The test nodes --controller node, SB node(s), NB node-- are mapped on one or 
+more physical or virtual interconnected machines. Unless otherwise stated, in 
+all our experiments every node is mapped on a separate virtual machine. 
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
@@ -67,13 +73,13 @@ system.
 interaction of the SB and NB components with the controller, and subsequently
 trigger varying controller behavior. Such parameters are for example the number 
 of OpenFlow switches, the way they connect to the controller, the number of NB 
-application instances, the rate of NB/SB \traffic~and others, and in a 
-sense they define the "dimensions" of a stress test scenario.
+application instances, the rate of NB/SB \traffic~etc., and in a 
+sense these define the "dimensions" of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
-This kind of exhaustive exploration of the multi--dimensional experimental space
+This kind of exhaustively exploring the multi--dimensional experimental space
 offers a comprehensive overview of the controller's behavior on a wide range of
 conditions, making it possible to easily discover scaling trends, performance
 bounds and pathological cases.

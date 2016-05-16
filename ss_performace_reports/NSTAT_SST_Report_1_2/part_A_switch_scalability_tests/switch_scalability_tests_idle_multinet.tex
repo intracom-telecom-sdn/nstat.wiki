@@ -30,28 +30,22 @@ The objective of this test is twofold:
   that leads to the fastest successful network boot--up.
 \end{my_itemize}
 %-------------------------------------------------------------------------------
-Specifically, these options are the group size at which switches are being
-connected, and the delay between each group. We consider a boot--up as
+Specifically, these options are the \emph{group size} at which switches are being
+connected, and the \emph{delay} between each group. We consider a boot--up as
 successful when all network switches have become visible in the operational 
 data store of the controller. If not all switches have been ref\mbox{}lected in the 
 data store within a certain deadline after the last update, we declare the 
-boot--up as failed. NSTAT reports the number of switches finally discovered
-by the controller, and the discovery time.
+boot--up as failed. NSTAT reports \textbf{the number of switches} finally discovered
+by the controller, and the \textbf{discovery time}.
 %-------------------------------------------------------------------------------
 \par During main test execution Multinet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
-dominate the total \traffic~volume during execution.
-%-------------------------------------------------------------------------------
-\par For the Multinet based tests in this section we make use of
-\begin{my_enumerate}
-  \item "Linear"
-  \item "Disconnected"
-\end{my_enumerate}
-topologies.
+dominate the total \traffic~volume during execution. We evaluate two different 
+topology types, "Linear" and "Disconnected". 
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, the controller
 node is executed on bare metal. Multinet is executed within a set of virtual
-machine, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
+machines, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
@@ -71,8 +65,7 @@ machine, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
         }
         }
 \caption{Switch scalability stress test result with idle MT--Cbench switches. 
-		Network size scales from 50 $\rightarrow$ 5000 switches. Boot--up time 
-		comparison analysis both for Beryllium (RC2) and Lithium (SR3).}
+		Topology size scales from 50 $\rightarrow$ 5000 switches.}
 \label{fig:sec_04_03_01_Fig_05sec_1sec}
 \end{figure*}
 %-------------------------------------------------------------------------------
@@ -95,8 +88,7 @@ machine, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
         }
         }
 \caption{Switch scalability stress test result with idle MT--Cbench switches. 
-Network size scales from 50 $\rightarrow$ 5000 switches. Boot--up time comparison 
-analysis both for Beryllium (RC2) and Lithium (SR3).}
+Topology size scales from 50 $\rightarrow$ 5000 switches.}
 \label{fig:sec_04_03_01_Fig_8sec_16sec}
 \end{figure*}
 %-------------------------------------------------------------------------------

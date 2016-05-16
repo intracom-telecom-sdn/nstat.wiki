@@ -16,22 +16,22 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\section{Switch scalability stress test}
+\section{Switch scalability stress tests}
 \label{sec:part_A_switch_scalability_tests}
 %-------------------------------------------------------------------------------
 Switch scalability tests aim at exploring the maximum number of switches the
 controller can sustain, when switches are being gradually added either in idle
 or active mode. Apart from the maximum number of switches the controller can
-successfully see, a few more additional metrics are reported.
+successfully see, a few more additional metrics are reported:
 \begin{my_itemize}
-	\item In idle mode tests, NSTAT also reports the topology boot--up time for
+	\item in idle mode tests, NSTAT also reports the topology boot--up time for
 different policies of connecting switches to the controller. From these results
 we can deduce how to optimally boot-up a certain--sized topology and connect it
 to the controller, so that the latter can successfully discover it at the
 minimum time.
-   \item In active mode tests, NSTAT also reports the controller
+  \item in active mode tests, NSTAT also reports the controller
 	throughput, i.e. the rate at which the controller replies back to the
 	switch--initiated messages. Therefore, in this case, we also get an overview of
-	how controller throughput scales as the topology scales.
+	how controller throughput scales as the topology size scales.
 \end{my_itemize}
 %-------------------------------------------------------------------------------
