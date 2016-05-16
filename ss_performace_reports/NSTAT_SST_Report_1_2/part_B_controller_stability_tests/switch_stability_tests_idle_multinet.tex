@@ -36,13 +36,15 @@ MULTIPART\_REPLY and ECHO\_REPLY messages.
         \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
 		    \def\svgwidth{0.465\textwidth}
-			  \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
+			  %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_10000.pdf_tex}
 				\label{fig:add_controller_time_N_10000}
         }
         \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
 			  \def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_10000.pdf_tex}
         \label{fig:add_controller_rate_N_10000}
         }
         }
@@ -58,17 +60,19 @@ MULTIPART\_REPLY and ECHO\_REPLY messages.
         \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
 				\def\svgwidth{0.475\textwidth}
-		    \input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+		    %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_100000.pdf_tex}
         \label{fig:add_controller_time_N_100000}				
         }
         \subfigure[Flow operations: 10\textsuperscript{5}.]
         {
 			  \def\svgwidth{0.475\textwidth}
-				\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_100000.pdf_tex}
         \label{fig:add_controller_time_N_100000}
         }
         }
-\caption{Flow scalability stress test results. Comparison performance 
+			  \caption{Flow scalability stress test results. Comparison performance 
 				for flow controller rate vs number of switches for various numbers of 
 				flow operations N. End--to--end flows installation time is forced to -1 when test fails.}
 \label{fig:add_controller_time_rate_N_100000}

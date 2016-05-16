@@ -38,13 +38,15 @@ use of oftraf \cite{OFTRAF} OpenFlow \traffic~monitor tool which returns the
         \subfigure[Representation of switch stability stress test with idle Multinet switches. ]
         {
         \def\svgwidth{0.495\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
+				%\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{sb_idle_stab_min_crop_final.pdf_tex}
 				\label{fig:sb_idle_stab_min_crop_final}
         }\hspace{6pt}
 				\subfigure[Representation of switch stability stress test with active MT--Cbench switches.]
         {
 				\def\svgwidth{0.5\textwidth}
-				\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
+				%\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{sb_active_stab_mtcb_crop_final.pdf_tex}
         \label{fig:sb_active_stab_mtcb_crop_final}
         }
         }
@@ -70,7 +72,8 @@ Switch topology size scales as follows:~192, 400, 800, 1600, 4800.
 \begin{figure*}[t]
 \centering
 		\def\svgwidth{\textwidth}
-		\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
+		%\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
+		\import{part_B_controller_stability_tests/Figures/}{05_02_01_ds_mode_12_hours.pdf_tex}
     \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
     \label{fig:05_02_01_ds_mode_12_hours}
 \end{figure*}
@@ -79,7 +82,8 @@ Switch topology size scales as follows:~192, 400, 800, 1600, 4800.
 \begin{figure*}[t]
 \centering
 		\def\svgwidth{\textwidth}
-		\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
+		%\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
+		\import{part_B_controller_stability_tests/Figures/}{05_02_02_rpc_mode_12_hours.pdf_tex}
     \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
     \label{fig:05_02_02_rpc_mode_12_hours}
 \end{figure*}
