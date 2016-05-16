@@ -1,0 +1,39 @@
+%===============================================================================
+%
+%         FILE:  |NSTAT_Introduction.tex|
+%
+%        USAGE:  NSTAT_Introduction.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\section{Introduction}
+\label{sec:NSTAT_Introduction}
+%-------------------------------------------------------------------------------
+In this report we investigate several performance aspects of the OpenDaylight 
+controller and compare them between the Helium and Lithium releases. The 
+investigation targets several objectives such as controller throughput, 
+switch scalability and stability (sustained throughput).
+%-------------------------------------------------------------------------------
+\par For our evaluation we have used NSTAT \cite{}, an open source environment 
+written in Python for easily writing SDN controller stress tests and 
+executing them in a fully automated and end--to--end manner. The key 
+components in NSTAT tests are the SDN controller and the SouthBound OpenFlow 
+traffic generator. NSTAT is responsible for automating and sequencing every 
+step of the testing procedure, including controller and generator lifecycle 
+management and orchestration, test dimensioning (i.e. iterating over a large 
+space of experimental parameters), online performance and statistics 
+monitoring, and finally reporting. NSTAT does exhaustive stress testing, 
+which means it repeats the test over a multi-dimensional experimental space 
+within the same run. In this way the user is able to execute multiple test 
+cases within a 
+single run.
