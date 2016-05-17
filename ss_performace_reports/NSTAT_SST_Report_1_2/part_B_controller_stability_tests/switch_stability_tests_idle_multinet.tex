@@ -20,15 +20,13 @@
 \label{sec:switch_stability_tests_idle_multinet}
 %-------------------------------------------------------------------------------
 The purpose of this test is to investigate the stability of the controller to serve 
-standard \traffic~requirements of a large scale topology of idle switches.
+standard \traffic~requirements of a large scale Multinet topology of idle switches.
 %-------------------------------------------------------------------------------
-\par However there is always \traffic~to be served between the controller 
-and the switches, even when we do not have data to be transferred between hosts 
-connected on different switches of the topology. The message types dominating the \traffic~between the controller and the switches are OF1.3 {MULTIPART\_-REQUEST} and ECHO\_REQUEST messages accompanied by the corresponding 
-MULTIPART\_REPLY and ECHO\_REPLY messages. 
+\par During main test execution Multinet switches respond to ECHO and MULTIPART messages sent by the controller at regular intervals. These types of messages dominate the total traffic volume during execution.
 %-------------------------------------------------------------------------------
-\par Using the oftraf monitoring tool we measure both the incoming and outgoing \traffic~between the controller and the {swi-tches}. The measured metrics are the OpenFlow packets and OpenFlow bytes and are collected by NSTAT every second (packets/s and bytes/s), see 
-\figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}.
+\par NSTAT uses the oftraf \cite{OFTRAF} to measure the outgoing traffic of the controller. 
+The metrics presented for this case are the OpenFlow packets and bytes collected 
+by NSTAT every second, \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}.
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]

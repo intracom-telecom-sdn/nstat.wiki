@@ -175,7 +175,28 @@
 %-------------------------------------------------------------------------------
 %  ABSTRACT
 %-------------------------------------------------------------------------------
-\Abstract{In this report we investigate several performance and scalability aspects of the OpenDaylight Lithium SR3 controller. The investigation targets the following objectives}
+\Abstract{In this report we investigate several performance and
+scalability aspects of the OpenDaylight Beryllium controller
+and compare them against the Lithium release.
+Beryllium outperforms Lithium in idle switch scalability
+tests both with Multinet (realistic OF1.3) and MT--Cbench
+(artif\mbox{}icial OF1.0) emulators. A single
+Beryllium instance can boot "Linear" and "Disconnected" idle
+Multinet topologies of up to 6400 switches, as opposed to 4800 with
+Lithium. In general, Beryllium manages to successfully boot
+topologies that Lithium fails to, or it can boot them faster. In
+MT--Cbench tests the superiority of Beryllium is even more evident,
+being able to successfully discover topologies that expose themselves
+to the controller at a faster rate as compared to Lithium. With
+regard to controller stability, both releases exhibit similarly
+stable behavior. In addition, Multinet--based tests reveal \traffic~
+optimizations in Beryllium, witnessed by the reduced volume related
+to MULTIPART messages. Finally, in NorthBound performance tests
+Beryllium seems to underperform in accepting flow installation
+requests via RESTCONF, but as far as the end--to--end flow installation
+is concerned it is the clear winner. In many extreme cases of large
+topologies (e.g. 5000 switches) or large flow counts (1M), Beryllium
+manages to successfully install flows while Lithium fails.}
 %-------------------------------------------------------------------------------
 %  NEW ENVIRONMENTS definition
 %-------------------------------------------------------------------------------

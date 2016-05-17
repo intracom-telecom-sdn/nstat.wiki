@@ -19,34 +19,3 @@
 \subsection{Conclusions}
 \label{sec:part_A_conclusions}
 %-------------------------------------------------------------------------------
-
-%-------------------------------------------------------------------------------
-\begin{table}[!t]
-	\caption{OpenFlow \traffic~breakdown for a sample 1--min stability test 
-	with a 3200--switch Multinet topology.}
-	\label{table:idle_stability_tests_conclusions}
-	\centering
-		{\footnotesize
-    \begin{tabular}{*5r}
-	\toprule
-	{} &  \multicolumn{2}{c}{\textbf{Lithium (SR3)} } & \multicolumn{2}{c}{\textbf{Beryllium (RC2)}}\\
-	\hline
-	\hline
-	{}   & Packets   & Bytes    & Packets & Bytes \\
-	\hline
-	\textbf{Incoming \traffic}   &  \multicolumn{4}{l}{  }\\
-	\hline
-	{\tiny OFPT\_ECHO\_REQUEST}   &  6558    & 45906   & 6832  & 47824\\
-	{\tiny OFPT\_PACKET\_IN}      &  4723    & 612772  & 4957  & 643468\\
-	{\tiny OFPT\_MULTIPART\_REPLY}&  139528  &  8029791& 4787  & 3402334\\
-	\hline
-	\textbf{Outgoing \traffic}    &  \multicolumn{4}{l}{  }\\
-	\hline
-	{\tiny OFPT\_PACKET\_OUT}          &  5037 & 643848   &  5307  & 678138\\
-	{\tiny OFPT\_ECHO\_REPLY}          &  9135 & 63945    & 8901   & 62307\\
-	{\tiny OFPT\_MULTIPART\_REQUEST}   &  80040& 4265880  & 4797  & 132531\\
-	\midrule
-\end{tabular}
-}
-\end{table}
-%-------------------------------------------------------------------------------

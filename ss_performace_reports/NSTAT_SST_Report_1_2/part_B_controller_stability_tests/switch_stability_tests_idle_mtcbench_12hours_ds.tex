@@ -16,7 +16,7 @@
 %     REVISION:  ---
 %    COPYRIGHT:  ---
 %===============================================================================
-\subsubsection{"DataStore" mode, 12 hours stress test}
+\subsubsection{Test configuration, "DataStore" mode}
 \label{sec:switch_stability_tests_idle_mtcbench_12hours_ds}
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
@@ -26,28 +26,7 @@
 	\item inter--thread creation delay: 8s
 	\item 4320 internal generator repeats, 10 secs each (12h total running time)
 	\item persistence: enabled
+	\item total running time: 12h
 \end{my_itemize}
 In this case, the total topology size is equal to 500 switches.
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure*}[!t]
-\centerline{
-        \subfigure[Add controller time vs number of switches for N=10\textsuperscript{6} f\mbox{}low operations.]
-        {
-				\def\svgwidth{0.475\textwidth}
-				%\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_1000000.pdf_tex}
-				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_1000000.pdf_tex}
-        \label{fig:add_controller_time_N_1000000}
-        }
-        \subfigure[Add controller rate vs number of switches for  N=10\textsuperscript{6} f\mbox{}low operations.]
-        {
-				\def\svgwidth{0.475\textwidth}
-				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_1000000.pdf_tex}
-			  \import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_1000000.pdf_tex}
-        \label{fig:add_controller_rate_N_1000000}
-        }
-						}
-\caption{Add controller time/rate vs number of switches for N=10\textsuperscript{6} f\mbox{}low operations.}
-\label{fig:add_controller_time_rate_N_1000000}
-\end{figure*}
 %-------------------------------------------------------------------------------

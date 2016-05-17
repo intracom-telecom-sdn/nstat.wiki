@@ -20,14 +20,34 @@
 \label{sec:switch_stability_tests_active_mtcbench}
 %-------------------------------------------------------------------------------
 In this series of experiments NSTAT uses a fixed topology of active MT--Cbench 
-switches to generate \traffic. The switches send artificial OF1.0 
-{PACKET\_IN} messages at a fixed rate to the controller, which replies with also 
+switches to generate \traffic~for a large time window. The switches send artificial OF1.0 {PACKET\_IN} messages at a fixed rate to the controller, which replies with also 
 artificial OF1.0 {FLOW\_MOD} messages; these message types dominate the 
 \traffic~exchanged between the switches and the controller. We evaluate 
 the controller both in "RPC" and "DataStore" modes.
-
 %-------------------------------------------------------------------------------
 \par In order to push the controller performance to its limits, all test nodes 
 (controller, MT--Cbench) were executed on bare metal. To isolate the nodes from 
-each other, the CPU shares feature of NSTAT was used, \cite{NSTATCPUSHARES}.
+each other, the CPU shares feature of NSTAT was used \cite{NSTATCPUSHARES}.
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Add controller time vs number of switches for N=10\textsuperscript{6} f\mbox{}low operations.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_1000000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_1000000.pdf_tex}
+        \label{fig:add_controller_time_N_1000000}
+        }
+        \subfigure[Add controller rate vs number of switches for  N=10\textsuperscript{6} f\mbox{}low operations.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_1000000.pdf_tex}
+			  \import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_1000000.pdf_tex}
+        \label{fig:add_controller_rate_N_1000000}
+        }
+						}
+\caption{Add controller time/rate vs number of switches for N=10\textsuperscript{6} f\mbox{}low operations.}
+\label{fig:add_controller_time_rate_N_1000000}
+\end{figure*}
 %-------------------------------------------------------------------------------

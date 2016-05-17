@@ -19,8 +19,35 @@
 \subsubsection{Active scalability}
 \label{sec:part_A_conclusions_active_scalability}
 %-------------------------------------------------------------------------------
+In Multinet--based tests Lithium exhibits significantly higher throughput levels than Beryllium for every switch count. Nevertheless, this does not necessarily imply inferior performance, since, as we will show in section \ref{sec:switch_stability_tests_idle_conclusions_idle}, \traffic~optimizations might have led to reduced volume overall. In any case, this scenario needs further analysis to better understand the {dif\mbox{}fe-rence}, and will be a mat\mbox{}ter of future research.
+%-------------------------------------------------------------------------------
+\par In MT--Cbench based tests the performance gap between the two releases tends to close. In "RPC" mode the throughput is almost equivalent both for Lithium and Beryllium. In "DataStore" mode there is also equivalence, with a slight superiority of {Lithium}. In this case the throughput values are much lower, but this is expected as the controller data store is being intensively hit with the persistence module enabled. This adds to the critical path of the packet processing pipeline.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Comparison analysis for outgoing packets/s between OpenDaylight Lithium (SR3) and Beryllium (RC2) releases.]
+        {
+        \def\svgwidth{0.465\textwidth}
+			  %\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf_tex}
+			  \import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_01.pdf_tex}
+			  \label{fig:05_01_01_12_hours_stress_test_01}
+        }\hspace{6pt}
+        \subfigure[Comparison analysis for outgoing kbytes/s between OpenDaylight Lithium (SR3) 
+		and Beryllium (RC2) releases.]
+        {
+				\def\svgwidth{0.47\textwidth}
+				%\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02.pdf_tex}
+				\import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_02.pdf_tex}
+        \label{fig:05_01_01_12_hours_stress_test_02}
+        }
+        }
+\caption{Controller 12--hour stability stress test with idle Multinet switches.}
+\label{fig:05_01_01_12_hours_stress_test_01_02}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
 The throughput in "RPC" mode is equivalent both for Lithium and Beryllium. We 
-have equivalent performance, with a slight Lithium 
+have equivalent performance, with a slight {Lithi-um} 
 superiority, in "DataStore" mode tests too. In this case the throughput values are 
 much lower, but this is expected, as the controller data store is used, which 
 adds to the critical path of the processing pipeline of a packet.
@@ -28,7 +55,7 @@ adds to the critical path of the processing pipeline of a packet.
 \par We note here that the boot--up times demonstrated in our tests are not 
 necessarily the best possible that can be achieved for a certain topology size
 /type; testing with larger group sizes and/or smaller group delays could 
-reveal further enhancements.
+reveal further {enhancements}.
 %-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering

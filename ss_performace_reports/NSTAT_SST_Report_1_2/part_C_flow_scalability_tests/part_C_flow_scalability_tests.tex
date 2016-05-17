@@ -25,15 +25,15 @@ timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) int
 %-------------------------------------------------------------------------------
 \par This test uses the NorthBound flow generator \cite{NORTHBOUNDFLOWGENERATOR} to create flows in a scalable and configurable manner (number of flows, delay between flows, number of flow writer threads). The flows are being written to the controller configuration data store via its NB interface, and then forwarded to an underlying Multinet topology as flow modifications, where they are distributed into switches in a balanced fashion. 
 %-------------------------------------------------------------------------------
-\par The test verifies the success or failure of flow operations via the controller's operational data store. An experiment is considered successful when all flows have been installed on switches and have reflected in the operational data store of the controller. If not all of them have become visible in the data  store within a certain deadline after the last update, the experiment is considered failed. 
+\par The test verifies the success or failure of flow operations via the controller's operational data store. An experiment is considered successful when all flows have been installed on switches and have been reflected in the operational data store of the controller. If not all of them have become visible in the data  store within a certain deadline after the last update, the experiment is considered failed. 
 %-------------------------------------------------------------------------------
-\par  Intuitively, this test emulates a scenario where multiple NB applications, each controlling a subset of the topology [footnote: subsets are non-overlapping and equally sized], send simultaneously flows to their switches via the controller's NB interface at a configurable rate. 
+\par  Intuitively, this test emulates a scenario where multiple NB applications, each controlling a subset of the topology\footnote{subsets are non-overlapping and equally sized}, send simultaneously flows to their switches via the controller's NB interface at a configurable rate. 
 %-------------------------------------------------------------------------------
 \par The metrics measured in this test are: 
 \begin{my_itemize}
 	\item Add controller time (t\textsubscript{add}): the time needed for all requests to be sent 
 	and their response to be received (as in \cite{OPENDAYLIGHT}). 
-	\item Add controller rate (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows installed by worker threads.
+	\item Add controller rate (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows to be installed by worker threads.
 	\item  End--to--end installation time (t\textsubscript{e2e}): the time from the first flow installation request until all flows have been installed and become visible in the operational data store.
 	\item End-to-end installation rate (r\textsubscript{e2e}): r\textsubscript{e2e} = N / t\textsubscript{e2e} 
 \end{my_itemize}
