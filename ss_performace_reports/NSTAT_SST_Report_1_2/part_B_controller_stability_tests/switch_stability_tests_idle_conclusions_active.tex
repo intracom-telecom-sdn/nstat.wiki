@@ -25,13 +25,9 @@ stable performance, at almost the same throughput levels.
 %-------------------------------------------------------------------------------
 \par Lithium performs slightly better than Beryllium in "RPC" mode. In all 
 four cases, a transient performance degradation is observed for a relatively 
-large period.
-%-------------------------------------------------------------------------------
-\par After analyzing system metrics we concluded that this behavior 
-could be related to an increase in total system used memory we observed, and 
-which generally follows the performance trend. Further analysis should reveal 
-whether this increase is inherent to the controller or not, and will be a 
-matter of future research.
+large period. After analyzing system metrics we concluded that this behavior 
+could be related to an increase in the total used memory of our system 
+(see \figurenames\ref{fig:05_02_01_ds_mode_12_hours},~\ref{fig:05_02_02_rpc_mode_12_hours}) as a result of possible memory leak.
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]

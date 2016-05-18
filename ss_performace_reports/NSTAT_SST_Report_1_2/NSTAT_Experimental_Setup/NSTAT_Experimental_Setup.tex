@@ -28,16 +28,15 @@ mode using both MT--Cbench and Multinet for emulating the network
 topology.
 %-------------------------------------------------------------------------------
 \par In MT--Cbench tests the controller is configured to start with the 
-"drop-test" feature installed. The emulated switches are arranged in a 
+"drop--test" feature installed. The emulated switches are arranged in a 
 disconnected topology, meaning they do not have any interconnection between 
 them. As we have already mentioned, this feature, along with the limited 
-protocol support, constitute MT--Cbench a special-purpose OpenFlow generator 
+protocol support, constitute MT--Cbench a special--purpose OpenFlow generator 
 and not a full--f\mbox{}ledged, realistic OpenFlow switch emulator. 
 %-------------------------------------------------------------------------------
 \par Two dif\mbox{}ferent configurations of the controller are evaluated with 
-MT--
-Cbench active switches: in "RPC" mode, the controller is 
-configured to directly reply to PACKET\_IN’s sent by the switches with a 
+MT--Cbench active switches: in "RPC" mode, the controller is 
+configured to directly reply to PACKET\_IN’s sent by the {swi-tches} with a 
 predefined message at the OpenFlow plugin level. In "DataStore" mode, the 
 controller additionally performs updates in its data store. In all cases, MT--
 Cbench is configured to operate in "Latency" mode, meaning that each switch 

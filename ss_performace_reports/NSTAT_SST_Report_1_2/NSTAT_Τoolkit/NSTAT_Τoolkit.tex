@@ -29,9 +29,9 @@
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
 		\hline
-    Hypervisor &  QEMU v.<2.0.0>/KVM \\
+    Hypervisor &  QEMU v.2.0.0 \\
 		\hline
-    Guest operating system &  Ubuntu <14.04>, 14.04.3 LTS \\		
+    Guest operating system &  Ubuntu 14.04 \\		
     \hline
     Server platform & Dell R720 \\
     \hline
@@ -57,7 +57,7 @@
 %-------------------------------------------------------------------------------
 The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
  The NSTAT node lies at the heart of the environment and controls all others. 
-The test nodes --controller node, SB node(s), NB node-- are mapped on one or 
+The test nodes controller node, SB node(s), NB node are mapped on one or 
 more physical or virtual interconnected machines. Unless otherwise stated, in 
 all our experiments every node is mapped on a separate virtual machine. 
 %-------------------------------------------------------------------------------

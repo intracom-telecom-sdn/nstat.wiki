@@ -128,11 +128,12 @@
 \newlength{\tocsep}
 \setlength\tocsep{1.5pc} % Sets the indentation of the sections in the table of contents
 \setcounter{tocdepth}{5} % Three levels in the table of contents section: sections, subsections and subsubsections
-
 \usepackage{titletoc}
+%\renewcommand\cftchapafterpnum{\vskip10pt}
+%\renewcommand\cftsecafterpnum{\vskip15pt}
 %\contentsmargin{0cm}
 %\titlecontents{section}[\tocsep]
-  %%{\addvspace{4pt}\small\sffamily}
+  %{\addvspace{4pt}\small\sffamily}
 	%{\addvspace{4pt}\small\mdseries}
   %{\contentslabel[\thecontentslabel]{\tocsep}}
   %{}
@@ -239,7 +240,7 @@
 							\rmfamily\textbf{Executive Summary}\\\@Abstract%
               \else%
               %\sffamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
-							\rmfamily\textbf{Executive Summary}\\\@Abstract\\[4pt]%
+							\rmfamily\textbf{Executive Summary}\\\@Abstract\\[0pt]%
               \textbf{\keywordname}\\\@Keywords%
               \fi%
             }%

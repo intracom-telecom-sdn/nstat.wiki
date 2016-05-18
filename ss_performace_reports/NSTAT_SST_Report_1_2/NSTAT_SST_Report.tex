@@ -18,6 +18,8 @@
 %===============================================================================
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
 \input{NSTAT_config/NSTAT_config}
+\usepackage[titles,subfigure]{tocloft}
+
 %-------------------------------------------------------------------------------
 \begin{document}
 %-------------------------------------------------------------------------------
@@ -48,12 +50,16 @@
 \input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_test_configuration}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_idle_multinet_results}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench_rpc}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench_test_configuration}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_idle_mtcbench_results}
 %%-------------------------------------------------------------------------------
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_multinet}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_multinet_results}
 \input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_rpc}
-\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_ds}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_rpc}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_results_rpc}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_ds}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_results_ds}
 \input{part_A_switch_scalability_tests/part_A_conclusions}
 \input{part_A_switch_scalability_tests/part_A_conclusions_idle_scalability}
 \input{part_A_switch_scalability_tests/part_A_conclusions_active_scalability}
@@ -61,9 +67,12 @@
 \input{part_B_controller_stability_tests/part_B_controller_stability_tests}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet_12hours}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_multinet_12hours_results}
 \input{part_B_controller_stability_tests/switch_stability_tests_active_mtcbench}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_ds}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_ds_results}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_rpc}
+\input{part_B_controller_stability_tests/switch_stability_tests_idle_mtcbench_12hours_rpc_results}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_idle}
 \input{part_B_controller_stability_tests/switch_stability_tests_idle_conclusions_active}
@@ -75,7 +84,6 @@
 \input{part_C_flow_scalability_tests/flow_scalability_test_results_end2end_controller_rt}
 \input{part_C_flow_scalability_tests/flow_scalability_conclusions}
 %-------------------------------------------------------------------------------
-%\input{NSTAT_Conclusions/NSTAT_Conclusions}
 \input{NSTAT_Contributors/NSTAT_Contributors}
 %-------------------------------------------------------------------------------
 %  REFERENCE LIST
@@ -83,7 +91,6 @@
 \phantomsection
 \bibliographystyle{ieeetr}
 \bibliography{NSTAT_SST_Report}
-
 \printindex
 %-------------------------------------------------------------------------------
 \end{document}

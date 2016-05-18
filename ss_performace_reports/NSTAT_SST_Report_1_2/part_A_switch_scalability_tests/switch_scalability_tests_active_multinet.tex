@@ -38,19 +38,22 @@ tool to measure it.
 \par The \traffic~statistics of the communication between the controller and OVS 
 switches are monitored with the use of oftraf \cite{OFTRAF} OpenFlow \traffic~
 monitor tool which returns the throughput value of the controller's outgoing \traffic.
+In order to push the controller performance to its limits, the controller and the 
+SB generator node are executed on the bare metal and a set of interconnected virtual 
+machines respectively.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
         \subfigure[Representation of switch stability stress test with idle Multinet switches. ]
         {
-        \def\svgwidth{0.495\textwidth}
+        \def\svgwidth{0.47\textwidth}
 				%\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
 				\import{part_A_switch_scalability_tests/Figures/}{sb_idle_stab_min_crop_final.pdf_tex}
 				\label{fig:sb_idle_stab_min_crop_final}
         }\hspace{6pt}
 				\subfigure[Representation of switch stability stress test with active MT--Cbench switches.]
         {
-				\def\svgwidth{0.5\textwidth}
+				\def\svgwidth{0.47\textwidth}
 				%\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
 				\import{part_A_switch_scalability_tests/Figures/}{sb_active_stab_mtcb_crop_final.pdf_tex}
         \label{fig:sb_active_stab_mtcb_crop_final}
@@ -65,7 +68,7 @@ monitor tool which returns the throughput value of the controller's outgoing \tr
 %-------------------------------------------------------------------------------
 \begin{my_itemize}
 	\item controller: with {l2switch} plugin installed, configured to respond 
-with mac--to--mac {FLOW\_MOD}s to {PACKET\_IN} messages with {ARP} payload
+with mac--to--mac {FLOW\_MOD}s to {PACKET\_IN} messages with {ARP} payload \cite{ARPPAYLOAD}
 	\item topology size per worker node: 12, 25, 50, 100, 200, 300
 	\item number of worker nodes: 16
 	\item group size: 1
@@ -77,23 +80,23 @@ with mac--to--mac {FLOW\_MOD}s to {PACKET\_IN} messages with {ARP} payload
 	\item persistence: disabled
 \end{my_itemize}
 Switch topology size scales as follows:~192, 400, 800, 1600, 3200, 4800.
-%-------------------------------------------------------------------------------
-\begin{figure*}[t]
-\centering
-		\def\svgwidth{\textwidth}
-		%\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
-		\import{part_B_controller_stability_tests/Figures/}{05_02_01_ds_mode_12_hours.pdf_tex}
-    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
-    \label{fig:05_02_01_ds_mode_12_hours}
-\end{figure*}
-%-------------------------------------------------------------------------------
-%-------------------------------------------------------------------------------
-\begin{figure*}[t]
-\centering
-		\def\svgwidth{\textwidth}
-		%\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
-		\import{part_B_controller_stability_tests/Figures/}{05_02_02_rpc_mode_12_hours.pdf_tex}
-    \caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
-    \label{fig:05_02_02_rpc_mode_12_hours}
-\end{figure*}
-%-------------------------------------------------------------------------------
+%%-------------------------------------------------------------------------------
+%\begin{figure*}[t]
+%\centering
+		%\def\svgwidth{\textwidth}
+		%%\input{part_B_controller_stability_tests/Figures/05_02_01_ds_mode_12_hours.pdf_tex}
+		%\import{part_B_controller_stability_tests/Figures/}{05_02_01_ds_mode_12_hours.pdf_tex}
+    %\caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "DataStore" mode.}
+    %\label{fig:05_02_01_ds_mode_12_hours}
+%\end{figure*}
+%%-------------------------------------------------------------------------------
+%%-------------------------------------------------------------------------------
+%\begin{figure*}[t]
+%\centering
+		%\def\svgwidth{\textwidth}
+		%%\input{part_B_controller_stability_tests/Figures/05_02_02_rpc_mode_12_hours.pdf_tex}
+		%\import{part_B_controller_stability_tests/Figures/}{05_02_02_rpc_mode_12_hours.pdf_tex}
+    %\caption{Controller stability stress test with idle MT--Cbench switches. Throughput and system total used memory comparison analysis between OpenDaylight Lithium (SR3) and Beryllium (RC2) versions. OpenDaylight running in "RPC" mode.}
+    %\label{fig:05_02_02_rpc_mode_12_hours}
+%\end{figure*}
+%%-------------------------------------------------------------------------------
