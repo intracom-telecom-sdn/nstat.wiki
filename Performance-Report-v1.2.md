@@ -1,3 +1,75 @@
 ## OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
 [5/19/2016]: [Performance Stress Tests Report v1.2: "Berylium Vs Lithium SR3"](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf)
+
+Introduction {#sec:NSTAT_Introduction}
+============
+
+In this report we investigate several performance and scalability
+aspects of the OpenDaylight Beryllium controller and compare them
+against the Lithium release. The investigation focuses on both the
+SouthBound (SB) and NorthBound (NB) controller’s interface and targets
+the following objectives:
+
+controller throughput,
+
+switch scalability,
+
+controller stability (sustained throughput),
+
+flow scalability and flow provisioning time
+
+For our evaluation we have used NSTAT @NSTAT, an open
+<span>source</span> environment written in Python for easily writing SDN
+controller stress tests and executing them in a fully automated and
+end–to–end manner. NSTAT’s architecture is exhibited in
+\[fig:nstat\_architecture\] and its key components are the
+
+SDN controller,
+
+SouthBound OpenFlow  generator,
+
+NorthBound flow generator (RESTCONF ).
+
+The SDN controller used in this series of experiments is OpenDaylight.
+We perform and demonstrate results from the <span>Lithi-um</span> SR3
+and Beryllium RC2 releases.
+
+For SouthBound (SB)  generation we have used both MT–Cbench @MTCBENCH
+and Multinet @MULTINET. For NorthBound (NB)  generation NSTAT uses
+custom scripts @NORTHBOUNDFLOWGENERATOR, originally developed by the
+OpenDaylight community @OPENDAYLIGHT, for creating and writing flows to
+the controller configuration data store.
+
+MT–Cbench is a direct extension of the Cbench @CBENCH emulator which
+uses threading to generate OpenFlow  from multiple streams in parallel.
+The motivation behind this extension was to be able to boot–up and
+operate network topologies much larger than those with the original
+Cbench, by gradually adding switches in groups. We note here that, as in
+the original Cbench, the MT–Cbench switches implement only a minimal
+subset of the OF1.0 protocol, and therefore the results presented for
+that generator are expected to vary in real–world deployments.
+
+This gap is largely filled using Multinet @MININET as an additional SB
+ generator, as it uses OVS virtual switches that accurately emulate the
+OF1.3 protocol. The goal of Multinet is to provide a fast, controlled
+and resource efficient way to boot large–scale SDN topologies. This is
+<span>achieved</span> by booting in parallel multiple isolated Mininet
+topologies, each launched on a separate virtual machine, and all
+connected to the same controller[^1]. Finally, by providing control on
+the way that switches are being connected to the SDN controller, one can
+easily test various switch group size/delay combinations and discover
+configurations that yield optimal boot–up times for a large–scale
+topology.
+
+In our stress tests we have experimented with emulated
+<span>swi-tches</span> operating in two modes, idle and active mode:
+swit-ches in **idle mode** do not initiate any  to the controller, but
+rather respond to messages sent by it. Switches in **active mode**
+consistently initiate  to the controller, in the form of PACKET\_IN
+messages. In most stress tests, MT–Cbench and Multinet
+<span>switches</span> operate both in active and idle modes.
+
+[^1]: As an example, Multinet can create more than 3000 Openvswitch
+    OF1.3 switches over moderate virtual resources (10 vCPUs, $<$40GB
+    memory) in less than 10 minutes.
