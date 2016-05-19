@@ -1,5 +1,7 @@
 ## OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
+Download below, the latest NSTAT Performance Stress Tests Report in pdf form.
+
 [5/19/2016]: [Performance Stress Tests Report v1.2: "Berylium Vs Lithium SR3"](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf)
 
 Executive Summary
@@ -19,25 +21,21 @@ SouthBound (SB) and NorthBound (NB) controller’s interface and targets
 the following objectives:
 
 *   controller throughput,
-switch scalability,
-controller stability (sustained throughput),
-flow scalability and flow provisioning time
+*   switch scalability,
+*   controller stability (sustained throughput),
+*   flow scalability and flow provisioning time
 
-For our evaluation we have used NSTAT @NSTAT, an open
-<span>source</span> environment written in Python for easily writing SDN
-controller stress tests and executing them in a fully automated and
-end–to–end manner. NSTAT’s architecture is exhibited in
+For our evaluation we have used NSTAT @NSTAT, an open source environment written 
+in Python for easily writing SDN controller stress tests and executing them in 
+a fully automated and end–to–end manner. NSTAT’s architecture is exhibited in
 \[fig:nstat\_architecture\] and its key components are the
 
-SDN controller,
-
-SouthBound OpenFlow  generator,
-
-NorthBound flow generator (RESTCONF ).
+*   SDN controller,
+*   SouthBound OpenFlow  generator,
+*   NorthBound flow generator (RESTCONF ).
 
 The SDN controller used in this series of experiments is OpenDaylight.
-We perform and demonstrate results from the <span>Lithi-um</span> SR3
-and Beryllium RC2 releases.
+We perform and demonstrate results from the Lithium SR3 and Beryllium RC2 releases.
 
 For SouthBound (SB)  generation we have used both MT–Cbench @MTCBENCH
 and Multinet @MULTINET. For NorthBound (NB)  generation NSTAT uses
@@ -67,7 +65,7 @@ configurations that yield optimal boot–up times for a large–scale
 topology.
 
 In our stress tests we have experimented with emulated
-<span>swi-tches</span> operating in two modes, idle and active mode:
+switches operating in two modes, idle and active mode:
 swit-ches in **idle mode** do not initiate any  to the controller, but
 rather respond to messages sent by it. Switches in **active mode**
 consistently initiate  to the controller, in the form of PACKET\_IN
