@@ -8,16 +8,19 @@ SDN controller stress tests in a highly-configurable and modular manner.
 Key features in brief:
 - [Fully automated, end-to-end testing](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#work-flow) with exhaustive test cases
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
-- Unification of different stress tests:
-  * Switch scalability test with idle [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) and
-    OpenVSwitches topologies (the deployment of these topologies is made with the use of [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-    tool. Multinet is based on [mininet](http://mininet.org/) API).
-  * Switch scalability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches) switches
-  * Controller stability test with active [MT-Cbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) switches
-  * [Flow scalability test](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches)
+- Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator,
+  able to emulate networks in the order of thousands of switches
+- Unification of different stress tests, see below:
+    - [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)
+    - [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches)
+    - [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
+    - [Switch scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches)
+    - [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches)
+    - [Controller stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches)
+    - [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches)
 - Comprehensive reporting and configurable plotting
 
-For a detailed features list have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features) page.
+For a detailed features listing have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features) page.
 
 -----------------------------------------------------------
 
@@ -33,6 +36,7 @@ page.
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
 - documentation for tests
+- [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
 - [plotting methodology](https://github.com/intracom-telecom-sdn/nstat/wiki/Plotting)
@@ -40,7 +44,8 @@ page.
 -----------------------------------------------------------
 
 ## Browse performance results
-- [3/29/2016]: Performance Stress Tests Report v1.2: "Beryllium Vs Lithium SR3" ([pdf]())
+
+- [5/19/2016]: Performance Stress Tests Report v1.2: **"Beryllium Vs Lithium SR3"** ([pdf](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf))
 
 - [1/2/2016]: Performance Stress Tests Report v1.1: **"Lithium SR3"** ([pdf](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.1.pdf))
 
@@ -50,6 +55,10 @@ page.
 - Indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-switch-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-stability-results)
 test cases with OpenDaylight controller are provided. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) page shows the performance effect of allocating different CPU partitions to test components.
+
+The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) page
+shows the performance effect of allocating different CPU partitions
+to individual NSTAT test components.
 
 -----------------------------------------------------------
 
@@ -64,3 +73,6 @@ Plans and ideas for next releases are provided in the [future releases](https://
 For issues regarding NSTAT, please use the [issue tracking](https://github.com/intracom-telecom-sdn/nstat/issues) section.
 
 For any other questions and feedback, contact us at [nstat-support@intracom-telecom.com](mailto:nstat-support@intracom-telecom.com).
+
+
+
