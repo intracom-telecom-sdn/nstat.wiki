@@ -89,7 +89,7 @@
     \put(0.03007431,0.64327595){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{721}}}%
     \put(0.02972089,0.70029939){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{801}}}%
     \put(0.01471784,0.34583503){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-    \put(0.3733066,0.78990731){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{inter thread creation delay: 8sec}}}%
+    \put(0.3733066,0.78990731){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{group delay: 8sec}}}%
     \put(0.29696723,0.14560972){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{50}}}%
     \put(0.38768371,0.15039954){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
     \put(0.47993732,0.16381096){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%

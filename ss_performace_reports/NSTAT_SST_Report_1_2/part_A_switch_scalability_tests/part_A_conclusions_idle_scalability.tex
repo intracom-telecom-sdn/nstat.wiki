@@ -19,7 +19,25 @@
 \subsubsection{Idle scalability tests}
 \label{sec:part_A_conclusions_idle_scalability}
 %-------------------------------------------------------------------------------
-In idle MT--Cbench switch scalability tests the superiority of Beryllium is even 
+In idle Multinet switch scalability tests we can see that Beryllium 
+controller has a significantly improved performance as it manages to handle 
+larger switch topologies than Lithium. Beryllium can successfully boot 
+"Linear" topologies of up to 6400 switches in groups of 1, and 4800 switches in 
+groups of 5, while Lithium can boot such topologies for up to 4800 switches 
+regardless of the group size, \figurename\ref{fig:04_04_02_01_mngrp_01_05}. For 
+"Disconnected" topologies Beryllium manages to boot topologies of 6400 {swi-tches} 
+for both combinations of group size, \figurename\ref{fig:04_04_02_02_mngrp_01_05}. 
+%-------------------------------------------------------------------------------
+\par Thinking of the best boot--up times for a certain sized topology and for 
+both topology types, we conclude that Beryllium can either successfully boot a 
+topology that Lithium cannot, or it can boot it faster. 
+%-------------------------------------------------------------------------------
+\par We note here that the boot--up times demonstrated in our tests are not 
+necessarily the best possible that can be achieved for a certain topology size
+/type; testing with larger group sizes and/or smaller group delays could 
+reveal further enhancements.
+%-------------------------------------------------------------------------------
+\par In idle MT--Cbench switch scalability tests the superiority of Beryllium is even 
 clearer. As we can see, Beryllium is much  more successful in discovering 
 switches that expose {themse--lves} to the controller at a faster rate (lower 
 group delay, \figurenames\ref{fig:sec_04_03_01_Fig_05sec} 
@@ -31,16 +49,3 @@ switches even with a group delay of 0.5 seconds. In
 contrast, Lithium can achieve the same numbers with a delay of at least 8 
 seconds. Beryllium can generally boot large topologies much faster than 
 Lithium.  
-%-------------------------------------------------------------------------------
-\par In idle Multinet switch scalability tests we can see that Beryllium 
-controller has a significantly improved performance as it manages to handle 
-larger switch topologies than Lithium. Beryllium can successfully boot 
-"Linear" topologies of up to 6400 switches in groups of 1, and 4800 switches in 
-groups of 5, while Lithium can boot such topologies for up to 4800 switches 
-regardless of the group size, \figurename\ref{fig:04_04_02_01_mngrp_01_05}. For 
-"Disconnected" topologies Beryllium manages to boot topologies of 6400 {swi-tches} 
-for both combinations of group size, \figurename\ref{fig:04_04_02_02_mngrp_01_05}. 
-%-------------------------------------------------------------------------------
-\par Thinking of the best boot--up times for a certain sized topology and for 
-both topology types, we conclude that Beryllium can either successfully boot a 
-topology that Lithium cannot, or it can boot it faster.  

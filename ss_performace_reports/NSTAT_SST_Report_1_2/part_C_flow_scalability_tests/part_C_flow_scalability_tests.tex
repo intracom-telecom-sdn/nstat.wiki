@@ -31,11 +31,11 @@ timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) int
 %-------------------------------------------------------------------------------
 \par The metrics measured in this test are: 
 \begin{my_itemize}
-	\item Add controller time (t\textsubscript{add}): the time needed for all requests to be sent 
+	\item \textbf{Add controller time} (t\textsubscript{add}): the time needed for all requests to be sent 
 	and their response to be received (as in \cite{OPENDAYLIGHT}). 
-	\item Add controller rate (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows to be installed by worker threads.
-	\item  End--to--end installation time (t\textsubscript{e2e}): the time from the first flow installation request until all flows have been installed and become visible in the operational data store.
-	\item End-to-end installation rate (r\textsubscript{e2e}): r\textsubscript{e2e} = N / t\textsubscript{e2e} 
+	\item \textbf{Add controller rate} (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows to be installed by worker threads.
+	\item  \textbf{End--to--end installation time} (t\textsubscript{e2e}): the time from the first flow installation request until all flows have been installed and become visible in the operational data store.
+	\item \textbf{End-to-end installation rate} (r\textsubscript{e2e}): r\textsubscript{e2e} = N / t\textsubscript{e2e} 
 \end{my_itemize}
 In this test, Multinet switches operate in idle mode, without initiating any 
 \traffic~apart from the MULTIPART and ECHO messages with which they reply to 

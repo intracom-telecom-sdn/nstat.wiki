@@ -20,3 +20,24 @@
 \label{sec:switch_scalability_tests_active_multinet_results}
 %-------------------------------------------------------------------------------
 Results of this test are presented in \figurename\ref{fig:sec_04_02_Fig_01}.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Representation of switch stability stress test with idle Multinet switches. ]
+        {
+        \def\svgwidth{0.47\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{sb_idle_stab_min_crop_final.pdf_tex}
+				\label{fig:sb_idle_stab_min_crop_final}
+        }\hspace{6pt}
+				\subfigure[Representation of switch stability stress test with active MT--Cbench switches.]
+        {
+				\def\svgwidth{0.47\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{sb_active_stab_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_active_stab_mtcb_crop_final}
+        }
+        }
+\caption{Representation of switch stability stress test with idle Multinet (a) and active MT--Cbench switches (b). The controller accepts a standard rate of incoming \traffic~and its response throughput is being sampled periodically.}
+\label{fig:nb_flow_scal_min_crop_final_sb_active_stab_mtcb_crop_final}
+\end{figure*}

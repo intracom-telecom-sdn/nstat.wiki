@@ -84,6 +84,7 @@
     \put(0.03414992,0.56430343){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{32}}}%
     \put(0.03327184,0.67217988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{41}}}%
     \put(0.01489817,0.35007194){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
+	\put(0.37238599,0.8){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{group delay: 0.5sec}}}%
     \put(0.29575704,0.20654522){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{50}}}%
     \put(0.38109022,0.22206025){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
     \put(0.47987134,0.17842398){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
