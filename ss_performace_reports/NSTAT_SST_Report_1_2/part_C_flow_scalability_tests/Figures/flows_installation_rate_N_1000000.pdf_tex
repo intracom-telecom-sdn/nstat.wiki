@@ -74,7 +74,7 @@
 	}
 	{\footnotesize
     \put(0.0279551,0.75864209){\makebox(0,0)[lb]{\smash{800}}}%
-    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{f\mbox{}lows controller installation rate [Flows/s]}}}}%
+    \put(0.01473563,0.20980085){\rotatebox{90}{\makebox(0,0)[lb]{\smash{end--to--end installation rate [Flows/s]}}}}%
     \put(0.05692431,0.03343429){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.08783053,0.04747613){\makebox(0,0)[lb]{\smash{1}}}%
     \put(0.35810287,0.03321286){\makebox(0,0)[lb]{\smash{10}}}%
