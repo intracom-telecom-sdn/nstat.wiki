@@ -153,12 +153,32 @@ firefox ~/odl_flamegraph.svg
 
 In the following picture we can see a flame-graph produced during an 8-min 
 period where ODL Lithium had a 5000 switches topology connected to it, in idle 
-mode (not initiating PACKET_INs):
+mode (not initiating PACKET_INs). Note that this is a static picture. To 
+navigate interactively, use the corresponding [svg file](./images/5000sw.jfr.svg). 
 
 ![](./images/flamegraph-only.png)
 
+Analyzing the flame-graph bottom-up, we identified the following regions, each 
+corresponding to different threads/thread-pools, and each having different portion
+of the total CPU time and space: 
 
-Search for "statistics", and the functions containing this string in their name
-will be highlighted. Click on those functions to inspect them closer: 
+![](./images/flamegraph-annotated.png)
+
+Use the interactive SVG and search (Ctrl+F) for "statistics". This will highlight the 
+functions whose name contains this string. Click on the one lying closer to the bottom, 
+in order to inspect them in more detail: 
+
+![](./images/statistics_flames.png)
+
+From the names of the functions being called, we can get a quick idea for the breakdown of 
+execution time revelant to statistics. 
+
+Also, below is a comparison between a flame-graph from a switch-scalability test (the one above), 
+and a flow-scalability test. We have searched for functions relevant to datastore operations. The
+highlighted areas show more intense datastore activity in the flow-scalability case, which is of 
+course expected:
+
+![](./images/switch_vs_flow.png)
+
 
 
