@@ -153,7 +153,12 @@ firefox ~/odl_flamegraph.svg
 
 In the following picture we can see a flame-graph produced during an 8-min 
 period where ODL Lithium had a 5000 switches topology connected to it, in idle 
-mode (not initiating PACKET_INs). 
+mode (not initiating PACKET_INs):
 
+![](./images/flamegraph-only.png)
+
+
+Search for "statistics", and the functions containing this string in their name
+will be highlighted. Click on those functions to inspect them closer: 
 
 
