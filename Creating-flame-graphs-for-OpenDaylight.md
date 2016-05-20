@@ -176,7 +176,7 @@ From the names of the functions being called, we can get a quick idea of the bre
 of statistics-related messages! 
 
 Also, below you can see a comparison between a flame-graph from a switch-scalability test 
-(the one above), and a flow-scalability test. We have searched for functions relevant 
+(the one above), and another flame-graph produced from a flow-scalability test. We have searched for functions relevant 
 to datastore operations. The highlighted areas show more intense datastore activity in the 
 flow-scalability case, which is of course expected:
 
