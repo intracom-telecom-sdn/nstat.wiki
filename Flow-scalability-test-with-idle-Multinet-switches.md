@@ -280,8 +280,10 @@ subsequently to generate custom plots, are the following:
 | `date`                            | string            | date this sample was taken                     |
 | `total_flows`                     | number            | number of total flows intended to be added/deleted in DS |
 | `failed_flow_operations`          | number            | number of total flow operations on controller's datastore that have failed. Success or failure is defined by the return REST status code, we get from a flow operation (addition or deleteon). |
-| `add_flows_transmission_time`     | number            | total transmission time in seconds of rest call for flow additions |
-| `add_flows_time`                  | number            | __time in seconds needed to add total_flows__ |
+| `add_controller_time`             | number            | __time in seconds for all rest requests to be sent and their response to be received__ |
+| `add_controller_rate`             | number            | __number of flows divided by the add_controller_time [Flows/s]__ |
+| `end_to_end_installation_time`    | number            | __time in seconds from the first flow installation request until all flows have been installed and become visible in the controller's operational datastore__ |
+| `end_to_end_installation_rate`    | number            | __number of flows divided by the end_to_end_installation_time [Flows/s]__ |
 | `delete_flows_transmission_time`  | number            | total transmission time in seconds of rest call for flow deletions |
 | `delete_flows_time`               | number            | __time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false__ |
 | `nb_generator_cpu_shares`         | number            | the percentage of CPU resources of the physical machine, allocated to the Northbound generator process |
@@ -311,7 +313,7 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result keys in bold (`add_flows_time` and `delete_flows_time`) are the main performance
+The result keys in bold (`end_to_end_installation_time` and `delete_flows_time`) are the main performance
 metrics produced by this test scenario.
 
 ## Sample experimental results
