@@ -4,15 +4,13 @@ Download below, the latest NSTAT Performance Stress Tests Report in pdf form.
 
 [5/19/2016]: [Performance Stress Tests Report v1.2: "Berylium Vs Lithium SR3"](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf)
 
-Executive Summary
-============
+# Executive Summary
 
 In this report we investigate several performance and scalability aspects of the OpenDaylight Beryllium controller and compare them against the Lithium release. Beryllium outperforms Lithium in idle switch scalability tests both with Multinet (realistic OF1.3) and MT–Cbench (artificial OF1.0) emulators. A single Beryllium instance can boot ”Linear” and ”Disconnected” idle Multinet topologies of up to 6400 switches, as opposed to 4800 with Lithium. In general, Beryllium manages to successfully boot topologies that Lithium fails to, or it can boot them faster. In MT–Cbench tests the superiority of Beryllium is even more evident, being able to successfully discover topologies that expose themselves to the controller at a faster rate as compared to Lithium. With regard to controller stability, both releases exhibit similarly stable behavior. In addition, Multinet–based tests reveal traffic optimizations in Beryllium, witnessed by the reduced volume related to MULTIPART messages. Finally, in
 NorthBound performance tests Beryllium seems to underperform in accepting flow installation requests via RESTCONF, but
 as far as the end–to–end flow installation is concerned it is the clear winner. In many extreme cases of large topologies (e.g. 5000 switches) or large flow counts (1M), Beryllium manages to successfully install flows while Lithium fails.
 
-Introduction
-============
+# Introduction
 
 In this report we investigate several performance and scalability
 aspects of the OpenDaylight Beryllium controller and compare them
@@ -75,3 +73,89 @@ messages. In most stress tests, MT–Cbench and Multinet
 [^1]: As an example, Multinet can create more than 3000 Openvswitch
     OF1.3 switches over moderate virtual resources (10 vCPUs, $<$40GB
     memory) in less than 10 minutes.
+    
+# NSTAT Toolkit
+
+The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
+ The NSTAT node lies at the heart of the environment and controls all others. 
+The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or 
+more physical or virtual interconnected machines. Unless otherwise stated, in 
+all our experiments every node is mapped on a separate virtual machine. 
+
+
+NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including building and deploying components on their corresponding
+nodes, initiating and scaling SB and NB \traffic, monitoring controller operation
+in terms of correctness and performance, and producing performance reports along
+with system and application health state and profiling statistics. Each of these
+steps is highly configurable using a rich and simple JSON--based configuration
+system.
+
+
+Each stress test scenario features a rich set of parameters that determine the
+interaction of the SB and NB components with the controller, and subsequently
+trigger varying controller behavior. Such parameters are for example the number 
+of OpenFlow switches, the way they connect to the controller, the number of NB 
+application instances, the rate of NB/SB \traffic~etc., and in a 
+sense these define the "dimensions" of a stress test scenario.
+
+
+One of NSTAT's key features is that it allows the user to specify multiple
+values for one or more such dimensions at the same time, and the tool itself
+takes care to repeat the test over all their combinations in a single session.
+This kind of exhaustively exploring the multi--dimensional experimental space
+offers a comprehensive overview of the controller's behavior on a wide range of
+conditions, making it possible to easily discover scaling trends, performance
+bounds and pathological cases.    
+    
+# Experimental setup
+
+# Switch scalability stress tests
+
+## Idle Multinet switches
+### Test configuration
+### Results
+
+## Idle MT-Cbench switches
+### Test configuration
+### Results
+
+## Active Multinet switches
+### Test configuration
+### Results
+
+## Active MT-Cbench switches
+### Test configuration, "DataStore" mode
+### Test configuration, "RPC" mode
+### Results
+
+## Conclusions
+### Idle scalability tests
+### Active scalability
+
+# Stability tests
+
+## Idle Multinet switches
+### Test configuration
+### Results
+
+## Active MT-Cbench switches
+### Test configuration, "DataStore" mode
+### Results
+### Test configuration, "RPC" mode
+### Results
+
+## Conclusions
+### Idle stability tests
+### Active stability tests
+
+
+# Flow scalability tests
+## Test configuration
+## Results
+### Add controller time/rate
+### End--to--end flows installation controller time/rate
+
+## Conclusions
+
+# Contributors
