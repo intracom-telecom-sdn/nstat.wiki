@@ -151,6 +151,47 @@ bounds and pathological cases.
 
 
 # Flow scalability tests
+With flow scalability stress tests we try to investigate both capacity
+and timing aspects of flows installation via the controller NB
+(RESTCONF) interface, [fig:nb~f~low~s~cal~m~in~c~rop~f~inal].
+
+This test uses the NorthBound flow generator @NORTHBOUNDFLOWGENERATOR to
+create flows in a scalable and configurable manner (number of flows,
+delay between flows, number of flow writer threads). The flows are being
+written to the controller configuration data store via its NB interface,
+and then forwarded to an underlying Multinet topology as flow
+modifications, where they are distributed into switches in a balanced
+fashion.
+
+The test verifies the success or failure of flow operations via the
+controller’s operational data store. An experiment is considered
+successful when all flows have been installed on switches and have been
+reflected in the operational data store of the controller. If not all of
+them have become visible in the data store within a certain deadline
+after the last update, the experiment is considered failed.
+
+Intuitively, this test emulates a scenario where multiple NB
+applications, each controlling a subset of the topology[^1], send
+simultaneously flows to their switches via the controller’s NB interface
+at a configurable rate.
+
+The metrics measured in this test are:
+
+*   **Add controller time** (t~add~): the time needed for all requests to be
+sent and their response to be received (as in @OPENDAYLIGHT).
+*   **Add controller rate** (r~add~): r~add~ = N / t~add~, where N the
+aggregate number of flows to be installed by worker threads.
+*   **End–to–end installation time** (t~e2e~): the time from the first flow
+installation request until all flows have been installed and become
+visible in the operational data store.
+*   **End-to-end installation rate** (r~e2e~): r~e2e~ = N / t~e2e~
+
+In this test, Multinet switches operate in idle mode, without initiating
+any  apart from the MULTIPART and ECHO messages with which they reply to
+controller’s requests at regular intervals.
+
+[^1]: subsets are non-overlapping and equally sized
+
 ## Test configuration
 For both Lithium and Beryllium we used the following setup
 
@@ -169,8 +210,16 @@ In this case switch topology size is equal to: 15, 30, 60, 525, 1050,
 4950.
 
 ## Results
+
 ### Add controller time/rate
-### End--to--end flows installation controller time/rate
+The results of this test are presented in
+[fig:add~c~ontroller~t~ime~r~ate~N1~0000], 
+[fig:add~c~ontroller~t~ime~r~ate~N1~00000],
+[fig:add~c~ontroller~t~ime~r~ate~N1~000000].
+
+### End-to-end flows installation controller time/rate
+The results of this experiment are presented in
+[fig:flows~i~nstallation~r~ate~N1~000~1~0000], [fig:flows~i~nstallation~r~ate~N1~00000~1~000000].
 
 ## Conclusions
 
@@ -187,7 +236,7 @@ successfully install flows. This happens for example in the case for 1M
 flows, or in some 5K switch topologies. This witnesses improvements in
 the Beryllium release relating to flow installation and discovery.
 
-# Contributors {#sec:NSTAT_Contributors}
+# Contributors
 
 *   [Nikos Anastopoulos](mailto:nanastop@intracom-telecom.com)
 *   [Panagiotis Georgiopoulos](mailto:panageo@intracom-telecom.com)
