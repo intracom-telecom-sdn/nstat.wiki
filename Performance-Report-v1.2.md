@@ -152,10 +152,43 @@ bounds and pathological cases.
 
 # Flow scalability tests
 ## Test configuration
+For both Lithium and Beryllium we used the following setup
+
+*    topology size per worker node: <span>1, 2, 4, 35, 70, 330</span>.
+*    number of worker nodes: 15
+*    group size: 1
+*    group delay: 3000ms
+*    topology type: “Linear”
+*    hosts per switch: 1
+*    total flows to be added: 1K, 10K, 100K, 1M
+*    flow creation delay: 0ms
+*    flow worker threads: 5
+*    persistence: disabled
+
+In this case switch topology size is equal to: 15, 30, 60, 525, 1050,
+4950.
+
 ## Results
 ### Add controller time/rate
 ### End--to--end flows installation controller time/rate
 
 ## Conclusions
 
-# Contributors
+Regarding NB performance, as it is expressed in terms of add controller
+time/ rate, Lithium performs generally better than Beryllium, but this
+trend tends to diminish and finally gets reversed for large topologies.
+Notably, Be outperforms Li by a large factor in the 1M flows/5K switches
+case.
+
+However, regarding end–to–end performance, Beryllium is the clear
+winner, outperforming Lithium in all cases of topology sizes and flow
+counts. In many extreme cases where Lithium fails, Beryllium manages to
+successfully install flows. This happens for example in the case for 1M
+flows, or in some 5K switch topologies. This witnesses improvements in
+the Beryllium release relating to flow installation and discovery.
+
+# Contributors {#sec:NSTAT_Contributors}
+
+*   [Nikos Anastopoulos](mailto:nanastop@intracom-telecom.com)
+*   [Panagiotis Georgiopoulos](mailto:panageo@intracom-telecom.com)
+*   [Konstantinos Papadopoulos](mailto:konpap@intracom-telecom.com)
