@@ -1,4 +1,4 @@
-## OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
+# OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
 
 Download below, the latest NSTAT Performance Stress Tests Report in pdf form.
 
@@ -140,14 +140,93 @@ bounds and pathological cases.
 ### Results
 
 ## Active MT-Cbench switches
+In this series of experiments NSTAT uses a fixed topology of active
+MT–Cbench switches to generate  for a large time window. The switches
+send artificial OF1.0 <span>PACKET\_IN</span> messages at a fixed rate
+to the controller, which replies with also artificial OF1.0
+<span>FLOW\_MOD</span> messages; these message types dominate the
+ exchanged between the switches and the controller. We evaluate the
+controller both in “RPC” and “DataStore” modes.
+
+In order to push the controller performance to its limits, all test
+nodes (controller, MT–Cbench) were executed on bare metal. To isolate
+the nodes from each other, the CPU shares feature of NSTAT was used
+@NSTATCPUSHARES.
+
+[!t]
+
+[fig:add~c~ontroller~t~ime~r~ate~N1~000000]
+
 ### Test configuration, "DataStore" mode
+
+*    controller: "DataStore" mode
+*    generator: MT--Cbench, latency mode
+*    number of MT-–Cbench threads: 10
+*    topology size per MT--Cbench thread: 50 switches
+*    group delay: 8s
+*    number of samples: 4320
+*    period between samples: 10s
+*    persistence: enabled
+*    total running time: 12h
+In this case, the total topology size is equal to 500 switches.
+
 ### Results
+The results of this test are presented in \figurename\ref{fig:05_02_01_ds_mode_12_hours}.
 ### Test configuration, "RPC" mode
+
+*   controller: "RPC" mode
+*   generator: MT--Cbench, latency mode
+*   number of MT--Cbench threads: 10
+*   topology size per MT--Cbench thread: 50 switches
+*   group delay: 8s
+*   number of samples: 4320, 
+*   period between samples: 10s
+*   persistence: enabled
+*   total running time: 12h
+In this case, the total topology size is equal to 500 switches.
+
 ### Results
+The results of this test are presented in \figurename\ref{fig:05_02_02_rpc_mode_12_hours}.
+
 
 ## Conclusions
 ### Idle stability tests
+From [fig:05~0~1~0~1~1~2~h~ours~s~tress~t~est~0~1~0~2] it is apparent
+that both releases exhibit stable behavior in a time window of 12 hours.
+
+A first observation is that Beryllium has lower idle  overhead compared
+to Lithium. To investigate the exact reasons for this discrepancy we
+analyzed the traffic during a sample 1–min stability test with a
+Linear–switch Multinet topology. Both controllers were configured to
+request statistics every 5000 ms. The traffic breakdown for both cases
+is depicted in Table [table:idle~s~tability~t~ests~c~onclusions].
+
+[table:idle~s~tability~t~ests~c~onclusions]
+
+It is made clear that the reduced  in Beryllium is attributed to the
+reduction of MULTIPART messages, both incoming and outgoing, possibly as
+a result of optimizations implemented in Beryllium in this area.
+
 ### Active stability tests
+As we can see in [fig:05~0~2~0~1~d~s~m~ode~1~2~h~ours],
+[fig:05~0~2~0~2~r~pc~m~ode~1~2~h~ours], both controllers exhibit in
+general stable performance, at almost the same throughput levels.
+
+Lithium performs slightly better than Beryllium in “RPC” mode. In all
+four cases, a transient performance degradation is observed for a
+relatively large period. After analyzing system metrics we concluded
+that this behavior could be related to an increase in the total used
+memory of our system (see
+[fig:05~0~2~0~1~d~s~m~ode~1~2~h~ours], [fig:05~0~2~0~2~r~pc~m~ode~1~2~h~ours])
+as a result of possible memory leak.
+
+[!t]
+
+[fig:flows~i~nstallation~r~ate~N1~000~1~0000]
+
+[!t]
+
+[fig:flows~i~nstallation~r~ate~N1~00000~1~000000]
 
 
 # Flow scalability tests
