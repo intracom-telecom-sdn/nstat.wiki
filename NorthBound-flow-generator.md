@@ -55,8 +55,10 @@ nb_gen.py [-h] --controller-ip CTRL_IP
                         The delay between each flow operation (in ms).
                         This is a compulsory argument.
                         Example: --operation-delay='5'
-  --delete-flows        Flag defining if we are going to have the equivalent delete operations.
-                        The default value is False.
+  --delete-flows        Flag defines if the type of operations will be
+                        additions of flows or deletions of flows. If this flag
+                        is used, an action of flow additions should have been
+                        performed before.
                         Example: --delete-flag
   --discovery-deadline DISCOVERY_DEADLINE_MS
                         The deadline to discover flows (in ms).
@@ -66,12 +68,17 @@ nb_gen.py [-h] --controller-ip CTRL_IP
                         The controller's RESTCONF username.
                         The default value is 'admin'.
                         Example: --restconf-user='admin'
+  --fpr FPR
+                        Flows-per-Request - number of flows
+                        (batch size) sent in each HTTP request.
+                        Example: --fpr=10
   --restconf-password RESTCONF_PASSWORD
                         The controller's RESTCONF password.
                         The default value is 'admin'.
                         Example: --restconf-password='admin'
   --logging-level LOGGING_LEVEL
-                        Setting the level of the logging messages.Can have one of the following values:
+                        Setting the level of the logging messages.Can have one
+                        of the following values:
                         INFO
                         DEBUG (default)
                         ERROR
@@ -81,13 +88,8 @@ If specified, the `--delete-flows` flag deletes all flows that have been
 previously added.
 
 The flow generator script returns the following values:
-- interval between "add flow" operations
-- total time between "add flow" operations initiation and their reflection
-  on Operational DataStore
-- interval between "delete flow" operations (if `--delete-flows` flag set)
-- total time between "delete flow" operations initiation and their
-  reflection on Operational DataStore (if `--delete-flows` flag set)
-- number of failed flow operations
+- number of failed flow operations. These are the operations that their
+response status code was not 200 or 204
 
 ## NorthBound generator handlers
 
@@ -97,20 +99,19 @@ It takes the following command line arguments:
   1. IP address of controller
   2. controller REST interface port (port on which the NorthBound
     controller's interface listens for REST requests)
-  3. number of nodes (switches) to generate for which controller will generate
-    Flow modifications.
-  4. total number of requests for Flow modifications that will be performed.
+  3. total number of requests for Flow modifications that will be performed.
     The supported requests for Flow modifications are addition of new flows
     and deletions of the corresponded flows. These requests are distributed
     to the flow worker threads.
-  5. number of flow worker threads to create
-  7. delay between thread operations (in milliseconds)
-  8. whether to delete or not the added flows (can have the values 'True' or
+  4. number of flow worker threads to create
+  5. delay between thread operations (in milliseconds)
+  6. whether to delete or not the added flows (can have the values 'True' or
     'False')
-  9. deadline for validation of Flow modifications requests (in milliseconds)
-  10. controller NorthBound REST interface username
-  11. controller NorthBound REST interface password
-  12. NorthBound generator logging level (Can be DEBUG, INFO or ERORR. The
+  7. controller NorthBound REST interface username
+  8. controller NorthBound REST interface password
+  9. flows per request, the number of flows that will be sent in a single
+  request
+  10. NorthBound generator logging level (Can be DEBUG, INFO or ERORR. The
     default value is DEBUG)
 
 ## Design
@@ -135,44 +136,40 @@ has a unique flow id. These flows are added or deleted to a topology of switches
 connected on the SouthBound interface of the controller.
 ```json
 {
-        "flow-node-inventory:flow": [
+    "cookie": %d,
+    "cookie_mask": 4294967295,
+    "flow-name": "%s",
+    "hard-timeout": %d,
+    "id": "%s",
+    "idle-timeout": %d,
+    "installHw": true,
+    "priority": 2,
+    "strict": false,
+    "table_id": 0,
+    "match": {
+        "ipv4-destination": "%s/32",
+        "ethernet-match": {
+            "ethernet-type": {
+                "type": 2048
+            }
+        }
+    },
+    "instructions": {
+        "instruction": [
             {
-                "flow-node-inventory:cookie": %d,
-                "flow-node-inventory:cookie_mask": 4294967295,
-                "flow-node-inventory:flow-name": "%s",
-                "flow-node-inventory:hard-timeout": %d,
-                "flow-node-inventory:id": "%s",
-                "flow-node-inventory:idle-timeout": %d,
-                "flow-node-inventory:installHw": true,
-                "flow-node-inventory:instructions": {
-                    "flow-node-inventory:instruction": [
+                "apply-actions": {
+                    "action": [
                         {
-                            "flow-node-inventory:apply-actions": {
-                                "flow-node-inventory:action": [
-                                    {
-                                        "flow-node-inventory:drop-action": {},
-                                        "flow-node-inventory:order": 0
-                                    }
-                                ]
-                            },
-                            "flow-node-inventory:order": 0
+                            "drop-action": {},
+                            "order": 0
                         }
                     ]
                 },
-                "flow-node-inventory:match": {
-                    "flow-node-inventory:ipv4-destination": "%s/32",
-                    "flow-node-inventory:ethernet-match": {
-                        "flow-node-inventory:ethernet-type": {
-                            "flow-node-inventory:type": 2048
-                        }
-                    }
-                },
-                "flow-node-inventory:priority": 1,
-                "flow-node-inventory:strict": false,
-                "flow-node-inventory:table_id": 0
+                "order": 0
             }
         ]
-       }
+    }
+}
 ```
 On the above template all elements with % are configurable parameters. For the
 above mentioned template as well as the generation installation and deletion
