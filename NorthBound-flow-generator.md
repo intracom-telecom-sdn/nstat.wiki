@@ -111,7 +111,7 @@ It takes the following command line arguments:
   8. controller NorthBound REST interface password
   9. flows per request, the number of flows that will be sent in a single
   request
-  10. NorthBound generator logging level (Can be DEBUG, INFO or ERORR. The
+  10. NorthBound generator logging level (Can be DEBUG, INFO or ERROR. The
     default value is DEBUG)
 
 ## Design
@@ -182,7 +182,7 @@ There is a scheduling function that distributes equally the total operations
 among `Workers`, following a round robin algorithm.
 
 Each `Worker` gets a dictionary, which has elements of keys and flows. The key
-is the id of the switch, on witch the corresponded flow will be added or
+is the id of the switch, on which the corresponded flow will be added or
 deleted. Total flows are distributed equally among the total switches. This
 distribution is also made by the scheduling function that makes the
 distribution of flows to Flow-Worker threads and is made in a way that the
