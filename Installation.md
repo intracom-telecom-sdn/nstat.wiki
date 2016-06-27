@@ -36,6 +36,7 @@ To install Vagrant, refer to [Vagrant documentation](https://docs.vagrantup.com/
 -    vagrant-scp (0.5.7) or higher
 -    vagrant-share (1.1.5, system) or higher
 -    vagrant-libvirt (0.0.32) or higher
+-    fog-libvirt (0.0.3) or higher
 
 
 ### Step 2 - Clone NSTAT code in the host machine
