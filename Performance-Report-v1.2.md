@@ -133,12 +133,64 @@ bounds and pathological cases.
 ### Idle scalability tests
 ### Active scalability
 
+
+
 # Stability tests
 
-## Idle Multinet switches
-### Test configuration
-### Results
+Stability tests explore how controller throughput behaves in a large
+time window with a fixed topology connected to it,
+[fig:sb~i~dle~s~tab~m~in~c~rop~f~inal], 
+[fig:sb~a~ctive~s~tab~m~tcb~c~rop~f~inal]. The goal is to detect
+performance fluctuations over time.
 
+The controller accepts a standard rate of incoming  and its response
+throughput is being sampled periodically. NSTAT reports these samples in
+a time series.
+
+
+## Idle Multinet switches
+The purpose of this test is to investigate the stability of the
+controller to serve standard  requirements of a large scale Multinet
+topology of idle switches.
+
+During main test execution Multinet switches respond to ECHO and
+MULTIPART messages sent by the controller at regular intervals. These
+types of messages dominate the total traffic volume during execution.
+
+NSTAT uses the oftraf @OFTRAF to measure the **outgoing traffic of the
+controller**. The metrics presented for this case are the OpenFlow
+packets and bytes collected by NSTAT every second,
+[fig:05~0~1~0~1~1~2~h~ours~s~tress~t~est~0~1~0~2].
+
+In order to push the controller performance to its limits, the
+controller is executed on the bare metal and Multinet on a set of
+interconnected virtual machines
+
+[!t]
+
+[fig:add~c~ontroller~t~ime~r~ate~N1~0000]
+
+[!t]
+
+[fig:add~c~ontroller~t~ime~r~ate~N1~00000]
+
+
+### Test configuration
+
+*    topology size per worker node: 200
+*    number of worker nodes: 16
+*    group size: 1
+*    group delay: 2000ms
+*    topology type: "Linear"
+*    hosts per switch: 1
+*    period between samples: 10s
+*    number of samples: 4320
+*    persistence: enabled
+*    total running time: 12h
+In this case switch topology size is equal to 3200.
+
+### Results
+The results of this test are presented in \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}
 ## Active MT-Cbench switches
 In this series of experiments NSTAT uses a fixed topology of active
 MT–Cbench switches to generate  for a large time window. The switches
