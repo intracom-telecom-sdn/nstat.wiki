@@ -22,3 +22,76 @@
 Details of the experimental setup are presented in Table~
 \ref{table:experimental_setup}.
 %-------------------------------------------------------------------------------
+\par As mentioned in section \ref{sec:NSTAT_Introduction}, in our stress tests we 
+have experimented with emulated switches operating in idle and active 
+mode using both MT--Cbench and Multinet for emulating the network 
+topology.
+%-------------------------------------------------------------------------------
+\par In MT--Cbench tests the controller is configured to start with the 
+"drop--test" feature installed. The emulated switches are arranged in a 
+disconnected topology, meaning they do not have any interconnection between 
+them. As we have already mentioned, this feature, along with the limited 
+protocol support, constitute MT--Cbench a special--purpose OpenFlow generator 
+and not a full--f\mbox{}ledged, realistic OpenFlow switch emulator. 
+%-------------------------------------------------------------------------------
+\par Two dif\mbox{}ferent configurations of the controller are evaluated with 
+MT--Cbench active switches: in "RPC" mode, the controller is 
+configured to directly reply to PACKET\_IN’s sent by the {swi-tches} with a 
+predefined message at the OpenFlow plugin level. In "DataStore" mode, the 
+controller additionally performs updates in its data store. In all cases, MT--
+Cbench is configured to operate in "Latency" mode, meaning that each switch 
+sends a PACKET\_IN message only after it has received a reply for the 
+previous one.
+%-------------------------------------------------------------------------------
+\par In all stress tests the "Helium--design" implementation of the OpenFlow 
+plugin was used. In future versions of this report we will evaluate the new 
+implementation, codenamed "{Lithi-um}--design".
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Group size: 1, topology type: Linear]
+        {
+				\def\svgwidth{0.49\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_01.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{Fig_N_1_Linear_idle_Multinet.pdf_tex}
+				\label{fig:04_04_02_01_mngrp_01}
+        }
+        \subfigure[Group size: 5, topology type: Linear]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_05.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{Fig_N_5_Linear_idle_Multinet.pdf_tex}
+        \label{fig:04_04_02_01_mngrp_05}
+        }
+        }
+		\caption{Switch scalability stress test results for idle Multinet switches. Network
+		topology size from 1600$\rightarrow$9600 switches. Topology type: 
+		Linear. Boot--up time is forced to -1 when switch discovery fails.
+		    }
+\label{fig:04_04_02_01_mngrp_01_05}
+\end{figure*}
+%%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Group size: 1, topology type: Disconnected.]
+        {
+				\def\svgwidth{0.49\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_01.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{Fig_N_1_Disconnected_idle_Multinet.pdf_tex}
+				\label{fig:04_04_02_02_mngrp_01}
+        }
+        \subfigure[Group size: 5, topology type: Disconnected.]
+        {
+				\def\svgwidth{0.49\textwidth}
+				%\input{part_A_switch_scalability_tests/Figures/04_04_02_02_mngrp_05.pdf_tex}
+				\import{part_A_switch_scalability_tests/Figures/}{Fig_N_5_Disconnected_idle_Multinet.pdf_tex}
+        \label{fig:04_04_02_02_mngrp_05}
+        }
+        }
+\caption{Switch scalability stress test results for idle Multinet switches. Network
+		size scales from 1600$\rightarrow$9600 switches. Topology type: 
+		Disconnected. Boot--up time is forced to -1 when switch discovery fails.}
+\label{fig:04_04_02_02_mngrp_01_05}
+\end{figure*}
+%%-------------------------------------------------------------------------------

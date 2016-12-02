@@ -1,9 +1,9 @@
 #!/bin/bash
 #===============================================================================
 #
-#         FILE:  |MAKE_NSTAT_SST_Report_1_3.sh|
+#         FILE:  |MAKE_NSTAT_SST_Report.sh|
 #
-#        USAGE:  sh MAKE_NSTAT_SST_Report_1_3.sh
+#        USAGE:  sh MAKE_NSTAT_SST_Report.sh
 #
 #  DESCRIPTION:  TODO - to be filled
 #      OPTIONS:  ---
@@ -18,7 +18,7 @@
 #    COPYRIGHT:  ---
 #===============================================================================
 
-filename="NSTAT_SST_Report_1_3"
+filename="NSTAT_SST_Report"
 
 echo ---------------------------------------------------------------------------
 echo "Hello..."$USER
@@ -138,4 +138,4 @@ if [ -f $filename.out ];
 	rm --r *.out
 fi
 # ------------------------------------------------------------------------------
-# EOF MAKE_NSTAT_SST_Report_1_3.sh
+# EOF ODLP_TER_template.sh

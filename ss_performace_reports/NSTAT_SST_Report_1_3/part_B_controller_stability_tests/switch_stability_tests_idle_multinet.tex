@@ -1,0 +1,81 @@
+%===============================================================================
+%
+%         FILE:  |switch_stability_tests_idle_multinet.tex|
+%
+%        USAGE:  switch_stability_tests_idle_multinet.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Idle Multinet switches}
+\label{sec:switch_stability_tests_idle_multinet}
+%-------------------------------------------------------------------------------
+The purpose of this test is to investigate the stability of the controller to serve 
+standard \traffic~requirements of a large scale Multinet topology of idle switches.
+%-------------------------------------------------------------------------------
+\par During main test execution Multinet switches respond to ECHO and MULTIPART messages sent by the controller at regular intervals. These types of messages dominate the total traffic volume during execution.
+%-------------------------------------------------------------------------------
+\par NSTAT uses the oftraf \cite{OFTRAF} to measure the \textbf{outgoing traffic of the controller}. 
+The metrics presented for this case are the OpenFlow packets and bytes collected 
+by NSTAT every second, \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02}.
+%-------------------------------------------------------------------------------
+\par In order to push the controller performance to its limits, the controller is 
+executed on the bare metal and Multinet on a set of interconnected virtual machines
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        {
+		    \def\svgwidth{0.465\textwidth}
+			  %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_10000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_10000.pdf_tex}
+				\label{fig:add_controller_time_N_10000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        {
+			  \def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_10000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_10000.pdf_tex}
+        \label{fig:add_controller_rate_N_10000}
+        }
+        }
+		    \caption{Flow scalability stress test result. Comparison performance 
+				for add controller time/rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Add controller time is forced to -1 when test fails. Add controller time/rate vs number of switches for N=10\textsuperscript{4} f\mbox{}low operations.}
+\label{fig:add_controller_time_rate_N_10000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+		    %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_time_N_100000.pdf_tex}
+        \label{fig:add_controller_time_N_100000}				
+        }
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+			  \def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{add_controller_rate_N_100000.pdf_tex}
+        \label{fig:add_controller_rate_N_100000}
+        }
+        }
+			  \caption{Flow scalability stress test result. Comparison performance 
+				for add controller time/rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Add controller time is forced to -1 when test fails. Add controller time/rate vs number of switches for N=10\textsuperscript{5} f\mbox{}low operations.}
+\label{fig:add_controller_time_rate_N_100000}
+\end{figure*}
+%-------------------------------------------------------------------------------

@@ -1,0 +1,79 @@
+%===============================================================================
+%
+%         FILE:  |switch_stability_tests_idle_conclusions_active.tex|
+%
+%        USAGE:  switch_stability_tests_idle_conclusions_active.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{Active stability tests}
+\label{sec:switch_stability_tests_idle_conclusions_active}
+%-------------------------------------------------------------------------------
+As we can see in  \figurenames\ref{fig:05_02_01_ds_mode_12_hours},
+\ref{fig:05_02_02_rpc_mode_12_hours}, both controllers exhibit in general 
+stable performance, at almost the same throughput levels. 
+%-------------------------------------------------------------------------------
+\par Lithium performs slightly better than Beryllium in "RPC" mode. In all 
+four cases, a transient performance degradation is observed for a relatively 
+large period. After analyzing system metrics we concluded that this behavior 
+could be related to an increase in the total used memory of our system 
+(see \figurenames\ref{fig:05_02_01_ds_mode_12_hours},~\ref{fig:05_02_02_rpc_mode_12_hours}) as a result of possible memory leak.
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{3}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{flows_installation_rate_N_1000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_10000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{flows_installation_rate_N_10000.pdf_tex}
+        \label{fig:flows_installation_time_N_10000}
+        }
+        }
+			  \caption{Flow scalability stress test result. Comparison performance 
+				for end--to--end installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. End--to--end installation rate is forced to -1 when test fails.}
+\label{fig:flows_installation_rate_N_1000_10000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{flows_installation_rate_N_100000.pdf_tex}
+        \label{fig:flows_installation_rate_N_100000}
+        }
+        \subfigure[Flow operations: 10\textsuperscript{6}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/flows_installation_rate_N_1000000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{flows_installation_rate_N_1000000.pdf_tex}
+        \label{fig:flows_installation_rate_N_1000000}
+        }
+						}
+        \caption{Flow scalability stress test result. Comparison performance 
+				for end--to--end installation rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. End--to--end installation rate is forced to -1 when test fails.}
+\label{fig:flows_installation_rate_N_100000_1000000}
+\end{figure*}
+%-------------------------------------------------------------------------------

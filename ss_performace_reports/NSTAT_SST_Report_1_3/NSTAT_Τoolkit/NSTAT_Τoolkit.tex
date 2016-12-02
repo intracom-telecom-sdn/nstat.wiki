@@ -28,10 +28,10 @@
     \begin{tabular}{|c||c|}
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
-		\hline
+    \hline
     Hypervisor &  QEMU v.2.0.0 \\
-		\hline
-    Guest operating system &  Ubuntu 14.04 \\		
+    \hline
+    Guest operating system &  Ubuntu 14.04 \\
     \hline
     Server platform & Dell R720 \\
     \hline
@@ -43,23 +43,24 @@
     \hline
     Main memory          &  256 GB, 1.6 GHz RDIMM  \\
     \hline
-    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
+    SDN Controllers under test &  {OpenDaylight Beryllium (SR1)}, {OpenDaylight
+    Boron)} \\
     \hline
     OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
-		\hline
+    \hline
     Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
      Multinet OVS version  & 2.0.2\\
     \hline
     \end{tabular}
-		}
+    }
 \end{table*}
 %-------------------------------------------------------------------------------
 The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
- The NSTAT node lies at the heart of the environment and controls all others. 
-The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or 
-more physical or virtual interconnected machines. Unless otherwise stated, in 
-all our experiments every node is mapped on a separate virtual machine. 
+ The NSTAT node lies at the heart of the environment and controls all others.
+The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or
+more physical or virtual interconnected machines. Unless otherwise stated, in
+all our experiments every node is mapped on a separate virtual machine.
 %-------------------------------------------------------------------------------
 \par NSTAT is responsible for automating and sequencing every step of the testing
 procedure, including building and deploying components on their corresponding
@@ -71,9 +72,9 @@ system.
 %-------------------------------------------------------------------------------
 \par Each stress test scenario features a rich set of parameters that determine the
 interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example the number 
-of OpenFlow switches, the way they connect to the controller, the number of NB 
-application instances, the rate of NB/SB \traffic~etc., and in a 
+trigger varying controller behavior. Such parameters are for example the number
+of OpenFlow switches, the way they connect to the controller, the number of NB
+application instances, the rate of NB/SB \traffic~etc., and in a
 sense these define the "dimensions" of a stress test scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
