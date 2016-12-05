@@ -50,7 +50,9 @@
   \makeatother%
   \begin{picture}(1,0.78146749)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sb_idle_stab_min_crop_final.pdf}}%
-    \put(0.45,0.695){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+    {\footnotesize
+	\put(0.47,0.695){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+	}
     \put(0.06231131,0.26327128){\makebox(0,0)[lb]{\smash{Mininet}}}%
 	\put(0.065,0.225){\makebox(0,0)[lb]{\smash{switch 1}}}%
     \put(0.42366361,0.26327128){\makebox(0,0)[lb]{\smash{Mininet}}}%

@@ -68,8 +68,9 @@
   \makeatother%
   \begin{picture}(1,0.78216761)%
     \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf}}%
-    \put(0.45,0.695){\makebox(0,0)[lb]{\smash{SDN controller}}}%
-    
+	{\footnotesize
+    \put(0.47,0.695){\makebox(0,0)[lb]{\smash{SDN controller}}}%
+    }
 	\put(0.04,0.26397164){\makebox(0,0)[lb]{\smash{MT--Cbench}}}%
 	\put(0.048,0.225){\makebox(0,0)[lb]{\smash{switch 1}}}%
     \put(0.405,0.26397164){\makebox(0,0)[lb]{\smash{MT-Cbench}}}%

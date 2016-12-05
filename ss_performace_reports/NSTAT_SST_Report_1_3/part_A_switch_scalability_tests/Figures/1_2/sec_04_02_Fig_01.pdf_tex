@@ -1,0 +1,108 @@
+%===============================================================================
+%
+%         FILE:  |sec_04_02_Fig_01.tex|
+%
+%        USAGE:  sec_04_02_Fig_01.tex.
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |AUTHORREF|, |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.3
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'sec_04_02_Fig_01.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{482.86577148bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.78640388)%
+    \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/sec_04_02_Fig_01.pdf}}%
+		{\footnotesize
+    \put(0.01507722,0.36851653){\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes/s]}}}}%
+    \put(0.35820405,0.00411567){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+		}
+	{\tiny
+    \put(0.04180556,0.03231626){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.06815781,0.04428905){\makebox(0,0)[lb]{\smash{2}}}%
+    \put(0.50404582,0.03231626){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.53039807,0.04428905){\makebox(0,0)[lb]{\smash{3}}}%
+    \put(0.96628609,0.03249747){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.99263834,0.04447026){\makebox(0,0)[lb]{\smash{4}}}%
+
+    \put(0.04342361,0.0559222){\makebox(0,0)[lb]{\smash{5}}}%
+    \put(0.03048005,0.17508057){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.03093297,0.29449803){\makebox(0,0)[lb]{\smash{15}}}%
+    \put(0.02973575,0.41365537){\makebox(0,0)[lb]{\smash{20}}}%
+    \put(0.03018867,0.53294318){\makebox(0,0)[lb]{\smash{25}}}%
+    \put(0.02980036,0.65223099){\makebox(0,0)[lb]{\smash{30}}}%
+    \put(0.03025349,0.7715188){\makebox(0,0)[lb]{\smash{35}}}%
+
+    \put(0.14260632,0.20252644){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|9.98}}}%
+    \put(0.29052149,0.20654521){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|10.02}}}%
+    \put(0.43018782,0.20612253){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|10.11}}}%
+    \put(0.55413174,0.21211564){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|10.36}}}%
+    \put(0.69344546,0.22628747){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|11.09}}}%
+    \put(0.77748554,0.2779673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|13.02}}}%
+    \put(0.14394845,0.51406463){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{192|23.20}}}%
+    \put(0.29240301,0.52309868){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{400|23.48}}}%
+    \put(0.4305474,0.53100481){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{800|23.93}}}%
+    \put(0.55269971,0.54855041){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600|24.75}}}%
+    \put(0.69058139,0.61215578){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200|27.15}}}%
+    \put(0.77596361,0.73261106){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800|32.19}}}%
+
+    \put(0.15343078,0.73779514){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.15343078,0.70129431){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
+  \end{picture}%
+\endgroup%
