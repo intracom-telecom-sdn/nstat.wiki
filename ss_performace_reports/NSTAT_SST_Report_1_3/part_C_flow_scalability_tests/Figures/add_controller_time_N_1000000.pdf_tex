@@ -1,0 +1,80 @@
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'add_controller_time_N_1000000.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{494.425bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.81425724)%
+    \put(0,0){\includegraphics[width=\unitlength]{add_controller_time_N_1000000.pdf}}%
+    \put(0.96879958,0.04735873){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{104}}}%
+    \put(0.67256134,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{103}}}%
+    \put(0.36669809,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{102}}}%
+    \put(0.0704599,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{101}}}%
+    \put(0.10056156,0.47500571){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1128.84}}}%
+    \put(0.10804771,0.3947969){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1013.41}}}%
+    \put(0.20429841,0.43971377){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 1021.58}}}%
+    \put(0.20002058,0.52954772){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 1268.08}}}%
+    \put(0.2962712,0.49960309){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60 | 1172.52}}}%
+    \put(0.28878511,0.37875506){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{60 | 963.22}}}%
+    \put(0.57030997,0.39667239){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525 | 1024.03}}}%
+    \put(0.56470364,0.52206163){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{525 | 1236.87}}}%
+    \put(0.64545947,0.59391927){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050 | 1575.76}}}%
+    \put(0.64277364,0.46965846){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050 | 1116.14}}}%
+    \put(0.66867796,0.64936524){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1200 | 1611.04}}}%
+    \put(0.84656391,0.50862791){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950 | 1205.91}}}%
+    \put(0.07056508,0.06323787){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0.03003504,0.41079982){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.04354506,0.23591893){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
+    \put(0.03003504,0.58526417){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.03003504,0.7566928){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
+    \put(0.317703,0.79069768){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 1000000}}}%
+    \put(0.34263147,0.00643107){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    \put(0.02316454,0.25664984){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
+    \put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
+    \put(0.17131393,0.69247988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
+  \end{picture}%
+\endgroup%
