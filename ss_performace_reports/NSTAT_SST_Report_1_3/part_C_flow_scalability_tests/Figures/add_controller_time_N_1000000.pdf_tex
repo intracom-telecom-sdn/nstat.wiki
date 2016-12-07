@@ -49,11 +49,12 @@
   \global\let\svgscale\undefined%
   \makeatother%
   \begin{picture}(1,0.81425724)%
-    \put(0,0){\includegraphics[width=\unitlength]{add_controller_time_N_1000000.pdf}}%
-    \put(0.96879958,0.04735873){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{104}}}%
-    \put(0.67256134,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{103}}}%
-    \put(0.36669809,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{102}}}%
-    \put(0.0704599,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{101}}}%
+    \put(0,0){\includegraphics[width=\unitlength]{add_controller_time_N_1000000.pdf}}%   
+	{\tiny
+	\put(0.96879958,0.04735873){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{4}}}}%
+    \put(0.67256134,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{3}}}}%
+    \put(0.36669809,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{2}}}}%
+    \put(0.0704599,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{1}}}}%
     \put(0.10056156,0.47500571){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1128.84}}}%
     \put(0.10804771,0.3947969){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1013.41}}}%
     \put(0.20429841,0.43971377){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 1021.58}}}%
@@ -71,10 +72,13 @@
     \put(0.04354506,0.23591893){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
     \put(0.03003504,0.58526417){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
     \put(0.03003504,0.7566928){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
+	\put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
+    \put(0.17131393,0.69247988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
+	}
+	{\footnotesize
     \put(0.317703,0.79069768){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 1000000}}}%
     \put(0.34263147,0.00643107){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.02316454,0.25664984){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
-    \put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
-    \put(0.17131393,0.69247988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
+	}
   \end{picture}%
 \endgroup%

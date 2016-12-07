@@ -50,9 +50,14 @@
   \makeatother%
   \begin{picture}(1,0.80283611)%
     \put(0,0){\includegraphics[width=\unitlength]{add_controller_time_N_10000.pdf}}%
+	{\footnotesize
     \put(0.33900667,0.77931866){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 10000}}}%
     \put(0.31445325,0.0064196){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.02312313,0.24399558){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
+	}
+	{\tiny
+	\put(0.1680232,0.72232419){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
+    \put(0.1680232,0.68989629){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%	
     \put(0.1009452,0.29038524){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 9.02}}}%
     \put(0.10735043,0.2295355){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 8.24}}}%
     \put(0.19168611,0.27864232){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 8.47}}}%
@@ -65,10 +70,10 @@
     \put(0.64005298,0.29785804){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050 | 11.36}}}%
     \put(0.64752578,0.5786211){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1200 | 21.45}}}%
     \put(0.84181806,0.52844668){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950 | 19.28}}}%
-    \put(0.96885539,0.04324977){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{104}}}%
-    \put(0.67314676,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{103}}}%
-    \put(0.36783029,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{102}}}%
-    \put(0.07212165,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{101}}}%
+    \put(0.96885539,0.04324977){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{4}}}}%
+    \put(0.67314676,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{3}}}}%
+    \put(0.36783029,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{2}}}}%
+    \put(0.07212165,0.04323252){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{1}}}}%
     \put(0.0678174,0.06086414){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
     \put(0.05433154,0.29151362){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.06762813,0.17509095){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{5}}}%
@@ -76,7 +81,7 @@
     \put(0.05414226,0.64291273){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{25}}}%
     \put(0.05433154,0.75535492){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30}}}%
     \put(0.05433154,0.52695844){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{20}}}%
-    \put(0.1680232,0.72232419){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
-    \put(0.1680232,0.68989629){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
+	}
+
   \end{picture}%
 \endgroup%
