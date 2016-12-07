@@ -54,18 +54,17 @@
 	\put(0.3196156,0.0063222){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.02316072,0.22120662){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller rate [Flows/s]}}}}%
     \put(0.30815533,0.76662191){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 100000}}}%
+    \put(0.96932775,0.035){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
+    \put(0.67810452,0.035){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{3}}}}%
+    \put(0.37741821,0.035){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{2}}}}%
+    \put(0.08619468,0.035){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%
+    \put(0.07964719,0.05677268){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%	
+    \put(0.045,0.22507796){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
+    \put(0.036,0.39709198){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.036,0.57099673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.036,0.7420654){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
 	}
 	{\tiny
-    \put(0.96932775,0.04158881){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
-    \put(0.67810452,0.04157182){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{3}}}}%
-    \put(0.37741821,0.04157182){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{2}}}}%
-    \put(0.08619468,0.04157182){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%
-    \put(0.05508351,0.22507796){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
-    \put(0.04180221,0.39709198){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
-    \put(0.04180221,0.57099673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
-    \put(0.04180221,0.7420654){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
-    \put(0.07964719,0.05677268){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
-
     \put(0.08351486,0.6084257){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1536.22}}}%
     \put(0.09094494,0.54179692){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1489.40}}}%
     \put(0.19388508,0.59885513){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 1514.84}}}%

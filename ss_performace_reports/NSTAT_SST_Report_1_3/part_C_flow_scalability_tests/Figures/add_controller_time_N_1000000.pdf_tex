@@ -51,10 +51,6 @@
   \begin{picture}(1,0.81425724)%
     \put(0,0){\includegraphics[width=\unitlength]{add_controller_time_N_1000000.pdf}}%   
 	{\tiny
-	\put(0.96879958,0.04735873){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{4}}}}%
-    \put(0.67256134,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{3}}}}%
-    \put(0.36669809,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{2}}}}%
-    \put(0.0704599,0.04734144){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{\textsuperscript{1}}}}%
     \put(0.10056156,0.47500571){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1128.84}}}%
     \put(0.10804771,0.3947969){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1013.41}}}%
     \put(0.20429841,0.43971377){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30 | 1021.58}}}%
@@ -67,15 +63,19 @@
     \put(0.64277364,0.46965846){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050 | 1116.14}}}%
     \put(0.66867796,0.64936524){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1200 | 1611.04}}}%
     \put(0.84656391,0.50862791){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950 | 1205.91}}}%
-    \put(0.07056508,0.06323787){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
-    \put(0.03003504,0.41079982){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
-    \put(0.04354506,0.23591893){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
-    \put(0.03003504,0.58526417){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
-    \put(0.03003504,0.7566928){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
-	\put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
+	  \put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
     \put(0.17131393,0.69247988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
 	}
 	{\footnotesize
+    \put(0.07056508,0.06323787){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
+    \put(0.035,0.23591893){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
+    \put(0.025,0.41079982){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.025,0.58526417){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.025,0.7566928){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
+	  \put(0.96879958,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
+    \put(0.67256134,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{3}}}}%
+    \put(0.36669809,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{2}}}}%
+    \put(0.0704599,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%
     \put(0.317703,0.79069768){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 1000000}}}%
     \put(0.34263147,0.00643107){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.02316454,0.25664984){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{add controller time [s]}}}}%
