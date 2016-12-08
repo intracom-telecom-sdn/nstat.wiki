@@ -34,7 +34,7 @@
 				%\input{part_A_switch_scalability_tests/Figures/sb_active_stab_mtcb_crop_final.pdf_tex}
 				\import{part_B_controller_stability_tests/Figures/}{05_02_02_rpc_mode_12_hours_Bor_throughput.pdf_tex}
         \label{fig:05_02_02_rpc_mode_12_hours_Bor_throughput}
-        }
+        }												
         }
 \caption{Controller stability stress test with idle MT--Cbench switches. Throughput comparison analysis between OpenDaylight Beryllium and Boron versions. OpenDaylight running in "RPC" mode.}
 \label{fig:05_02_02_rpc_mode_12_hours_Ber_Bor_throughput}
@@ -102,28 +102,27 @@
 \caption{Controller stability stress test with idle MT--Cbench switches. Throughput comparison analysis between OpenDaylight Beryllium and Boron versions. OpenDaylight running in "DS" mode.}
 \label{fig:05_02_02_ds_mode_12_hours_Ber_Bor_memory}
 \end{figure*}
-%%%-------------------------------------------------------------------------------
-%\begin{figure*}[!t]
-%\centerline{
-        %\subfigure[Comparison analysis for outgoing packets/s between OpenDaylight Lithium (SR3) and Beryllium (RC2) releases.]
-        %{
-        %\def\svgwidth{0.465\textwidth}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Comparison analysis for outgoing packets/s between OpenDaylight Beryllium and Boron releases.]
+        {
+        \def\svgwidth{0.475\textwidth}
 			  %\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_01.pdf_tex}
-			  %\import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_01.pdf_tex}
-			  %\label{fig:05_01_01_12_hours_stress_test_01}
-        %}\hspace{6pt}
-        %\subfigure[Comparison analysis for outgoing kbytes/s between OpenDaylight Lithium (SR3) 
-		%and Beryllium (RC2) releases.]
-        %{
-				%\def\svgwidth{0.47\textwidth}
+			  \import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_01.pdf_tex}
+			  \label{fig:05_01_01_12_hours_stress_test_01}
+        }\hspace{6pt}
+        \subfigure[Comparison analysis for outgoing kbytes/s between OpenDaylight Beryllium and Boron releases.]
+        {
+				\def\svgwidth{0.47\textwidth}
 				%\input{part_B_controller_stability_tests/Figures/05_01_01_12_hours_stress_test_02.pdf_tex}
-				%\import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_02.pdf_tex}
-        %\label{fig:05_01_01_12_hours_stress_test_02}
-        %}
-        %}
-%\caption{Controller 12--hour stability stress test with idle Multinet switches.}
-%\label{fig:05_01_01_12_hours_stress_test_01_02}
-%\end{figure*}
+				\import{part_B_controller_stability_tests/Figures/}{05_01_01_12_hours_stress_test_02.pdf_tex}
+        \label{fig:05_01_01_12_hours_stress_test_02}
+        }
+        }
+\caption{Controller 12--hour stability stress test with idle Multinet switches.}
+\label{fig:05_01_01_12_hours_stress_test_01_02}
+\end{figure*}
 %-------------------------------------------------------------------------------
 %%-------------------------------------------------------------------------------
 %\begin{figure}[t]
