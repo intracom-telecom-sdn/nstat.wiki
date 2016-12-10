@@ -85,7 +85,7 @@
     \put(0.84070694,0.62006476){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4500}}}%
 	\put(0.38447959,0.00402876){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
 	\put(0.01451153,0.34098697){\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-	\put(0.37225774,0.79122892){\makebox(0,0)[lb]{\smash{inter thread creation delay: 16sec}}}%
+	\put(0.35,0.79122892){\makebox(0,0)[lb]{\smash{inter thread creation delay: 16sec}}}%
 	}
 	{\tiny
 	\put(0.18402829,0.72830492){\makebox(0,0)[lb]{\smash{Beryllium}}}%

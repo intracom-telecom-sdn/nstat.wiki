@@ -20,7 +20,7 @@
 %%   \import{<path to file>}{<filename>.pdf_tex}
 %% Alternatively, one can specify
 %%   \graphicspath{{<path to file>/}}
-%% 
+%%
 %% For more information, please see info/svg-inkscape on CTAN:
 %%   http://tug.ctan.org/tex-archive/info/svg-inkscape
 %%
@@ -50,7 +50,7 @@
   \makeatother%
   \begin{picture}(1,0.80469109)%
     \put(0,0){\includegraphics[width=\unitlength]{Figure_8_sec_MTCBENCH.pdf}}%
-	{\footnotesize
+  {\footnotesize
     \put(0.36445349,0.03373845){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.39584901,0.04800281){\makebox(0,0)[lb]{\smash{2}}}%
     \put(0.67040063,0.03373845){\makebox(0,0)[lb]{\smash{10}}}%
@@ -83,13 +83,15 @@
     \put(0.82441324,0.36319083){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2500}}}%
     \put(0.87116231,0.49161971){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3500}}}%
     \put(0.89942921,0.61338495){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4500}}}%
-	\put(0.37571674,0.00408609){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%	
+    \put(0.37571674,0.00408609){\makebox(0,0)[lb]{\smash{number of network
+  switches [N]}}}%
     \put(0.01471794,0.34583731){\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-	    \put(0.37330916,0.78991291){\makebox(0,0)[lb]{\smash{inter thread creation delay: 8sec}}}%
-	}
-	{\tiny
+    \put(0.35,0.78991291){\makebox(0,0)[lb]{\smash{inter thread creation
+  delay: 8sec}}}%
+  }
+  {\tiny
     \put(0.17241416,0.73866462){\makebox(0,0)[lb]{\smash{Beryllium}}}%
     \put(0.17241416,0.70242594){\makebox(0,0)[lb]{\smash{Boron}}}%
-	}
+  }
   \end{picture}%
 \endgroup%

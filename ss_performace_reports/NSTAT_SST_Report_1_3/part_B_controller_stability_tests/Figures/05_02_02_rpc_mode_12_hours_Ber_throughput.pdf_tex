@@ -20,7 +20,7 @@
 %%   \import{<path to file>}{<filename>.pdf_tex}
 %% Alternatively, one can specify
 %%   \graphicspath{{<path to file>/}}
-%% 
+%%
 %% For more information, please see info/svg-inkscape on CTAN:
 %%   http://tug.ctan.org/tex-archive/info/svg-inkscape
 %%
@@ -50,12 +50,12 @@
   \makeatother%
   \begin{picture}(1,0.75943247)%
     \put(0,0){\includegraphics[width=\unitlength]{05_02_02_rpc_mode_12_hours_Ber_throughput.pdf}}%
-	{\footnotesize
-    \put(0.31,0.74790393){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium (RC2)]}}}%
-	\put(0.45259956,0.00314695){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
-	\put(0.01152854,0.30857275){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/sec]}}}}%
-	}
-	{\tiny
+  {\footnotesize
+    \put(0.31,0.74790393){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{controller throughput [Beryllium]}}}%
+  \put(0.45259956,0.00314695){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
+  \put(0.01152854,0.30857275){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{throughput [responses/sec]}}}}%
+  }
+  {\tiny
     \put(0.25954951,0.02964402){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.43840475,0.03059036){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
     \put(0.61631362,0.03059036){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3000}}}%
@@ -71,6 +71,6 @@
     \put(0.03716354,0.62961346){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{110000}}}%
     \put(0.03905616,0.72613854){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{120000}}}%
     \put(0.09689198,0.02964402){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
-	}
+  }
   \end{picture}%
 \endgroup%

@@ -20,7 +20,7 @@
 %%   \import{<path to file>}{<filename>.pdf_tex}
 %% Alternatively, one can specify
 %%   \graphicspath{{<path to file>/}}
-%% 
+%%
 %% For more information, please see info/svg-inkscape on CTAN:
 %%   http://tug.ctan.org/tex-archive/info/svg-inkscape
 %%
@@ -50,7 +50,7 @@
   \makeatother%
   \begin{picture}(1,0.79253575)%
     \put(0,0){\includegraphics[width=\unitlength]{Figure_0_5_sec_MTCBENCH.pdf}}%
-	{\footnotesize
+  {\footnotesize
     \put(0.35477569,0.03425285){\makebox(0,0)[lb]{\smash{10}}}%
     \put(0.38664968,0.04873439){\makebox(0,0)[lb]{\smash{2}}}%
     \put(0.66538513,0.03425285){\makebox(0,0)[lb]{\smash{10}}}%
@@ -85,11 +85,12 @@
     \put(0.88847635,0.59334411){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4500}}}%
     \put(0.36621062,0.00414836){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.01494224,0.35110767){\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
-    \put(0.37225774,0.79122892){\makebox(0,0)[lb]{\smash{inter thread creation delay: 0.5sec}}}%	
-	}
-	{\tiny
+    \put(0.35,0.81){\makebox(0,0)[lb]{\smash{inter thread creation delay:
+    0.5sec}}}%
+  }
+  {\tiny
     \put(0.15980982,0.74992142){\makebox(0,0)[lb]{\smash{Beryllium}}}%
-    \put(0.15980982,0.71313048){\makebox(0,0)[lb]{\smash{Boron}}}%	
-	}
+    \put(0.15980982,0.71313048){\makebox(0,0)[lb]{\smash{Boron}}}%
+  }
   \end{picture}%
 \endgroup%
