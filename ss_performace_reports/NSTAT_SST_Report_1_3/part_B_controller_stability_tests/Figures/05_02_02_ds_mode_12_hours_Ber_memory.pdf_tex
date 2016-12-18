@@ -52,8 +52,8 @@
     \put(0,0){\includegraphics[width=\unitlength]{05_02_02_ds_mode_12_hours_Ber_memory.pdf}}%
 	{\footnotesize
 	\put(0.42840835,0.00617605){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
-    \put(0.31382906,0.76471277){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Mbytes, [Beryllium]}}}%
-    \put(0.02224593,0.34809727){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes]}}}}%
+    \put(0.31382906,0.76471277){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Gbytes, [Beryllium]}}}%
+    \put(0.02224593,0.34809727){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Gbytes]}}}}%
 	}
 	{\tiny	
     \put(0.09382444,0.04483631){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
