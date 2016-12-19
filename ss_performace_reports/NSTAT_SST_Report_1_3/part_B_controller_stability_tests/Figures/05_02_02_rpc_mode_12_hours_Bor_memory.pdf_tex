@@ -51,9 +51,9 @@
   \begin{picture}(1,0.78931571)%
     \put(0,0){\includegraphics[width=\unitlength]{05_02_02_rpc_mode_12_hours_Bor_memory.pdf}}%
 	{\footnotesize
-    \put(0.32050127,0.76702585){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory bytes, [Boron]}}}%
+    \put(0.32050127,0.76702585){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Gbytes, [Boron]}}}%
     \put(0.41309304,0.00618823){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
-    \put(0.02228986,0.37951204){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes]}}}}%	
+    \put(0.02228986,0.37951204){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Gbytes]}}}}%	
 	}
 	{\tiny
     \put(0.09297088,0.04824625){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%

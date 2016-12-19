@@ -52,8 +52,8 @@
     \put(0,0){\includegraphics[width=\unitlength]{05_02_02_ds_mode_12_hours_Bor_memory.pdf}}%
     {\footnotesize
 	\put(0.41398497,0.00622705){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{repeat number [N]}}}%
-    \put(0.33424964,0.76423074){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Mbytes, [Boron]}}}%
-    \put(0.02242965,0.336989){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Mbytes]}}}}%
+    \put(0.33424964,0.76423074){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{used memory Gbytes, [Boron]}}}%
+    \put(0.02242965,0.336989){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{[Gbytes]}}}}%
 	}
 	{\tiny
     \put(0.08577752,0.04143493){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
