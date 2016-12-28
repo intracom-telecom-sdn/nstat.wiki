@@ -19,3 +19,30 @@
 \subsection{Test A3 500 switches, Datastore mode, 12h running}
 \label{sec:test_A3_500_switches_ds_mode_12h_running}
 %-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+	\item Controller: Datastore mode 
+  \item MT--Cbench generator: Latency mode, 50 switches per thread, 10 
+threads, 8 seconds between thread creation
+  \item 4320 internal generator repeats, 10 seconds each (12$h$ total running mode)
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Lithium throughput]
+        {
+        \includegraphics[width=0.475\textwidth]{Figures/Figure_09}
+				\label{fig:Figure_09}
+        }
+        \subfigure[Helium throughput]
+        {
+        \includegraphics[width=0.48\textwidth]{Figures/Figure_10}
+        \label{fig:Figure_10}
+        }
+        }
+		\caption{Throughput value.
+		    }
+\label{fig:Figure_09_10}
+\end{figure*}
+%-------------------------------------------------------------------------------

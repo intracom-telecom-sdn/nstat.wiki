@@ -19,3 +19,34 @@
 \subsection{Test A4 16 switches, RPC mode, 1 hour running time, external generator repeats}
 \label{sec:test_A4_16_switches_rpc_mode_1h_running_external}
 %-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+	\item Controller: RPC mode 
+  \item MT--Cbench generator: Latency mode, 16 switches per thread, 1 
+thread
+  \item 360 external generator repeats, 10 seconds each (1$h$ total running 
+mode)
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+Helium degradation can be attributed to the fact that this test restarting 
+topology which seems to trigger the DataStore ``pure RPC'' case (Test 
+\ref{sec:test_A2_500_switches_rpc_mode_1h_running}).
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Lithium throughput]
+        {
+        \includegraphics[width=0.475\textwidth]{Figures/Figure_11}
+				\label{fig:Figure_11}
+        }
+        \subfigure[Helium throughput]
+        {
+        \includegraphics[width=0.48\textwidth]{Figures/Figure_12}
+        \label{fig:Figure_12}
+        }
+        }
+		\caption{Throughput value.
+		    }
+\label{fig:Figure_11_12}
+\end{figure*}
+%-------------------------------------------------------------------------------

@@ -19,3 +19,15 @@
 \section{Part B -- Scalability Stress Tests}
 \label{sec:part_B_scalability_stress_tests}
 %-------------------------------------------------------------------------------
+Scalability tests measure controller performance as the switch topology 
+scales, giving hint on the controller's upper bound. We perform two kinds of 
+stress tests \emph{active} and \emph{idle} \emph{scalability} tests. With the 
+active tests we try to explore how controller throughput scales as the 
+topology scales. In this case we send OpenFlow traf\mbox{}fic from booted 
+topologies with varying number of switches and measure controller throughput. 
+With the idle tests we explore how to optimally boot--up topologies of 
+varying size. In this case we gradually boot up switches in idle mode and 
+count installed switches and installation times. Switches are booted in 
+batches and with a fixed delay between each batch. As in the stability tests, 
+in these tests as well we explore both operation modes of OpenDaylight (RPC and
+DataStore), and we also use the MT--Cbench generator in Latency mode.

@@ -17,5 +17,36 @@
 %    COPYRIGHT:  ---
 %===============================================================================
 \subsection{Test B1: Active scalability test, Datastore mode}
-\label{sec:test_B1_active_scalability_test_ds_mode.tex}
+\label{sec:test_B1_active_scalability_test_ds_mode}
+%-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+	\item Controller: Datastore mode 
+  \item MT--Cbench generator: Latency mode, 50 switches per thread, 
+  [1,2,4,8,16,20,40,60,80,100] threads, 15 seconds inter--thread creation delay 
+  ($1h$ total running mode)
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Lithium topology bootup time]
+        {
+        \includegraphics[width=0.475\textwidth]{Figures/Figure_13}
+				\label{fig:Figure_13}
+        }
+        \subfigure[Helium topology bootup time]
+        {
+        \includegraphics[width=0.48\textwidth]{Figures/Figure_14}
+        \label{fig:Figure_14}
+        }
+        }
+		\caption{Topology bootup time.
+		    }
+\label{fig:Figure_13_14}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+Lithium starts outperforming Helium for switch numbers larger than 400. After that, it
+consistently exhibits better relative throughput by an ever increasing factor that reaches
+almost $8x$ for 5000 switches.
 %-------------------------------------------------------------------------------

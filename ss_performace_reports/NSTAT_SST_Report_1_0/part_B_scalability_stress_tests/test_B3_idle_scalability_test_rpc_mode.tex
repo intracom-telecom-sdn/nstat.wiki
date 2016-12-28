@@ -19,3 +19,13 @@
 \subsection{Test B3: Idle scalability test, RPC mode}
 \label{sec:test_B3_idle_scalability_test_rpc_mode}
 %-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+	\item Controller: Datastore mode 
+  \item MT--Cbench generator: Latency mode, 50 switches per thread, 
+  [1, 2, 4, 8, 16, 20, 30, 40, 50, 60, 70, 80, 90, 100] threads, inter--thread creation delay 
+  [500, 1000, 2000, 4000, 8000, 16000] $s$
+\end{my_itemize}
+Helium achieves to successfully boot up large topologies with much less 
+inter--thread creation delay than Lithium ($2s$) and hence in quite smaller 
+total time. An inter--thread delay that always works for Lithium is that of $16s$

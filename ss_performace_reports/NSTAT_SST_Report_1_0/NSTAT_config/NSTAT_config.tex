@@ -101,7 +101,6 @@
             bookmarksopenlevel=2,
             pdfdisplaydoctitle=true,
             pdfpagelayout=SinglePage, %OneColumn, TwoPageLeft
-            latex2html
             }
 \usepackage{bookmark}\bookmarksetup{numbered,open}
 %-------------------------------------------------------------------------------
@@ -158,7 +157,7 @@
 %-------------------------------------------------------------------------------
 %  ARTICLE INFORMATION
 %-------------------------------------------------------------------------------
-\JournalInfo{Intracom Telecom~|~SDN/NFV Lab~\ding{71}~\the\year} % Journal information
+\JournalInfo{Intracom Telecom~|~SDN/NFV Lab~\ding{71}~2015} % Journal information
 \Archive{} % Additional notes (e.g. copyright, DOI, review/research article)
 
 \PaperTitle{\paperTitle}   % Article title
@@ -175,7 +174,14 @@
 %-------------------------------------------------------------------------------
 %  ABSTRACT
 %-------------------------------------------------------------------------------
-\Abstract{In this report we investigate several performance and scalability aspects of the OpenDaylight Lithium SR3 controller. The investigation targets the following objectives}
+\Abstract{In this report we investigate several performance aspects of the 
+OpenDaylight Lithium RC0 controller and compare them against the
+Helium SR3 release. The investigation targets on stability and scalability 
+tests. Stability tests explore how controller throughput behaves in a large time 
+window with a fixed topology connected to it, the goal of which, is to detect 
+performance fluctuations over time. Scalability tests measure controller 
+performance as the switch topology scales, giving hint on the controller's upper 
+bound.}
 %-------------------------------------------------------------------------------
 %  NEW ENVIRONMENTS definition
 %-------------------------------------------------------------------------------
@@ -243,7 +249,7 @@
   {                         % Paragraph box which restricts text to less than the width of the page
 
 {\noindent\bfseries \textcolor{white}{\rmfamily \LARGE{OpenDaylight Performance Stress Test Report}} \\[0.5\baselineskip]
-                    \textcolor{white}{\rmfamily \Large v1.2: Lithium vs Beryllium}
+                    \textcolor{white}{\rmfamily \Large v1.0: Lithium vs Helium}
 }\\[2\baselineskip]         % Title
 {\LARGE{\textbf{ \textcolor{white}{\rmfamily Intracom Telecom SDN/NFV Lab}}}}\\[4\baselineskip] 						 % Tagline or further description
 {\large  } 									% Author name

@@ -20,12 +20,12 @@
 \label{sec:part_A_stability_stress_tests}
 %-------------------------------------------------------------------------------
 Stability tests explore how controller throughput behaves in a large time 
-window with a fixed topology connected to it. The controller accepts an aggressive rate of 
+window with a f\mbox{}ixed topology connected to it. The controller accepts an aggressive rate of 
 incoming OpenFlow packets from the switches (Packet--In's) and its response throughput 
-is sampled periodically. We evaluate two different controller configurations: in the 
-first one, the controller is configured to directly reply to the switches with a predefined 
+is sampled periodically. We evaluate two dif\mbox{}ferent controller conf\mbox{}igurations: in the 
+f\mbox{}irst one, the controller is conf\mbox{}igured to directly reply to the switches with a predef\mbox{}ined 
 message at the OpenFlow plugin level (``RPC mode''). In the second one, the controller 
 additionally performs updates in its DataStore (``DataStore mode''). In all cases, the 
-MT--Cbench generator is configured to operate at ``Latency mode'', which means that each 
+MT--Cbench generator is conf\mbox{}igured to operate at ``Latency mode'', which means that each 
 switch sends a Packet--In message only when it has received a reply for the previous 
 one.
