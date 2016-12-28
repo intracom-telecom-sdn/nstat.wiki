@@ -73,7 +73,7 @@
           \begin{tabular}{ m{10.0cm}m{3.0cm}m{3.5cm} }
           \hline
           \footnotesize{{\paperTitle}} \hfill\mbox{} &
-           &  \mbox{}\hfill \footnotesize{ Date$:$~{\today}}~\ding{71}~p.\centering\footnotesize{\thepage/\pageref{LastPage}} \tabularnewline 
+           &  \mbox{}\hfill \footnotesize{ Date$:$~{Jun. 29, 2015}}~\ding{71}~p.\centering\footnotesize{\thepage/\pageref{LastPage}} \tabularnewline 
           \end{tabular}%
 }
 \renewcommand{\headrulewidth}{1pt}% % No header rule

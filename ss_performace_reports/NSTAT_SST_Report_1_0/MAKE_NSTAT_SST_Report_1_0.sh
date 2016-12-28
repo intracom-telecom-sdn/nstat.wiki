@@ -1,9 +1,9 @@
 #!/bin/bash
 #===============================================================================
 #
-#         FILE:  |MAKE_NSTAT_SST_Report.sh|
+#         FILE:  |MAKE_NSTAT_SST_Report_1_0.sh|
 #
-#        USAGE:  sh MAKE_NSTAT_SST_Report.sh
+#        USAGE:  sh MAKE_NSTAT_SST_Report_1_0.sh
 #
 #  DESCRIPTION:  TODO - to be filled
 #      OPTIONS:  ---
@@ -18,7 +18,7 @@
 #    COPYRIGHT:  ---
 #===============================================================================
 
-filename="NSTAT_SST_Report"
+filename="NSTAT_SST_Report_1_0"
 
 echo ---------------------------------------------------------------------------
 echo "Hello..."$USER

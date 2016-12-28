@@ -19,3 +19,29 @@
 \subsection{Test A1 500 switches, Datastore mode, 1 hour running}
 \label{sec:test_A1_500_switches_ds_mode_1h_running}
 %-------------------------------------------------------------------------------
+NSTAT configuration:
+\begin{my_itemize}
+	\item Controller: Datastore mode 
+  \item MT--Cbench generator: Latency mode, 50 switches per thread, 10 
+threads, 8 seconds between thread creation
+  \item 360 internal generator repeats, 10 seconds each (1h total running mode)
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[]
+        {
+        \includegraphics[width=0.475\textwidth]{Figures/Figure_03}
+				\label{fig:Figure_03}
+        }
+        \subfigure[]
+        {
+        \includegraphics[width=0.5\textwidth]{Figures/Figure_04}
+        \label{fig:Figure_04}
+        }
+        }
+		\caption{Throughput value.
+		    }
+\label{fig:Figure_03_04}
+\end{figure*}
+%-------------------------------------------------------------------------------
