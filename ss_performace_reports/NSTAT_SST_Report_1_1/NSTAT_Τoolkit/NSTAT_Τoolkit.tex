@@ -1,0 +1,86 @@
+%===============================================================================
+%
+%         FILE:  |NSTAT_Τoolkit.tex|
+%
+%        USAGE:  NSTAT_Τoolkit.tex.
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |AUTHORREF|, |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.2
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\section{NSTAT Toolkit}
+\label{sec:NSTAT_Τoolkit}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{table*}[!t]
+\caption{Stress tests experimental setup.}
+\label{table:experimental_setup}
+\centering
+{\footnotesize
+    \begin{tabular}{|c||c|}
+    \hline
+    Host operating system & Centos 7, kernel 3.10.0 \\
+		\hline
+    Hypervisor &  QEMU v.2.0.0 \\
+		\hline
+    Guest operating system &  Ubuntu 14.04 \\		
+    \hline
+    Server platform & Dell R720 \\
+    \hline
+    Processor model & Intel Xeon CPU E5--2640 v2 {@} 2.00GHz\\
+    \hline
+    Total system CPUs & 32 \\
+    \hline
+    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
+    \hline
+    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+    \hline
+    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
+    \hline
+    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
+		\hline
+    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
+    \hline
+     Multinet OVS version  & 2.0.2\\
+    \hline
+    \end{tabular}
+		}
+\end{table*}
+%-------------------------------------------------------------------------------
+The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
+ The NSTAT node lies at the heart of the environment and controls all others. 
+The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or 
+more physical or virtual interconnected machines. Unless otherwise stated, in 
+all our experiments every node is mapped on a separate virtual machine. 
+%-------------------------------------------------------------------------------
+\par NSTAT is responsible for automating and sequencing every step of the testing
+procedure, including building and deploying components on their corresponding
+nodes, initiating and scaling SB and NB \traffic, monitoring controller operation
+in terms of correctness and performance, and producing performance reports along
+with system and application health state and profiling statistics. Each of these
+steps is highly configurable using a rich and simple JSON--based configuration
+system.
+%-------------------------------------------------------------------------------
+\par Each stress test scenario features a rich set of parameters that determine the
+interaction of the SB and NB components with the controller, and subsequently
+trigger varying controller behavior. Such parameters are for example the number 
+of OpenFlow switches, the way they connect to the controller, the number of NB 
+application instances, the rate of NB/SB \traffic~etc., and in a 
+sense these define the "dimensions" of a stress test scenario.
+%-------------------------------------------------------------------------------
+\par One of NSTAT's key features is that it allows the user to specify multiple
+values for one or more such dimensions at the same time, and the tool itself
+takes care to repeat the test over all their combinations in a single session.
+This kind of exhaustively exploring the multi--dimensional experimental space
+offers a comprehensive overview of the controller's behavior on a wide range of
+conditions, making it possible to easily discover scaling trends, performance
+bounds and pathological cases.
+%-------------------------------------------------------------------------------
