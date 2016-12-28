@@ -1,0 +1,96 @@
+%===============================================================================
+%
+%         FILE:  |04_04_02_01_mngrp_01.tex|
+%
+%        USAGE:  04_04_02_01_mngrp_01.tex.
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |AUTHORREF|, |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.3
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+%% Creator: Inkscape 0.48.5, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file '04_04_02_01_mngrp_01.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{502.03081055bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.75629025)%
+    \put(0,0){\includegraphics[width=\unitlength]{part_A_switch_scalability_tests/Figures/04_04_02_01_mngrp_01.pdf}}%
+    {\tiny   
+   \put(0.18225117,0.71560549){\makebox(0,0)[lb]{\smash{Beryllium (RC2)}}}%
+    \put(0.18225117,0.68049809){\makebox(0,0)[lb]{\smash{Lithium (SR3)}}}%
+	}
+    {\footnotesize
+	\put(0.07189938,0.03268546){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.10231484,0.04650433){\makebox(0,0)[lb]{\smash{3}}}%
+    \put(0.96108783,0.03290337){\makebox(0,0)[lb]{\smash{10}}}%
+    \put(0.9915033,0.04672224){\makebox(0,0)[lb]{\smash{4}}}%
+    \put(0.37920721,0.00395853){\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
+    \put(0.04360809,0.29224901){\makebox(0,0)[lb]{\smash{520}}}%
+    \put(0.0291044,0.41065409){\makebox(0,0)[lb]{\smash{1036}}}%
+    \put(0.02922889,0.53502494){\makebox(0,0)[lb]{\smash{1578}}}%
+    \put(0.02835743,0.71171529){\makebox(0,0)[lb]{\smash{2348}}}%
+    \put(0.05531056,0.17268025){\makebox(0,0)[lb]{\smash{−1}}}%
+    \put(0.05531056,0.17268025){\makebox(0,0)[lb]{\smash{−1}}}%
+    \put(0.01425849,0.3350412){\rotatebox{90}{\makebox(0,0)[lb]{\smash{bootup time [s]}}}}%
+    \put(0.24598844,0.26847863){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1600}}}%
+    \put(0.51790978,0.38634211){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{3200}}}%
+    \put(0.67567981,0.51163011){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4800}}}%
+    \put(0.78704687,0.68981746){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{6400}}}%
+    \put(0.8724283,0.1524712){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{8000}}}%
+    \put(0.94296077,0.15339927){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{9600}}}%
+	}
+  \end{picture}%
+\endgroup%

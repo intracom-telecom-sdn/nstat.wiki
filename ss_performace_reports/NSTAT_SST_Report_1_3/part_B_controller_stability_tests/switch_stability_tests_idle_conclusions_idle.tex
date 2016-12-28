@@ -1,0 +1,60 @@
+%===============================================================================
+%
+%         FILE:  |switch_stability_tests_idle_conclusions.tex|
+%
+%        USAGE:  switch_stability_tests_idle_conclusions.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{Idle stability tests}
+\label{sec:switch_stability_tests_idle_conclusions_idle}
+%-------------------------------------------------------------------------------
+From \figurename\ref{fig:05_01_01_12_hours_stress_test_01_02} it is apparent
+that both releases exhibit stable behavior in a time window of 12 hours.
+% ------------------------------------------------------------------------------
+\par A first observation is that Beryllium has lower idle \traffic~overhead compared to Lithium. To investigate the exact reasons for this discrepancy we analyzed the traf\mbox{}f\mbox{}ic during a sample 1--min stability test with a Linear--switch Multinet
+topology. Both controllers were configured to request statistics every 5000
+ms. The traf\mbox{}f\mbox{}ic breakdown for both cases is depicted in Table
+\ref{table:idle_stability_tests_conclusions}.
+%-------------------------------------------------------------------------------
+\begin{table}[!h]
+  \caption{OpenFlow \traffic~breakdown for a sample 1--min stability test
+  with a 3200--switch Multinet topology.}
+  \label{table:idle_stability_tests_conclusions}
+  \centering
+    {\footnotesize
+    \begin{tabular}{*5r}
+  \toprule
+  {} &  \multicolumn{2}{c}{\textbf{Lithium (SR3)} } & \multicolumn{2}{c}{\textbf{Beryllium}}\\
+  \hline
+  \hline
+  {}   & Packets   & Bytes    & Packets & Bytes \\
+  \hline
+  \textbf{Incoming \traffic}   &  \multicolumn{4}{l}{  }\\
+  \hline
+  {\tiny OFPT\_ECHO\_REQUEST}   &  6558    & 45906   & 6832  & 47824\\
+  {\tiny OFPT\_PACKET\_IN}      &  4723    & 612772  & 4957  & 643468\\
+  {\tiny OFPT\_MULTIPART\_REPLY}&  139528  & 8029791 & 4787  & 3402334\\
+  \hline
+  \textbf{Outgoing \traffic}    &  \multicolumn{4}{l}{  }\\
+  \hline
+  {\tiny OFPT\_PACKET\_OUT}          &  5037 & 643848   &  5307  & 678138\\
+  {\tiny OFPT\_ECHO\_REPLY}          &  9135 & 63945    & 8901   & 62307\\
+  {\tiny OFPT\_MULTIPART\_REQUEST}   &  80040& 4265880  & 4797  & 132531\\
+  \midrule
+\end{tabular}
+}
+\end{table}
+%-------------------------------------------------------------------------------
+It is made clear that the reduced \traffic~in Beryllium is attributed to the reduction of MULTIPART messages, both incoming and outgoing, possibly as a result of optimizations
+implemented in Beryllium in this area.

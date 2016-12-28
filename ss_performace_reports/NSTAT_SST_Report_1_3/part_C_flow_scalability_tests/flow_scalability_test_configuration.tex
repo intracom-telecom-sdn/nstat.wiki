@@ -1,0 +1,36 @@
+%===============================================================================
+%
+%         FILE:  |flow_scalability_test_configuration.tex|
+%
+%        USAGE:  flow_scalability_test_configuration.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  |ODLP1| (|AUTHORREF|), |nstat@intracom-telecom|
+%      COMPANY:  |INTRACOM TELECOM SA|
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Test configuration}
+\label{sec:flow_scalability_test_configuration}
+%-------------------------------------------------------------------------------
+For both Lithium and Beryllium we used the following setup
+\begin{my_itemize}
+	\item topology size per worker node: {1, 2, 4, 35, 70, 330}.
+	\item number of worker nodes: 15
+	\item group size: 1
+	\item group delay: 3000ms
+	\item topology type: "Linear"
+	\item hosts per switch: 1
+	\item total f\mbox{}lows to be added: 1K, 10K, 100K, 1M
+	\item f\mbox{}low creation delay: 0ms
+	\item f\mbox{}low worker threads:  5
+	\item persistence: disabled
+\end{my_itemize}
+In this case switch topology size is equal to: 15, 30, 60, 525, 1050, 4950.
+%-------------------------------------------------------------------------------
