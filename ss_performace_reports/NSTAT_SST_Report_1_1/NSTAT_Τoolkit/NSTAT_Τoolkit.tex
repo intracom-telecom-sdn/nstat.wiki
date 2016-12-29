@@ -28,10 +28,6 @@
     \begin{tabular}{|c||c|}
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
-		\hline
-    Hypervisor &  QEMU v.2.0.0 \\
-		\hline
-    Guest operating system &  Ubuntu 14.04 \\		
     \hline
     Server platform & Dell R720 \\
     \hline
@@ -43,43 +39,40 @@
     \hline
     Main memory          &  256 GB, 1.6 GHz RDIMM  \\
     \hline
-    SDN Controllers under test &  {OpenDaylight Beryllium (RC2)}, {OpenDaylight Lithium (SR3)} \\
-    \hline
-    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
+    Controller distribution &  \href{https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip}{OpenDaylight Lithium (SR3)} \\
 		\hline
     Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
-    \hline
-     Multinet OVS version  & 2.0.2\\
     \hline
     \end{tabular}
 		}
 \end{table*}
 %-------------------------------------------------------------------------------
-The general architecture of NSTAT is depicted in \figurename\ref{fig:nstat_architecture}.
- The NSTAT node lies at the heart of the environment and controls all others. 
-The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or 
-more physical or virtual interconnected machines. Unless otherwise stated, in 
-all our experiments every node is mapped on a separate virtual machine. 
+The general architecture of NSTAT is depicted in 
+\figurename\ref{fig:nstat_architecture}.  The NSTAT node lies at the heart of 
+the environment and controls all others. The test nodes \texttt{--}controller 
+node, SB node(s), NB node\texttt{--} are mapped on one or more physical or 
+virtual interconnected machines. Unless otherwise stated, in all our experiments 
+every node is mapped on a separate virtual machine. 
 %-------------------------------------------------------------------------------
-\par NSTAT is responsible for automating and sequencing every step of the testing
-procedure, including building and deploying components on their corresponding
-nodes, initiating and scaling SB and NB \traffic, monitoring controller operation
-in terms of correctness and performance, and producing performance reports along
-with system and application health state and profiling statistics. Each of these
-steps is highly configurable using a rich and simple JSON--based configuration
-system.
+\par NSTAT is responsible for automating and sequencing every step of the 
+nodes, initiating and scaling SB and NB \traffic, monsitoring controller 
+operation in terms of correctness and performance, and producing performance 
+reports along with system and application health state and profiling 
+statistics. Each of these steps is highly configurable using a rich and 
+simple JSON--based configuration system.
 %-------------------------------------------------------------------------------
-\par Each stress test scenario features a rich set of parameters that determine the
-interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example the number 
-of OpenFlow switches, the way they connect to the controller, the number of NB 
-application instances, the rate of NB/SB \traffic~etc., and in a 
-sense these define the "dimensions" of a stress test scenario.
+\par Each stress test scenario features a rich set of parameters that 
+determine the interaction of the SB and NB components with the controller, 
+and subsequently trigger varying controller behavior. Such parameters are for 
+example the number of OpenFlow switches, the way they connect to the 
+controller, the number of NB application instances, the rate of NB/SB \traffic
+, and others, and in a sense they define the ``dimensions'' of a stress test 
+scenario.
 %-------------------------------------------------------------------------------
 \par One of NSTAT's key features is that it allows the user to specify multiple
 values for one or more such dimensions at the same time, and the tool itself
 takes care to repeat the test over all their combinations in a single session.
-This kind of exhaustively exploring the multi--dimensional experimental space
+This kind of exhaustive exploration of the multi--dimensional experimental space
 offers a comprehensive overview of the controller's behavior on a wide range of
 conditions, making it possible to easily discover scaling trends, performance
 bounds and pathological cases.

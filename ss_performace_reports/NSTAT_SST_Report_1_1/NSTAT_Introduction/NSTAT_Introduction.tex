@@ -19,3 +19,47 @@
 \section{Introduction}
 \label{sec:NSTAT_Introduction}
 %-------------------------------------------------------------------------------
+In this report we investigate several performance and scalability aspects of 
+the OpenDaylight Lithium SR3 controller. The investigation targets the 
+following 
+objectives:
+\begin{my_itemize}
+	\item controller throughput
+  \item switch scalability
+  \item controller stability (sustained throughput)
+  \item flow scalability and provisioning time
+\end{my_itemize}
+For our evaluation we have used NSTAT \cite{}, an open source environment 
+written in Python for easily writing SDN controller stress tests and 
+executing them in a fully automated and end--to--end manner.
+%-------------------------------------------------------------------------------
+\par For Southbound (SB) \traffic generation NSTAT uses both MT--Cbench 
+\cite{MTCBENCH} and Mininet \cite{MININET}. MT--Cbench is a direct extension 
+of the Cbench \cite{CBENCH} emulator which used threading to generate OpenFlow 
+\traffic from multiple streams in parallel. The motivation behind this 
+extension was to be able to boot--up and operate network topologies with 
+OpenDaylight much larger than those with the original Cbench, by gradually 
+adding switches in groups. We note here that, as in the original Cbench, the 
+MT--Cbench switches implement only a minimal subset of the OpenFlow 1.0 
+protocol, and therefore the results presented here are expected to vary in 
+real--world deployments.
+%-------------------------------------------------------------------------------
+\par This gap is largely filled using Mininet in NSTAT as an additional SB 
+\traffic generator, as it uses OVS virtual switches, that accurately emulate 
+the OpenFlow 1.3 protocol. NSTAT provide custom handling logic \cite{} for 
+Mininet for better control over the lifecycle management of the topology. 
+Specifically, as with MT--Cbench, the main goal was to be able to control the 
+boot--up phase of switches by gradually adding them in groups.
+%-------------------------------------------------------------------------------
+\par For Northbound (NB) \traffic generation NSTAT uses custom scripts, 
+originally developed by the OpenDaylight community \cite{}, for creating and 
+writing flows to the controller configuration datastore.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \def\svgwidth{0.46\textwidth}
+    \import{Figures/}{nstat_architecture.pdf_tex}
+    \caption{NSTAT architecture}
+    \label{fig:nstat_architecture}
+\end{figure}
+%-------------------------------------------------------------------------------
