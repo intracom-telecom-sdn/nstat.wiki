@@ -18,6 +18,7 @@
 %===============================================================================
 \documentclass[10pt]{SelfArx}    % Document font size and equations flushed left
 \input{NSTAT_config/NSTAT_config}
+\usepackage[titles,subfigure]{tocloft}
 %-------------------------------------------------------------------------------
 \begin{document}
 %-------------------------------------------------------------------------------
@@ -41,8 +42,14 @@
 \pagestyle{fancy}
 \input{NSTAT_Τoolkit/NSTAT_Τoolkit}
 \input{NSTAT_Experimental_Setup/NSTAT_Experimental_Setup}
-%%%-------------------------------------------------------------------------------
-%\input{part_A_stability_stress_tests/part_A_stability_stress_tests}
+%-------------------------------------------------------------------------------
+\input{part_A_switch_scalability_tests/part_A_switch_scalability_tests}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_rpc}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_rpc_Lith}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_ds}
+\input{part_A_switch_scalability_tests/switch_scalability_tests_active_mtcbench_test_configuration_ds_Lith}
+% \input{part_A_stability_stress_tests/part_A_stability_stress_tests}
 %\input{part_A_stability_stress_tests/test_A1_500_switches_ds_mode_1h_running}
 %\input{part_A_stability_stress_tests/test_A2_500_switches_rpc_mode_1h_running}
 %\input{part_A_stability_stress_tests/test_A3_500_switches_ds_mode_12h_running}

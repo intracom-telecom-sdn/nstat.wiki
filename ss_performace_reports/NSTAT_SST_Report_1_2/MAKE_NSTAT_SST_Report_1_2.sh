@@ -1,9 +1,9 @@
 #!/bin/bash
 #===============================================================================
 #
-#         FILE:  |MAKE_NSTAT_SST_Report.sh|
+#         FILE:  |MAKE_NSTAT_SST_Report_1_2.sh|
 #
-#        USAGE:  sh MAKE_NSTAT_SST_Report.sh
+#        USAGE:  sh MAKE_NSTAT_SST_Report_1_2.sh
 #
 #  DESCRIPTION:  TODO - to be filled
 #      OPTIONS:  ---
@@ -18,7 +18,7 @@
 #    COPYRIGHT:  ---
 #===============================================================================
 
-filename="NSTAT_SST_Report"
+filename="NSTAT_SST_Report_1_2"
 
 echo ---------------------------------------------------------------------------
 echo "Hello..."$USER
@@ -26,44 +26,44 @@ echo "Cleaning the project folder at $filename project folder...";date;
 echo ---------------------------------------------------------------------------
 echo ---------------------------------------------------------------------------
 if [ -f $filename.aux ];
-	then
-	rm --r *.aux
+  then
+  rm --r *.aux
 fi
 if [ -f $filename.toc ];
-	then
-	rm --r *.toc
+  then
+  rm --r *.toc
 fi
 if [ -f $filename.idx ];
-	then
-	rm --r *.idx
+  then
+  rm --r *.idx
 fi
 if [ -f $filename.log ];
-		then
-	rm --r *.log
+    then
+  rm --r *.log
 fi
 if [ -f $filename.ilg ];
-		then
-	rm --r *.ilg
+    then
+  rm --r *.ilg
 fi
 if [ -f $filename.ind ];
-	then
-	rm --r *.ind
+  then
+  rm --r *.ind
 fi
 if [ -f $filename.bbl ];
-	then
-	rm --r *.bbl
+  then
+  rm --r *.bbl
 fi
 if [ -f $filename.tps ];
-	then
-	rm --r *.tps
+  then
+  rm --r *.tps
 fi
 if [ -f $filename.blg ];
-	then
-	rm --r *.blg
+  then
+  rm --r *.blg
 fi
 if [ -f $filename.out ];
-	then
-	rm --r *.out
+  then
+  rm --r *.out
 fi
 
 echo "-------------------------------------------------------------------------"
@@ -90,7 +90,7 @@ echo "-------------------------------------------------------------------------"
 xelatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
 clear all
 xelatex $filename -time-statistics -halt-on-error -interaction=errorstopmode
-evince $filename.pdf &
+acroread $filename.pdf &
 # ------------------------------------------------------------------------------
 echo "-------------------------------------------------------------------------"
 echo "Removing unnecessary files..."
@@ -98,44 +98,44 @@ echo "-------------------------------------------------------------------------"
 echo "Cleaning the project folder at $filename..."
 echo "-------------------------------------------------------------------------"
 if [ -f $filename.aux ];
-	then
-	rm --r *.aux
+  then
+  rm --r *.aux
 fi
 if [ -f $filename.toc ];
-	then
-	rm --r *.toc
+  then
+  rm --r *.toc
 fi
 if [ -f $filename.idx ];
-	then
-	rm --r *.idx
+  then
+  rm --r *.idx
 fi
 if [ -f $filename.log ];
-	then
-	rm --r *.log
+  then
+  rm --r *.log
 fi
 if [ -f $filename.ilg ];
-	then
-	rm --r *.ilg
+  then
+  rm --r *.ilg
 fi
 if [ -f $filename.ind ];
-	then
-	rm --r *.ind
+  then
+  rm --r *.ind
 fi
 if [ -f $filename.bbl ];
-	then
-	rm --r *.bbl
+  then
+  rm --r *.bbl
 fi
 if [ -f $filename.tps ];
-	then
-	rm --r *.tps
+  then
+  rm --r *.tps
 fi
 if [ -f $filename.blg ];
-	then
-	rm --r *.blg
+  then
+  rm --r *.blg
 fi
 if [ -f $filename.out ];
-	then
-	rm --r *.out
+  then
+  rm --r *.out
 fi
 # ------------------------------------------------------------------------------
 # EOF ODLP_TER_template.sh
