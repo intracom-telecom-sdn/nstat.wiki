@@ -1,0 +1,67 @@
+%===============================================================================
+%
+%         FILE:  |switch_scalability_tests_active_mtcbench.tex|
+%
+%        USAGE:  switch_scalability_tests_active_mtcbench.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsubsection{Native vs virtualized execution}
+\label{sec:switch_scalability_tests_active_mtcbench_native_virtual}
+%-------------------------------------------------------------------------------
+In this section we investigate the impact of virtualization on the performance
+observed for the switch scalability test case with active MT--Cbench. Two
+dif\mbox{}ferent scenarios are evaluated:
+\begin{my_itemize}
+    \item all components (controller, MT--Cbench, NSTAT) running directly on
+    bare metal
+    \item all components running within an virtual machine
+\end{my_itemize}
+The configuration of the virtual machine was the following:
+\begin{my_itemize}
+    \item Hypervisor: VirtualBox 5.0.10
+    \item Guest OS: Ubuntu 14.04 LTS, kernel 3.13.0
+    \item VM resources 16 vCPUs, 32GB RAM
+\end{my_itemize}
+On both scenarios, the same JVM parameters were used (-Xmx1024m, -Xms512m,
+--XX:+UseG1GC, -XX:MaxPermSize=512m). Also, in native execution all components
+were confined on 16 physical CPUs in order to have the same resources with the
+virtualized scenario.
+%-------------------------------------------------------------------------------
+\par NSTAT configuration
+\begin{my_itemize}
+    \item controller: ``RPC" mode, ``Lithium--design'' OpenFlow
+plugin
+    \item generator: MT--Cbench, latency mode
+    \item number of MT--Cbench threads: 1,~2,~4,~8 threads,
+    \item topology size per MT--Cbench thread: 50 switches
+    \item \traffic generation interval: 20s
+    \item group delay: 15s
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+As we can see, controller suffers a significant performance degradation in the
+virtualized case. In an effort to bridge this performance discrepancy we
+performed additional tests, assigning more vCPUs and memory to the VM, but
+without notable improvements. As the virtualized execution involves all
+components running within the same VM, without needing to perform any kind of
+inter--VM communication, we speculate that this overhead could be attributed to
+pure compute virtualization overheads.
+%-------------------------------------------------------------------------------
+\par In future releases of this report we intend to perform extensive
+experiments to assess the impact of virtualization, by evaluating additional
+hypervisors, different I/O virtualization technologies, and different
+containment options (e.g controller--only virtualization, generator--only
+virtualization, etc.). The value of this investigation will be twofold: first,
+we will better understand the sensitivities of each test scenario with respect
+to virtualization overheads, and second, we will have a comprehensive comparison
+of different virtualization technologies and options as regards performance.
