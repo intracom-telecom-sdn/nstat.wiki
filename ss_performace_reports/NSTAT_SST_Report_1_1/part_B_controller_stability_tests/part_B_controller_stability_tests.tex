@@ -19,3 +19,17 @@
 \section{Stability tests}
 \label{sec:part_B_controller_stability_tests}
 %-------------------------------------------------------------------------------
+Stability tests explore how controller throughput behaves in a large time window
+with a fixed topology connected to it. The goal is to detect performance
+fluctuations over time. The controller accepts a standard rate of incoming
+\traffic and its response throughput is being sampled periodically. NSTAT
+reporst these samples in a time series.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+        \def\svgwidth{0.495\textwidth}
+        \import{part_B_controller_stability_tests/Figures/}{sb_active_stab_mtcb_crop_final.pdf_tex}
+    \caption{Controller stability stress test with active MT--Cbench switches}
+    \label{fig:sb_active_stab_mtcb_crop_final}
+\end{figure}
+%-------------------------------------------------------------------------------

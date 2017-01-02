@@ -19,3 +19,11 @@
 \subsection{Conclusions}
 \label{sec:switch_stability_tests_active_mtcbench_conclusions}
 %-------------------------------------------------------------------------------
+The OpenDaylight Lithium SR3 release exhibits in general stable sustained
+throughput within a large 12--hour time window. This is a clear improvement over
+previous releases (e.g Helium) where controller response throughput was steadily
+degrading, to finally reach zero values. The dif\mbox{}ferent performance levels
+observed in each of the ``DataStore mode'' and ``RPC mode/Lithium--design''
+cases should be attributed probably to periodic external system loads. The
+``Lithium--design'' OF plugin implementation performs stably and with improved
+throughput, as we have seen in the switch scalability tests.
