@@ -6,7 +6,7 @@ Version=4
 MainFile=NSTAT_SST_Report_1_1.tex
 UseBibTeX=0
 UseMakeIndex=0
-ActiveProfile=MAKE_NSTAT_SST_Report_1_3
+ActiveProfile=MAKE_NSTAT_SST_Report_1_1
 ProjectLanguage=en
 ProjectDialect=US
 
