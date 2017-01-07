@@ -19,25 +19,6 @@
 \subsection{Active Multinet switches}
 \label{sec:switch_scalability_tests_active_multinet}
 %-------------------------------------------------------------------------------
-This is a switch scalability test with switches in active mode emulated using
-Multinet, \figurename\ref{fig:sb_active_scal_min_crop_final}.
-%-------------------------------------------------------------------------------
-\par Its target is to explore the maximum number of switches the
-controller can sustain while they consistently initiate \traffic~to
-it (active), and how the controller servicing throughput scales
-as more switches are being added.
-%-------------------------------------------------------------------------------
-\par The switches start sending messages after the entire topology has been 
-connected to the controller. They trigger OF1.3 PACKET\_IN messages for a 
-certain interval and at a configurable rate, and the controller replies with 
-OF1.3 FLOW\_MODs. These message types dominate the traffic exchanged between 
-the switches and the controller. Our target metric is the \textbf{throughput} of the 
-controller's outgoing OpenFlow \traffic. NSTAT uses the oftraf \cite{OFTRAF} 
-tool to measure it.
-%-------------------------------------------------------------------------------
-\par In order to push the controller performance to its limits, the controller is 
-executed on the bare metal and Multinet on a set of interconnected virtual machines.
-%-------------------------------------------------------------------------------
 \subsubsection{Test configuration}
 \label{sec:switch_scalability_tests_active_multinet_test_configuration}
 %-------------------------------------------------------------------------------

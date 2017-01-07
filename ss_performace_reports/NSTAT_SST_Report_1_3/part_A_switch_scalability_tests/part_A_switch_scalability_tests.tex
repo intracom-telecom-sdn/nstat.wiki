@@ -19,19 +19,19 @@
 \section{Switch scalability stress tests}
 \label{sec:part_A_switch_scalability_tests}
 %-------------------------------------------------------------------------------
-Switch scalability tests aim at exploring the maximum number of switches the
-controller can sustain, when switches are being gradually added either in idle
-or active mode. Apart from the maximum number of switches the controller can
-successfully see, a few more additional metrics are reported:
-\begin{my_itemize}
-  \item in idle mode tests, NSTAT also reports the topology boot--up time for
-different policies of connecting switches to the controller. From these results
-we can deduce how to optimally boot--up a certain--sized topology and connect it
-to the controller, so that the latter can successfully discover it at the
-minimum time.
-  \item in active mode tests, NSTAT also reports the controller
-  throughput, i.e. the rate at which the controller replies back to the
-  switch--initiated messages. Therefore, in this case, we also get an overview of
-  how controller throughput scales as the topology size scales.
-\end{my_itemize}
+In switch scalability tests we test controller towards different scales of 
+OpenFlow switches networks. In order to create these networks we use either MT
+--Cbench  \cite{MTCBENCH} or Multinet \cite{MULTINET}. MT--Cbench generates 
+OpenFlow traffic emulating a ``fake'' OpenFlow v1.0 switch topology. Multinet 
+utilizes Mininet \cite{MININET} and OpenVSwitch v2.3.0 \cite{OVS} to emulate 
+distributed OpenFlow v1.3  switch topologies.
 %-------------------------------------------------------------------------------
+\par In our stress tests we have experimented with topology switches operating in 
+two modes, idle and active mode: switches in idle mode do not initiate any 
+traffic to the controller, but rather respond to messages sent by it. 
+Switches in active mode consistently initiate traffic to the controller, in 
+the form of PACKET\_IN messages. In most stress tests, MT–-Cbench and Multinet 
+switches operate both in active and idle modes.
+%-------------------------------------------------------------------------------
+\par For more details refer to the previous performance report v1.2, 
+\cite{NSTATPERF13}

@@ -19,11 +19,3 @@
 \subsection{Active MT--Cbench switches}
 \label{sec:switch_scalability_tests_active_mtcbench}
 %-------------------------------------------------------------------------------
-This test is equivalent to the active Multinet switch scalability test described in
-section \ref{sec:switch_scalability_tests_active_multinet}
-%-------------------------------------------------------------------------------
-\par The switches start sending messages after the entire topology has been connected to the controller. MT--Cbench switches send artificial OF1.0 {PACKET\_IN} {messages} to the controller, which replies with also artificial OF1.0 {FLOW\_MOD} messages; these are the dominant message types during 
-execution. In order to push the controller performance to its limits, all test nodes 
-(controller, MT--Cbench) were executed on bare metal. To isolate the nodes from 
-each other, the CPU shares feature \cite{NSTATCPUSHARES} of NSTAT was used.
-%-------------------------------------------------------------------------------

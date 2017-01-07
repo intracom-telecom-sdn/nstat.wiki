@@ -19,6 +19,29 @@
 \section{NSTAT Toolkit}
 \label{sec:NSTAT_Τoolkit}
 %-------------------------------------------------------------------------------
+The NSTAT toolkit follows a modular and distributed architecture. With the term
+modular we mean that the core application works as an orchestrator that
+coordinates the testing process. It controls the lifecycle of different testing
+components and also the coordination and lifecycle management of the testing
+subject, the OpenDaylight controller. With the term distributed, we mean that
+each component, controlled by NSTAT, can either run on the same node or on
+different nodes, which can be either physical or virtual machines. In the latest
+implementation of NSTAT we introduced the use of Docker containers
+\cite{DOCKERCONTAINERS}.
+%-------------------------------------------------------------------------------
+\par With the use of containers we can isolate the separate components and their
+use of resources. In older versions of NSTAT we were using CPU affinity
+\cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In
+the following figure we see the architecture of NSTAT toolkit.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \def\svgwidth{0.46\textwidth}
+    \import{Figures/}{nstat_architecture.pdf_tex}
+    \caption{NSTAT architecture}
+    \label{fig:nstat_architecture}
+\end{figure}
+%-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
 \begin{table*}[!t]
 \caption{Stress tests experimental setup.}
@@ -29,59 +52,37 @@
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
     \hline
+    Nodes type & Docker containers (Docker version 1.12.1, build \texttt{23cf638})\footnote{For the provisioning of docker containers and their 
+interconnection, we used the docker--compose provisioning tool and docker images that we have
+created and pushed on docker hub \cite{DOCKERHUB}. All containers were running
+on the same physical server.} \\
+    \hline
     Hypervisor &  QEMU v.2.0.0 \\
     \hline
-    Guest operating system &  Ubuntu 14.04 \\
+    Container OS &  Ubuntu 14.04 \\
     \hline
-    Server platform & Dell R720 \\
+    Physical Server platform & Dell R720 \\
     \hline
     Processor model & Intel Xeon CPU E5--2640 v2 {@} 2.00GHz\\
     \hline
     Total system CPUs & 32 \\
     \hline
-    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 2 HW-threads/core {@} 2.00GHz  \\
+    CPUs conf\mbox{}iguration   &  2 sockets $\times$ 8 cores/socket $\times$ 
+2 HW-threads/core {@} 2.00GHz  \\
     \hline
-    Main memory          &  256 GB, 1.6 GHz RDIMM  \\
+    Main memory                 &  256 GB, 1.6 GHz RDIMM  \\
     \hline
     SDN Controllers under test &  {OpenDaylight Beryllium (SR1)}, {OpenDaylight
-    Boron)} \\
+    Boron (SR0)} \\
     \hline
     OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
     \hline
-    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
+    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G
+\\
     \hline
      Multinet OVS version  & 2.0.2\\
     \hline
     \end{tabular}
     }
 \end{table*}
-%-------------------------------------------------------------------------------
-The general architecture of NSTAT is depicted in \cite{NSTATPERF13}.
- The NSTAT node lies at the heart of the environment and controls all others.
-The test nodes \texttt{--}controller node, SB node(s), NB node\texttt{--} are mapped on one or
-more physical or virtual interconnected machines. Unless otherwise stated, in
-all our experiments every node is mapped on a separate virtual machine.
-%-------------------------------------------------------------------------------
-\par NSTAT is responsible for automating and sequencing every step of the testing
-procedure, including building and deploying components on their corresponding
-nodes, initiating and scaling SB and NB \traffic, monitoring controller operation
-in terms of correctness and performance, and producing performance reports along
-with system and application health state and profiling statistics. Each of these
-steps is highly configurable using a rich and simple JSON--based configuration
-system.
-%-------------------------------------------------------------------------------
-\par Each stress test scenario features a rich set of parameters that determine the
-interaction of the SB and NB components with the controller, and subsequently
-trigger varying controller behavior. Such parameters are for example the number
-of OpenFlow switches, the way they connect to the controller, the number of NB
-application instances, the rate of NB/SB \traffic~etc., and in a
-sense these define the "dimensions" of a stress test scenario.
-%-------------------------------------------------------------------------------
-\par One of NSTAT's key features is that it allows the user to specify multiple
-values for one or more such dimensions at the same time, and the tool itself
-takes care to repeat the test over all their combinations in a single session.
-This kind of exhaustively exploring the multi--dimensional experimental space
-offers a comprehensive overview of the controller's behavior on a wide range of
-conditions, making it possible to easily discover scaling trends, performance
-bounds and pathological cases.
 %-------------------------------------------------------------------------------
