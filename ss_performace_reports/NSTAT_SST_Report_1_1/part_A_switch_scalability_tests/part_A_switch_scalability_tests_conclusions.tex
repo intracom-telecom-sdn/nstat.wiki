@@ -1,0 +1,63 @@
+%===============================================================================
+%
+%         FILE:  |part_A_switch_scalability_tests.tex|
+%
+%        USAGE:  part_A_switch_scalability_tests.tex
+%
+%  DESCRIPTION:  TODO - to be filled
+%      OPTIONS:  ---
+% REQUIREMENTS:  ---
+%         BUGS:  ---
+%        NOTES:  ---
+%       AUTHOR:  INTRACOM TELECOM, |nstat@intracom-telecom|
+%      COMPANY:  INTRACOM TELECOM SA
+%      VERSION:  1.0
+%      CREATED:  |01.05.2016|
+%     REVISION:  ---
+%    COPYRIGHT:  ---
+%===============================================================================
+\subsection{Conclusions}
+\label{sec:part_A_switch_scalability_tests_conclusions}
+%-------------------------------------------------------------------------------
+In active MT--Cbench switch scalability tests the throughput in ``RPC mode'' 
+is saturated at about $85k$--$90k$ reponses$/s$ for which counts larger than 
+500. The same trend is observed with the ``Lithium--design'' OF plugin as 
+well, but now the throughput sees a notable improvement, ranging between $85k$
+--$90k$ reponses$/s$.
+%-------------------------------------------------------------------------------
+\par In ``'Datastore mode' tests, the controller can achieve 
+the same switch counts without problem, but a significantly lower throughput 
+which scales linearly with the number of switches. This is expected since the 
+controller datastore is being involved in this test case, which adds to the 
+critical path of the processing pipeline of a packet. In contrast with the 
+enhanced behaviour observed in ``RPC mode'', the ``Lithium--design'' OF 
+plugin in ``Datastore mode'' does not exhibit better or scalable throughput, 
+restricting it below 20 responses/sec for every case.
+%-------------------------------------------------------------------------------
+\par In idle Mininet switch scalability tests the main dif\mbox{}ferentiation 
+is among the Disconnected--Linear and Mesh topologies. In the first two 
+topology types NSTAT can successfully boot switches up to 200 without 
+problems. The discovery times vary significantly with the switch group size, 
+yet the controller succeeds in discovering all switches for every boot--up 
+parameter. This implies that it could perform even better, that is, with 
+switches being added at a faster pace. Booting larger topologies using 
+Mininet was impractical. For this purpose, NSTAT is currently in the process 
+of integrating Multinet \cite{} as an effective alternative for booting large 
+scale Mininet topologies in a fast and resource ef\mbox{}ficient manner. This 
+will give us the opportunity to perform tests with switch counts in the order 
+of thousands. These results will be presented in an future release of this 
+report. In mesh topologies NSTAT was able to run scalability tests, for much 
+lower counts. Indicatively, we present results for up to 25 switches. For 
+larger counts, booting the Mininet topology was impractical due to the 
+exponential link growth.
+%-------------------------------------------------------------------------------
+\par In idle MT--Cbench switch scalability tests we can observer more clearly 
+the impact of boot--up related parameters to switch scalability. 
+Specifically, as the delay between switch addition grows (``cbench\_thread\_creation\_delay\_ms''),
+the controller is able to discover more switches, presumably because it is given 
+more time to perform the necessary registration actions in its data store. This 
+is a behaviour we expect to see, in idle Mininet tests in the future, using large
+scale network emulation as we mentioned above. In any case, we stress once more 
+the value of these results: not only we can tell the absolute switch limit for a certain case,
+but we can also derive the group size/group delay parameters that will give the optimal
+boot--up time.
