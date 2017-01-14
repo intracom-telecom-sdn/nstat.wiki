@@ -38,11 +38,11 @@ restricting it below 20 responses/sec for every case.
 is among the Disconnected--Linear and Mesh topologies. In the first two 
 topology types NSTAT can successfully boot switches up to 200 without 
 problems. The discovery times vary significantly with the switch group size, 
-yet the controller succeeds in discovering all switches for every boot--up 
+yet the controller {suc-ceeds} in discovering all switches for every boot--up 
 parameter. This implies that it could perform even better, that is, with 
 switches being added at a faster pace. Booting larger topologies using 
 Mininet was impractical. For this purpose, NSTAT is currently in the process 
-of integrating Multinet \cite{} as an effective alternative for booting large 
+of integrating Multinet \cite{MULTINET} as an effective alternative for booting large 
 scale Mininet topologies in a fast and resource ef\mbox{}ficient manner. This 
 will give us the opportunity to perform tests with switch counts in the order 
 of thousands. These results will be presented in an future release of this 
@@ -52,11 +52,11 @@ larger counts, booting the Mininet topology was impractical due to the
 exponential link growth.
 %-------------------------------------------------------------------------------
 \par In idle MT--Cbench switch scalability tests we can observer more clearly 
-the impact of boot--up related parameters to switch scalability. 
+the impact of boot--up related parameters to {sw-itch} scalability. 
 Specifically, as the delay between switch addition grows (``cbench\_thread\_creation\_delay\_ms''),
 the controller is able to discover more switches, presumably because it is given 
 more time to perform the necessary registration actions in its data store. This 
-is a behaviour we expect to see, in idle Mininet tests in the future, using large
+is a behavior we expect to see, in idle Mininet tests in the future, using large
 scale network emulation as we mentioned above. In any case, we stress once more 
 the value of these results: not only we can tell the absolute switch limit for a certain case,
 but we can also derive the group size/group delay parameters that will give the optimal

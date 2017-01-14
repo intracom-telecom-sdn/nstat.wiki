@@ -22,7 +22,7 @@ ECHO Building NSTAT_SST_Report_1_1:
 ECHO *******************************************************
 xelatex -time-statistics -halt-on-error -max-print-line=120 -interaction=nonstopmode --jobname=NSTAT_SST_Report_1_1 "\input{NSTAT_SST_Report_1_1.tex}"
 cls
-echo -----------------------------------------  
+echo -----------------------------------------
 echo  Building BIBLIOGRAPHY for NSTAT_SST_Report_1_1 to get cross references and TOC (Table of contents) right...
 echo -----------------------------------------
 bibtex "NSTAT_SST_Report_1_1"
@@ -43,3 +43,8 @@ rem Remove unnecessary files
 rem --------------------------------------------------------------------------
 del *.out
 del *.aux
+del *.bbl
+del *.blg
+del *.log
+del *.idx
+del *.toc

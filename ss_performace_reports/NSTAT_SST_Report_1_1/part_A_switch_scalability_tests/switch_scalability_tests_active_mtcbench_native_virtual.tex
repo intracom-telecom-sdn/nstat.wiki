@@ -33,15 +33,15 @@ The configuration of the virtual machine was the following:
     \item Guest OS: Ubuntu 14.04 LTS, kernel 3.13.0
     \item VM resources 16 vCPUs, 32GB RAM
 \end{my_itemize}
-On both scenarios, the same JVM parameters were used (-Xmx1024m, -Xms512m,
---XX:+UseG1GC, -XX:MaxPermSize=512m). Also, in native execution all components
+On both scenarios, the same JVM parameters were used\footnote{JVM parameters:~$[$-Xmx1024m, -Xms512m,
+--XX:+UseG1GC, -XX:MaxPermSize=512m$]$}. Also, in native execution all components
 were confined on 16 physical CPUs in order to have the same resources with the
 virtualized scenario.
 %-------------------------------------------------------------------------------
 \par NSTAT configuration
 \begin{my_itemize}
     \item controller: ``RPC" mode, ``Lithium--design'' OpenFlow
-plugin
+{plug-in}
     \item generator: MT--Cbench, latency mode
     \item number of MT--Cbench threads: 1,~2,~4,~8 threads,
     \item topology size per MT--Cbench thread: 50 switches

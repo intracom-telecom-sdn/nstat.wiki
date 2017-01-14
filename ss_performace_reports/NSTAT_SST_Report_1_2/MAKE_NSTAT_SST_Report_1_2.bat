@@ -43,3 +43,8 @@ rem Remove unnecessary files
 rem --------------------------------------------------------------------------
 del *.out
 del *.aux
+del *.bbl
+del *.blg
+del *.log
+del *.idx
+del *.toc

@@ -19,3 +19,16 @@
 \subsubsection{RPC mode}
 \label{sec:switch_scalability_tests_idle_mtcbench_rpc}
 %-------------------------------------------------------------------------------
+\begin{my_itemize}
+    \item Controller: RPC mode
+    \item MT--Cbench generator: Latency mode, 50 switches per thread, [1, 2, 4
+, 8, 16,20,30, 40, 50, 60, 70, 80, 90, 100] threads, inter--thread creation delay [500, 1000, 2000, 4000, 8000, 16000] ms.
+\end{my_itemize}
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.45\textwidth]{Figures/Figure_14}
+    \caption{Switch scalability with idle MT--Cbench (RPC mode).}
+    \label{fig:Figure_14}
+\end{figure}
+%-------------------------------------------------------------------------------

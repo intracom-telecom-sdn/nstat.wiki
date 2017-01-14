@@ -19,30 +19,56 @@
 \subsection{Idle Mininet switches}
 \label{sec:switch_scalability_tests_idle_multinet}
 %-------------------------------------------------------------------------------
-%This is a switch scalability test with idle switches emulated using Multinet, 
-%\figurename\ref{fig:sb_idle_scal_min_crop_final}.
-%The objective of this test is twofold:
-%%-------------------------------------------------------------------------------
-%\begin{my_itemize}
-  %\item to find the largest number of idle switches the controller can
-  %accept and maintain.
-  %\item to find the combination of boot--up--related configuration options
-  %that leads to the fastest successful network boot--up.
-%\end{my_itemize}
-%%-------------------------------------------------------------------------------
-%Specifically, these options are the \emph{group size} at which switches are being
-%connected, and the \emph{delay} between each group. We consider a boot--up as
-%successful when all network switches have become visible in the operational 
-%data store of the controller. If not all switches have been ref\mbox{}lected in the 
-%data store within a certain deadline after the last update, we declare the 
-%boot--up as failed. NSTAT reports \textbf{the number of switches} finally discovered
-%by the controller, and the \textbf{discovery time}.
-%%-------------------------------------------------------------------------------
-%\par During main test execution Multinet switches respond to ECHO and MULTIPART
-%messages sent by the controller at regular intervals. These types of messages
-%dominate the total \traffic~volume during execution. We evaluate two different 
-%topology types, "Linear" and "Disconnected". 
-%%-------------------------------------------------------------------------------
-%\par In order to push the controller performance to its limits, the controller
-%node is executed on bare metal. Multinet is executed within a set of virtual
-%machines, see master/worker functionality of Multinet, \cite{MASTERWORKER}.
+This is a switch scalability tesst with idle switches emulated using Mininet. 
+The objectives of this test are: first, to find the largest number of idle 
+switches the controller can accept and maintain. Second, to fined the 
+combination of boot--up--related configuration keys that leads to the fastest 
+successful network boot--up. Specifically, these keys are the group size at 
+which switches are being connected, and the delay between each group. We 
+consider a boot--up as successful when all network switches have become 
+visible in the operational data store of the controller. NSTAT reports the 
+number of switches finally discovered by the controller, and the discovery 
+time.
+%-------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+    \def\svgwidth{0.465\textwidth}
+    \import{part_A_switch_scalability_tests/Figures/}{sb_idle_scal_min_crop_final.pdf_tex}
+    \caption{Representation of switch scalability stress test with idle Mininet
+    switches.}
+    \label{fig:sb_idle_scal_min_crop_final}
+\end{figure}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\par During main test execution Mininet switches respond to \texttt{ECHO} and 
+\texttt{MULTIPART} messages sent by the controller at regular intervals. 
+These types of messages dominate the total \traffic~{vol-ume} during execution.
+%-------------------------------------------------------------------------------
+\par Mininet switches are being manipulated via custom handling logic. The 
+topology types currently supported are 
+\begin{my_itemize}
+  \item Disconnected
+  \item Linear
+  \item Mesh
+\end{my_itemize}
+In order to push the controller performance to its limits, the controller 
+node was executed on bare metal. Mininet was executed within a virtual machine.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Disconnected topology]
+        {
+        \includegraphics[width=0.49\textwidth]{Figures/Figure_10}
+         \label{fig:Figure_10}
+        }
+        \subfigure[Linear topology]
+        {
+        \includegraphics[width=0.5\textwidth]{Figures/Figure_11}
+        \label{fig:Figure_11}
+        }
+        }
+        \caption{Switch scalability test with idle Mininet switches. Boot--up time Vs
+        number of network switches}
+\label{fig:Figure_10_11}
+\end{figure*}
+%-------------------------------------------------------------------------------

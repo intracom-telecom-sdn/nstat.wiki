@@ -20,7 +20,7 @@
 \label{sec:NSTAT_Experimental_Setup}
 %-------------------------------------------------------------------------------
 The setup used in all experiments included in this report is summarized in the
-Table \ref{table:experimental_setup}
+Table \ref{table:experimental_setup}.
 %-------------------------------------------------------------------------------
 \par In our stress tests we have experimented with emulated switches operating
 in two modes: switches in \textbf{idle mode} do not initiate any \traffic to
@@ -39,16 +39,17 @@ not a full-fledged, realistic OpenFlow switch emulator.
 \par Two different configurations of the controller are evaluated with MT-Cbench
 active switches: in \textbf{RPC mode} configuration, he controller is
 configured to directly reply to Packet--In's sent by the switches with a
-predefined message at the OpenFlow plugin level. In ``DataStore mode''
+predefined message at the OpenFlow plugin level. In \textbf{DataStore mode}
 configuration, the controller additionally performs updates in its data store.
-In all cases, MT-Cbench is configured to operate in ``Latency mode'', meaning
+In all cases, MT--Cbench is configured to operate in ``Latency mode'', meaning
 that each switch sends a Packet--In message only after it has received a reply
 for the previous one.
 %-------------------------------------------------------------------------------
 \par In some stress tests we also evaluate the two dif\mbox{}ferent
 implementations of the OpenFlow plugin found in the Lithium release: the
-baseline implementation, codenamed ``\textbf{Helium--design}'', and a new,
-alternative implementation codenamed ``\textbf{Lithium--design}'', \cite{,}.
+baseline implementation, codenamed ``\textbf{Helium--de-sign}'', and a new,
+alternative implementation codenamed ``\textbf{Li-thium--design}'', 
+\cite{ODLLIOPENFLOWPLUGIN,ODLHEOPENFLOWPLUGIN}.
 Unless otherwise stated, the ``\textbf{Helium--design}'' implementation is
 used by default.
 
