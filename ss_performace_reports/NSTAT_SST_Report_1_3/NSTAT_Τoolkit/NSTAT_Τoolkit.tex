@@ -29,19 +29,40 @@ different nodes, which can be either physical or virtual machines. In the latest
 implementation of NSTAT we introduced the use of Docker containers
 \cite{DOCKERCONTAINERS}.
 %-------------------------------------------------------------------------------
-\par With the use of containers we can isolate the separate components and their
-use of resources. In older versions of NSTAT we were using CPU affinity
-\cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In
-the following figure we see the architecture of NSTAT toolkit.
-%-------------------------------------------------------------------------------
 \begin{figure}[t]
 \centering
     \def\svgwidth{0.46\textwidth}
-    \import{Figures/}{nstat_architecture.pdf_tex}
+    \import{Figures/}{nstat_archtecture_final.pdf_tex}
     \caption{NSTAT architecture}
     \label{fig:nstat_architecture}
 \end{figure}
 %-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Multinet switches sit idle during main operation. ECHO and MULTIPART messages dominate the \traffic~being exchanged between the controller and the switches.]
+        {
+        \def\svgwidth{0.49\textwidth}
+%       \input{part_A_switch_scalability_tests/Figures/sb_idle_scal_min_crop_final.pdf_tex}
+        \import{part_A_switch_scalability_tests/Figures/}{sb_idle_scal_min_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_min_crop_final}
+        }\hspace{6pt}
+        \subfigure[MT--Cbench switches sit idle during main operation,
+        without sending or receiving any kind of messages.]
+        {
+        \def\svgwidth{0.49\textwidth}
+%         \input{part_A_switch_scalability_tests/Figures/sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \import{part_A_switch_scalability_tests/Figures/}{sb_idle_scal_mtcb_crop_final.pdf_tex}
+        \label{fig:sb_idle_scal_mtcb_crop_final}
+        }
+        }
+\caption{Representation of a switch scalability test with idle Multinet and MT-Cbench switches. }
+\label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
+\end{figure*}
+%-------------------------------------------------------------------------------
+\par With the use of containers\footnote{For the provisioning of docker containers and their interconnection, we used the docker--compose provisioning tool and docker images that we have created and pushed on docker hub \cite{DOCKERHUB}. All containers were running on the same physical server.} we can isolate the separate components and their use of resources. In older versions of NSTAT we were using CPU affinity
+\cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In
+the following figure we see the architecture of NSTAT toolkit.
 %-------------------------------------------------------------------------------
 \begin{table*}[!t]
 \caption{Stress tests experimental setup.}
@@ -52,12 +73,7 @@ the following figure we see the architecture of NSTAT toolkit.
     \hline
     Host operating system & Centos 7, kernel 3.10.0 \\
     \hline
-    Nodes type & Docker containers (Docker version 1.12.1, build \texttt{23cf638})\footnote{For the provisioning of docker containers and their 
-interconnection, we used the docker--compose provisioning tool and docker images that we have
-created and pushed on docker hub \cite{DOCKERHUB}. All containers were running
-on the same physical server.} \\
-    \hline
-    Hypervisor &  QEMU v.2.0.0 \\
+    Nodes type & Docker containers (Docker version 1.12.1, build \texttt{23cf638}) \\
     \hline
     Container OS &  Ubuntu 14.04 \\
     \hline
@@ -75,12 +91,9 @@ on the same physical server.} \\
     SDN Controllers under test &  {OpenDaylight Beryllium (SR1)}, {OpenDaylight
     Boron (SR0)} \\
     \hline
-    OpenDaylight configuration  & OF plugin implementation: "Helium design"\\
+    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G\\
     \hline
-    Controller JVM options &  -Xmx8G, -Xms8G,~-XX:+UseG1GC,~-XX:MaxPermSize=8G
-\\
-    \hline
-     Multinet OVS version  & 2.0.2\\
+     Multinet OVS version  & 2.3.0\\
     \hline
     \end{tabular}
     }

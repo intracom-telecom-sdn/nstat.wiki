@@ -40,3 +40,51 @@ timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) int
 In this test, Multinet switches operate in idle mode, without initiating any 
 \traffic~apart from the MULTIPART and ECHO messages with which they reply to 
 controller's requests at regular intervals.
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+		    %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_1000.pdf_tex}
+        \label{fig:end_to_end_installation_N_1000}				
+        }
+        \subfigure[Flow operations: 10\textsuperscript{3}.]
+        {
+			  \def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_10000.pdf_tex}
+        \label{fig:end_to_end_installation_N_10000}
+        }
+        }
+			  \caption{Flow scalability stress test result. Comparison performance 
+				for add controller time/rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Add controller time is forced to -1 when test fails. Add controller time/rate vs number of switches for N=10\textsuperscript{4} f\mbox{}low operations.}
+\label{fig:end_to_end_installation_N_1000_10000}
+\end{figure*}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+\begin{figure*}[!t]
+\centerline{
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+				\def\svgwidth{0.475\textwidth}
+		    %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_100000.pdf_tex}
+        \label{fig:end_to_end_installation_N_100000}				
+        }
+        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        {
+			  \def\svgwidth{0.475\textwidth}
+				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
+				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_1000000.pdf_tex}
+        \label{fig:end_to_end_installation_N_1000000}
+        }
+        }
+			  \caption{Flow scalability stress test result. Comparison performance 
+				for add controller time/rate vs number of switches for various numbers of 
+				f\mbox{}low operations N. Add controller time is forced to -1 when test fails. Add controller time/rate vs number of switches for N=10\textsuperscript{6} f\mbox{}low operations.}
+\label{fig:end_to_end_installation_N_100000_1000000}
+\end{figure*}
+%-------------------------------------------------------------------------------
