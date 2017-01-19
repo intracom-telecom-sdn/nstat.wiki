@@ -60,9 +60,9 @@
     \put(0.08619468,0.035){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%
     \put(0.07964719,0.05677268){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%	
     \put(0.045,0.22507796){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{500}}}%
-    \put(0.036,0.39709198){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
-    \put(0.036,0.57099673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
-    \put(0.036,0.7420654){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
+    \put(0.034,0.39709198){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
+    \put(0.034,0.57099673){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
+    \put(0.034,0.7420654){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
 	}
 	{\tiny
     \put(0.08351486,0.6084257){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15 | 1536.22}}}%

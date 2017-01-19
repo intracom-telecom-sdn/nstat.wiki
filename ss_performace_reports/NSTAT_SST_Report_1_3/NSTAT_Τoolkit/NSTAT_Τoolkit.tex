@@ -21,11 +21,11 @@
 %-------------------------------------------------------------------------------
 The NSTAT toolkit follows a modular and distributed architecture. With the term
 modular we mean that the core application works as an orchestrator that
-coordinates the testing process. It controls the lifecycle of different testing
+coordinates the testing process. It controls the lifecycle of dif\mbox{}ferent testing
 components and also the coordination and lifecycle management of the testing
 subject, the OpenDaylight controller. With the term distributed, we mean that
 each component, controlled by NSTAT, can either run on the same node or on
-different nodes, which can be either physical or virtual machines. In the latest
+dif\mbox{}ferent nodes, which can be either physical or virtual machines. In the latest
 implementation of NSTAT we introduced the use of Docker containers
 \cite{DOCKERCONTAINERS}.
 %-------------------------------------------------------------------------------
@@ -60,7 +60,7 @@ implementation of NSTAT we introduced the use of Docker containers
 \label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
-\par With the use of containers\footnote{For the provisioning of docker containers and their interconnection, we used the docker--compose provisioning tool and docker images that we have created and pushed on docker hub \cite{DOCKERHUB}. All containers were running on the same physical server.} we can isolate the separate components and their use of resources. In older versions of NSTAT we were using CPU affinity
+\par With the use of containers\footnote{For the provisioning of docker containers and their interconnection, we used the docker--compose provisioning tool and docker images that we have created and pushed on docker hub \cite{DOCKERHUB}. All containers were running on the same physical server.} we can isolate the separate components and their use of resources. In older versions of NSTAT we were using CPU af\mbox{}finity
 \cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In
 the following figure we see the architecture of NSTAT toolkit.
 %-------------------------------------------------------------------------------

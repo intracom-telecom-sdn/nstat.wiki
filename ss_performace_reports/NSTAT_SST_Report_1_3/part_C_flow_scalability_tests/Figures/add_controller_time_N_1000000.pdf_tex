@@ -63,7 +63,7 @@
     \put(0.64277364,0.46965846){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050 | 1116.14}}}%
     \put(0.66867796,0.64936524){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1200 | 1611.04}}}%
     \put(0.84656391,0.50862791){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950 | 1205.91}}}%
-	  \put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
+	\put(0.17337799,0.72653627){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
     \put(0.17131393,0.69247988){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
 	}
 	{\footnotesize
@@ -72,7 +72,7 @@
     \put(0.025,0.41079982){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1000}}}%
     \put(0.025,0.58526417){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1500}}}%
     \put(0.025,0.7566928){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{2000}}}%
-	  \put(0.96879958,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
+	\put(0.96879958,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
     \put(0.67256134,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{3}}}}%
     \put(0.36669809,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{2}}}}%
     \put(0.0704599,0.04){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%

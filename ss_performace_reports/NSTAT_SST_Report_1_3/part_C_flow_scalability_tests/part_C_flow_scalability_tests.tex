@@ -33,8 +33,8 @@ timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) int
 \begin{my_itemize}
 	\item \textbf{Add controller time} (t\textsubscript{add}): the time needed for all requests to be sent 
 	and their response to be received (as in \cite{OPENDAYLIGHT}). 
-	\item \textbf{Add controller rate} (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of flows to be installed by worker threads.
-	\item  \textbf{End--to--end installation time} (t\textsubscript{e2e}): the time from the first flow installation request until all flows have been installed and become visible in the operational data store.
+	\item \textbf{Add controller rate} (r\textsubscript{add}): r\textsubscript{add} = N / t\textsubscript{add}, where N the aggregate  number of f\mbox{}lows to be installed by worker threads.
+	\item  \textbf{End--to--end installation time} (t\textsubscript{e2e}): the time from the first f\mbox{}low installation request until all f\mbox{}lows have been installed and become visible in the operational data store.
 	\item \textbf{End-to-end installation rate} (r\textsubscript{e2e}): r\textsubscript{e2e} = N / t\textsubscript{e2e} 
 \end{my_itemize}
 In this test, Multinet switches operate in idle mode, without initiating any 
@@ -43,14 +43,14 @@ controller's requests at regular intervals.
 %-------------------------------------------------------------------------------
 \begin{figure*}[!t]
 \centerline{
-        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        \subfigure[Flow operations: 10\textsuperscript{3}.]
         {
 				\def\svgwidth{0.475\textwidth}
 		    %\input{part_C_flow_scalability_tests/Figures/add_controller_time_N_100000.pdf_tex}
 				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_1000.pdf_tex}
         \label{fig:end_to_end_installation_N_1000}				
         }
-        \subfigure[Flow operations: 10\textsuperscript{3}.]
+        \subfigure[Flow operations: 10\textsuperscript{4}.]
         {
 			  \def\svgwidth{0.475\textwidth}
 				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}
@@ -74,7 +74,7 @@ controller's requests at regular intervals.
 				\import{part_C_flow_scalability_tests/Figures/}{end_to_end_installation_N_100000.pdf_tex}
         \label{fig:end_to_end_installation_N_100000}				
         }
-        \subfigure[Flow operations: 10\textsuperscript{5}.]
+        \subfigure[Flow operations: 10\textsuperscript{6}.]
         {
 			  \def\svgwidth{0.475\textwidth}
 				%\input{part_C_flow_scalability_tests/Figures/add_controller_rate_N_100000.pdf_tex}

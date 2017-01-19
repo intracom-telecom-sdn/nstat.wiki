@@ -50,11 +50,15 @@
   \makeatother%
   \begin{picture}(1,0.79501158)%
     \put(0,0){\includegraphics[width=\unitlength]{end_to_end_installation_N_100000.pdf}}%
+	{\footnotesize
     \put(0.34564593,0.00629708){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of network switches [N]}}}%
     \put(0.02306864,0.12388184){\color[rgb]{0,0,0}\rotatebox{90}{\makebox(0,0)[lb]{\smash{flows controller installation rate [Flows/s]}}}}%
     \put(0.36810077,0.77194293){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{number of flows: N = 100000}}}%
+		}
+	{\tiny
     \put(0.17695646,0.70945529){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Beryllium}}}%
     \put(0.17695646,0.67764628){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{Boron}}}%
+ 
     \put(0.12377368,0.09592153){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|-1}}}%
     \put(0.13424535,0.2791758){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{15|76.48}}}%
     \put(0.2222074,0.56295812){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{30|207.6}}}%
@@ -67,16 +71,19 @@
     \put(0.72694197,0.43101507){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1200|153.58}}}%
     \put(0.66934779,0.56714681){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{1050|209.06}}}%
     \put(0.86307371,0.10325172){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{4950|-1}}}%
+		}
+		{\footnotesize
     \put(0.08597531,0.08322658){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{0}}}%
-    \put(0.96944972,0.04460442){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{104}}}%
-    \put(0.67938435,0.04458749){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{103}}}%
-    \put(0.3798934,0.04458749){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{102}}}%
-    \put(0.08982764,0.04458749){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{101}}}%
+    \put(0.96944972,0.038){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{4}}}}%
+    \put(0.67938435,0.038){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{3}}}}%
+    \put(0.3798934,0.038){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{2}}}}%
+    \put(0.08982764,0.038){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{10\textsuperscript{1}}}}%
     \put(0.07243619,0.1910355){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{50}}}%
-    \put(0.0714631,0.30294044){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
-    \put(0.05881298,0.4119261){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{150}}}%
-    \put(0.05881298,0.52480411){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
-    \put(0.05686681,0.63378976){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{250}}}%
-    \put(0.05589372,0.74374852){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{300}}}%
+    \put(0.055,0.30294044){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{100}}}%
+    \put(0.055,0.4119261){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{150}}}%
+    \put(0.055,0.52480411){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{200}}}%
+    \put(0.055,0.63378976){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{250}}}%
+    \put(0.055,0.74374852){\color[rgb]{0,0,0}\makebox(0,0)[lb]{\smash{300}}}%
+		}
   \end{picture}%
 \endgroup%

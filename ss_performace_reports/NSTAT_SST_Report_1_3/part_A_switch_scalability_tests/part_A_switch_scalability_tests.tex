@@ -19,17 +19,17 @@
 \section{Switch scalability stress tests}
 \label{sec:part_A_switch_scalability_tests}
 %-------------------------------------------------------------------------------
-In switch scalability tests we test controller towards different scales of 
+In switch scalability tests we test controller towards dif\mbox{}ferent scales of 
 OpenFlow switches networks. In order to create these networks we use either MT
 --Cbench  \cite{MTCBENCH} or Multinet \cite{MULTINET}. MT--Cbench generates 
-OpenFlow traffic emulating a ``fake'' OpenFlow v1.0 switch topology. Multinet 
+OpenFlow \traffic emulating a ``fake'' OpenFlow v1.0 switch topology. Multinet 
 utilizes Mininet \cite{MININET} and OpenVSwitch v2.3.0 \cite{OVS} to emulate 
 distributed OpenFlow v1.3  switch topologies.
 %-------------------------------------------------------------------------------
 \par In our stress tests we have experimented with topology switches operating in 
 two modes, idle and active mode: switches in idle mode do not initiate any 
-traffic to the controller, but rather respond to messages sent by it. 
-Switches in active mode consistently initiate traffic to the controller, in 
+\traffic to the controller, but rather respond to messages sent by it. 
+Switches in active mode consistently initiate \traffic to the controller, in 
 the form of PACKET\_IN messages. In most stress tests, MT–-Cbench and Multinet 
 switches operate both in active and idle modes.
 %-------------------------------------------------------------------------------
