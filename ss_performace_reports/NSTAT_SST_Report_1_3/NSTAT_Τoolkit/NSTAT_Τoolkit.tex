@@ -60,9 +60,9 @@ implementation of NSTAT we introduced the use of Docker containers
 \label{fig:sb_idle_scal_min_crop_final_sb_idle_scal_mtcb_crop_final}
 \end{figure*}
 %-------------------------------------------------------------------------------
-\par With the use of containers\footnote{For the provisioning of docker containers and their interconnection, we used the docker--compose provisioning tool and docker images that we have created and pushed on docker hub \cite{DOCKERHUB}. All containers were running on the same physical server.} we can isolate the separate components and their use of resources. In older versions of NSTAT we were using CPU af\mbox{}finity
-\cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In
-the following figure we see the architecture of NSTAT toolkit.
+\par With the use of containers\footnote{The provisioning of docker containers along with their interconnection, is achieved with the use of 1) the docker--compose provisioning tool and 2) the pre--built docker images which are present at docker hub \cite{DOCKERHUB}. All containers were running on the same physical server.} we can isolate the separate components and their use of resources. In older versions of NSTAT we were using CPU af\mbox{}finity
+\cite{NSTATCPUSHARES,OPENDAYLIGHT} to achieve this resource isolation. In 
+\figurename\ref{fig:nstat_architecture} NSTAT toolkit architecture is depicted.
 %-------------------------------------------------------------------------------
 \begin{table*}[!t]
 \caption{Stress tests experimental setup.}
