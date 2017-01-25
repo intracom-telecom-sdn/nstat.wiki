@@ -17,7 +17,7 @@
 **Emulators**
 
 - [MT Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
-- [[NorthBound flow generator]]
+- [[NorthBound flow generator]](https://github.com/intracom-telecom-sdn/nstat-nb-generator#nstat-northbound-generator)
 
 **Design**
 
