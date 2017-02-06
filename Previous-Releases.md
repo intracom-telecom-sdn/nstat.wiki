@@ -1,5 +1,33 @@
 # Previous releases
 
+## Release 1.3 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
+
+- __Multinet based southBound idle stability tests__: in the current NSTAT release
+this kind of tests are performed after utilizing the advantages offered by the
+[multinet](https://github.com/intracom-telecom-sdn/multinet) tool. Therefore,
+large scale topologies can be created in a fast and resource efficient way giving
+NSTAT the ability to stress an SDN controller, in a much wider range in terms of
+switch scalability.
+
+- __Multinet based southBound active stability tests__: the current NSTAT release
+supports initiating OpenFlow traffic transmission from Mininet switches to the
+controller's southbound interface. Each switch initiates traffic by having one
+of its attached hosts to generate traffic ([Mausezahn](http://www.perihel.at/sec/mz/mzguide.html), etc) towards another
+attached host on the same switch. Controller is able to learn the switches
+topology and forwards the packets along with their corresponding flows via the
+L2swicth feature. In comparison to MT-Cbench active switches, NSTAT now performs
+active stress tests with a more realistic OF switch implementation (OF 1.3) giving
+the ability for more accurate results.
+
+- __Traffic monitoring__: the current release of NSTAT allows for monitoring the
+controller response throughput to the SouthBound devices connected to it. The
+rationale is to be able to track the throughput at a given time while a stress
+test still runs. This is achieved by sniffing the OF packets sent by the
+controller to the switches using the
+[oftraf](https://github.com/intracom-telecom-sdn/oftraf) tool which utilizes
+external tools i.e `pcap` library etc.
+
+
 ## Release 1.2 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
 
