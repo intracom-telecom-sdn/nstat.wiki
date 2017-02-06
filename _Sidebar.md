@@ -35,4 +35,3 @@
 - [[ODL Helium SR3 switch scalability results]]
 - [[ODL Helium SR3 stability results]]
 - [[ODL Lithium SR1 stability results]]
-- [[Capping controller and emulator CPU resources in collocated tests]]
