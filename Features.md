@@ -66,7 +66,7 @@ See the [future releases](https://github.com/intracom-telecom-sdn/nstat/wiki/Fut
 
 ## Previous releases features
 
-- [Release 1.3](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-12-eunomia-features)
+- [Release 1.3](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-13-eunomia-features)
 - [Release 1.2](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-12-eunomia-features)
 - [Release 1.1](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-11-eunomia-features)
 - [Release 1.0](https://github.com/intracom-telecom-sdn/nstat/wiki/Previous-Releases#release-10-eunomia-features)
