@@ -26,7 +26,7 @@ well, but now the throughput sees a notable improvement, ranging between $85k$
 --$90k$ reponses$/s$.
 %-------------------------------------------------------------------------------
 \par In ``'Datastore mode' tests, the controller can achieve 
-the same switch counts without problem, but a significantly lower throughput 
+the same switch counts without problem, but a significantly lower {thro-ughput} 
 which scales linearly with the number of switches. This is expected since the 
 controller datastore is being involved in this test case, which adds to the 
 critical path of the processing pipeline of a packet. In contrast with the 
@@ -36,7 +36,7 @@ restricting it below 20 responses/sec for every case.
 %-------------------------------------------------------------------------------
 \par In idle Mininet switch scalability tests the main dif\mbox{}ferentiation 
 is among the Disconnected--Linear and Mesh topologies. In the first two 
-topology types NSTAT can successfully boot switches up to 200 without 
+topology types NSTAT can successful\mbox{}ly boot {swit-ches} up to 200 without 
 problems. The discovery times vary significantly with the switch group size, 
 yet the controller {suc-ceeds} in discovering all switches for every boot--up 
 parameter. This implies that it could perform even better, that is, with 
