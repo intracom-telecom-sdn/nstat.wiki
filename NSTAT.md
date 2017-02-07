@@ -60,10 +60,11 @@ NSTAT provides fully automated controller and emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
 those components.
 
-This handling logic is responsible for getting any controller/soutbound/northbound
-appication software on the NSTAT workspace in order these components are available
-for the test and finally cleaning the NSTAT workspace from the aforementioned
-application software, once the test execution is over.
+This handling logic is responsible for getting (```build``` handler) any
+controller/soutbound/northbound appication software on the NSTAT workspace in
+order these components are available for the test and finally cleaning
+(```clean``` handler) the NSTAT workspace from the aforementioned application
+software, once the test execution is over.
 
 The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 section describes the conventions that the handling logic of a component should
@@ -73,7 +74,7 @@ adhere to, in order for NSTAT to be able to execute tests with that component.
 
 ```bash
 $ python3.4 ./nstat_orchestrator --help
-usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
+usage: nstat_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
                              --ctrl-base-dir CTRL_BASE_DIR
                              --sb-emulator-base-dir SB_EMU_BASE_DIR
                              [--nb-emulator-base-dir NB_EMU_BASE_DIR]
@@ -123,7 +124,7 @@ The command-line options for NSTAT are:
   execution stage from NSTAT work-flow will be bypassed and an existing
   generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
-  directory containing the controller handlers.
+  directory containing the controller ```build/clean`` handlers.
 - `--sb-emulator-base-dir` specifies the southbound generator base directory,
 i.e. the directory containing southbound emulator ```build/clean``` handlers
 - `--nb-emulator-base-dir` specifies the northbound emulator base directory,
