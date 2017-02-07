@@ -25,7 +25,7 @@ initiating Packet-In events).
   - __network emulator__: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench),
   check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches) the test description.
   - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet),
-  check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches) the test description.
+  check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches) the test description.
 
 - __sb_idle_scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
   - __goal__: explore the maximum number of switches the controller can sustain, and how
@@ -33,20 +33,20 @@ initiating Packet-In events).
   latter can successfully discover it at the minimum time.
   - __network emulator__: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
   (switches are of OF1.0 and no other topology alternative is available apart from
-  disconnected.) check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) the test description
+  disconnected.) check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) the test description
   - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches) the test description.
 
 
 - __sb_active_stability__ test with switches in  __active mode__.
   - goal: explore how  controller throughput behaves in a large time window,
   with a fixed topology connected and sending traffic to it.
-  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench), check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) the
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) the
   test description.
 
 - __sb_idle_stability__ test with switches in  __idle mode__.
   - goal: explore how  controller throughput behaves in a large time window,
   with a fixed topology connected while no traffic is present.
-  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check (here)https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches) the test description.
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here]https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches) the test description.
 
 - __nb_active_scalability__
 __flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Multinet__ topology.
@@ -56,50 +56,48 @@ __flow scalability__ test, with NorthBound clients (apps) installing flows on th
   - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
   the test description.
 
-NSTAT provides fully automated controller and generator/emulator lifecycle
+NSTAT provides fully automated controller and emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
-those components. The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
+those components.
+
+This handling logic is responsible for getting any controller/soutbound/northbound
+appication software on the NSTAT workspace in order these components are available
+for the test and finally cleaning the NSTAT workspace from the aforementioned
+application software, once the test execution is over.
+
+The [code design](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 section describes the conventions that the handling logic of a component should
 adhere to, in order for NSTAT to be able to execute tests with that component.
-Currently NSTAT provides handling logic for the following components:
-*  [OpenDaylight Beryllium](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium/distribution-karaf-0.4.0-Beryllium.zip) controller
-*  [OpenDaylight Beryllium RC2](https://nexus.opendaylight.org/content/repositories/autorelease-1058/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium-RC2/distribution-karaf-0.4.0-Beryllium-RC2.zip) controller
-*  [OpenDaylight Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip) controller
-*  [OpenDaylight Lithium SR2](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.2-Lithium-SR2/distribution-karaf-0.3.2-Lithium-SR2.zip) controller
-*  [OpenDaylight Lithium SR1](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.1-Lithium-SR1/distribution-karaf-0.3.1-Lithium-SR1.zip) controller
-*  [OpenDaylight Helium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.2.3-Helium-SR3/distribution-karaf-0.2.3-Helium-SR3.zip) controller
-*  [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator
-*  [Multinet](https://github.com/intracom-telecom-sdn/multinet) emulator
 
 ## Usage
 
 ```bash
-$ python ./test_orchestrator --help
+$ python3.4 ./nstat_orchestrator --help
 usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
-                            --ctrl-base-dir CTRL_BASE_DIR --gen-base-dir
-                            GEN_BASE_DIR --json-config JSON_CONFIG
-                            --json-output JSON_OUTPUT --html-report
-                            HTML_REPORT [--log-file LOG_FILE] --output-dir
-                            OUTPUT_DIR
+                             --ctrl-base-dir CTRL_BASE_DIR
+                             --sb-emulator-base-dir SB_EMU_BASE_DIR
+                             [--nb-emulator-base-dir NB_EMU_BASE_DIR]
+                             --json-config JSON_CONFIG --json-output
+                             JSON_OUTPUT --html-report HTML_REPORT
+                             [--log-file LOG_FILE] --output-dir OUTPUT_DIR
+                             [--logging-level LOGGING_LEVEL]
 
   -h, --help            show this help message and exit
   --test TEST_TYPE      Test type:
-                                  {sb_active_scalability_mtcbench,
-                                  sb_active_stability_mtcbench,
-                                  sb_active_scalability_multinet,
-                                  sb_idle_scalability_mtcbench,
-                                  sb_idle_scalability_multinet,
-                                  sb_idle_stability_multinet,
-                                  nb_active_scalability_multinet}
+                                  {sb_active_scalability,
+                                  sb_idle_scalability,
+                                  sb_active_stability,
+                                  sb_idle_stability,
+                                  nb_active_scalability}
   --bypass-execution    bypass test execution and proceed to report
-                        generation, based on a previous output.
+                        generation, based on an existing output.
   --ctrl-base-dir CTRL_BASE_DIR
                         controller base directory
-  --sb-generator-base-dir SB_GEN_BASE_DIR
-                        southbound traffic generator base directory,
-                        supported generators: MT-Cbench, Mininet or Multinet
-  --nb-generator-base-dir SB_GEN_BASE_DIR
-                        northbound traffic generator base directory
+  --sb-emulator-base-dir SB_EMU_BASE_DIR
+                        southbound emulator base directory,
+                        supported network emulators: MT-Cbench, Multinet
+  --nb-emulator-base-dir NB_EMU_BASE_DIR
+                        northbound emulator base directory
   --json-config JSON_CONFIG
                         json test input (configuration) file name
   --json-output JSON_OUTPUT
@@ -110,7 +108,7 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
   --output-dir OUTPUT_DIR
                         result files output directory
   --logging-level LOGGING_LEVEL
-                        log level set. Possible values are:
+                        LOG level set. Possible values are:
                         INFO
                         DEBUG (default)
                         ERROR
@@ -118,20 +116,18 @@ usage: test_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
 
 The command-line options for NSTAT are:
 
-- `--test` can be set to any of the supported test scenarios described above (sb_active_scalability_mtcbench,
-                                  sb_active_stability_mtcbench, sb_active_scalability_multinet,
-                                  sb_idle_scalability_mtcbench, sb_idle_scalability_multinet,
-                                  sb_idle_stability_multinet, nb_active_scalability_multinet)
+- `--test` can be set to any of the supported test scenarios described above (sb_active_scalability,
+                                  sb_idle_scalability, sb_active_stability,
+                                  sb_idle_stability, nb_active_scalability)
 - `--bypass-execution` (optional) if this option is specified, the test
-  execution stage from NSTAT work-flow will be bypassed and a previously
+  execution stage from NSTAT work-flow will be bypassed and an existing
   generated JSON output will be used to produce the `*.html` report.
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller handlers.
-- `--sb-generator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing southbound emulator handlers (MT-Cbench, Multinet
-etc.)
-- `--nb-generator-base-dir` specifies the northbound generator base directory,
-i.e. the directory containing northbound emulator handlers.
+- `--sb-emulator-base-dir` specifies the southbound generator base directory,
+i.e. the directory containing southbound emulator ```build/clean``` handlers
+- `--nb-emulator-base-dir` specifies the northbound emulator base directory,
+i.e. the directory containing northbound emulator ```build/clean``` handlers.
 - `--json-config` specifies the name of the JSON file containing the test
 configuration parameters.
 - `--json-output` specifies the name of the JSON output file produced after
