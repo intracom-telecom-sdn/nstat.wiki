@@ -17,46 +17,44 @@ http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=900708
 
 NSTAT currently supports the following stress test scenarios:
 
-- __switch scalability__ test, with switches in  __active mode__ (consistently
+- __sb_active_scalability__ test, with switches in  __active mode__ (consistently
 initiating Packet-In events).
-  - __goal__: Explore the maximum number of switches the controller can sustain, and
+  - __goal__: explore the maximum number of switches the controller can sustain, and
    how the controller throughput scales with the topology size while traffic is
    present between the controller and switches
   - __network emulator__: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench),
-  check the [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)_
+  check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches) the test description.
   - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet),
-  check the [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches)
+  check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches) the test description.
 
-
-- __switch scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
+- __sb_idle_scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
   - __goal__: explore the maximum number of switches the controller can sustain, and how
   a certain-sized topology should be connected to the controller so that the
   latter can successfully discover it at the minimum time.
   - __network emulator__: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
   (switches are of OF1.0 and no other topology alternative is available apart from
-  disconnected.) check the [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
-  - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check the [test_description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches)
+  disconnected.) check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches) the test description
+  - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches) the test description.
 
 
-- __controller stability_ test with switches in  __active mode__.
+- __sb_active_stability__ test with switches in  __active mode__.
   - goal: explore how  controller throughput behaves in a large time window,
   with a fixed topology connected and sending traffic to it.
-  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench), check the
-  [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches)
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench), check (here)(https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches) the
+  test description.
 
-- __controller stability_ test with switches in  __idle mode__.
+- __sb_idle_stability__ test with switches in  __idle mode__.
   - goal: explore how  controller throughput behaves in a large time window,
   with a fixed topology connected while no traffic is present.
-  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check the [test description]https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check (here)https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches) the test description.
 
-
-
-- [nb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
+- __nb_active_scalability__
 __flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Multinet__ topology.
   - goal: discover the maximum number of flows the controller can handle from
   the NB interface, and how a given number of flows should be issued to the
   controller so that it can successfully install them on the switches
-  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches):
+  the test description.
 
 NSTAT provides fully automated controller and generator/emulator lifecycle
 management. For this to be possible, it must be supplied with handling logic for
