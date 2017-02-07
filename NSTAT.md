@@ -12,38 +12,37 @@ Each repetition produces a set of performance results and statistics
 which are stored in an output JSON file.
 At the end, NSTAT scans this file and produces a detailed report and
 plots based on user configuration, all in a single HTML file.
-
+http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=900708
 ## NSTAT stress tests
 
 NSTAT currently supports the following stress test scenarios:
 
-- [sb_active_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches):
-__switch scalability__ test, with switches in
-  __active mode__ (consistently initiating Packet-In events).
-  - goal: Explore the maximum number of switches the
-  controller can sustain, and how the controller throughput scales with the
-  topology size.
-  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
-- [sb_active_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches):
-__switch scalability__ test, with switches in __active mode__ (consistently
+- __sb_active_scalability__ test, with switches in  __active mode__ (consistently
 initiating Packet-In events).
-  - goal: explore the maximum number of switches the controller can sustain, and how
-the controller throughput scales with the topology size while traffic is
-present between the controller and switches.
-  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-(in order to achieve large scale topologies).
-- [sb_idle_scalability_multinet](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches):
-__switch scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
+  - goal: Explore the maximum number of switches the controller can sustain, and
+   how the controller throughput scales with the topology size while traffic is
+   present between the controller and switches
+  - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench),
+  [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches):
+__switch scalability__
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet),
+  [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches):
+__switch scalability__
+
+
+- __switch scalability__ test, with switches in __idle mode__ (not actively initiating traffic).
   - goal: explore the maximum number of switches the controller can sustain, and how
   a certain-sized topology should be connected to the controller so that the
   latter can successfully discover it at the minimum time.
-  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
-- [sb_idle_scalability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches):
-__switch scalability__ test, with switches in __idle mode__.
-  - goal: same as for the `sb_idle_scalability_multinet` stress test, however
-  switches are of OF1.0 and no other topology alternative is available apart from
-  disconnected.
   - network emulator: [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
+  (switches are of OF1.0 and no other topology alternative is available apart from
+  disconnected.)
+  [test description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches):
+__switch scalability__
+  - network emulator: [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  [test_description](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-Multinet-switches):
+
+
 - [sb_active_stability_mtcbench](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches):
  __controller stability__ test, with switches in  __active mode__.
   - goal: explore how  controller throughput behaves in a large time window,
