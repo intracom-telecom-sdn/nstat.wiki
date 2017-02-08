@@ -53,10 +53,9 @@ page.
 
 - [06/29/2015]: Performance Stress Tests Report v1.0: **"Lithium vs Helium Comparison"**: ([pdf](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.0.pdf))
 
-
-- Indicative experimental results from [switch scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-switch-scalability-results)
+Indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-switch-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-stability-results)
-test cases with OpenDaylight controller are provided. The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-emulator-CPU-resources-in-collocated-tests) page shows the performance effect of allocating different CPU partitions to test components.
+test cases with OpenDaylight controller are also provided.
 
 The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) page
 shows the performance effect of allocating different CPU partitions
