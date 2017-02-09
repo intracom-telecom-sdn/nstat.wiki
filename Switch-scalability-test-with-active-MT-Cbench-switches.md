@@ -21,58 +21,62 @@ generator and not a full-fledged, realistic OF switch emulator.
 A switch scalability test with active MT-Cbench switches can be started by
 specifying the following options in NSTAT command line:
 
-- `--test=sb_active_scalability_mtcbench`
+- `--test=sb_active_scalability`
 - `--sb-generator-base-dir=<MT-Cbench dir>`
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
-`_sb_active_scalability_mtcbench` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config` option to run
-a sample test. For larger-scale stress tests, have a look at the corresponding
-files under the `stress_test/stress_test_confs/` directory.
+The `MT-Cbench dir` defined as value of `--sb-generator-base-dir` parameter, is
+under the path `emulators/mt-cbench`. The full path of this location should be
+given, as this value will be used as base path for the location of other files
+related to MT-Cbench in test. Under the `stress_test/sample_test_confs/<controller_name>/`
+directories, the JSON files ending in `_sb_active_scalability_mtcbench` can be
+handled as template configuration files for this kind of test scenario. You can
+specify them to the `--json-config` option to run a sample test. For
+larger-scale stress tests, have a look at the corresponding files under the
+`stress_test/stress_test_confs/<controller_name>/` directories.
 
 ### Nodes deployment
 
 *  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
    up to step 3.
-*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
-   comments from the following section:
 
-   ```rb
-   # VMs setup for sample MT-Cbench tests------------------------------------------
-   nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
-   nstat_node_vm_ram_arr = [2048, 16384, 2048]
-   nstat_node_vm_cpu_arr = [1, 4, 1]
-   ```
+For this test 3 nodes are required.
+- NSTAT node
+- controller node
+- SouthBound emulator node (MT-Cbench)
 
-   comment out all other sections:
+In order to deploy these nodes, based on docker containers, we have two options
+- download the prebuilt environment from DockerHub
+- build your own container locally using the provided `Dockerfiles` for proxy
+  and no-proxy environments, under the path `<project_path>/deploy/docker`
 
+In both cases you have to install docker and add your user to the docker group
+see installation wiki for more details.
 
-   ```rb
-   # VMs setup for sample Multinet tests-------------------------------------------
-   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
-   #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
-   #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
+After deploy the docker nodes update the NSTAT repository using the following steps
+- open a new terminal and execute the command
+  ```bash
+  docker ps -a
+  ```
+  get the container IDs of all the 3 docker nodes you created
+- for each docker ID execute the following command
+  ```bash
+     WAIT_UNTIL_RETRY=2
+     docker exec -i $container_id /bin/bash -c "rm -rf $NSTAT_WORKSPACE; \
+        cd /opt; \
+        until git clone https://github.com/intracom-telecom-sdn/nstat.git -b master; do \
+            echo 'Fail git clone NSTAT. Sleep for $WAIT_UNTIL_RETRY and retry'; \
+        done; \
+        if [[ $container_id =~ mn ]]; then \
+            until service openvswitch-switch start; do \
+                echo 'Fail starting openvswitch service. Sleep for $WAIT_UNTIL_RETRY and retry'; \
+                sleep $WAIT_UNTIL_RETRY; \
+            done \
+        fi"
+  ```
+  where you should replace the `$container_id` with the container ID, of step 1,
+  of the corresponded docker node.
 
-   # VMs setup for non multinet tests----------------------------------------------
-   #nstat_node_names = ['mn01']
-   #nstat_node_vm_ram_arr = [4096] # in MB
-   #nstat_node_vm_cpu_arr = [2] # number of CPUs
-   # VMs setup for multinet tests--------------------------------------------------
-   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
-   #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
-   #nstat_node_vm_cp
-   ```
-*  cd into path <NSTAT base dir>/vagrant/packaged_multi
-
-   ```bash
-   cd <NSTAT base dir>/vagrant/packaged_multi
-   ```
-
-   and run command:
-
-   ```bash
-   vagrant up
-   ```
+### Download the prebuild environment
 
 ### Edit json test configuration file
 
@@ -83,34 +87,29 @@ test we want to run. This action must be done in nstat_node.
 *  SSH into nstat_node
 
    ```bash
-   ssh vagrant@192.168.100.20
+   ssh root@192.168.100.20
    ```
 
-   the password to connect is vagrant.
+   the password to connect is root123.
 *  Edit json file /home/vagrant/nstat/stress_test/sample_test_confs/lithium_sr3/lithium_RPC_sb_active_scalability_mtcbench.json
    and change the following lines changing IP addresses and SSH credentials:
 
    ```json
-   "nstat_node_spec":"/nstat/vagrant/node_nstat/Vagrantfile",
-   "nstat_host_ip":"127.0.0.1",
    "nstat_node_ip":"192.168.100.20",
    "nstat_node_ssh_port":"22",
    "nstat_node_username":"vagrant",
    "nstat_node_password":"vagrant",
 
-   "controller_node_spec":"/nstat/vagrant/node_controller/Vagrantfile",
-   "controller_host_ip":"127.0.0.1",
    "controller_node_ip":"192.168.100.21",
    "controller_node_ssh_port":"22",
    "controller_node_username":"vagrant",
    "controller_node_password":"vagrant",
 
-   "cbench_node_spec":"/nstat/vagrant/node_cbench/Vagrantfile",
-   "cbench_host_ip":"127.0.0.1",
-   "cbench_node_ip":"192.168.100.22",
-   "cbench_node_ssh_port":"22",
-   "cbench_node_username":"vagrant",
-   "cbench_node_password":"vagrant",
+   "sb_emulator_name":"MTCBENCH",
+   "sb_emulator_node_ip":"10.0.1.12",
+   "sb_emulator_node_ssh_port":22,
+   "sb_emulator_node_username":"root",
+   "sb_emulator_node_password":"root123",
    ```
 
 ### Run the test
@@ -155,8 +154,6 @@ The configuration keys that must be specified in the JSON configuration file are
 
 | Config key                          | type                     | description                                      |
 |:------------------------------------|:-------------------------|:--------------------------------------------------|
-| `nstat_node_spec`                   | string                   | Vagrant provisioning script for NSTAT VM |
-| `nstat_host_ip`                     | string                   | IP Address of the Host machine where the NSTAT VM will be created |
 | `nstat_node_ip`                     | string                   | IP Address of the NSTAT VM |
 | `nstat_node_ssh_port`               | string                   | the ssh port of the NSTAT VM |
 | `nstat_node_username`               | string                   | username for ssh login in the NSTAT VM |
@@ -167,8 +164,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_node_ssh_port`          | string                   | The ssh port of the Controller VM |
 | `controller_node_username`          | string                   | Username for ssh login in the Controller VM |
 | `controller_node_password`          | string                   | Password for ssh login in the Controller VM |
-| `cbench_node_spec`                  | string                   | Vagrant provisioning script for Mininet VM |
-| `cbench_host_ip`                    | string                   | IP Address of the Host machine where the MT-Cbench VM will be created |
+| `sb_emulator_name`                  | string                   | The name of SouthBound emulator. This value is used in Generator Factory method to return the appropriate SouthBound emulator object. For this test it should be `MTCBENCH`|
 | `cbench_node_ip`                    | string                   | IP Address of the MT-Cbench VM |
 | `cbench_node_ssh_port`              | string                   | The ssh port of the MT-Cbench VM |
 | `cbench_node_username`              | string                   | username for ssh login in the MT-Cbench VM |
