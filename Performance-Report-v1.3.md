@@ -31,7 +31,7 @@ With the use of containers1 we can isolate the separate components and their use
 of resources. In older versions of NSTAT we were using CPU affinity [9, 10] to
 achieve this resource isolation. In Fig.1 NSTAT toolkit architecture is depicted
 
-![](images/performance_report_1_3_new/fig_01_nstat_architecture.png)
+![](images/performance_report_1_3/fig_01_nstat_architecture.png)
 
 
 The provisioning of docker containers along with their interconnection,
@@ -43,7 +43,7 @@ were running on the same physical server.
 
 Details of the experimental setup are presented in Table 1.
 
-![](images/performance_report_1_3_new/table_01.png)
+![](images/performance_report_1_3/table_01.png)
 
 # Switch scalability stress tests
 
@@ -65,7 +65,7 @@ For more details regarding the tests setup, the reade should refer to the
 NSTAT: OpenDaylight Performance Stress Test Report v1.2, [6].
 
 
-![](images/performance_report_1_3_new/fig_01_switch_scalability_test.png)
+![](images/performance_report_1_3/fig_01_switch_scalability_test.png)
 
 ## Idle Multinet switches
 ### Test configuration
@@ -86,8 +86,8 @@ Results from this series of tests are presented in Fig.3(a), 3(b) for a ”Linea
 topology and Fig.4(a), 4(b) for a ”Disconnected” topology respectively.
 
 
-![](images/performance_report_1_3_new/fig_03_switc_scala_idle_multinet.png)
-![](images/performance_report_1_3_new/fig_04_switc_scala_idle_multinet_disco.png)
+![](images/performance_report_1_3/fig_03_switc_scala_idle_multinet.png)
+![](images/performance_report_1_3/fig_04_switc_scala_idle_multinet_disco.png)
 
 
 ## Idle MT-Cbench switches
@@ -108,14 +108,14 @@ In this case switch topology size is equal to: 50, 100, 200, 300, 400, 800,
 
 Results of this test are presented in Fig.5(a), 5(b), 6(a), 6(b).
 
-![](images/performance_report_1_3_new/fig_05_switc_scala_idle_mtcbench.png)
+![](images/performance_report_1_3/fig_05_switc_scala_idle_mtcbench.png)
 
-![](images/performance_report_1_3_new/fig_06_switc_scala_idle_mtcbench.png)
+![](images/performance_report_1_3/fig_06_switc_scala_idle_mtcbench.png)
 
 
 ## Active Multinet switches
 
-![](images/performance_report_1_3_new/fig_07_switch_scalability_test.png)
+![](images/performance_report_1_3/fig_07_switch_scalability_test.png)
 
 ### Test configuration
 
@@ -137,7 +137,7 @@ Switch topology size scales as follows: 192, 400, 800, 1600, 3200, 4800.
 
 Results of this test are presented in Fig.8.
 
-![](images/performance_report_1_3_new/fig_08_switch_scalability_test_active_multinet.png)
+![](images/performance_report_1_3/fig_08_switch_scalability_test_active_multinet.png)
 
 
 ## Active MT-Cbench switches
@@ -173,7 +173,7 @@ In this case, the total topology size is equal to 50, 100, 200, 300,
 Results for test configurations defined in sections 3.4.1, 3.4.2 are presented
 in Figs.9(a), 9(b) respectively.
 
-![](images/performance_report_1_3_new/fig_09_switch_scalability_test_active_mtcbench.png)
+![](images/performance_report_1_3/fig_09_switch_scalability_test_active_mtcbench.png)
 
 # Stability tests
 
@@ -185,7 +185,7 @@ The controller accepts a standard rate of incoming traffic and its response
 throughput is being sampled periodically. NSTAT reports these samples in a time
 series.
 
-![](images/performance_report_1_3_new/fig_10_switch_stability_test.png)
+![](images/performance_report_1_3/fig_10_switch_stability_test.png)
 
 
 ## Idle Multinet switches
@@ -225,7 +225,7 @@ In this case switch topology size is equal to 3200.
 
 The results of this test are presented in Fig.15
 
-![](images/performance_report_1_3_new/fig_15_12_hour_stability_multinet.png)
+![](images/performance_report_1_3/fig_15_12_hour_stability_multinet.png)
 
 
 ## Active MT–Cbench switches
@@ -248,9 +248,9 @@ In this case, the total topology size is equal to 500 switches.
 ### Results
 The results of this test are presented in Fig.11, 12.
 
-![](images/performance_report_1_3_new/fig_11_controller_stability_mtcbench.png)
+![](images/performance_report_1_3/fig_11_controller_stability_mtcbench.png)
 
-![](images/performance_report_1_3_new/fig_12_controller_stability_mtcbench.png)
+![](images/performance_report_1_3/fig_12_controller_stability_mtcbench.png)
 
 
 ### Test configuration, ”RPC” mode
@@ -271,9 +271,9 @@ In this case, the total topology size is equal to 500 switches.
 
 The results of this test are presented in Fig.13, 14.
 
-![](images/performance_report_1_3_new/fig_13_controller_stability_mtcbench.png)
+![](images/performance_report_1_3/fig_13_controller_stability_mtcbench.png)
 
-![](images/performance_report_1_3_new/fig_14_controller_stability_mtcbench.png)
+![](images/performance_report_1_3/fig_14_controller_stability_mtcbench.png)
 
 # Flow scalability tests
 
@@ -281,7 +281,7 @@ With flow scalability stress tests we try to investigate both capacity and
 timing aspects of flows installation via the controller NB (RESTCONF) interface,
 Fig.16.
 
-![](images/performance_report_1_3_new/fig_16_flow_scalability_test.png)
+![](images/performance_report_1_3/fig_16_flow_scalability_test.png)
 
 
 This test uses the NorthBound flow generator [5] to create flows in a scalable
@@ -340,19 +340,19 @@ In this case switch topology size is equal to: 15, 30, 60, 525, 1050,
 
 The results of this test are presented in Figs.17, 18, 19.
 
-![](images/performance_report_1_3_new/fig_17_flow_scala.png)
+![](images/performance_report_1_3/fig_17_flow_scala.png)
 
-![](images/performance_report_1_3_new/fig_18_flow_scala.png)
+![](images/performance_report_1_3/fig_18_flow_scala.png)
 
-![](images/performance_report_1_3_new/fig_19_flow_scala.png)
+![](images/performance_report_1_3/fig_19_flow_scala.png)
 
 ### End-to-end flows installation controller time/rate
 
 The results of this experiment are presented in Figs.20, 21.
 
-![](images/performance_report_1_3_new/fig_20_flow_scala.png)
+![](images/performance_report_1_3/fig_20_flow_scala.png)
 
-![](images/performance_report_1_3_new/fig_21_flow_scala.png)
+![](images/performance_report_1_3/fig_21_flow_scala.png)
 
 # Contributors
 
