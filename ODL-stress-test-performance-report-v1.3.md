@@ -234,7 +234,7 @@ The results of this test are presented in Fig.15
 
   - controller: ”DataStore” mode
   - generator: MT–Cbench, latency mode
-  - number of MT-–Cbench threads: 10
+  - number of MT-Cbench threads: 10
   - topology size per MT–Cbench thread: 50 switches
   - group delay: 8s
   - number of samples: 4320
