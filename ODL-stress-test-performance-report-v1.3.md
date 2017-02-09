@@ -362,3 +362,30 @@ The results of this experiment are presented in Figs.20, 21.
 *   [Thomas Sounapoglou](mailto:soth@intracom-telecom.com)
 
 # References
+
+  [1] [NSTAT: Network Stress Test Automation Toolkit.](https://github.com/intracom-telecom-sdn/nstat.)
+
+  [2] [Multinet: Large–scale SDN emulator based on Mininet.](https://github.com/intracom-telecom-sdn/multinet)
+
+  [3] [OFTraf: pcap–based, RESTful OpenFlow traffic monitor.](https://github.com/intracom-telecom-sdn/oftraf)
+
+  [4] [MT–Cbench: A multithreaded version of the Cbench OpenFlow traffic generator](https://github.com/intracom-telecom-sdn/mtcbench)
+
+  [5] [NSTAT: NorthBound Flow Generator.](https://github.com/intracom-telecom-sdn/nstat-nb-generator)
+
+  [6] [NSTAT: Performance Stress Tests Report v1.2: ”Beryllium Vs Lithium SR3.](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf)
+
+  [7] [Docker containers.](https://www.docker.com/whatdocker)
+
+  [8] [Docker–hub Intracom–repository.](https://hub.docker.com/u/intracom/)
+
+  [9] [Capping controller and emulator CPU resources in collocated tests.](https://github.com/intracom-telecomsdn/nstat/wiki/Capping-controller-and-emulator-CPUresources-in-collocated-tests)
+
+  [10] [OpenDaylight Performance: A practical, empirical guide. End–to–End Scenarios for Common Usage in Large Carrier, Enterprise, and Research Networks.](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf)
+
+  [11] [Mininet. An instant virtual network on your Laptop.](http://mininet.org/)
+
+  [12] [OpenVSwitch.](http://openvswitch.org/.” http://openvswitch.org/)
+
+  [13] [Generate PACKET_IN events with ARP payload.](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
+
