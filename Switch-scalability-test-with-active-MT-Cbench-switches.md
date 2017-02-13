@@ -36,8 +36,8 @@ larger-scale stress tests, have a look at the corresponding files under the
 
 ### Nodes deployment
 
-*  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-   up to step 3.
+* Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
+  up to step 3.
 
 For this test 3 nodes are required.
 - NSTAT node
@@ -54,12 +54,15 @@ see installation wiki for more details.
 
 After deployment of the docker nodes update the NSTAT repository using the
 following steps
-- open a new terminal and execute the command
+
+* open a new terminal and execute the command
   ```bash
   docker ps -a
   ```
+
   get the container IDs of all the 3 docker nodes you created
-- for each docker ID execute the following command
+
+* for each docker ID execute the following command
   ```bash
      WAIT_UNTIL_RETRY=2
      docker exec -i $container_id /bin/bash -c "rm -rf $NSTAT_WORKSPACE; \
@@ -74,6 +77,7 @@ following steps
             done \
         fi"
   ```
+
   where you should replace the `$container_id` with the container ID, of step 1,
   of the corresponded docker node.
 
