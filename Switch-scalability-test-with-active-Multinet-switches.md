@@ -8,12 +8,21 @@ per second. What we should expect as a normal behavior from Controller, is to
 see a gradually bigger traffic rate while we get to larger topologies and we
 keep the other conditions of the experiment stable. For generating the switches
 topology and traffic, the [multinet](https://github.com/intracom-telecom-sdn/multinet)
-tool is employed. Multinet is a mininet basis topology emulator, able to
-generate large topologies (order of magnitude ~10<sup>4</sup>), using clustering.
+tool is employed.
+
+Multinet is a mininet basis topology emulator, able to generate large
+topologies (order of magnitude ~10<sup>4</sup>), using clustering.
 We have developed a mechanism for generating the desired traffic, utilizing
 hosts connected on topology switches and
 [Mausezahn](http://www.perihel.at/sec/mz/)
 traffic generator running on these hosts.
+
+In contrast to the
+[switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)
+ the emulated switches can be arranged in a disconnected, linear, mesh, ring
+ topology type allowing in this sense for more complex topology types. This
+ feature, along with the extended protocol support (OF1.3), constitute a more
+ realistic switch emulator compared to MT-Cbench.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
@@ -23,9 +32,9 @@ A switch scalability test using Multinet topology emulator with
 __active switches__, can be started by specifying the following options in NSTAT
 command line:
 
-```bash
---test=sb_active_scalability
-```
+
+- `--test=sb_active_scalability`
+- `--sb-generator-base-dir=<Multinet dir>`
 
 Under the `stress_test/sample_test_confs/<controller_name>/` directory, the
 JSON files ending in `_sb_active_scalability_multinet` can be handled as
@@ -68,7 +77,7 @@ following steps
 * for each docker ID execute the following command
   ```bash
      WAIT_UNTIL_RETRY=2
-     docker exec -i $container_id /bin/bash -c "rm -rf $NSTAT_WORKSPACE; \
+     docker exec -i $container_id /bin/bash -c "rm -rf /opt/nstat; \
         cd /opt; \
         until git clone https://github.com/intracom-telecom-sdn/nstat.git -b master; do \
             echo 'Fail git clone NSTAT. Sleep for $WAIT_UNTIL_RETRY and retry'; \
@@ -104,12 +113,12 @@ test we want to run. This action must be done in nstat_node.
    - NSTAT
    - Controller's
    - SouthBound emulator
-  nodes
+     nodes
 
 * Get IP Addresses of all nodes
-   ```bash
-   docker exec -i $container_id /bin/bash -c "ifconfig"
-   ```
+  ```bash
+  docker exec -i $container_id /bin/bash -c "ifconfig"
+  ```
 
 * SSH into nstat_node
 
@@ -120,65 +129,82 @@ test we want to run. This action must be done in nstat_node.
 
 * Edit json file /opt/nstat/stress_test/sample_test_confs/boron/boron_sb_active_scalability_multinet.json
   and change the following lines changing IP addresses and SSH credentials:
-   ```
 
-   ```json
-   "nstat_node_ip":"<NSTAT_node_ip>",
-   "nstat_node_ssh_port":"22",
-   "nstat_node_username":"vagrant",
-   "nstat_node_password":"vagrant",
+  ```json
+  "nstat_node_ip":"<NSTAT_node_ip>",
+  "nstat_node_ssh_port":"22",
+  "nstat_node_username":"root",
+  "nstat_node_password":"root123",
 
-   "controller_node_ip":"<Controller_node_ip>",
-   "controller_node_ssh_port":"22",
-   "controller_node_username":"vagrant",
-   "controller_node_password":"vagrant",
+  "controller_node_ip":"<Controller_node_ip>",
+  "controller_node_ssh_port":"22",
+  "controller_node_username":"root",
+  "controller_node_password":"root123",
 
-   "sb_emulator_name":"MULTINET",
-   "sb_emulator_node_ip":"<Multinet_master_node_ip>",
-   "sb_emulator_node_ssh_port":22,
-   "sb_emulator_node_username":"root",
-   "sb_emulator_node_password":"root123",
-   ```
+  "sb_emulator_name":"MULTINET",
+  "sb_emulator_node_ip":"<Multinet_master_node_ip>",
+  "sb_emulator_node_ssh_port":22,
+  "sb_emulator_node_username":"root",
+  "sb_emulator_node_password":"root123",
+  ```
 
-   Change the IP address list and the port list of REST interface of Multinet workers
+  For the `sb_emulator_node_ip` we can select one ip address from the SouthBound
+  emulator nodes. The Master can also participate in the list of the worker
+  nodes `multinet_worker_ip_list` and have a dual role. The only requirement
+  for this setup is to place
+  the master process to listen on a different port for REST requests than the
+  worker process running on the same node with the master. The REST port of
+  the master process is defined from `topology_rest_server_port` key of the
+  configuration file. For example if we have the following configuration
 
-   ```json
-   "multinet_worker_ip_list":["<Worker_1_ip>", "<Worker_2_ip>", ... ],
-   "multinet_worker_port_list":[3333, 3333, ... ],
-   ```
+  ```json
+  "multinet_worker_ip_list":["<Worker_1_ip>", "<Worker_2_ip>", ... ],
+  "multinet_worker_port_list":[<REST_port_worker_1>, <REST_port_worker_2>, ... ],
+  ```
 
-   In case you start more than one worker processes on the same node you
-   separate them by changing the port number. For example if we want to start
-   2 worker processes on `localhost` we would do the following configuration
+  and we assume that `sb_emulator_node_ip` is equal to the <Worker_1_ip> then
+  `topology_rest_server_port` should not have the same value with
+  `topology_rest_server_port`
 
-   ```json
-   "multinet_worker_ip_list":["127.0.0.1", "127.0.0.1", ... ],
-   "multinet_worker_port_list":[3333, 3334, ... ],
-   ```
+  In json file of the test, we must configure the values of the IP address list and the
+  port list of REST interface of Multinet workers. Multinet workers addresses,
+    are the addresses of SouthBound emulator nodes. There must
+  be one-to-one relation between the `multinet_worker_ip_list` and the
+  `multinet_worker_port_list`.
 
-   in this setup the Multinet Master node is a Worker too. The
-   ```multinet_worker_ip_list``` corresponds to the ```nstat_node_names``` Multinet
-   workers defined within the ```Vagrantfile```
+  ```json
+  "multinet_worker_ip_list":["<Worker_1_ip>", "<Worker_2_ip>", ... ],
+  "multinet_worker_port_list":[3333, 3333, ... ],
+  ```
 
-#### Run the test
+  In case of starting more than one worker processes on the same node, we
+  separate them by changing the port number. For example if we want to start
+  2 worker processes on `localhost` we would do the following configuration
+
+  ```json
+  "multinet_worker_ip_list":["127.0.0.1", "127.0.0.1", ... ],
+  "multinet_worker_port_list":[3333, 3334, ... ],
+  ```
+
+### Run the test
 
 In order to run the test
 
 * Open a new terminal and execute the following command
 
-   ```bash
-   docker exec -i nstat /bin/bash -c "export PYTHONPATH=/opt/nstat; source /opt/venv_nstat/bin/activate; \
-   python3.4 /opt/nstat/stress_test/nstat_orchestrator.py \
-     --test=sb_active_scalability \
-     --ctrl-base-dir=/opt/nstat/controllers/odl_boron_pb/ \
-     --sb-emulator-base-dir=/opt/nstat/emulators/multinet/ \
-     --json-config=/opt/nstat/stress_test/sample_test_confs/boron/boron_sb_active_scalability_multinet.json \
-     --json-output=/opt/nstat/results.json \
-     --html-report=/opt/nstat/report.html \
-     --output-dir=/opt/nstat/results_boron_sb_active_scalability_multinet/"
-   ```
+  ```bash
+  docker exec -i nstat /bin/bash -c "export PYTHONPATH=/opt/nstat; source /opt/venv_nstat/bin/activate; \
+  python3.4 /opt/nstat/stress_test/nstat_orchestrator.py \
+    --test=sb_active_scalability \
+    --ctrl-base-dir=/opt/nstat/controllers/odl_boron_pb/ \
+    --sb-emulator-base-dir=/opt/nstat/emulators/multinet/ \
+    --json-config=/opt/nstat/stress_test/sample_test_confs/boron/boron_sb_active_scalability_multinet.json \
+    --json-output=/opt/nstat/results.json \
+    --html-report=/opt/nstat/report.html \
+    --output-dir=/opt/nstat/results_boron_sb_active_scalability_multinet/"
+  ```
 
-#### Inspect results
+### Inspect results
 
 Once test execution is over, inspect the results under
 
@@ -224,9 +250,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_cleanup`                    | boolean                  | whether to cleanup controller after test completion |
 | `controller_get_handler`                | string                   | executable for downloading the controller prebuild version from its repository and extracts it. |
 | `controller_port`                       | number                   | controller port number where OF switches should connect |
-| `controller_restconf_port`              | number                   | controller RESTCONF port number |
-| `controller_restconf_user`              | string                   | controller RESTCONF user name |
-| `controller_restconf_password`          | string                   | controller RESTCONF password |
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
 | `topology_rest_server_boot`             | string                   | executable that boots up all REST servers on Multinet master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_rest_server_stop`             | string                   | executable that stop's all REST servers initiated by Multinet on master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |

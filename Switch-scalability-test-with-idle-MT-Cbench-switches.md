@@ -83,17 +83,11 @@ following steps
 * for each docker ID execute the following command
   ```bash
      WAIT_UNTIL_RETRY=2
-     docker exec -i $container_id /bin/bash -c "rm -rf $NSTAT_WORKSPACE; \
+     docker exec -i $container_id /bin/bash -c "rm -rf /opt/nstat; \
         cd /opt; \
         until git clone https://github.com/intracom-telecom-sdn/nstat.git -b master; do \
             echo 'Fail git clone NSTAT. Sleep for $WAIT_UNTIL_RETRY and retry'; \
-        done; \
-        if [[ $container_id =~ mn ]]; then \
-            until service openvswitch-switch start; do \
-                echo 'Fail starting openvswitch service. Sleep for $WAIT_UNTIL_RETRY and retry'; \
-                sleep $WAIT_UNTIL_RETRY; \
-            done \
-        fi"
+        done"
   ```
 
   where you should replace the `$container_id` with the container ID, of step 1,
