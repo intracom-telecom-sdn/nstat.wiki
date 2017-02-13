@@ -40,17 +40,17 @@ DataStore using RESTCONF calls from the NorthBound interface.
 
 ## Usage
 
-A switch scalability test with active MT-Cbench switches can be started by
+A switch scalability test with idle MT-Cbench switches can be started by
 specifying the following options in NSTAT command line:
 
-- `--test=sb_idle_scalability_mtcbench`
-- `--sb-generator-base-dir=<Cbench dir>`
+- `--test=sb_idle_scalability`
+- `--sb-generator-base-dir=<MT-Cbench dir>`
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+Under the `stress_test/sample_test_confs/<controller_name>/` directory, the JSON files ending in
 `_sb_idle_scalability_mtcbench` can be handled as template configuration files
 for this kind of test scenario. You can specify them to the `--json-config` option to run
 a sample test. For larger-scale stress tests, have a look at the corresponding
-files under the `stress_test/stress_test_confs/` directory.
+files under the `stress_test/stress_test_confs/<controller_name>/` directory.
 
 ### Nodes deployment
 

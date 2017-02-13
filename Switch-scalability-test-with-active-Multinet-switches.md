@@ -1,8 +1,19 @@
 ## Test description
 
-For generating the switches topology, the [multinet](https://github.com/intracom-telecom-sdn/multinet)
+In this test we measure the traffic (incoming and outgoing) of openflow
+messages exchanged between the controller and switches. Switches send PackerIN
+OpenFlow messages with ARP payload, that trigger Controller to respond with
+FlowMod OpenFlow messages The overall exchanged traffic is measured in bytes
+per second. What we should expect as a normal behavior from Controller, is to
+see a gradually bigger traffic rate while we get to larger topologies and we
+keep the other conditions of the experiment stable. For generating the switches
+topology and traffic, the [multinet](https://github.com/intracom-telecom-sdn/multinet)
 tool is employed. Multinet is a mininet basis topology emulator, able to
 generate large topologies (order of magnitude ~10<sup>4</sup>), using clustering.
+We have developed a mechanism for generating the desired traffic, utilizing
+hosts connected on topology switches and
+[Mausezahn](http://www.perihel.at/sec/mz/)
+traffic generator running on these hosts.
 
 ![](images/sample_results/switch_scalability_idle_mininet_switches/sb_idle_scalability_mininet.png)
 
@@ -16,13 +27,12 @@ command line:
 --test=sb_active_scalability
 ```
 
-Under the `stress_test/sample_test_confs/xxxxxx` directory (xxxxxx: stands for
-controller directory), the JSON files ending in `_sb_active_scalability_multinet`
-can be handled as template configuration files for this kind of test scenario.
-You can specify them to the `--json-config` option to run a sample test. For
-larger-scale stress tests, have a look at the corresponding files under the
-`stress_test/stress_test_confs/xxxxxx` directory (xxxxxx: stands for
-controller directory).
+Under the `stress_test/sample_test_confs/<controller_name>/` directory, the
+JSON files ending in `_sb_active_scalability_multinet` can be handled as
+template configuration files for this kind of test scenario. You can specify
+them to the `--json-config` option to run a sample test. For larger-scale
+stress tests, have a look at the corresponding files under the
+`stress_test/stress_test_confs/<controller_name>/` directory.
 
 ### Nodes deployment
 
@@ -154,35 +164,26 @@ test we want to run. This action must be done in nstat_node.
 
 In order to run the test
 
-*  cd into /home/vagrant/nstat
+* Open a new terminal and execute the following command
 
    ```bash
-   cd /home/vagrant/nstat
+   docker exec -i nstat /bin/bash -c "export PYTHONPATH=/opt/nstat; source /opt/venv_nstat/bin/activate; \
+   python3.4 /opt/nstat/stress_test/nstat_orchestrator.py \
+     --test=sb_active_scalability \
+     --ctrl-base-dir=/opt/nstat/controllers/odl_boron_pb/ \
+     --sb-emulator-base-dir=/opt/nstat/emulators/multinet/ \
+     --json-config=/opt/nstat/stress_test/sample_test_confs/boron/boron_sb_active_scalability_multinet.json \
+     --json-output=/opt/nstat/results.json \
+     --html-report=/opt/nstat/report.html \
+     --output-dir=/opt/nstat/results_boron_sb_active_scalability_multinet/"
    ```
-*  Execute the following command
 
-   ```bash
-   export CONFIG_FILENAME="lithium_sb_active_scalability_multinet"
-   export WORKSPACE='/home/vagrant/nstat'
-   export PYTHONPATH=$WORKSPACE
-   export OUTPUT_FILENAME=$CONFIG_FILENAME
-   export RESULTS_DIR=results_"$CONFIG_FILENAME"
-
-   python3.4 ./stress_test/nstat_orchestrator.py \
-       --test="sb_active_scalability_multinet" \
-       --ctrl-base-dir=$WORKSPACE/controllers/odl_lithium_sr3_pb/ \
-       --sb-generator-base-dir=$WORKSPACE/emulators/multinet/ \
-       --json-config=$WORKSPACE/stress_test/sample_test_confs/lithium_sr3/$CONFIG_FILENAME".json" \
-       --json-output=$WORKSPACE/$OUTPUT_FILENAME"_results.json" \
-       --html-report=$WORKSPACE/report.html \
-       --output-dir=$WORKSPACE/$RESULTS_DIR/
-   ```
 #### Inspect results
 
 Once test execution is over, inspect the results under
 
 ```bash
-/home/vagrant/nstat/results_lithium_sb_active_scalability_multinet
+/opt/nstat/results_boron_sb_active_scalability_multinet
 ```
 
 ## Configuration keys
@@ -282,8 +283,8 @@ subsequently to generate custom plots, are the following:
 | `tcp_of_out_bytes_per_sec`             | number            | __the outgoing bytes of tcp packets with OpenFlow payload per second, from controller to switches__   |
 | `of_in_bytes_per_sec`                  | number            | __the incomming bytes of openflow messages per second, from switches to controller__   |
 | `tcp_of_in_bytes_per_sec`              | number            | __the incomming bytes of tcp packets with OpenFlow payload per second, from switches to controller__   |
-| `traffic_generation_duration_ms`       | number            | __the duration in miliseconds, during which traffic will be generated from topology switches to the controller. This traffic is PacketIN OpenFlow messages which contain ARP payload and they trigger controller to respond with FlowMod OpenFlow messages__ |
-| `interpacket_delay_ms`                 | number            | __the delay between transmited PacketIN OpenFlow messages__ |
+| `traffic_generation_duration_ms`       | number            | the duration in miliseconds, during which traffic will be generated from topology switches to the controller. This traffic is PacketIN OpenFlow messages which contain ARP payload and they trigger controller to respond with FlowMod OpenFlow messages |
+| `interpacket_delay_ms`                 | number            | the delay between transmited PacketIN OpenFlow messages |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
@@ -306,10 +307,8 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result key in bold (`bootup_time_secs`) is the main performance
-metric produced by this test scenario. Another important parameter is
-`discovered_switches`. In success test cases the value of this result key
-must be the same with `multinet_size`.
+The result keys in bold (`of_out_bytes_per_sec`,`tcp_of_out_bytes_per_sec`, `of_in_bytes_per_sec`, `tcp_of_in_bytes_per_sec`) are the main performance
+metrics produced by this test scenario.
 
 ## Sample experimental results
 
