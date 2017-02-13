@@ -192,7 +192,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_oper_flows_handler`     | string                   | makes a RESTCALL to the NorthBound interface of the controller in order to get the number of flows from the operational datastore |
 | `controller_flowmods_conf_handler`  | string                   | configures the controller plugins to respond with flow modifications on any PacketIN message with ARP payload |
 | `controller_logs_dir`               | string                   | controllers logs directory (relative to `--ctrl-base-dir` command line parameter) |
-| `controller_rebuild`                | boolean                  | whether to build controller during test initialization |
 | `controller_cleanup`                | boolean                  | whether to cleanup controller after test completion |
 | `controller_port`                   | number                   | controller port number where OF switches should connect |
 | `controller_statistics_period_ms`   | array of numbers         | __controller different statistics period values (in (ms))__ |
