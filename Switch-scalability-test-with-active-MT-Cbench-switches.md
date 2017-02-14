@@ -47,7 +47,7 @@ For this test 3 nodes are required.
 In order to deploy these nodes, based on docker containers, we have two options
 - download the prebuilt environment from DockerHub
 - build your own container locally using the provided `Dockerfiles` for proxy
-  and no-proxy environments, under the path `<project_path>/deploy/docker`
+  and no-proxy environments, under the path `deploy/docker`
 
 In both cases you have to install docker and add your user to the docker group
 see installation wiki for more details.
@@ -60,20 +60,30 @@ following steps
   docker ps -a
   ```
 
-  get the container IDs of all the 3 docker nodes you created
+  the output of the above command will be similar to the following
+
+  ```bash
+  | CONTAINER ID     | IMAGE                                | COMMAND             | CREATED            | STATUS            | PORTS  | NAMES      |
+  |:-----------------|:-------------------------------------|:--------------------|:-------------------|:------------------|:-------|:-----------|
+  | 4c05473bb7c8     | intracom/nstat-sdn-controllers:proxy | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | controller |
+  | 72e4572878e2     | intracom/mtcbench:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mtcbench   |
+  | 60db64735a26     | intracom/nstat:proxy                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nstat      |
+  ```
+
+  get the container names of all docker containers you created
 
 * for each docker ID execute the following command
   ```bash
      WAIT_UNTIL_RETRY=2
-     docker exec -i $container_id /bin/bash -c "rm -rf /opt/nstat; \
+     docker exec -i $container_name /bin/bash -c "rm -rf /opt/nstat; \
         cd /opt; \
         until git clone https://github.com/intracom-telecom-sdn/nstat.git -b master; do \
             echo 'Fail git clone NSTAT. Sleep for $WAIT_UNTIL_RETRY and retry'; \
         done"
   ```
 
-  where you should replace the `$container_id` with the container ID, of step 1,
-  of the corresponded docker node.
+  where you should replace the `$container_name` with the container name
+  of the corresponded docker node, acquired on previous.
 
 ### Download the prebuild environment
 
@@ -87,15 +97,14 @@ test we want to run. This action must be done in nstat_node.
   ```bash
   docker ps -a
   ```
-  to get container IDs of
-   - NSTAT
-   - Controller's
-   - SouthBound emulator
-  nodes
+  to get container names of
+   - NSTAT node
+   - Controller node
+   - SouthBound emulator node (MT-Sbench)
 
 * Get IP Addresses of all nodes
    ```bash
-   docker exec -i $container_id /bin/bash -c "ifconfig"
+   docker exec -i $container_name /bin/bash -c "ifconfig"
    ```
 
 * SSH into nstat_node
@@ -125,6 +134,8 @@ test we want to run. This action must be done in nstat_node.
   "sb_emulator_node_username":"root",
   "sb_emulator_node_password":"root123",
   ```
+
+### Download the prebuild environment
 
 ### Run the test
 

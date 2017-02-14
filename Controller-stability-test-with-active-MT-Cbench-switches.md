@@ -30,57 +30,64 @@ resembles real-world cases.
 A switch stability test with active MT-Cbench switches can be started by
 specifying the following options in NSTAT command line:
 
-- `--test=sb_active_stability_mtcbench`
+- `--test=sb_active_stability`
 - `--sb-generator-base-dir=<MT-Cbench dir>`
 
-Under the `stress_test/sample_test_confs/` directory, the JSON files ending in
+Under the `stress_test/sample_test_confs/<controller_name>/` directory, the JSON files ending in
 `_sb_active_stability_mtcbench` can be handled as template configuration files
 for this kind of test scenario. You can specify them to the `--json-config`
 option to run a sample test. For larger-scale stress tests, have a look at the
-corresponding files under the `stress_test/stress_test_confs/` directory.
+corresponding files under the `stress_test/stress_test_confs/<controller_name>/` directory.
 
 
 ### Nodes deployment
 
-*  Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-   up to step 3.
-*  Edit file <NSTAT base dir>/vagrant/packaged_multi/Vagrantfile, and remove
-   comments from the following section:
+The IP addresses of all deployed VMs and the credentials to open SSH
+connections, must be configured in the json configuration file of the sample
+test we want to run. This action must be done in nstat_node.
 
-   ```rb
-   # VMs setup for sample MT-Cbench tests
-   nstat_node_names = ['ndnstat', 'ndcntrlr', 'ndcbench']
-   nstat_node_vm_ram_arr = [2048, 16384, 2048]
-   nstat_node_vm_cpu_arr = [1, 4, 1]
-   ```
-   comment out sections:
+* Run the command
+  ```bash
+  docker ps -a
+  ```
+  to get container IDs of
+   - NSTAT
+   - Controller's
+   - SouthBound emulator
+  nodes
 
-   ```rb
-   # VMs setup for sample Multinet tests
-   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'ndcntrlr', 'ndnstat']
-   #nstat_node_vm_ram_arr = [2048, 2048, 2048, 16384, 2048]
-   #nstat_node_vm_cpu_arr = [1, 1, 1, 4, 1]
-
-   # VMs setup for non multinet tests
-   #nstat_node_names = ['mn01']
-   #nstat_node_vm_ram_arr = [4096] # in MB
-   #nstat_node_vm_cpu_arr = [2] # number of CPUs
-   # VMs setup for multinet tests
-   #nstat_node_names = ['mn01', 'mn02', 'mn03', 'mn04', 'mn05', 'mn06', 'mn07', 'mn08', 'mn09', 'mn10', 'mn11', 'mn12', 'mn13', 'mn14', 'mn15', 'mn16']
-   #nstat_node_vm_ram_arr = [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096]
-   #nstat_node_vm_cp
-   ```
-*  cd into path <NSTAT base dir>/vagrant/packaged_multi
-
+* Get IP Addresses of all nodes
    ```bash
-   cd <NSTAT base dir>/vagrant/packaged_multi
+   docker exec -i $container_id /bin/bash -c "ifconfig"
    ```
 
-   and run command:
+* SSH into nstat_node
 
-   ```bash
-   vagrant up
-   ```
+  ```bash
+  ssh root@<NSTAT_node_ip>
+  ```
+  the password to connect is root123.
+
+* Edit json file /opt/nstat/stress_test/sample_test_confs/boron/boron_RPC_sb_active_scalability_mtcbench.json
+  and change the following lines changing IP addresses and SSH credentials:
+
+  ```json
+  "nstat_node_ip":"<NSTAT_node_ip>",
+  "nstat_node_ssh_port":"22",
+  "nstat_node_username":"root",
+  "nstat_node_password":"root123",
+
+  "controller_node_ip":"<Controller_node_ip>",
+  "controller_node_ssh_port":"22",
+  "controller_node_username":"root",
+  "controller_node_password":"root123",
+
+  "sb_emulator_name":"MTCBENCH",
+  "sb_emulator_node_ip":"<MT-Cbench_node_ip>",
+  "sb_emulator_node_ssh_port":22,
+  "sb_emulator_node_username":"root",
+  "sb_emulator_node_password":"root123",
+  ```
 
 ### Edit json test configuration file
 
