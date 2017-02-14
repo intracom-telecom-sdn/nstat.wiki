@@ -29,11 +29,12 @@ command line:
 - `--test=sb_idle_scalability`
 - `--sb-generator-base-dir=<Multinet dir>`
 
-Under the `stress_test/sample_test_confs/<controller_name>/` directory, the JSON files ending in
-`_sb_idle_scalability_multinet` can be handled as template configuration files
-for this kind of test scenario. You can specify them to the `--json-config`
-option to run a sample test. For larger-scale stress tests, have a look at the
-corresponding files under the `stress_test/stress_test_confs/<controller_name>/` directory.
+Under the `stress_test/sample_test_confs/<controller_name>/` directory,
+the JSON files ending in `_sb_idle_scalability_multinet` can be handled as
+template configuration files for this kind of test scenario. You can specify
+them to the `--json-config` option to run a sample test. For larger-scale
+stress tests, have a look at the corresponding files under the
+`stress_test/stress_test_confs/<controller_name>/` directory.
 
 ### Nodes deployment
 
@@ -252,7 +253,6 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_oper_flows_handler`         | string                   | makes a RESTCALL to the NorthBound interface of the controller in order to get the number of flows from the operational datastore |
 | `controller_flowmods_conf_handler`      | string                   | configures the controller plugins to respond with flow modifications on any PacketIN message with ARP payload |
 | `controller_logs_dir`                   | string                   | controllers logs directory (relative to `--ctrl-base-dir` command line parameter) |
-| `controller_cleanup`                    | boolean                  | whether to cleanup controller after test completion |
 | `controller_get_handler`                | string                   | executable for downloading the controller prebuild version from its repository and extracts it. |
 | `controller_port`                       | number                   | controller port number where OF switches should connect |
 | `controller_restconf_port`              | number                   | controller RESTCONF port number |
