@@ -278,7 +278,9 @@ The configuration keys that must be specified in the JSON configuration file are
 | `nb_emulator_node_username`             | string                   | username for ssh login in the Northbound traffic generator VM |
 | `nb_emulator_node_password`             | string                   | password for ssh login in the Northbound traffic generator VM |
 | `nb_emulator_run_handler`               | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
-| `nb_emulator_get_oper_ds_handler`       | string                   | executable for starting Northbound traffic generator (relative to `--nb-generator-base-dir` command line parameter) |
+| `nb_emulator_get_oper_ds_handler`       | string                   | this is an NorthBound generator handler. It is used in order to identify flows, inserted by NorthBound generator, inside the operational datastore of the Controller |
+| `nb_emulator_build_handler`             | string                   | executable for cloning Northbound traffic generator from its [repository](https://github.com/intracom-telecom-sdn/nstat-nb-emulator). The root path of this executable, is defined by `--nb-generator-base-dir` command line parameter |
+| `nb_emulator_clean_handler`             | string                   | executable to clean up and leave to its initial state the root directory of Northbound traffic generator, defined by `--nb-generator-base-dir` command line parameter |
 | `controller_build_handler`              | string                   | executable for building controller (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_clean_handler`              | string                   | executable for cleaning up controller directory (relative to `--ctrl-base-dir` command line parameter) |
 | `controller_start_handler`              | string                   | executable for starting controller (relative to `--ctrl-base-dir` command line parameter) |
@@ -300,9 +302,10 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
 | `topology_rest_server_boot`             | string                   | executable that boots up a Multinet server at a remote Multinet VM (relative to `--sb-generator-base-dir` command line parameter)|
 | `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology |
-| `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches from the Multinet server (relative to `--sb-generator-base-dir` command line parameter) |
-| `topology_start_topo_handler`           | string                   | executable that stops a Multinet topology (relative to `--sb-generator-base-dir` command line parameter) |
-| `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology (relative to `--sb-generator-base-dir` command line parameter) |
+| `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_get_flows_handler`            | string                   | executable that retrieves the number of installed flows on switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_start_topo_handler`           | string                   | executable that starts switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
+| `topology_init_topo_handler`            | string                   | executable that initializes a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
 | `topology_size`                         | array of numbers         | __number of Multinet switches__ |
 | `topology_topology_type`                | array of strings         | __type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
@@ -351,13 +354,22 @@ subsequently to generate custom plots, are the following:
 | `date`                            | string            | date this sample was taken                     |
 | `total_flows`                     | number            | number of total flows intended to be added/deleted in DS |
 | `failed_flow_operations`          | number            | number of total flow operations on controller's datastore that have failed. Success or failure is defined by the return REST status code, we get from a flow operation (addition or deleteon). |
-| `add_controller_time`             | number            | __time in seconds for all rest requests to be sent and their response to be received__ |
-| `add_controller_rate`             | number            | __number of flows divided by the add_controller_time [Flows/s]__ |
+| `add_controller_time`             | number            | __time in seconds for all rest requests for flow additions to be sent and their response to be received__ |
+| `add_controller_rate`             | number            | __number of flows divided by the `add_controller_time` [Flows/s]__ |
+| `remove_controller_time`          | number            | __time in seconds for all rest requests for flow deletions to be sent and their response to be received__ |
+| `remove_controller_rate`          | number            | __number of flows divided by the `remove_controller_time` [Flows/s]__ |
+| `add_switch_time`                 | number            | __time from the first rest request for flow addition, transmited to the NorthBound interface of the controller, until all flows are installed on OpenFlow switches of the topology__ |
+| `add_switch_rate`                 | number            | __number of flows divided by the `add_switch_time` [Flows/s]__ |
+| `remove_switch_time`              | number            | __time from the first rest request for flow deletion, transmited to the NorthBound interface of the controller, until all flows are deleted on OpenFlow switches of the topology__ |
+| `remove_switch_rate`              | number            | __number of flows divided by the `remove_switch_time` [Flows/s]__ |
+| `add_confirm_time`                | number            | __time from the last rest request confirmation received for flow addition, until all flows are present in the operational datastore of the controller__ |
+| `add_confirm_rate`                | number            | __number of flows divided by the `add_confirm_time` [Flows/s]__ |
+| `remove_confirm_time`             | number            | __time from the last rest request confirmation received for flow deletion, until all flows are removed from the operational datastore of the controller__ |
+| `remove_confirm_rate`             | number            | __number of flows divided by the `remove_confirm_time` [Flows/s]__ |
 | `end_to_end_installation_time`    | number            | __time in seconds from the first flow installation request until all flows have been installed and become visible in the controller's operational datastore__ |
-| `end_to_end_installation_rate`    | number            | __number of flows divided by the end_to_end_installation_time [Flows/s]__ |
-| `delete_flows_transmission_time`  | number            | total transmission time in seconds of rest call for flow deletions |
-| `delete_flows_time`               | number            | __time in seconds needed to delete total_flows. If it is 0 then deletion_flag was false__ |
-| `nb_generator_cpu_shares`         | number            | the percentage of CPU resources of the physical machine, allocated to the Northbound generator process |
+| `end_to_end_installation_rate`    | number            | __number of flows divided by the `end_to_end_installation_time` [Flows/s]__ |
+| `end_to_end_remove_time`          | number            | __time in seconds from the first flow deletion request until all flows have been deleted from controller's operational datastore__ |
+| `end_to_end_remove_rate`          | number            | __number of flows divided by the `end_to_end_remove_time` [Flows/s]__ |
 | `flow_operation_delay_ms`         | number            | delay between flow operations (in (ms)) |
 | `flow_workers`                    | number            | number of worker threads issuing simultaneously flow operations|
 | `flow_delete_flag`                | boolean           | flag that will indicate whether or not to delete flows nad measure the deletion time|
@@ -384,7 +396,7 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`              | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms` | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result keys in bold (`end_to_end_installation_time` and `delete_flows_time`) are the main performance
+The result keys in bold (all keys with suffix `_time` and `_rate`) are the main performance
 metrics produced by this test scenario.
 
 ## Sample experimental results
