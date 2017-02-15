@@ -47,15 +47,17 @@ For this test, the minimum number of nodes needed, are 3.
 - SouthBound emulator node (Multinet). In this case we may have more than one
   nodes and we use one as a master node, which is the reference node for the
   communication between NSTAT node and the rest of the nodes of Multinet
-  topology cluster
+  topology cluster, the worker nodes
 
 In order to deploy these nodes, based on docker containers, we have two options
 - download the prebuilt environment from DockerHub
 - build your own container locally using the provided `Dockerfiles` for proxy
   and no-proxy environments, under the path `deploy/docker`
 
-In both cases you have to install docker and add your user to the docker group
-see installation wiki for more details.
+In both cases, docker has to be installed and any user that will manipulate
+docker containers, must be added to the docker group see
+[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation) for
+more details.
 
 After deployment of the docker nodes update the NSTAT repository using the
 following steps
@@ -105,7 +107,7 @@ following steps
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
-test we want to run. This action must be done in nstat_node.
+test we want to run. This action must be done in nstat node.
 
 The IP addresses of all deployed VMs and the credentials to open SSH
 connections, must be configured in the json configuration file of the sample
@@ -218,6 +220,7 @@ Once test execution is over, inspect the results under
 ```bash
 /opt/nstat/results_boron_sb_idle_scalability_multinet
 ```
+
 ## Configuration keys
 
 The configuration keys that must be specified in the JSON configuration file are:

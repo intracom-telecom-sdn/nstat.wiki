@@ -1,6 +1,5 @@
 ## Test description
 
-
 The purpose of this test is to measure the stability of controller to identify
 and sustain a topology and its traffic load demands, of idle  OpenFlow switches,
 over a period of time. With the term `idle` we mean that the switches do not
@@ -45,15 +44,17 @@ For this test, the minimum number of nodes needed, are 3.
 - SouthBound emulator node (Multinet). In this case we may have more than one
   nodes and we use one as a master node, which is the reference node for the
   communication between NSTAT node and the rest of the nodes of Multinet
-  topology cluster
+  topology cluster, the worker nodes
 
 In order to deploy these nodes, based on docker containers, we have two options
 - download the prebuilt environment from DockerHub
 - build your own container locally using the provided `Dockerfiles` for proxy
   and no-proxy environments, under the path `deploy/docker`
 
-In both cases you have to install docker and add your user to the docker group
-see installation wiki for more details.
+In both cases, docker has to be installed and any user that will manipulate
+docker containers, must be added to the docker group see
+[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation) for
+more details.
 
 After deployment of the docker nodes update the NSTAT repository using the
 following steps
@@ -256,7 +257,7 @@ The configuration keys that must be specified in the JSON configuration file are
 | `controller_restconf_port`              | number                   | controller RESTCONF port number |
 | `controller_restconf_user`              | string                   | controller RESTCONF user name |
 | `controller_restconf_password`          | string                   | controller RESTCONF password |
-| `controller_statistics_period_ms`       | array of numbers         | __controller different statistics period values (in (ms))__ |
+| `controller_statistics_period_ms`       | array of numbers         | controller different statistics period values (in (ms)) |
 | `topology_rest_server_boot`             | string                   | executable that boots up all REST servers on Multinet master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_rest_server_stop`             | string                   | executable that stop's all REST servers initiated by Multinet on master and workers nodes. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_server_rest_port`             | number                   | the port that Multinet server will listen to |
@@ -264,8 +265,8 @@ The configuration keys that must be specified in the JSON configuration file are
 | `topology_start_switches_handler`       | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_stop_switches_handler`        | string                   | executable that stops a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
 | `topology_get_switches_handler`         | string                   | executable that retrieves the number of booted switches in a Multinet topology. The root path of this executable, is defined by `--sb-generator-base-dir` command line parameter |
-| `multinet_topo_size`                    | array of numbers         | number of Multinet switches per Worker. Total switches is equal to topology_size * number_of_workers__ |
-| `multinet_topo_type`                    | array of strings         | type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo}__ |
+| `multinet_topo_size`                    | array of numbers         | number of Multinet switches per Worker. Total switches is equal to topology_size * number_of_workers |
+| `multinet_topo_type`                    | array of strings         | type of Multinet topology {RingTopo, LinearTopo, DisconnectedTopo} |
 | `multinet_topo_hosts_per_switch`        | array of numbers         | number of Multinet hosts per switch |
 | `multinet_topo_group_size`              | array of numbers         | size of a group of switches |
 | `multinet_topo_group_delay_ms`          | array of numbers         | delay between different switches groups (in milliseconds) |
@@ -275,12 +276,11 @@ The configuration keys that must be specified in the JSON configuration file are
 | `multinet_traffic_gen_duration_ms`      | number                   | the duration in miliseconds, during which traffic will be generated from topology switches to the controller. This traffic is PacketIN OpenFlow messages which contain ARP payload and they trigger controller to respond with FlowMod OpenFlow messages |
 | `multinet_interpacket_delay_ms`         | number                   | the delay between transmited PacketIN OpenFlow messages |
 | `oftraf_rest_server_port`               | number                   | the port number on which [oftraf](https://github.com/intracom-telecom-sdn/oftraf) tool will listen to monitor traffic of OpenFlow messages |
+| `oftraf_test_interval_ms`               | number                   | the interval of time in milliseconds between samples requests from oftraf |
+| `number_of_samples`                     | number                   | total tests samples. These are samples gathered from oftraf requests |
 | `java_opts`                             | array of strings         | java options parameters (we use this usually to define java VM memory and garbage collector configuration) |
 | `plots`                                 | array of plot objects    | configurations for plots to be produced after the test |
 
-** All IP addresses described for the configuration keys in the previous table,
- must be in the same subnet. Also all the ssh users must be able to execute
- commands in privileged mode passwordless.**
 
 The array-valued configuration keys shown in bold are the test dimensions of the
 test scenario. The stress test will be repeated over all possible combinations
@@ -288,8 +288,11 @@ of their values.
 
 The most important configuration key, is the `number_of_samples` which defines
 how many times the SouthBound interface of the controller will ba sampled by
-[oftraf](https://github.com/intracom-telecom-sdn/oftraf). In this test there
-are no other dimensions.
+[oftraf](https://github.com/intracom-telecom-sdn/oftraf). Also, another
+important configuration key is `oftraf_test_interval_ms`. The combination of
+these two configuration keys gives the total duration of the stability test
+(`total test duration` = `oftraf_test_interval_ms` * `number_of_samples`).
+In this test there are no dimensions.
 
 With the parameters of `topology_group_size` and `topology_group_delay_ms` we can
 gradually start a topology of switches and not start them all in once
@@ -310,8 +313,15 @@ subsequently to generate custom plots, are the following:
 | `global_sample_id`                     | number            | unique (serial) ID for this sample                |
 | `timestamp`                            | number            | unique timestamp for this sample                  |
 | `date`                                 | string            | date this sample was taken                        |
-| `of_out_packets_per_sec`               | number            | __the outgoing packets per second, from controller to switches__  |
-| `of_out_bytes_per_sec`                 | number            | __the outgoing bytes per second, from controller to switches__   |
+| `of_out_packets_per_sec`               | number            | __the outgoing OpenFlow packets per second, from controller to switches__  |
+| `of_out_bytes_per_sec`                 | number            | __the outgoing bytes per second of OpenFlow packets, from controller to switches__   |
+| `of_in_packets_per_sec`                | number            | __the incomming OpenFlow packets per second, from controller to switches__ |
+| `of_in_bytes_per_sec`                  | number            | __the incomming bytes per second of OpenFlow packets, from switches to controller__ |
+| `tcp_of_out_packets_per_sec`           | number            | __the outgoing tcp packets with OpenFlow payload per second, from controller to switches__ |
+| `tcp_of_out_bytes_per_sec`             | number            | __the outgoing bytes of tcp packets with OpenFlow payload per second, from controller to switches__ |
+| `tcp_of_in_packets_per_sec`            | number            | __the incomming tcp packets with OpenFlow payload per second, from switches to controller__   |
+| `tcp_of_in_bytes_per_sec`              | number            | __the incomming bytes of tcp packets with OpenFlow payload per second, from switches to controller__   |
+| `traffic_generation_duration_ms`       | number            | the duration in miliseconds, during which traffic will be generated from topology switches to the controller. This traffic is PacketIN OpenFlow messages which contain ARP payload and they trigger controller to respond with FlowMod OpenFlow messages |
 | `multinet_size`                        | number            | number of Multinet switches connected to the controller |
 | `multinet_worker_topo_size`            | number            | number of switches created within a single worker node |
 | `multinet_workers`                     | number            | total number of worker nodes, deployed by Multinet      |
@@ -334,10 +344,12 @@ subsequently to generate custom plots, are the following:
 | `controller_num_fds`                   | number            | number of open file descriptors measured when this sample was taken  |
 | `controller_statistics_period_ms`      | number            | the interval (in (ms)) of the statistics period of the controller  |
 
-The result keys in bold (`of_out_packets_per_sec`, `of_out_bytes_per_sec`) are
-the main performance metrics, produced by this test scenario, showing the
-performance of controller to sustain regular communication with switches
-through time over large topologies.
+The result keys in bold (`of_out_packets_per_sec`, `of_out_bytes_per_sec`,
+`of_in_packets_per_sec`, `of_in_bytes_per_sec`, `tcp_of_out_packets_per_sec`,
+`tcp_of_out_bytes_per_sec`, `tcp_of_in_packets_per_sec`,
+`tcp_of_in_bytes_per_sec`) are the main performance metrics, produced by this
+test scenario, showing the performance of controller to sustain regular
+communication with switches through time over large topologies.
 
 ## Sample experimental results
 

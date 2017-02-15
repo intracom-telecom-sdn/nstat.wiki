@@ -54,15 +54,17 @@ For this test, the minimum number of nodes needed, are 3.
 - SouthBound emulator node (Multinet). In this case we may have more than one
   nodes and we use one as a master node, which is the reference node for the
   communication between NSTAT node and the rest of the nodes of Multinet
-  topology cluster
+  topology cluster, the worker nodes
 
 In order to deploy these nodes, based on docker containers, we have two options
 - download the prebuilt environment from DockerHub
 - build your own container locally using the provided `Dockerfiles` for proxy
   and no-proxy environments, under the path `deploy/docker`
 
-In both cases you have to install docker and add your user to the docker group
-see installation wiki for more details.
+In both cases, docker has to be installed and any user that will manipulate
+docker containers, must be added to the docker group see
+[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation) for
+more details.
 
 After deployment of the docker nodes update the NSTAT repository using the
 following steps
