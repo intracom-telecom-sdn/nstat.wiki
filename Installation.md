@@ -81,9 +81,11 @@ sudo usermod -a -G docker $(whoami)
 
   the output of this command should look like the following sample
 
-  | REPOSITORY       | TAG      | IMAGE ID        | CREATED         | SIZE           |
-  |:-----------------|:---------|:----------------|:----------------|:---------------|
-  | base_nstat_image | latest   | c2c3152907b5    | 4 minutes ago   | 275.1 MB       |
+  ```bash
+  REPOSITORY         TAG        IMAGE ID          CREATED           SIZE
+
+  base_nstat_image   latest     c2c3152907b5      4 minutes ago     275.1 MB
+  ```
 
 - Create on the same folder path the `docker-compose.yml`. Edit the file and
   paste the following content
