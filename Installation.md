@@ -28,6 +28,12 @@ After installing the aforementioned tools, there are two deployment options:
 - Deploy Docker images locally, using the provided Dockerfiles.
 - Use the prebuild Docker images
 
+Before you do any of these steps you should add your user to the `docker` group
+
+```bash
+sudo usermod -a -G docker $(whoami)
+```
+
 #### Deploy Docker images locally
 
 - Clone NSTAT repository
@@ -160,6 +166,44 @@ After installing the aforementioned tools, there are two deployment options:
           gateway: 10.0.1.1
   ```
 
+  The above sample of docker-compose.yml`, is suitable for small scale testing. If you
+  want to start a bigger topology of switches, using multinet SouthBound emulator,
+  you should follow the steps described in the next section
+  `Required actions on the host side` before any other action described in this
+  section. Additionally you should add the following lines in the end of all
+  nodes created in the `docker-compose.yml` file
+
+  ```bash
+      ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+  ```
+
+  so for instance the `nstat` node will be look like the following sample in
+  the `docker-compose.yml`
+
+  ```bash
+
+  nstat:
+    image: intracom/nstat:proxy
+    privileged: true
+    container_name: nstat
+    hostname: nstat-node
+    networks:
+      nstat_net:
+        ipv4_address: 10.0.1.10
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+  ```
+
+  To increase the scale of a Multinet network add at most 600 switches per
+  multinet worker and increase the number of Multinet nodes in the
+  `docker-compose.yml` file. For more details see the corresponded tests
+  description that uses multinet as a SouthBound emulator.
+
 - Run the command
 
   ```bash
@@ -177,14 +221,13 @@ After installing the aforementioned tools, there are two deployment options:
   The output of this command should look like the following sample
 
   ```bash
-  | CONTAINER ID     | IMAGE                            | COMMAND             | CREATED            | STATUS            | PORTS  | NAMES      |
-  |:-----------------|:---------------------------------|:--------------------|:-------------------|:------------------|:-------|:-----------|
-  | 4c05473bb7c8     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | controller |
-  | 72e4572878e2     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-01      |
-  | 13d191e6ef75     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-02      |
-  | 60db64735a26     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nstat      |
-  | 2b7ca294d1b4     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nbgen      |
-  | 72e4572878e2     | base_nstat_image                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mtcbench   |
+  CONTAINER ID      IMAGE                       COMMAND                  CREATED              STATUS             PORTS    NAMES
+   4c05473bb7c8     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   controller
+   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-01
+   13d191e6ef75     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-02
+   60db64735a26     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nstat
+   2b7ca294d1b4     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nbgen
+   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mtcbench
   ```
 
 #### Use prebuild Docker images from Docker Hub
@@ -279,6 +322,45 @@ In order to use those images to create the Docker containers for NSTAT nodes
   if you want to deploy the `no_proxy` node containers just remove the
   `:proxy` suffix from the `image:` sections in the above file context
 
+
+  The above sample of docker-compose.yml`, is suitable for small scale testing. If you
+  want to start a bigger topology of switches, using multinet SouthBound emulator,
+  you should follow the steps described in the next section
+  `Required actions on the host side` before any other action described in this
+  section. Additionally you should add the following lines in the end of all
+  nodes created in the `docker-compose.yml` file
+
+  ```bash
+      ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+  ```
+
+  so for instance the `nstat` node will be look like the following sample in
+  the `docker-compose.yml`
+
+  ```bash
+
+  nstat:
+    image: intracom/nstat:proxy
+    privileged: true
+    container_name: nstat
+    hostname: nstat-node
+    networks:
+      nstat_net:
+        ipv4_address: 10.0.1.10
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+  ```
+
+  To increase the scale of a Multinet network add at most 600 switches per
+  multinet worker and increase the number of Multinet nodes in the
+  `docker-compose.yml` file. For more details see the corresponded tests
+  description that uses multinet as a SouthBound emulator.
+
 - Run the command
 
   ```bash
@@ -296,34 +378,58 @@ In order to use those images to create the Docker containers for NSTAT nodes
   The output of this command should look like the following sample
 
   ```bash
-  | CONTAINER ID     | IMAGE                                | COMMAND             | CREATED            | STATUS            | PORTS  | NAMES      |
-  |:-----------------|:-------------------------------------|:--------------------|:-------------------|:------------------|:-------|:-----------|
-  | 4c05473bb7c8     | intracom/nstat-sdn-controllers:proxy | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | controller |
-  | 72e4572878e2     | intracom/multinet:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-01      |
-  | 13d191e6ef75     | intracom/multinet:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-02      |
-  | 60db64735a26     | intracom/nstat:proxy                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nstat      |
-  | 2b7ca294d1b4     | intracom/nbgen:proxy                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nbgen      |
-  | 72e4572878e2     | intracom/mtcbench:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mtcbench   |
+  CONTAINER ID      IMAGE                       COMMAND                  CREATED              STATUS             PORTS    NAMES
+   4c05473bb7c8     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   controller
+   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-01
+   13d191e6ef75     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-02
+   60db64735a26     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nstat
+   2b7ca294d1b4     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nbgen
+   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mtcbench
   ```
 
 ### Required actions on the host side
 
+In general there is no need to make any changes on the host machine, unless
+you want to generate a large scale topology, using Multinet SouthBound emulator.
+If the scale of the topology is more than 2000 switches (that
+number is not a standard and depends on the system the test is running), then
+you must change some limits of the operating system before you deploy any
+Docker containers, described in the previous section.
 
-### NSTAT node
+In order to change those limits do the following steps
 
-  [1] NSTAT repository
+- Edit file `/etc/sysctl.conf` and paste in the end the following lines
+
+  ```bash
+  kernel.pty.max = 60000
+  fs.file-max = 26233259
+  net.core.wmem_max = 12582912
+  net.core.rmem_max = 12582912
+  net.core.rmem_default = 12582912
+  net.core.wmem_default = 12582912
+  ```
+
+- Edit `/etc/security/limits.conf` and paste before the line `#End of file`
+  the following lines
+
+  ```bash
+  * hard nofile 1000000
+  * soft nofile 1000000
+  ```
+
+- Reboot the system so the changes will take effect
+
+### Repositories of NSTAT nodes
+
+For each NSTAT node a separate repository has been created
+
+- **NSTAT node** [Core NSTAT repository](https://github.com/intracom-telecom-sdn/nstat)
 
 
-### Controller node
+- **Controller node** [NSTAT-SDN-Controllers repository](https://github.com/intracom-telecom-sdn/nstat-sdn-controllers)
 
-  [2] NSTAT-SDN-Controllers repository
+- **NorthBound emulator node** [NSTAT-NB-Emulator repository](https://github.com/intracom-telecom-sdn/nstat-nb-emulator)
 
-### NorthBound emulator node
-
-  [2] NSTAT-NB-Generator repository
-
-### SouthBound emulator node
-
-  [2] Multinet
-
-  [2] MTCbench
+- **SouthBound emulator node**
+  - [Multinet](https://github.com/intracom-telecom-sdn/multinet)
+  - [MTCbench](https://github.com/intracom-telecom-sdn/mtcbench)

@@ -57,9 +57,6 @@ stress tests, have a look at the corresponding files under the
 
 ### Nodes deployment
 
-* Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-  up to step 3.
-
 For this test, the minimum number of nodes needed, are 4.
 - NSTAT node
 - controller node

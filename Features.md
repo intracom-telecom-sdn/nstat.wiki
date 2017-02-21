@@ -24,8 +24,8 @@
   multiple test iterations into a single run, and to easily discover controller
   behavior at extreme cases.
 
-- **Scalable traffic generation**: NSTAT provides two different traffic generators,
-  the MT-Cbench generator based on [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench)
+- **Scalable traffic generation**: NSTAT provides two different tools, to generate traffic on the SouthBound controller's interface,
+  the MT-Cbench, based on [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench)
   and a [traffic generator based on Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
   - MT-Cbench, a multi-threaded
     implementation of [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench),
