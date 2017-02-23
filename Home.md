@@ -35,7 +35,7 @@ page.
 ## Read the docs
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
-- documentation for tests
+- documentation for tests, refere to test links in the [previous section](https://github.com/intracom-telecom-sdn/nstat#nstat-network-stress-test-automation-toolkit)
 - [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
@@ -56,10 +56,6 @@ page.
 Indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-switch-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-stability-results)
 test cases with OpenDaylight controller are also provided.
-
-The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) page
-shows the performance effect of allocating different CPU partitions
-to individual NSTAT test components.
 
 -----------------------------------------------------------
 

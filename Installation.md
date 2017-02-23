@@ -82,9 +82,9 @@ sudo usermod -a -G docker $(whoami)
   the output of this command should look like the following sample
 
   ```bash
-  REPOSITORY         TAG        IMAGE ID          CREATED           SIZE
+  REPOSITORY         TAG                   IMAGE ID          CREATED           SIZE
 
-  base_nstat_image   latest     c2c3152907b5      4 minutes ago     275.1 MB
+  <repo_name>       base_nstat_image      c2c3152907b5      4 minutes ago     275.1 MB
   ```
 
 - Create on the same folder path the `docker-compose.yml`. Edit the file and
@@ -95,7 +95,7 @@ sudo usermod -a -G docker $(whoami)
 
   services:
     nstat:
-      image: base_nstat_image
+      image: <repo_name>:base_nstat_image
       privileged: true
       container_name: nstat
       hostname: nstat-node
@@ -104,7 +104,7 @@ sudo usermod -a -G docker $(whoami)
           ipv4_address: 10.0.1.10
 
     controller:
-      image: base_nstat_image
+      image: <repo_name>:base_nstat_image
       privileged: true
       container_name: controller
       hostname: ctrl-node
@@ -115,7 +115,7 @@ sudo usermod -a -G docker $(whoami)
           ipv4_address: 10.0.1.11
 
     mtcbench:
-      image: base_nstat_image
+      image: <repo_name>:base_nstat_image
       privileged: true
       container_name: mtcbench
       hostname: mtcbench-node
@@ -126,7 +126,7 @@ sudo usermod -a -G docker $(whoami)
           ipv4_address: 10.0.1.12
 
     nbgen:
-      image: base_nstat_image
+      image: <repo_name>:base_nstat_image
       privileged: true
       container_name: nbgen
       hostname: nbgen-node
@@ -137,7 +137,7 @@ sudo usermod -a -G docker $(whoami)
           ipv4_address: 10.0.1.12
 
     mn01:
-        image: base_nstat_image
+        image: <repo_name>:base_nstat_image
         privileged: true
         container_name: mn-01
         hostname: mn01-node
@@ -148,7 +148,7 @@ sudo usermod -a -G docker $(whoami)
             ipv4_address: 10.0.1.13
 
     mn02:
-      image: base_nstat_image
+      image: <repo_name>:base_nstat_image
       privileged: true
       container_name: mn-02
       hostname: mn02-node
@@ -223,13 +223,13 @@ sudo usermod -a -G docker $(whoami)
   The output of this command should look like the following sample
 
   ```bash
-  CONTAINER ID      IMAGE                       COMMAND                  CREATED              STATUS             PORTS    NAMES
-   4c05473bb7c8     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   controller
-   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-01
-   13d191e6ef75     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-02
-   60db64735a26     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nstat
-   2b7ca294d1b4     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nbgen
-   72e4572878e2     base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mtcbench
+  CONTAINER ID      IMAGE                                   COMMAND                  CREATED              STATUS             PORTS    NAMES
+   4c05473bb7c8     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   controller
+   72e4572878e2     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-01
+   13d191e6ef75     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mn-02
+   60db64735a26     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nstat
+   2b7ca294d1b4     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   nbgen
+   72e4572878e2     <repo_name>:base_nstat_image           "/usr/sbin/sshd -D"   About a minute ago     Up About a minute  22/tcp   mtcbench
   ```
 
 #### Use prebuild Docker images from Docker Hub

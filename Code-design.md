@@ -83,50 +83,39 @@ Next, we describe this common API logic for the controller handlers.
 
 | Path                                                       | Description                                                                          |
 |:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
-| `controllers/`                                             | handlers for various controller implementations|
-| `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name|
-| `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
-| `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
-| `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
+| `controllers/`                                             | handlers for various controller implementations |
+| `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name. Contains the `build` and `clean` handlers, that clones the [nstat-sdn-controllers](https://github.com/intracom-telecom-sdn/nstat-sdn-controllers) and clean up the folder to its initial state respectively. |
+| `deploy/`                                                  | various deployment methods of `NSTAT` testing environment |
+| `deploy/docker`                                            | deployment of `NSTAT` testing environment, with [docker containers](https://www.docker.com/) |
+| `deploy/docker/proxy`                                      | [docker containers](https://www.docker.com/) with proxy support, in case host uses a proxy |
+| `deploy/docker/no_proxy`                                   | [docker containers](https://www.docker.com/) without proxy support |
+| `deploy/packer`                                            | deploy an iso image with all necessary tools for `NSTAT` testing environment with the use of [packer](https://www.packer.io/) |
+| `deploy/vagrant                                            | deploy `NSTAT` environment with the use of [Vagrant](https://www.vagrantup.com/) |
+| `docs/`                                                    | automated documentation builder, [ReadTheDocks](http://nstat.readthedocs.io/en/latest/?badge=latest) |
+| `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators |
+| `emulators/mt_cbench/`                                     | handlers for MT-Cbench |
+| `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies |
 | `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
 | `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
-| `jenkins_jobs/common/`                                     | shell scripts for Jenkins jobs pre/post actions|
-| `jenkins_jobs/sample_test_jobs/`                           | JJB jobs specifications for functional tests|
-| `jenkins_jobs/sample_test_jobs/sample_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
-| `jenkins_jobs/stress_test_jobs/`                           | JJB jobs specifications for stress tests|
-| `jenkins_jobs/stress_test_jobs/stress_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
+| `monitors`                                                 | monitoring tools of controller interfaces. Currently there is only one monitoring tool, `oftraf` (see next for details) |
 | `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
 | `stress_test/sample_test_confs/<controller>/`              | JSON configuration files for sample functional end to end tests using <controller> defined in folder name|
 | `stress_test/stress_test_confs/`                           | JSON configuration files for large-scale stress tests |
 | `stress_test/stress_test_confs/<controller>/`              | JSON configuration files for large-scale stress tests using <controller> defined in folder name|
-| `stress_test/stress_test_results/`                         | JSON results from representative large-scale stress tests|
 | `util/`                                                    | generic Python utility functions|
 | `util/unitests/`                                           | unit tests for generic Python utility functions|
-| `vagrant/`                                                 | Vagrantfiles for NSTAT VM image provisioning|
-| `vagrant/base/`                                            | Vagrantfile for building NSTAT base image|
-| `vagrant/packaged_multi/`                                  | Vagrantfile for bringing up two NSTAT VM instances|
-
 
 ### Test implementation under stress test folder
 
 NSTAT supports the stress test scenarios presented at the [main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
-A single scenario is implemented by a specific *test implementation*. Yet, the
-same implementation might provide more than one scenarios.
+A single scenario is implemented in file `test_run.py`, as a method of the `TestRun` class.
+
+The initiation of `TestRun` instance and the execution of the desired test scenario,
+from the
 
 The correspondence between NSTAT scenarios and implementation is shown below:
-
-
-| Test implementation                             | Test scenario                     |
-|:------------------------------------------------|:--------------------------------- |
-| `stress_test/nb_active_scalability_multinet.py` |   `nb_active_scalability_multinet`|
-| `stress_test/sb_active_scalability_cbench.py`   |   `sb_active_scalability_cbench`  |
-| `stress_test/sb_active_scalability_multinet.py` |   `sb_active_scalability_multinet`|
-| `stress_test/sb_active_stability_cbench.py`     |   `sb_active_stability_cbench`    |
-| `stress_test/sb_idle_scalability_cbench.py`     |   `sb_idle_scalability_cbench`    |
-| `stress_test/sb_idle_scalability_multinet.py`   |   `sb_idle_scalability_multinet`  |
-| `stress_test/sb_idle_stability_multinet.py`     |   `sb_idle_stability_multinet`    |
 
 
 ### OpenDaylight Beryllium/Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
