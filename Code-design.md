@@ -16,68 +16,29 @@ The current NSTAT version has strived to keep most test cases as generic and
  requesting interval.
 
  Currently NSTAT provides handling logic for the following components:
-*  [OpenDaylight Boron SR2](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.5.2-Boron-SR2/distribution-karaf-0.5.2-Boron-SR2.zip) controller
-*  [OpenDaylight Boron](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.5.0-Boron/distribution-karaf-0.5.0-Boron.zip) controller
-*  [OpenDaylight Beryllium SR3](https://nexus.opendaylight.org/content/repositories/public/org/opendaylight/integration/distribution-karaf/0.4.3-Beryllium-SR3/distribution-karaf-0.4.3-Beryllium-SR3.zip) controller
-*  [OpenDaylight Beryllium](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.4.0-Beryllium/distribution-karaf-0.4.0-Beryllium.zip) controller
-*  [OpenDaylight Lithium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.3-Lithium-SR3/distribution-karaf-0.3.3-Lithium-SR3.zip) controller
-*  [OpenDaylight Lithium SR2](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.2-Lithium-SR2/distribution-karaf-0.3.2-Lithium-SR2.zip) controller
-*  [OpenDaylight Lithium SR1](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.3.1-Lithium-SR1/distribution-karaf-0.3.1-Lithium-SR1.zip) controller
-*  [OpenDaylight Helium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.2.3-Helium-SR3/distribution-karaf-0.2.3-Helium-SR3.zip) controller
+*  [Supported SDN controllers](https://github.com/intracom-telecom-sdn/nstat-sdn-controllers). Currently only OpenDaylight controller is supported.
 *  [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator
 *  [Multinet](https://github.com/intracom-telecom-sdn/multinet) emulator
+*  [NorthBound](https://github.com/intracom-telecom-sdn/nstat-nb-emulator) emulator
+*  [oftraf](https://github.com/intracom-telecom-sdn/nstat-nb-emulator) OpenFlow messages monitor tool
 
+Each item from the previous list is represented in NSTAT with a class. These
+classes are organizes hyerarchical from abstract classes, superclasses, to more
+specific. For example we have a `Controller` superclass that is extended from all
+classes, `subclasses`, that represent a controller, such as OpenDaylight, ODL Controller, or
+ONOS Controller. Currently we support only OpenDaylight.
 
-## Controller handling logic
+Additionally to have a more abstract level of implementation, we have a common
+handling interface for all controllers, implemented as a set of handlers that
+are invoked from the Controller `superclass` and `subclasses`. In this way for different versions of
+the same controller (our expectation is to use the same class implementation,
+even for different Controllers and transfer common methods to the `superclass`.
+We have not make this investigation yet) we do not have to implement different
+Controller subclasses. The only change is the implementation of the set of Handlers.
 
-Currently the supported controller is OpenDaylight. There is a common API in
-the controller handling logic, followed by all versions of this controller.
-Next, we describe this common API logic for the controller handlers.
-
-1. **Build handler**:
-    - expected behaviour: builds the controller
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Start handler**:
-    - expected behaviour: starts the controller so that a switch can connect to
-      it
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Stop handler**:
-    - expected behaviour: stops the controller so that no switch can connect to
-      it
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Status handler**:
-    - expected behaviour: queries the controller status
-    - prereqs: should be executable
-    - input arguments: none
-    - output: `1` if controller is running, `0` otherwise
-    - exit status: not checked
-1. **Cleanup handler**:
-    - expected behaviour: cleans-up any files produced during build
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Statistics handler**:
-    - expected behaviour: changes controller statistics interval
-    - prereqs: should be executable
-    - input arguments: statistic period (in milliseconds)
-    - exit status: not checked
-1. **Configure controller for flow modifications handler**:
-    - expected behaviour: changes controller configuration files in order to
-    achieve mac-to-mac flow installation for Packet_INs with ARP payload.
-      - `<controller base dir>/etc/opendaylight/karaf/54-arphandler.xml`:
-      changes the value of key `is-proactive-flood-mode` from `true` to `false`.
-      - `<controller base dir>/etc/opendaylight/karaf/58-l2switchmain.xml`:
-      changes the values of keys `reactive-flow-idle-timeout` and
-      `reactive-flow-hard-timeout` to 1.
-    - prereqs: should be executable
-    - input arguments: no input arguments required
-    - exit status: not checked
+The above design described for Controllers is followed for any other NSTAT component.
+A more detailed diagram about how different classes of NSTAT are related is
+presented in the [NSTAT class diagram](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/NSTAT_Class_Diagram.pdf).
 
 ## Code structure
 
@@ -110,36 +71,13 @@ Next, we describe this common API logic for the controller handlers.
 ### Test implementation under stress test folder
 
 NSTAT supports the stress test scenarios presented at the [main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
-A single scenario is implemented in file `test_run.py`, as a method of the `TestRun` class.
+All tests scenarios are implemented in file `test_run.py`, as a methods of the `TestRun` class.
+
+Upon initialization of a `TestRun` all necessary objects for the specific test
+are created and setup of initial testing conditions is done.
 
 The initiation of `TestRun` instance and the execution of the desired test scenario,
-from the
-
-The correspondence between NSTAT scenarios and implementation is shown below:
-
-
-### OpenDaylight Beryllium/Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
-
-The folders `controllers/odl_*` contain the
-following handlers for various releases of the OpenDaylight controller:
-
-- `build.sh`: downloads (if not already existing under `/opt`) and extracts in
-  the same directory the zip file of the pre-built distribution
-- `change_stats_period.py`: changes controller statistics interval
-- `clean.sh`: removes files extracted from `build.sh`
-- `controller_flowmods_configure`: sets the he minimum idle and hard flow timeouts in
-   the controller's configuration file `58-l2switchmain.xml` and unsets proactive
-   flow mod  within `54-arphandler.xml` controller's configuration file. Handler
-   used for `sb_active_scalability` tests.
-- `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using MT-Cbench/Multinet
-- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
-- `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode" for testing with MT-Cbench emulator
-- `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with MT-Cbench emulator
-- `status.sh`: queries controller's status. Returns:
-  1. `1` if the controller is up and running successfully
-  2. `0` otherwise
-- `stop.sh`: stops the controller
+is done in `test_type.py`, `test_selector()` method of `TestType` class.
+The selection is done according to the input is provided when running NSTAT.
+For more details see [NSTAT workflow and usage](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
 
