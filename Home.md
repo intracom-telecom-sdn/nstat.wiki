@@ -8,7 +8,8 @@ SDN controller stress tests in a highly-configurable and modular manner.
 Key features in brief:
 - [Fully automated, end-to-end testing](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#work-flow) with exhaustive test cases
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
-- Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator,
+- Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) and
+[Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload) emulators,
   able to emulate networks in the order of thousands of switches
 - Unification of different stress tests, see below:
     - [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)
@@ -35,7 +36,7 @@ page.
 ## Read the docs
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
-- documentation for tests, refere to test links in the [previous section](https://github.com/intracom-telecom-sdn/nstat#nstat-network-stress-test-automation-toolkit)
+- documentation for tests, refer to test links in the [previous section](https://github.com/intracom-telecom-sdn/nstat#nstat-network-stress-test-automation-toolkit)
 - [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)

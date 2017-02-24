@@ -28,7 +28,7 @@ After installing the aforementioned tools, there are two deployment options:
 - Deploy Docker images locally, using the provided Dockerfiles.
 - Use the prebuild Docker images
 
-Before you do any of these steps you should add your user to the `docker` group
+Before continuing with the deployment, the user should be  added to the `docker` group
 
 ```bash
 sudo usermod -a -G docker $(whoami)

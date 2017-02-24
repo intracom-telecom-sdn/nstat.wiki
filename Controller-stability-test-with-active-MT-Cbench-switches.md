@@ -54,11 +54,10 @@ In order to deploy these nodes, based on docker containers, we have two options
   and no-proxy environments, under the path `deploy/docker`
 
 In both cases, docker has to be installed and any user that will manipulate
-docker containers, must be added to the docker group see
-[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation) for
-more details.
+docker containers, must be added to the docker group. To deploy the required nodes, see
+[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation).
 
-After deployment of the docker nodes update the NSTAT repository using the
+After deployment of docker nodes, update the NSTAT repository using the
 following steps
 
 * open a new terminal and execute the command
@@ -89,7 +88,7 @@ following steps
   ```
 
   where you should replace the `$container_name` with the container name
-  of the corresponded docker node, acquired on previous step.
+  of the corresponded docker node, acquired from previous step.
 
 ### Download the prebuild environment
 

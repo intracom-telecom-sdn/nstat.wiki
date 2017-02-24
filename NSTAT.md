@@ -12,7 +12,8 @@ Each repetition produces a set of performance results and statistics
 which are stored in an output JSON file.
 At the end, NSTAT scans this file and produces a detailed report and
 plots based on user configuration, all in a single HTML file.
-http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=900708
+
+
 ## NSTAT stress tests
 
 NSTAT currently supports the following stress test scenarios:
