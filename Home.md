@@ -11,7 +11,7 @@ Key features in brief:
 - Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) and
 [Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload) emulators,
   able to emulate networks in the order of thousands of switches
-- Unification of different stress tests, see below:
+- Unification of different test types, see below:
     - [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)
     - [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches)
     - [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
@@ -27,16 +27,17 @@ For a detailed features listing have a look at the [features](https://github.com
 
 ## Get started!
 
-To get started right away and run some sample test cases, proceed to the
+To prepare the environment and run some sample test cases, proceed to the
 [installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-page.
+page. In pages of different test types mentioned in [overview](https://github.com/intracom-telecom-sdn/nstat/wiki#overview) section you
+will find the instructions to deploy and run each test.
 
 -----------------------------------------------------------
 
 ## Read the docs
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
-- documentation for tests, refer to test links in the [previous section](https://github.com/intracom-telecom-sdn/nstat#nstat-network-stress-test-automation-toolkit)
+- for tests documentation, refer to test links in the [overview section](https://github.com/intracom-telecom-sdn/nstat/wiki#overview)
 - [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
