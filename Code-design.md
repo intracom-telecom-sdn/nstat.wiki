@@ -4,7 +4,7 @@ the overall test complexity within a single entity, but distributing it across:
 
 - the **test configuration**
 - the **test code** itself
-- the network controllers/emulators **handling logic**
+- the network controllers/emulators (northbound/southbound) **handling logic**
 - the network monitor **handling logic**
 
 The current NSTAT version has strived to keep most test cases as generic and
@@ -26,58 +26,32 @@ The current NSTAT version has strived to keep most test cases as generic and
 *  [OpenDaylight Helium SR3](https://nexus.opendaylight.org/content/groups/public/org/opendaylight/integration/distribution-karaf/0.2.3-Helium-SR3/distribution-karaf-0.2.3-Helium-SR3.zip) controller
 *  [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator
 *  [Multinet](https://github.com/intracom-telecom-sdn/multinet) emulator
+*  [OFTraf](https://github.com/intracom-telecom-sdn/oftraf) openflow traffic monitor tool
+*  [NorthBound Emulator](https://github.com/intracom-telecom-sdn/nstat-nb-emulator)
 
 
-## Controller handling logic
+## Controller/Emulators handling logic
 
-Currently the supported controller is OpenDaylight. There is a common API in
-the controller handling logic, followed by all versions of this controller.
-Next, we describe this common API logic for the controller handlers.
+There is a common API in all NSTAT nodes handling logic (SouthBound/NorthBound
+emulator node), Controller node. Next, we describe this common API logic for all
+handlers. Since all NSTAT nodes (Controllers, SouthBound, NorthBound emulators)
+are stored and maintained in different repositories, NSTAT just needs to get
+this software on its own workspace and clean it when the test execution is over.
+For that reason, under ``/controllers/...`` and ``/emulators/...`` directories
+all necessary build/clean handlers are stored
 
-1. **Build handler**:
+1. **Build handler**: ``./build.sh``
     - expected behaviour: builds the controller
     - prereqs: should be executable
     - input arguments: none
     - exit status: `0` in case of success, `non-zero` otherwise
-1. **Start handler**:
+1. **Clean handler**: ``./clean.sh``
     - expected behaviour: starts the controller so that a switch can connect to
       it
     - prereqs: should be executable
     - input arguments: none
     - exit status: `0` in case of success, `non-zero` otherwise
-1. **Stop handler**:
-    - expected behaviour: stops the controller so that no switch can connect to
-      it
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Status handler**:
-    - expected behaviour: queries the controller status
-    - prereqs: should be executable
-    - input arguments: none
-    - output: `1` if controller is running, `0` otherwise
-    - exit status: not checked
-1. **Cleanup handler**:
-    - expected behaviour: cleans-up any files produced during build
-    - prereqs: should be executable
-    - input arguments: none
-    - exit status: `0` in case of success, `non-zero` otherwise
-1. **Statistics handler**:
-    - expected behaviour: changes controller statistics interval
-    - prereqs: should be executable
-    - input arguments: statistic period (in milliseconds)
-    - exit status: not checked
-1. **Configure controller for flow modifications handler**:
-    - expected behaviour: changes controller configuration files in order to
-    achieve mac-to-mac flow installation for Packet_INs with ARP payload.
-      - `<controller base dir>/etc/opendaylight/karaf/54-arphandler.xml`:
-      changes the value of key `is-proactive-flood-mode` from `true` to `false`.
-      - `<controller base dir>/etc/opendaylight/karaf/58-l2switchmain.xml`:
-      changes the values of keys `reactive-flow-idle-timeout` and
-      `reactive-flow-hard-timeout` to 1.
-    - prereqs: should be executable
-    - input arguments: no input arguments required
-    - exit status: not checked
+
 
 ## Code structure
 
@@ -85,72 +59,25 @@ Next, we describe this common API logic for the controller handlers.
 |:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
 | `controllers/`                                             | handlers for various controller implementations|
 | `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name|
+| `deploy/docker/`                                           | Dockerfiles for nstat node image, to build cont|
+| `deploy/docker/no_proxy`                                   | Dockerfile for nstat node image (standard Dockerfile to be used) |
+| `deploy/docker/proxy`                                      | Dockerfile for nstat node image if user is sitting behing a proxy|
+| `deploy/packer/`                                           | |
+| `deploy/vagrant/`                                          | Vagrantfiles for NSTAT VM image provisioning|
+| `deploy/vagrant/base/`                                     | Vagrantfile for building NSTAT base image|
+| `deploy/vagrant/packaged_multi/`                           | Vagrantfile for bringing up two NSTAT VM instances|
+| `docs/`                                                    | |
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators|
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench|
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies|
-| `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
+| `emulators/nb_emulator/`                                   | handlers and implementation for NB flow generator |
 | `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
-| `jenkins_jobs/common/`                                     | shell scripts for Jenkins jobs pre/post actions|
-| `jenkins_jobs/sample_test_jobs/`                           | JJB jobs specifications for functional tests|
-| `jenkins_jobs/sample_test_jobs/sample_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
-| `jenkins_jobs/stress_test_jobs/`                           | JJB jobs specifications for stress tests|
-| `jenkins_jobs/stress_test_jobs/stress_tests_<controller>/` | JJB jobs specifications for functional tests using the `<controller>` defined in folder name|
 | `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
 | `stress_test/sample_test_confs/`                           | JSON configuration files for sample functional end to end tests|
 | `stress_test/sample_test_confs/<controller>/`              | JSON configuration files for sample functional end to end tests using <controller> defined in folder name|
 | `stress_test/stress_test_confs/`                           | JSON configuration files for large-scale stress tests |
 | `stress_test/stress_test_confs/<controller>/`              | JSON configuration files for large-scale stress tests using <controller> defined in folder name|
-| `stress_test/stress_test_results/`                         | JSON results from representative large-scale stress tests|
 | `util/`                                                    | generic Python utility functions|
 | `util/unitests/`                                           | unit tests for generic Python utility functions|
-| `vagrant/`                                                 | Vagrantfiles for NSTAT VM image provisioning|
-| `vagrant/base/`                                            | Vagrantfile for building NSTAT base image|
-| `vagrant/packaged_multi/`                                  | Vagrantfile for bringing up two NSTAT VM instances|
-
-
-### Test implementation under stress test folder
-
-NSTAT supports the stress test scenarios presented at the [main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
-A single scenario is implemented by a specific *test implementation*. Yet, the
-same implementation might provide more than one scenarios.
-
-The correspondence between NSTAT scenarios and implementation is shown below:
-
-
-| Test implementation                             | Test scenario                     |
-|:------------------------------------------------|:--------------------------------- |
-| `stress_test/nb_active_scalability_multinet.py` |   `nb_active_scalability_multinet`|
-| `stress_test/sb_active_scalability_cbench.py`   |   `sb_active_scalability_cbench`  |
-| `stress_test/sb_active_scalability_multinet.py` |   `sb_active_scalability_multinet`|
-| `stress_test/sb_active_stability_cbench.py`     |   `sb_active_stability_cbench`    |
-| `stress_test/sb_idle_scalability_cbench.py`     |   `sb_idle_scalability_cbench`    |
-| `stress_test/sb_idle_scalability_multinet.py`   |   `sb_idle_scalability_multinet`  |
-| `stress_test/sb_idle_stability_multinet.py`     |   `sb_idle_stability_multinet`    |
-
-
-### OpenDaylight Beryllium/Lithium SR1/Lithium SR2/Lithium SR3/Helium SR3 handlers
-
-The folders `controllers/odl_*` contain the
-following handlers for various releases of the OpenDaylight controller:
-
-- `build.sh`: downloads (if not already existing under `/opt`) and extracts in
-  the same directory the zip file of the pre-built distribution
-- `change_stats_period.py`: changes controller statistics interval
-- `clean.sh`: removes files extracted from `build.sh`
-- `controller_flowmods_configure`: sets the he minimum idle and hard flow timeouts in
-   the controller's configuration file `58-l2switchmain.xml` and unsets proactive
-   flow mod  within `54-arphandler.xml` controller's configuration file. Handler
-   used for `sb_active_scalability` tests.
-- `start.sh`:starts OpenDaylight controller and installs necessary features to
-  perform tests using MT-Cbench/Multinet
-- `start_no_dlux.sh`: same as `start.sh` but without installing the DLUX feature
-- `start_droptestDS.sh`: starts OpenDaylight with `drop-test` feature
-  in "DataStore mode" for testing with MT-Cbench emulator
-- `start_droptestRPC.sh`: starts OpenDaylight controller with `drop-test`
-  feature in "RPC mode" for testing with MT-Cbench emulator
-- `status.sh`: queries controller's status. Returns:
-  1. `1` if the controller is up and running successfully
-  2. `0` otherwise
-- `stop.sh`: stops the controller
 
