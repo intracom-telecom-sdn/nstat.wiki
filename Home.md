@@ -8,9 +8,10 @@ SDN controller stress tests in a highly-configurable and modular manner.
 Key features in brief:
 - [Fully automated, end-to-end testing](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#work-flow) with exhaustive test cases
 - Easy and rich [configuration system](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT#configuration-keys)
-- Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) emulator,
+- Scalable traffic generation with [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) and
+[Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload) emulators,
   able to emulate networks in the order of thousands of switches
-- Unification of different stress tests, see below:
+- Unification of different test types, see below:
     - [Switch scalability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-MT-Cbench-switches)
     - [Switch scalability test with active Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-active-Multinet-switches)
     - [Switch scalability test with idle MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Switch-scalability-test-with-idle-MT-Cbench-switches)
@@ -18,7 +19,7 @@ Key features in brief:
     - [Controller stability test with active MT-Cbench switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-active-MT-Cbench-switches)
     - [Controller stability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches)
     - [Flow scalability test with idle Multinet switches](https://github.com/intracom-telecom-sdn/nstat/wiki/Flow-scalability-test-with-idle-Multinet-switches)
-- Comprehensive reporting and configurable plotting
+- Comprehensive reporting and configurable [plotting](https://github.com/intracom-telecom-sdn/nstat/wiki/Plotting)
 
 For a detailed features listing have a look at the [features](https://github.com/intracom-telecom-sdn/nstat/wiki/Features) page.
 
@@ -26,16 +27,17 @@ For a detailed features listing have a look at the [features](https://github.com
 
 ## Get started!
 
-To get started right away and run some sample test cases, proceed to the
+To prepare the environment and run some sample test cases, proceed to the
 [installation](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-page.
+page. In pages of different test types mentioned in [overview](https://github.com/intracom-telecom-sdn/nstat/wiki#overview) section you
+will find the instructions to deploy and run each test.
 
 -----------------------------------------------------------
 
 ## Read the docs
 
 - [NSTAT testing procedure, command line options and configuration parameters](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
-- documentation for tests
+- for tests documentation, refer to test links in the [overview section](https://github.com/intracom-telecom-sdn/nstat/wiki#overview)
 - [MT-Cbench](https://github.com/intracom-telecom-sdn/mtcbench) traffic generator
 - [code design, concepts and conventions](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design)
 - [code structure](https://github.com/intracom-telecom-sdn/nstat/wiki/Code-design#code-structure)
@@ -56,10 +58,6 @@ page.
 Indicative experimental results from [switch  scalability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-switch-scalability-results)
 and [stability](https://github.com/intracom-telecom-sdn/nstat/wiki/ODL-Helium-SR3-stability-results)
 test cases with OpenDaylight controller are also provided.
-
-The [CPU shares](https://github.com/intracom-telecom-sdn/nstat/wiki/Capping-controller-and-generator-CPU-resources-in-collocated-tests) page
-shows the performance effect of allocating different CPU partitions
-to individual NSTAT test components.
 
 -----------------------------------------------------------
 

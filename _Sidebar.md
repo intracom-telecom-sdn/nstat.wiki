@@ -19,6 +19,11 @@
 - [MT Cbench](https://github.com/intracom-telecom-sdn/mtcbench)
 - [NorthBound flow generator](https://github.com/intracom-telecom-sdn/nstat-nb-generator#nstat-northbound-generator)
 
+**Monitoring tools**
+
+- OpenFlow monitoring tools
+  - [oftraf](https://github.com/intracom-telecom-sdn/oftraf)
+
 **Design**
 
 - [[Code design]]

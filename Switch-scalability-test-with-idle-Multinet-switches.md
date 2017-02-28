@@ -38,8 +38,6 @@ stress tests, have a look at the corresponding files under the
 
 ### Nodes deployment
 
-* Follow instructions of [installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation)
-  up to step 3.
 
 For this test, the minimum number of nodes needed, are 3.
 - NSTAT node
@@ -55,11 +53,10 @@ In order to deploy these nodes, based on docker containers, we have two options
   and no-proxy environments, under the path `deploy/docker`
 
 In both cases, docker has to be installed and any user that will manipulate
-docker containers, must be added to the docker group see
-[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation) for
-more details.
+docker containers, must be added to the docker group. To deploy the required nodes, see
+[installation wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/Installation).
 
-After deployment of the docker nodes update the NSTAT repository using the
+After deployment of docker nodes, update the NSTAT repository using the
 following steps
 
 * open a new terminal and execute the command
@@ -70,12 +67,12 @@ following steps
   the output of the above command will be similar to the following
 
   ```bash
-  | CONTAINER ID     | IMAGE                                | COMMAND             | CREATED            | STATUS            | PORTS  | NAMES      |
-  |:-----------------|:-------------------------------------|:--------------------|:-------------------|:------------------|:-------|:-----------|
-  | 4c05473bb7c8     | intracom/nstat-sdn-controllers:proxy | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | controller |
-  | 72e4572878e2     | intracom/multinet:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-01      |
-  | 13d191e6ef75     | intracom/multinet:proxy              | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | mn-02      |
-  | 60db64735a26     | intracom/nstat:proxy                 | "/usr/sbin/sshd -D" | About a minute ago | Up About a minute | 22/tcp | nstat      |
+   CONTAINER ID       IMAGE                                  COMMAND               CREATED              STATUS              PORTS    NAMES
+
+   4c05473bb7c8       intracom/nstat-sdn-controllers:proxy   "/usr/sbin/sshd -D"   About a minute ago   Up About a minute   22/tcp   controller
+   72e4572878e2       intracom/multinet:proxy                "/usr/sbin/sshd -D"   About a minute ago   Up About a minute   22/tcp   mn-01
+   13d191e6ef75       intracom/multinet:proxy                "/usr/sbin/sshd -D"   About a minute ago   Up About a minute   22/tcp   mn-02
+   60db64735a26       intracom/nstat:proxy                   "/usr/sbin/sshd -D"   About a minute ago   Up About a minute   22/tcp   nstat
   ```
 
   get the container names of all docker containers you created
@@ -97,7 +94,7 @@ following steps
   ```
 
   where you should replace the `$container_name` with the container names
-  of the corresponded docker node, acquired on previous step. As we can observe
+  of the corresponded docker node, acquired from previous step. As we can observe
   all multinet nodes have the `mn` prefix in their names. In this case we have
   2 multinet nodes.
 
