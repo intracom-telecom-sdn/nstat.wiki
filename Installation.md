@@ -11,7 +11,7 @@ build all individual nodes following a step by step guide, or either refer to
 the automated process as this described in the
 [nstat-cperf](https://github.com/intracom-telecom-sdn/nstat-cperf) repository.
 
-## Node deployment.
+## Nodes deployment
 
 ![](images/nstat_architecture_containers.png)
 

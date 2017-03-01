@@ -1,19 +1,17 @@
 ## Release 1.4 (["Eunomia"](http://en.wikipedia.org/wiki/15_Eunomia)) features
 
-
-
 ## Core features
 
 - **Fully automated, end-to-end testing**: NSTAT is responsible for automating
   and sequencing every single step of the testing procedure, including:
     - *component lifecycle management* and *orchestration*: build, start,
-      stop, etc., and synchronize the controller, emulator, NB apps
+      stop, etc., and synchronize the controller, emulator, NB apps.
     - *test dimensioning*: iterate the test over a large space of experimental
-      parameters
+      parameters.
     - *online monitoring and sampling*: additional threads are being launched
       in the background to monitor component progress and collect performance
-      results and runtime statistics
-    - *reporting*: report generation and result plotting
+      results and runtime statistics.
+    - *reporting*: report generation and result plotting.
 
  ![NSTAT features](images/nstat_1.2.png)
 
@@ -26,7 +24,7 @@
 
 - **Scalable traffic generation**: NSTAT provides two different tools, to generate traffic on the SouthBound controller's interface,
   the MT-Cbench, based on [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench)
-  and a [traffic generator based on Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
+  and a [traffic generator based on Multinet](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload).
   - MT-Cbench, a multi-threaded
     implementation of [Cbench](https://github.com/andi-bigswitch/oflops/tree/master/cbench),
     aiming at emulating large-scale SDN topologies with thousands of switches and
@@ -37,8 +35,8 @@
     messages with ARP payload.
 
 - **Unification of stress tests**: NSTAT unifies existing and new test cases and
-  tools under a common environment. A summary of the supported tests is given
-  [here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT)
+  tools under a common environment. A summary of the supported tests is presented
+  [here](https://github.com/intracom-telecom-sdn/nstat/wiki/NSTAT).
 
 - **Easy and rich configuration system**: NSTAT allows the user to easily
   specify the test configuration parameters using a single JSON file. Nearly all
@@ -69,7 +67,7 @@
 - **Fast provisioning with Docker containers**: Easy provisioning of the
   environment is provided through the use of Docker containers, that can be
   deployed either with the use of Dockerfiles or can be downloaded directly from
-  [DockerHub](https://hub.docker.com/u/intracom/)
+  [DockerHub](https://hub.docker.com/u/intracom/).
 
 ## Future releases features
 
