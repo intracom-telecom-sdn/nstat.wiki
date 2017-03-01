@@ -18,16 +18,17 @@ the automated process as this described in the
 ### Essential tools
 
 In order to deploy the required nodes of NSTAT the following tools are required
-- [Docker](https://www.docker.com/). Instructions of how to install Docker on linux
-  can be found [here](https://docs.docker.com/engine/installation/linux/)
-- [Docker-Compose](https://docs.docker.com/compose/). Instructions about how to install
-  Docker-Compose on linux can be found [here](https://docs.docker.com/compose/install/)
+- [docker](https://www.docker.com/): docker installation instructions on linux
+machines can be found [here](https://docs.docker.com/engine/installation/linux/)
+- [docker-compose](https://docs.docker.com/compose/): docker-compose installation
+instructions on linux machines can be found [here](https://docs.docker.com/compose/install/)
 
 After installing the aforementioned tools, there are two deployment options:
-- Deploy Docker images locally, using the provided Dockerfiles.
-- Use the prebuild Docker images
+- deploy Docker images locally, using the provided Dockerfiles.
+- use the prebuild Docker images.
 
-Before continuing with the deployment, the user should be  added to the `docker` group
+Before continuing with the deployment section, the user should be  added to the
+`docker` group
 
 ```bash
 sudo usermod -a -G docker $(whoami)
@@ -41,7 +42,7 @@ sudo usermod -a -G docker $(whoami)
   git clone https://github.com/intracom-telecom-sdn/nstat.git
   ```
 
-- `cd` into the `deploy/docker` and select if you want docker image with
+- `cd` into the `deploy/docker` folder and select whether you want docker image with
   `proxy` or `no_proxy` settings.
 - Inside the corresponded folder you will find a file with the name `Dockerfile`.
   From this path execute the command
@@ -50,7 +51,7 @@ sudo usermod -a -G docker $(whoami)
   docker compose -t base_nstat_image .
   ```
 
-  in order to create the base NSTAT image, which will be used to create the containers
+  in order to create the base NSTAT image, necessary for the  containers deployment
   of each NSTAT node.
 
   In case you use the `proxy` `Dockerfile` before you run the command to build
@@ -72,13 +73,13 @@ sudo usermod -a -G docker $(whoami)
   RUN echo "NO_PROXY=127.0.0.1,localhost,<ip_addresses_of_containers>" | tee -a /etc/environment
   ```
 
-  After the image has built you can verify its existence using the following command
+  Once the image is built, you can verify its existence using the following command
 
   ```bash
   docker images
   ```
 
-  the output of this command should look like the following sample
+  the output of this command should look like
 
   ```bash
   REPOSITORY         TAG                   IMAGE ID          CREATED           SIZE
@@ -168,7 +169,7 @@ sudo usermod -a -G docker $(whoami)
   ```
 
   The above sample of docker-compose.yml`, is suitable for small scale testing. If you
-  want to start a bigger topology of switches, using multinet SouthBound emulator,
+  want to start a bigger topology of switches, using [Multinet]() as a SouthBound emulator,
   you should follow the steps described in the next section
   `Required actions on the host side` before any other action described in this
   section. Additionally you should add the following lines in the end of all

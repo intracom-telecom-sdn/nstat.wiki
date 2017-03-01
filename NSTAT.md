@@ -127,7 +127,7 @@ The command-line options for NSTAT are:
 - `--ctrl-base-dir` specifies the controller base directory, i.e. the
   directory containing the controller ```build/clean`` handlers.
 - `--sb-emulator-base-dir` specifies the southbound generator base directory,
-i.e. the directory containing southbound emulator ```build/clean``` handlers
+i.e. the directory containing southbound emulator ```build/clean``` handlers.
 - `--nb-emulator-base-dir` specifies the northbound emulator base directory,
 i.e. the directory containing northbound emulator ```build/clean``` handlers.
 - `--json-config` specifies the name of the JSON file containing the test
@@ -176,7 +176,7 @@ These values typically include:
 - the values of the test dimensions for this test iteration,
 - the actual performance results,
 - secondary runtime statistics,
-- other test configuration parameters
+- other test configuration parameters.
 
 Again, the result keys for each test scenario are described at the corresponding
 wiki pages.
