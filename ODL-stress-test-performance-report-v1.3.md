@@ -1,4 +1,4 @@
-# OpenDaylight Performance Stress Test Report v1.2: Berrylium vs Lithium SR3
+# OpenDaylight Performance Stress Test Report v1.3: Berrylium vs Boron
 
 Download below, the latest NSTAT Performance Stress Tests Report in pdf form.
 
