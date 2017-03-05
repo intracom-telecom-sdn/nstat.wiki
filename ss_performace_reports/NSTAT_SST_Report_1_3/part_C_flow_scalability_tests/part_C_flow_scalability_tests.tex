@@ -23,7 +23,7 @@ With f\mbox{}low scalability stress tests we try to investigate both capacity an
 timing aspects of f\mbox{}lows installation via the controller NB (RESTCONF) interface,
 \figurename\ref{fig:nb_flow_scal_min_crop_final}.
 %-------------------------------------------------------------------------------
-\par This test uses the NorthBound flow generator \cite{NORTHBOUNDFLOWGENERATOR} to create flows in a scalable and configurable manner (number of flows, delay between flows, number of flow writer threads). The flows are being written to the controller configuration data store via its NB interface, and then forwarded to an underlying Multinet topology as flow modifications, where they are distributed into switches in a balanced fashion. 
+\par This test uses the NorthBound flow emulator \cite{NORTHBOUNDFLOWGENERATOR} to create flows in a scalable and configurable manner (number of flows, delay between flows, number of flow writer threads). The flows are being written to the controller configuration data store via its NB interface, and then forwarded to an underlying Multinet topology as flow modifications, where they are distributed into switches in a balanced fashion. 
 %-------------------------------------------------------------------------------
 \par The test verifies the success or failure of flow operations via the controller's operational data store. An experiment is considered successful when all flows have been installed on switches and have been reflected in the operational data store of the controller. If not all of them have become visible in the data  store within a certain deadline after the last update, the experiment is considered failed. 
 %-------------------------------------------------------------------------------
