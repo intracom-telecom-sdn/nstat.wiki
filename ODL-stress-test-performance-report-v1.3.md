@@ -8,13 +8,14 @@ Download below, the latest NSTAT Performance Stress Tests Report in pdf form.
 
 In this report we present comparative stress test results performed on
 OpenDaylight Beryllium SR0 controller against OpenDaylight Boron SR0. For these
-tests the NSTAT (Network Stress–Test Automation Toolkit) [1] testing platform
-and its external testing components (Multinet [2] , OFTraf [3], MT–Cbench [4],
-nstat-nb-generator [5]) have been used. The test cases presented in this report
+tests the NSTAT (Network Stress–Test Automation Toolkit) [1](https://github.com/intracom-telecom-sdn/nstat) testing platform
+and its external testing components (Multinet [2](https://github.com/intracom-telecom-sdn/multinet) ,
+OFTraf [3](https://github.com/intracom-telecom-sdn/oftraf), MT–Cbench [4](https://github.com/intracom-telecom-sdn/mtcbench),
+nstat-nb-generator [5](https://github.com/intracom-telecom-sdn/nstat-nb-emulator)) have been used. The test cases presented in this report
 are identical to those presented in our previous performance report v1.2, so the
-interested reader is referred to [6] for comprehensive descriptions. As opposed
+interested reader is referred to [6](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf) for comprehensive descriptions. As opposed
 to v1.2, in this report all test components have been executed within Docker
-containers [7] instead of KVM instances.
+containers [7](https://www.docker.com/whatdocker) instead of KVM instances.
 
 # NSTAT Toolkit
 
@@ -25,10 +26,11 @@ components and also the coordination and lifecycle management of the testing
 subject, the OpenDaylight controller. With the term distributed, we mean that
 each component, controlled by NSTAT, can either run on the same node or on
 different nodes, which can be either physical or virtual machines. In the latest
-implementation of NSTAT we introduced the use of Docker containers [7].
+implementation of NSTAT we introduced the use of Docker containers [7](https://www.docker.com/whatdocker).
 
 With the use of containers1 we can isolate the separate components and their use
-of resources. In older versions of NSTAT we were using CPU affinity [9, 10] to
+of resources. In older versions of NSTAT we were using CPU affinity
+[10](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf) to
 achieve this resource isolation. In Fig.1 NSTAT toolkit architecture is depicted
 
 ![](images/performance_report_1_3/fig_01_nstat_architecture.png)
@@ -36,7 +38,7 @@ achieve this resource isolation. In Fig.1 NSTAT toolkit architecture is depicted
 
 The provisioning of docker containers along with their interconnection,
 is achieved with the use of 1) the docker–compose provisioning tool and 2)
-the pre–built docker images which are present at docker hub [8]. All containers
+the pre–built docker images which are present at docker hub [8](https://hub.docker.com/u/intracom/). All containers
 were running on the same physical server.
 
 # Experimental setup
@@ -49,9 +51,10 @@ Details of the experimental setup are presented in Table 1.
 
 In switch scalability tests we test controller towards different scales of
 OpenFlow switches networks. In order to create these networks we use either
-MT–Cbench [4] or Multinet [2]. MT–Cbench generates OpenFlow traffic emulating a
-“fake” Open- Flow v1.0 switch topology. Multinet utilizes Mininet [11] and
-OpenVSwitch v2.3.0 [12] to emulate distributed OpenFlow v1.3 switch topologies.
+MT–Cbench [4](https://github.com/intracom-telecom-sdn/mtcbench) or Multinet
+[2](https://github.com/intracom-telecom-sdn/multinet). MT–Cbench generates OpenFlow traffic emulating a
+“fake” Open- Flow v1.0 switch topology. Multinet utilizes Mininet [10](http://mininet.org/) and
+OpenVSwitch v2.3.0 [11] to emulate distributed OpenFlow v1.3 switch topologies.
 
 In our stress tests we have experimented with topology switches operating in two
 modes, idle and active mode: switches in idle mode do not initiate any traffic
@@ -62,7 +65,7 @@ __active__ and __idle__ modes.
 
 
 For more details regarding the tests setup, the reade should refer to the
-NSTAT: OpenDaylight Performance Stress Test Report v1.2, [6].
+NSTAT: OpenDaylight Performance Stress Test Report v1.2, [6](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf).
 
 
 ![](images/performance_report_1_3/fig_01_switch_scalability_test.png)
@@ -120,7 +123,7 @@ Results of this test are presented in Fig.5(a), 5(b), 6(a), 6(b).
 ### Test configuration
 
   - controller: with l2switch plugin installed, configured to respond with
-  mac–to–mac FLOW_MODs to PACKET_IN messages with ARP payload [13]
+  mac–to–mac FLOW_MODs to PACKET_IN messages with ARP payload [12](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
   - topology size per worker node: 12, 25, 50, 100, 200, 300
   - number of worker nodes: 16
   - group size: 1
@@ -198,7 +201,7 @@ During main test execution Multinet switches respond to ECHO and MULTIPART
 messages sent by the controller at regular intervals. These types of messages
 dominate the total traffic volume during execution.
 
-NSTAT uses the oftraf [3] to measure the outgoing traffic of the controller. The
+NSTAT uses the oftraf [3](https://github.com/intracom-telecom-sdn/oftraf) to measure the outgoing traffic of the controller. The
 metrics presented for this case are the OpenFlow packets and bytes collected by
 NSTAT every second, Fig.15.
 
@@ -284,7 +287,7 @@ Fig.16.
 ![](images/performance_report_1_3/fig_16_flow_scalability_test.png)
 
 
-This test uses the NorthBound flow generator [5] to create flows in a scalable
+This test uses the NorthBound flow generator [5](https://github.com/intracom-telecom-sdn/nstat-nb-emulator) to create flows in a scalable
 and configurable manner (number of flows, delay between flows, number of flow
 writer threads). The flows are being written to the controller configuration
 data store via its NB interface, and then forwarded to an underlying Multinet
@@ -305,7 +308,7 @@ switches via the controller’s NB interface at a configurable rate.
 The metrics measured in this test are:
 
   - __Add controller time__ (tadd): the time needed for all requests to be sent
-  and their response to be received (as in [10]).
+  and their response to be received (as in [9](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf)).
   - __Add controller rate__ (radd): radd = N / tadd, where N the aggregate number of
   flows to be installed by worker threads.
   - __End–to–end installation time__ (te2e): the time from the first flow
@@ -363,7 +366,7 @@ The results of this experiment are presented in Figs.20, 21.
 
 # References
 
-  [1] [NSTAT: Network Stress Test Automation Toolkit.](https://github.com/intracom-telecom-sdn/nstat.)
+  [1] [NSTAT: Network Stress Test Automation Toolkit.](https://github.com/intracom-telecom-sdn/nstat)
 
   [2] [Multinet: Large–scale SDN emulator based on Mininet.](https://github.com/intracom-telecom-sdn/multinet)
 
@@ -371,7 +374,7 @@ The results of this experiment are presented in Figs.20, 21.
 
   [4] [MT–Cbench: A multithreaded version of the Cbench OpenFlow traffic generator](https://github.com/intracom-telecom-sdn/mtcbench)
 
-  [5] [NSTAT: NorthBound Flow Generator.](https://github.com/intracom-telecom-sdn/nstat-nb-generator)
+  [5] [NSTAT: NorthBound Flow Generator.](https://github.com/intracom-telecom-sdn/nstat-nb-emulator)
 
   [6] [NSTAT: Performance Stress Tests Report v1.2: ”Beryllium Vs Lithium SR3.](https://raw.githubusercontent.com/wiki/intracom-telecom-sdn/nstat/files/ODL_performance_report_v1.2.pdf)
 
@@ -379,13 +382,11 @@ The results of this experiment are presented in Figs.20, 21.
 
   [8] [Docker–hub Intracom–repository.](https://hub.docker.com/u/intracom/)
 
-  [9] [Capping controller and emulator CPU resources in collocated tests.](https://github.com/intracom-telecomsdn/nstat/wiki/Capping-controller-and-emulator-CPUresources-in-collocated-tests)
+  [9] [OpenDaylight Performance: A practical, empirical guide. End–to–End Scenarios for Common Usage in Large Carrier, Enterprise, and Research Networks.](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf)
 
-  [10] [OpenDaylight Performance: A practical, empirical guide. End–to–End Scenarios for Common Usage in Large Carrier, Enterprise, and Research Networks.](https://www.opendaylight.org/sites/www.opendaylight.org/files/odl_wp_perftechreport_031516a.pdf)
+  [10] [Mininet. An instant virtual network on your Laptop.](http://mininet.org/)
 
-  [11] [Mininet. An instant virtual network on your Laptop.](http://mininet.org/)
+  [11] [OpenVSwitch.](http://openvswitch.org/.” http://openvswitch.org/)
 
-  [12] [OpenVSwitch.](http://openvswitch.org/.” http://openvswitch.org/)
-
-  [13] [Generate PACKET_IN events with ARP payload.](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
+  [12] [Generate PACKET_IN events with ARP payload.](https://github.com/intracom-telecom-sdn/multinet#generate-packet_in-events-with-arp-payload)
 
