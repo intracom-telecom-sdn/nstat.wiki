@@ -8,5 +8,3 @@ users are encouraged to send comments/proposals or new ideas at
   supported is the OpenDaylight controller. Our ambition is to widen the
   capability of our testing platform and support more controllers. This feature
   will give the capability for comparison reports between different controllers.
-
-

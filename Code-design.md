@@ -70,19 +70,17 @@ presented in the [NSTAT class diagram](https://raw.githubusercontent.com/wiki/in
 | Path                                                       | Description                                                                          |
 |:-----------------------------------------------------------|:--------------------------------------------------------------------------------|
 | `controllers/`                                             | handlers for various controller implementations |
-| `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name. Contains the `build` and `clean` handlers, that clones the [nstat-sdn-controllers](https://github.com/intracom-telecom-sdn/nstat-sdn-controllers) and clean up the folder to its initial state respectively. |
-| `deploy/`                                                  | various deployment methods of `NSTAT` testing environment |
+| `controllers/<controller>/`                                | handlers for the `<controller>` defined in folder name. Contains the `build` and `clean` handlers, that clones the [nstat-sdn-controllers](https://github.com/intracom-telecom-sdn/nstat-sdn-controllers) and cleans up the folder to its initial state respectively. |
+| `deploy/`                                                  | deployment methods of `NSTAT` testing environment |
 | `deploy/docker`                                            | deployment of `NSTAT` testing environment, with [docker containers](https://www.docker.com/) |
-| `deploy/docker/proxy`                                      | [docker containers](https://www.docker.com/) with proxy support, in case host uses a proxy |
+| `deploy/docker/proxy`                                      | [docker containers](https://www.docker.com/) with proxy support, in case host sits behind a proxy |
 | `deploy/docker/no_proxy`                                   | [docker containers](https://www.docker.com/) without proxy support |
-| `deploy/packer`                                            | deploy an iso image with all necessary tools for `NSTAT` testing environment with the use of [packer](https://www.packer.io/) |
-| `deploy/vagrant                                            | deploy `NSTAT` environment with the use of [Vagrant](https://www.vagrantup.com/) |
 | `docs/`                                                    | automated documentation builder, [ReadTheDocks](http://nstat.readthedocs.io/en/latest/?badge=latest) |
 | `emulators/`                                               | handlers/implementation for various SB/NB emulators or generators |
 | `emulators/mt_cbench/`                                     | handlers for MT-Cbench |
 | `emulators/multinet/`                                      | handlers and implementation for Multinet custom topologies |
 | `emulators/nb_generator/`                                  | handlers and implementation for NB flow generator |
-| `jenkins_jobs/`                                            | Jenkins Jobs Builder (JJB) jobs specifications|
+| `jenkins_jobs/`                                            | Jenkins jobs builder (JJB) jobs specifications|
 | `monitors`                                                 | monitoring tools of controller interfaces. Currently there is only one monitoring tool, `oftraf` (see next for details) |
 | `monitors/oftraf/`                                         | handlers for [oftraf](https://github.com/intracom-telecom-sdn/oftraf). Statistic report tool which filters OpenFlow packets from a network interface|
 | `stress_test/`                                             | test implementations and configurations|
@@ -96,11 +94,13 @@ presented in the [NSTAT class diagram](https://raw.githubusercontent.com/wiki/in
 
 ### Test implementation under stress test folder
 
-NSTAT supports the stress test scenarios presented at the [main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
-All tests scenarios are implemented in file `test_run.py`, as a methods of the `TestRun` class.
+NSTAT supports the stress test scenarios presented at the 
+[main wiki](https://github.com/intracom-telecom-sdn/nstat/wiki/nstat).
+All tests scenarios are implemented within `test_run.py`, as methods of 
+the `TestRun` class.
 
 Upon initialization of a `TestRun` all necessary objects for the specific test
-are created and setup of initial testing conditions is done.
+are created and setup of initial testing conditions takes place.
 
 The initiation of `TestRun` instance and the execution of the desired test scenario,
 is done in `test_type.py`, `test_selector()` method of `TestType` class.
