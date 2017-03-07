@@ -47,7 +47,7 @@ initiating Packet-In events).
 - __sb_idle_stability__ test with switches in  __idle mode__.
   - __goal__: explore how  controller throughput behaves in a large time window,
   with a fixed topology connected while no traffic is present.
-  - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here]https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches) the test description.
+  - __network emulator__: [Multinet](https://github.com/intracom-telecom-sdn/multinet), check [here](https://github.com/intracom-telecom-sdn/nstat/wiki/Controller-stability-test-with-idle-Multinet-switches) the test description.
 
 - __nb_active_scalability__
 __flow scalability__ test, with NorthBound clients (apps) installing flows on the switches of a __Multinet__ topology.
