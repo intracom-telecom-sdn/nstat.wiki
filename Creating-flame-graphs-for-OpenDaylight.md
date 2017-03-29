@@ -1,4 +1,4 @@
-#Intro
+# Intro
 
 CPU Flame-graphs ([link1](http://www.brendangregg.com/flamegraphs.html), 
 [link2](http://queue.acm.org/detail.cfm?id=2927301), 
@@ -47,13 +47,13 @@ versions of this wiki we will show how to generate mixed mode (system+Java) flam
 using Linux perf_events.
 
 
-#Requirements
+# Requirements
 We will need the following packages: 
 - Oracle JDK (for JMC/JFR)
 - maven
 
 
-#Steps
+# Steps
 
 #### Download Oracle JDK and setup environment
 Download Oracle JDK and extract it e.g. under your home. 
@@ -149,7 +149,7 @@ firefox ~/odl_flamegraph.svg
 ```
 
 
-#Demo
+# Demo
 
 In the following picture we can see a flame-graph produced during an 8-min 
 period where ODL Lithium had a 5000 switches topology connected to it in idle 
