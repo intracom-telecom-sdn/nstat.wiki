@@ -200,7 +200,7 @@ In order to run the test
 
   ```bash
   docker exec -i nstat /bin/bash -c "export PYTHONPATH=/opt/nstat; source /opt/venv_nstat/bin/activate; \
-  python3.4 /opt/nstat/stress_test/nstat_orchestrator.py \
+  python3.4 /opt/nstat/stress_test/nstat.py \
     --test=sb_idle_scalability \
     --ctrl-base-dir=/opt/nstat/controllers/odl_boron_pb/ \
     --sb-emulator-base-dir=/opt/nstat/emulators/multinet/ \

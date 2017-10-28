@@ -74,8 +74,8 @@ adhere to, in order for NSTAT to be able to execute tests with that component.
 ## Usage
 
 ```bash
-$ python3.4 ./nstat_orchestrator --help
-usage: nstat_orchestrator.py [-h] --test TEST_TYPE [--bypass-execution]
+$ python3.4 ./nstat --help
+usage: nstat.py [-h] --test TEST_TYPE [--bypass-execution]
                              --ctrl-base-dir CTRL_BASE_DIR
                              --sb-emulator-base-dir SB_EMU_BASE_DIR
                              [--nb-emulator-base-dir NB_EMU_BASE_DIR]
