@@ -164,7 +164,7 @@ In order to run the test
    python3.4 /opt/nstat/stress_test/nstat.py \
      --test=sb_idle_scalability \
      --ctrl-base-dir=/opt/nstat/controllers/odl_boron_pb/ \
-     --sb-emulator-base-dir=/opt/nstat/emulators/mt_cbench/ \
+     --sb-emulator-base-dir=/opt/nstat/emulators/sbemu/mtcbench/ \
      --json-config=/opt/nstat/stress_test/sample_test_confs/boron/boron_RPC_sb_idle_scalability_mtcbench.json \
      --json-output=/opt/nstat/results.json \
      --html-report=/opt/nstat/report.html \
